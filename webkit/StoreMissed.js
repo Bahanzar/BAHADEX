@@ -12,17 +12,17 @@
     const DAY = 86400, NEW_KEEP = 60, SEEN_KEEP = 7, LATE_KEEP = 28;
     /* Days after the release that count as late, for 100, 500 and 1,000 reviews. */
     const LATE_AFTER = [28, 84, 84];
-    const SCORES = [80, 85, 90, 95], REVIEWS = [100, 500, 1000], PER = [24, 48, 96], ADULT = [3, 4];
+    const SCORES = [80, 85, 90], REVIEWS = [100, 500, 1000], PER = [24, 48, 96], ADULT = [3, 4];
 
     const langCookie = (/\bSteam_Language=([^;]+)/i.exec(document.cookie || "") || [])[1] || "";
     const TR = /^tr\b|turkish/i.test(langCookie || document.documentElement.lang || navigator.language || "");
     const LOC = TR ? "tr-TR" : "en-US";
     const fmt = (n) => Number(n || 0).toLocaleString(LOC);
+    const ten = (p) => (p / 10).toLocaleString(LOC);
     const IN_TR = ["Ocak'ta", "Şubat'ta", "Mart'ta", "Nisan'da", "Mayıs'ta", "Haziran'da", "Temmuz'da", "Ağustos'ta", "Eylül'de", "Ekim'de", "Kasım'da", "Aralık'ta"];
-    const PCT_TR = { 80: "inin", 85: "inin", 90: "ının", 95: "inin" };
     const T = TR ? {
         title: "Kaçırdıkların",
-        lead: (rev, pct) => "En az " + fmt(rev) + " incelemesi olan ve oyuncuların en az %" + pct + "'" + PCT_TR[pct] + " beğendiği yeni oyunlar.",
+        lead: (rev, pct) => "En az " + fmt(rev) + " incelemesi ve en az " + ten(pct) + " puanı olan yeni oyunlar.",
         tabNew: "Yeni Girenler", tabMonth: "Bu Ay", tabYear: "Son 1 Yıl", tabLate: "Geç Keşfedilenler",
         figNew: "son 7 günde giren", figUnseen: "henüz görmediğin", figOut: (m) => IN_TR[m] + " çıkan oyun", figOutYear: "son 1 yılda çıkan oyun", figIn: "ölçütü geçen", figLate: "geç keşfedilen",
         all: "Tümü", gem: "Gizli Cevherler", talk: "Çok İncelenenler", sale: "İndirimdekiler", ea: "Erken Erişim", free: "Ücretsiz",
@@ -33,13 +33,13 @@
         search: "Oyun ya da tür ara…", sortBtn: "Sırala", asc: "Artan", desc: "Azalan",
         sEntered: "En Yeni Giren", sGem: "Önce Gizli Cevherler", sScore: "Steam Puanı", sReviews: "İnceleme Sayısı", sRelease: "Çıkış Tarihi", sPrice: "Fiyat",
         dEntered: "100, 500 ya da 1.000 incelemeye en son ulaşan oyun üstte.", dGem: "Beğeni oranı en yüksek oyun üstte. Oran eşitse az incelenen, yani daha az bilinen öne geçer.", dScore: "Kartlarda gördüğün, 10 üzerinden puana göre. Beğeni oranı aynıysa çok incelenen oyunun puanı daha yüksektir.", dReviews: "En çok incelenen oyun üstte.", dRelease: "En yeni çıkan oyun üstte.", dPrice: "Şu anki fiyata göre, indirim dahil.",
-        filter: "Filtre", fScore: "En az beğeni", fReviews: "En az inceleme", fHide: "Gizle", left: "oyun kalıyor", reset: "Sıfırla",
+        filter: "Filtre", fScore: "En az puan", fReviews: "En az inceleme", fHide: "Gizle", left: "oyun kalıyor", reset: "Sıfırla",
         hAdult: "+18", hAdultTip: "Steam'in resmî yetişkin içerik işareti olan oyunlar", hEa: "Erken Erişim", hEaTip: "Geliştirmesi süren oyunlar", hVr: "Yalnızca VR", hVrTip: "VR gözlüğü olmadan oynanmayan oyunlar", hWish: "İstek listem", hWishTip: "İstek listende zaten olanlar", hOwn: "Kütüphanem", hOwnTip: "Kütüphanende zaten olanlar",
-        pScore: (p) => "%" + p + " ve üstü", pReviews: (n) => fmt(n) + "+ inceleme", pAdult: "+18 görünüyor", pHidden: (n) => n + " gizli", pQuery: (q) => "Arama: " + q,
+        pScore: (p) => "Puan " + ten(p) + "+", pReviews: (n) => fmt(n) + "+ inceleme", pAdult: "+18 görünüyor", pHidden: (n) => n + " gizli", pQuery: (q) => "Arama: " + q,
         hiddenN: (n) => fmt(n) + " oyunu bu sayfada gizledin", bringBack: "Geri getir",
        
         cGame: "Oyun", cRelease: "Çıkış", cScore: "Puan", cPrice: "Fiyat",
-        liked: (p) => "%" + p + " olumlu", pct: (p) => "%" + p, reviews: (n) => fmt(n) + " inceleme",
+        liked: (p) => "%" + p + " olumlu", reviews: (n) => fmt(n) + " inceleme",
         fresh: "Yeni", owned: "Kütüphanede", late: (n, w, d, s) => fmt(w) + " haftada " + fmt(n) + (s ? " inceleme · " : " incelemeye ulaştı · ") + d, entered: (n, d, s) => fmt(n) + (s ? " inceleme · " : " incelemeye ulaştı · ") + d,
         wish: "☆ İstek", wished: "★ İstekte", wishAdd: "İstek listesine ekle", wishRem: "İstek listesinden çıkar", hide: "Bu sayfada gizle", addCart: "+ Sepet", addLib: "+ Kütüphane", cartOn: "Sepette ✓", onWish: "★ İstek", toCart: "Sepete Ekle", inCart: "Sepette ✓ · Sepeti aç", toLib: "Kütüphaneye Ekle", inLib: "Kütüphanede ✓", adding: "Ekleniyor…", libFail: (n) => "Kütüphaneye eklenemedi: " + n, openPage: "Sayfasını aç", hiddenToast: (n) => "“" + n + "” bu sayfada gizlendi",
         games: (n) => fmt(n) + " oyun", older: "Daha eski aylar",
@@ -52,7 +52,7 @@
         fail: "Steam'e ulaşılamadı", failSub: "Oyun listesi alınamadı. Biraz sonra yeniden dene.", retry: "Yeniden dene",
     } : {
         title: "Games You Missed",
-        lead: (rev, pct) => "New games with at least " + fmt(rev) + " reviews that at least " + pct + "% of players liked.",
+        lead: (rev, pct) => "New games with at least " + fmt(rev) + " reviews and a score of " + ten(pct) + " or higher.",
         tabNew: "New Additions", tabMonth: "This Month", tabYear: "Past Year", tabLate: "Discovered Late",
         figNew: "added in the last 7 days", figUnseen: "you have not seen yet", figOut: (m) => "released in " + monthName(m), figOutYear: "released in the past year", figIn: "made the list", figLate: "discovered late",
         all: "All", gem: "Hidden Gems", talk: "Most Reviewed", sale: "On Sale", ea: "Early Access", free: "Free",
@@ -65,11 +65,11 @@
         dEntered: "The game that last reached 100, 500 or 1,000 reviews comes first.", dGem: "Highest share of positive reviews first. On a tie, the game with fewer reviews, so the lesser known one, wins.", dScore: "By the score out of 10 that you see on the cards. With the same share of positive reviews, more reviews give a higher score.", dReviews: "The most reviewed game comes first.", dRelease: "The newest game comes first.", dPrice: "By the price right now, discounts included.",
         filter: "Filter", fScore: "Minimum score", fReviews: "Minimum reviews", fHide: "Hide", left: "games left", reset: "Reset",
         hAdult: "18+", hAdultTip: "Games that Steam itself marks as adult content", hEa: "Early Access", hEaTip: "Games still in development", hVr: "VR only", hVrTip: "Games that need a VR headset", hWish: "My wishlist", hWishTip: "Games already on your wishlist", hOwn: "My library", hOwnTip: "Games already in your library",
-        pScore: (p) => p + "% or more", pReviews: (n) => fmt(n) + "+ reviews", pAdult: "18+ shown", pHidden: (n) => n + " hidden", pQuery: (q) => "Search: " + q,
+        pScore: (p) => "Score " + ten(p) + "+", pReviews: (n) => fmt(n) + "+ reviews", pAdult: "18+ shown", pHidden: (n) => n + " hidden", pQuery: (q) => "Search: " + q,
         hiddenN: (n) => "You hid " + fmt(n) + (n === 1 ? " game" : " games") + " on this page", bringBack: "Bring back",
        
         cGame: "Game", cRelease: "Release", cScore: "Score", cPrice: "Price",
-        liked: (p) => p + "% positive", pct: (p) => p + "%", reviews: (n) => fmt(n) + " reviews",
+        liked: (p) => p + "% positive", reviews: (n) => fmt(n) + " reviews",
         fresh: "New", owned: "In Library", late: (n, w, d, s) => (s ? "" : "Reached ") + fmt(n) + " reviews after " + fmt(w) + " weeks · " + d, entered: (n, d, s) => (s ? "" : "Reached ") + fmt(n) + " reviews · " + d,
         wish: "☆ Wishlist", wished: "★ Wishlisted", wishAdd: "Add to wishlist", wishRem: "Remove from wishlist", hide: "Hide on this page", addCart: "+ Cart", addLib: "+ Library", cartOn: "In Cart ✓", onWish: "★ Wishlist", toCart: "Add to Cart", inCart: "In Cart ✓ · Open cart", toLib: "Add to Library", inLib: "In Library ✓", adding: "Adding…", libFail: (n) => "Couldn't add to your library: " + n, openPage: "Open page", hiddenToast: (n) => "“" + n + "” is hidden on this page",
         games: (n) => fmt(n) + (n === 1 ? " game" : " games"), older: "Earlier months",
@@ -225,12 +225,14 @@
         settle(whole);
     }
 
-    /* The day a game reached each review limit with 80% positive, from Steam's review history. Every game is asked once. */
+    /* The score on the cards, 0 to 100: a game needs 80 of it to be on the lists */
+    const scoreOf = (p, n) => Math.round(window.sdRating ? window.sdRating.steam(p, n) : p);
+    /* The day a game reached each review limit with that score, from Steam's review history. Every game is asked once. */
     function crossDays(h, row) {
         const roll = h.rollups || [], rec = h.recent || [];
         const sum = (l) => l.reduce((a, x) => [a[0] + x.recommendations_up, a[1] + x.recommendations_down], [0, 0]);
         const all = sum(roll), last = sum(rec), start = [Math.max(0, all[0] - last[0]), Math.max(0, all[1] - last[1])];
-        const ok = (u, d, need) => u + d >= need && u >= 0.795 * (u + d);
+        const ok = (u, d, need) => u + d >= need && scoreOf((100 * u) / (u + d), u + d) >= 80;
         return REVIEWS.map((need) => {
             if (row.c < need) return 0;
             if (ok(start[0], start[1], need) || !rec.length) return 1;
@@ -256,7 +258,10 @@
     /* The likely ones are read before the lists show; the rest joins at the next visit, never under the pointer. */
     async function settle(whole) {
         const first = [], rest = [], need0 = S.rev;
+        /* Days noted before the lists went by score are read again, once */
+        if (book.by !== "score") { rows.forEach((r) => { if (r.p < 90) delete book.d[r.id]; }); book.by = "score"; book.ready = 0; }
         rows.forEach((r) => {
+            if (scoreOf(r.p, r.c) < 80) return;
             const d = book.d[r.id], missing = !d || REVIEWS.some((need, i) => r.c >= need && !d[i]);
             if (!missing) return;
             const age = (NOW - r.t) / DAY, near = Math.min(r.c / 100, r.c >= 500 ? (r.c / 500) * 1.35 : 99, r.c >= 1000 ? (r.c / 1000) * 1.35 : 99);
@@ -320,7 +325,7 @@
     const fold = (s) => String(s).toLocaleLowerCase(LOC);
     function passes(r, chip) {
         if (hidden.has(r.id) || me.ignored.has(r.id)) return false;
-        if (r.p < S.pct || (chip !== "gem" && r.c < S.rev)) return false;
+        if (scoreOf(r.p, r.c) < S.pct || (chip !== "gem" && r.c < S.rev)) return false;
         if (S.hide.adult && r.ds.some((d) => ADULT.includes(d))) return false;
         if (r.ds.some((d) => me.noDesc.has(d))) return false;
         if ((S.hide.ea && r.ea) || (S.hide.vr && r.vr) || (S.hide.wish && me.wish.has(r.id)) || (S.hide.own && me.owned.has(r.id))) return false;
@@ -373,8 +378,8 @@
     const hideBtn = (r) => '<button type="button" class="sd-mi-btn is-sq" data-hide="' + r.id + '" title="' + esc(T.hide) + '" aria-label="' + esc(r.n + ": " + T.hide) + '">' + X + "</button>";
     const pic = (x) => (x && x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy" decoding="async" />' : "");
     /* The same parts and places as on the other store pages; its own are the day it made the list and the tags. */
-    const marks = (r) => (me.owned.has(r.id) ? '<span class="sd-sp-badge is-own">' + esc(T.owned) + "</span>" : me.wish.has(r.id) ? '<span class="sd-sp-badge is-wish">' + esc(T.onWish) + "</span>" : "") +
-        (fresh.has(r.id) ? '<span class="sd-sp-badge is-first">' + esc(T.fresh) + "</span>" : "");
+    const mine = (r) => (me.owned.has(r.id) ? '<span class="sd-sp-badge is-own">' + esc(T.owned) + "</span>" : me.wish.has(r.id) ? '<span class="sd-sp-badge is-wish">' + esc(T.onWish) + "</span>" : "");
+    const marks = (r) => (fresh.has(r.id) ? '<span class="sd-sp-badge is-first">' + esc(T.fresh) + "</span>" : "");
     function rating(r) {
         const R = window.sdRating, tip = T.liked(r.p) + " · " + T.reviews(r.c);
         if (!R) return '<div class="sd-sp-rbar-wrap"><div class="sd-sp-rbar"></div></div>';
@@ -395,7 +400,7 @@
             '<div class="sd-sp-media sd-mi-media">' + pic(x) + '<div class="sd-sp-badges">' + marks(r) + "</div>" +
             '<button type="button" class="sd-sp-ign-cov" data-hide="' + r.id + '" title="' + esc(T.hide) + '" aria-label="' + esc(r.n + ": " + T.hide) + '">' + X + "</button></div>" +
             '<div class="sd-sp-info"><div class="sd-sp-info-top"><div class="sd-sp-info-txt"><h3 class="sd-sp-name" title="' + esc(r.n) + '">' + esc(r.n) + "</h3>" +
-            '<div class="sd-sp-meta-row"><div class="sd-sp-meta">' + esc(genreOf(r) || "\u00a0") + "</div>" + (r.ea ? '<span class="sd-sp-ea-tag">' + esc(T.ea) + "</span>" : "") + '<span class="sd-sp-meta-rel">' + esc(dateOf(r.t)) + "</span></div></div></div>" +
+            '<div class="sd-sp-meta-row"><div class="sd-sp-meta">' + esc(genreOf(r) || "\u00a0") + "</div>" + mine(r) + (r.ea ? '<span class="sd-sp-ea-tag">' + esc(T.ea) + "</span>" : "") + '<span class="sd-sp-meta-rel">' + esc(dateOf(r.t)) + "</span></div></div></div>" +
             rating(r) +
             '<div class="sd-sp-foot"><div class="sd-sp-price">' + price(r) + cut(r) + '</div><div class="sd-sp-acts">' + smallGet(r) +
             (me.owned.has(r.id) ? "" : '<button type="button" class="sd-sp-wishbtn' + (on ? " is-on" : "") + '" data-wish="' + r.id + '" aria-pressed="' + on + '" title="' + esc(on ? T.wishRem : T.wishAdd) + '">' + (on ? "★" : "☆") + "</button>") +
@@ -509,7 +514,7 @@
         if (S.pop === "filter") {
             const seg = (key, vals, name) => '<div class="sd-mi-seg" role="group">' + vals.map((v) => '<button type="button" data-' + key + '="' + v + '" aria-pressed="' + (S[key] === v) + '"' + (S[key] === v ? ' class="is-on"' : "") + ">" + esc(name(v)) + "</button>").join("") + "</div>";
             const hp = [["adult", T.hAdult, T.hAdultTip], ["ea", T.hEa, T.hEaTip], ["vr", T.hVr, T.hVrTip], ["wish", T.hWish, T.hWishTip], ["own", T.hOwn, T.hOwnTip]];
-            put(fp, '<div class="sd-mi-f"><span>' + esc(T.fScore) + "</span>" + seg("pct", SCORES, T.pct) + '</div><div class="sd-mi-f"><span>' + esc(T.fReviews) + "</span>" + seg("rev", REVIEWS, fmt) + '</div><div class="sd-mi-f"><span>' + esc(T.fHide) + '</span><div class="sd-sp-fpills">' +
+            put(fp, '<div class="sd-mi-f"><span>' + esc(T.fScore) + "</span>" + seg("pct", SCORES, ten) + '</div><div class="sd-mi-f"><span>' + esc(T.fReviews) + "</span>" + seg("rev", REVIEWS, fmt) + '</div><div class="sd-mi-f"><span>' + esc(T.fHide) + '</span><div class="sd-sp-fpills">' +
                 hp.map((h) => '<button type="button" class="sd-sp-fpill is-excl' + (H[h[0]] ? " is-on" : "") + '" data-hid="' + h[0] + '" aria-pressed="' + H[h[0]] + '" title="' + esc(h[2]) + '">' + ic(H[h[0]] ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>', 2.6) + esc(h[1]) + "</button>").join("") + "</div></div>" +
                 (hidden.size ? '<div class="sd-mi-fend"><span>' + esc(T.hiddenN(hidden.size)) + '</span><button type="button" class="sd-sp-pop-reset" data-act="unhide">' + esc(T.bringBack) + "</button></div>" : "") +
                 '<div class="sd-mi-fend"><span><b>' + fmt(list.length) + "</b> " + esc(T.left) + '</span><button type="button" class="sd-sp-pop-reset" data-act="reset">' + esc(T.reset) + "</button></div>");

@@ -1,4 +1,4 @@
-# BAHADEX: ayrıntılı anlatım (0.7.1 beta)
+# BAHADEX: ayrıntılı anlatım (0.7.2 beta)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 
@@ -396,13 +396,13 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
   yumuşak büyüme ve kapak içinde sessiz mikro-fragman oynatma, anında istek listesine ekleme/çıkarma, Fiyat
   Çevirisi (PriceTRY) uyumu ve tek tıkla "Steam Klasik" görünümüne dönüş düğmesi.
 - Kaçırdıkların sayfası (`/specials?sd=missed`, Mağaza menüsünde **Özel Teklifler** altında; Özel Teklifler sayfasının kardeşi): en az
-  100 incelemesi olan ve oyuncuların en az %80'inin beğendiği yeni oyunlar. Sekmeler: Yeni Girenler (çıkış ayına göre bölümlü) · Bu Ay ·
+  100 incelemesi ve kartlardaki puanı en az 8 olan yeni oyunlar. Sekmeler: Yeni Girenler (çıkış ayına göre bölümlü) · Bu Ay ·
   önceki iki ay · Son 1 Yıl · Geç Keşfedilenler (son 4 hafta içinde, çıkıştan en az 4 hafta sonra 100 ya da en az 12 hafta sonra
   500 / 1.000 incelemeye ulaşanlar). Yeni Girenler 100, 500 ya da 1.000 incelemeye yeni ulaşanlardır. İki sekmede de en az inceleme
   sınırını düşürmek listeye yalnız oyun ekler, hiçbirini çıkarmaz. Yeni Girenler'de
   görmediğin oyun en fazla 2 ay kalır, gördüğün (kartın yarısı 1 sn ekranda) 7 gün sonra düşer; "Tümünü gördüm" hepsini kaldırır,
   geri alınabilir. Görmediğin oyun varsa sayfa bu sekmeyle, yoksa Bu Ay ile açılır. Hızlı süzgeçler: Gizli Cevherler (%90+ ve 500'den az
-  inceleme) · Çok İncelenenler (1.000+) · İndirimdekiler · Erken Erişim · Ücretsiz. Filtre: en az beğeni %80 / 85 / 90 / 95, en az inceleme
+  inceleme) · Çok İncelenenler (1.000+) · İndirimdekiler · Erken Erişim · Ücretsiz. Filtre: en az puan 8 / 8,5 / 9, en az inceleme
   100 / 500 / 1.000, gizle: +18 (başta açık; yalnız Steam'in resmî içerik işareti, oyuncu etiketleri değil), Erken Erişim, Yalnızca VR
   (İndirimler ile ortak), İstek listem, Kütüphanem. Steam hesabında kapattığın içerik türleri ve Steam'de yoksaydığın oyunlar hiç görünmez.
   Kartlar öteki mağaza sayfalarındakiyle aynı düzende. Üzerine gelince büyür, sessiz kısa
@@ -541,7 +541,8 @@ Mağaza menüsünde, Özel Teklifler'in altında.
 ### Takvim
 
 - Mağaza → Kişisel Takvim: istek listendeki ve ön sipariş verdiğin oyunların çıkış takvimi (Dead Dinos'un "Upcoming Games" takviminden esinlenme).
-  Bu ay açılır, ‹ › ile önceki / sonraki aylar; çıkış olmayan günler dar, kalabalık günler geniş; günü belli
+  Bu ay açılır, ‹ › ile önceki / sonraki aylar; çıkış olmayan günler dar, kalabalık günler geniş
+  (haftanın dörtten az gününde oyun varsa takvim bütün genişliğe yayılır); günü belli
   olmayanlar altta; Steam'in kendi takvimi en altta bağlantı. "Schedule" düğmesi ayın çıkışlarını
   yandan açılan bir listede gün gün gösterir (oyun adına tıklayınca oyunun sayfası). Başlığın arkasındaki
   görsel her ay için o ayın oyunlarından rastgele seçilir; Steam yeniden başlayana kadar aynı kalır.

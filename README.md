@@ -6,7 +6,7 @@
 
 A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
-`0.7.1 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
+`0.7.2 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 </div>
 
 > [!IMPORTANT]
-> **This is a beta (0.7.1), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
+> **This is a beta (0.7.2), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## One search for everything
 
@@ -188,7 +188,7 @@ Light, Dark, OLED and Deep Night, with 13 accent colors, the color you use in Wi
 
 - **Bundles and free games** from other stores, with what the games you don't own would cost on Steam today.
 - **A calendar** of upcoming games on your wishlist.
-- **Games You Missed:** new games with at least 100 reviews that 80% of players or more liked, month by month, with a tab for what is new since your last visit.
+- **Games You Missed:** new games with at least 100 reviews and a score of 8 or higher, month by month, with a tab for what is new since your last visit.
 - **The Discovery Queue with the keyboard:** next, back, wishlist and ignore, one key each.
 - **Price conversion** into 39 currencies, off at first.
 - **Wide pages** in a big window, with five or six games in a row; the old width is a setting.

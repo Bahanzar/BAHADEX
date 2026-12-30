@@ -343,6 +343,7 @@ html.sd-sp #sd-sp-restore { display: none !important; }
 
 .sd-sp-controls {
     display: flex;
+    margin-left: auto;
     align-items: center;
     gap: 8px;
 }
@@ -1728,3 +1729,21 @@ html.sd-sp #sd-sp-restore { display: none !important; }
     background: var(--sp-card);
     opacity: 0.55;
 }
+
+/* In Library and Wishlist sit in the row under the name */
+.sd-sp-meta-row .sd-sp-badge {
+    --tag: var(--sp-wish);
+    flex: none;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    white-space: nowrap;
+    border-color: color-mix(in srgb, var(--tag) 44%, transparent);
+    background: color-mix(in srgb, var(--tag) 14%, transparent);
+    color: var(--tag);
+}
+.sd-sp-meta-row .sd-sp-badge.is-own { --tag: var(--sp-great); }
+.sd-sp-card.is-preview .sd-sp-meta-row { flex-wrap: wrap; justify-content: flex-start; row-gap: 4px; }
+html.sd-sp.sd-sky .sd-sp-card.is-preview .sd-sp-card-in { background: var(--sp-pop); }

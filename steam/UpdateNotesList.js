@@ -1,6 +1,20 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.7.2-beta",
+        better: [
+            ["Games You Missed lists only games with a score of 8 or higher", "Kaçırdıkların'da yalnız 8 ve üstü puanlı oyunlar var"],
+            ["Wishlist, In Library and category marks no longer cover the game's picture in the store", "Mağazada İstek, Kütüphanede ve kategori işaretleri artık oyunun görselini kapatmıyor"],
+            ["Deep Night: fainter stars, so text on cards and menus is easier to read", "Deep Night: yıldızlar daha soluk, kartlardaki ve menülerdeki yazılar daha rahat okunuyor"],
+            ["Personal Calendar fills the page in a month with few games", "Kişisel Takvim az oyunlu aylarda da sayfayı dolduruyor"],
+        ],
+        fixed: [
+            ["Deep Night: the game below showed through the large card in the store", "Deep Night: mağazada büyüyen kartın içinden alttaki oyun görünüyordu"],
+            ["Games You Missed: the filter menu was cut off in a narrow window", "Kaçırdıkların: dar pencerede filtre menüsü kesiliyordu"],
+            ["Search: a click on the empty part of the box did not open it", "Arama: kutunun boş yerine tıklayınca arama açılmıyordu"],
+        ],
+    },
+    {
         v: "0.7.1-beta",
         top: [
             { en: ["A friend's last two weeks", "Click a friend anywhere in the Feed: games, hours, the rarest achievements and a chart you can click day by day."],

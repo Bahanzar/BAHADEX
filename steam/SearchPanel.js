@@ -432,6 +432,9 @@
         hist = { box: h, btns: b };
         const field = el("label", "sd-vx-field"), keys = el("span", "sd-sr-keys");
         input = el("input");
+        input.id = "sd-sr-input";
+        /* Without it a click beside the words goes to the first button in the label */
+        field.htmlFor = input.id;
         input.type = "text";
         input.placeholder = T.hint;
         input.spellcheck = false;
@@ -557,6 +560,7 @@
     }
     function leave() {
         const was = scope;
+        if (!was) return;
         within(null);
         input.value = was.from;
         draw();

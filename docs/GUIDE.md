@@ -1,4 +1,4 @@
-# BAHADEX guide (0.7.1 beta)
+# BAHADEX guide (0.7.2 beta)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 
@@ -136,10 +136,10 @@ Every new store page is one click away from Steam's own version. **Page width** 
 
 - The **home page** has a spotlight, one grid with tabs (for you, new, top sellers, upcoming, on sale) and a browser for genres.
 - **Specials** has all discounts in one place, with filters for price, discount, genre, theme and tags.
-- **Games You Missed** lists new games with at least 100 reviews that 80% of players or more liked.
+- **Games You Missed** lists new games with at least 100 reviews and a score of 8 or higher. It is the score out of 10 that you see on the cards.
   - Tabs for this month, the two months before it, the past year and **Discovered Late**: games from the past year that found their players late, in the last four weeks. They passed 100 reviews at least 4 weeks after their release, or 500 or 1,000 reviews at least 12 weeks after it.
   - **New Additions** has the games that recently reached 100, 500 or 1,000 reviews. What you have not seen stays for up to two months; the rest leaves seven days after you saw it. *Seen them all* clears it at once.
-  - The filter raises the minimum score (up to 95%) and the number of reviews (up to 1,000), and hides Early Access, VR-only games, your wishlist or the games in your library. Adult games are hidden at first; this uses Steam's own marking, not player tags.
+  - The filter raises the minimum score (up to 9) and the number of reviews (up to 1,000), and hides Early Access, VR-only games, your wishlist or the games in your library. Adult games are hidden at first; this uses Steam's own marking, not player tags.
   - The cards look the same as on the other store pages. Point at one to see the trailer, five tags, the description, other scores, play time and the lowest price. In New Additions and Discovered Late the last line says why the game is there, such as "Reached 500 reviews after 25 weeks". **+ Library** adds a free game to your library, **+ Cart** any other game to your cart.
   - ✕ hides a game on this page only; nothing changes in your Steam account. On the first visit New Additions and Discovered Late take about 30 seconds, because the review history of the games is read once. The other tabs are ready at once.
 - The **wishlist** can be shown as covers or as a compact list, with Steam's wishlist categories and filters. It also has:

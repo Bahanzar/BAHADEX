@@ -1623,7 +1623,6 @@
         const rel = fmtCardRel(it);
         const showRel = Boolean(rel.txt && rel.txt !== sub);
         const badges = [];
-        if (onW) badges.push('<span class="sd-sh-badge is-wish">' + esc(T.badgeWish) + "</span>");
         if (extraBadge) badges.push('<span class="sd-sh-badge ' + extraBadge.cls + '">' + esc(extraBadge.txt) + "</span>");
         const t100 = data.top100Map.get(it.id);
         if (t100 && badges.length < 2) {
@@ -1647,6 +1646,7 @@
                       '<h3 class="sd-sh-name" title="' + esc(it.name) + '">' + esc(it.name) + "</h3>" +
                       '<div class="sd-sh-meta-row">' +
                         '<div class="sd-sh-meta">' + esc(sub) + "</div>" +
+                        (onW ? '<span class="sd-sh-badge is-wish">' + esc(T.badgeWish) + "</span>" : "") +
                         (it.isEarlyAccess ? '<span class="sd-sh-ea-tag">' + esc(T.fEa) + "</span>" : "") +
                         (showRel ? '<span class="sd-sh-meta-rel" title="' + esc(rel.tip) + '">' + esc(rel.txt) + "</span>" : "") +
                       "</div>" +

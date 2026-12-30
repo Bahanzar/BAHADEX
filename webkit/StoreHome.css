@@ -2461,3 +2461,19 @@ html.sd-sh .sd-sh-cat-title.sd-sh-cat-title {
     .sd-sh-ch-crith,
     .sd-sh-ch-crit { display: none; }
 }
+
+/* The wishlist mark sits in the row under the name */
+.sd-sh-meta-row .sd-sh-badge {
+    flex: none;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    white-space: nowrap;
+    border-color: color-mix(in srgb, var(--sh-wish) 44%, transparent);
+    background: color-mix(in srgb, var(--sh-wish) 14%, transparent);
+    color: var(--sh-wish);
+}
+.sd-sh-card.is-preview .sd-sh-meta-row { flex-wrap: wrap; justify-content: flex-start; row-gap: 4px; }
+html.sd-sh.sd-sky .sd-sh-card.is-preview .sd-sh-card-in { background: var(--sh-pop); }

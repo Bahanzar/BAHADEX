@@ -155,7 +155,6 @@
         hydrating: (done, total) => "İstek listesi yükleniyor (" + done + "/" + total + ")…",
         badgeDemo: "Demo",
         badgeOwn: "Kütüphanede",
-        badgeUp: "Yakında",
         badgeFree: "Ücretsiz",
         badgeTba: "Yakında",
         addCart: "+ Sepet",
@@ -317,7 +316,6 @@
         hydrating: (done, total) => "Loading wishlist (" + done + "/" + total + ")…",
         badgeDemo: "Demo",
         badgeOwn: "In Library",
-        badgeUp: "Upcoming",
         badgeFree: "Free",
         badgeTba: "Coming Soon",
         addCart: "+ Cart",
@@ -2385,27 +2383,25 @@
     const outOf10 = (v) => (window.sdRating ? window.sdRating.num(v) : String(v));
     const scoreInk = (v) => (window.sdRating ? ' style="--sc:' + window.sdRating.ink(window.sdRating.level(v)) + '"' : "");
 
-    function renderBadgesHtml(en, it, maxBadges) {
-        const b = [];
-        if (en.catIds && en.catIds.length) {
+    /* part: "tag" for the row under the name, "pic" for the picture, none for the list */
+    function renderBadgesHtml(en, it, maxBadges, part) {
+        const b = [], own = part !== "pic", pic = part !== "tag";
+        if (own && en.catIds && en.catIds.length) {
             const cname = data.catMap.get(en.catIds[0]);
             if (cname) b.push('<span class="sd-wl-badge is-cat">' + esc(cname) + '</span>');
         }
         if (it) {
-            if (!data.isOwnWishlist && data.owned.has(it.id)) {
+            if (own && !data.isOwnWishlist && data.owned.has(it.id)) {
                 b.push('<span class="sd-wl-badge is-own">' + esc(T.badgeOwn) + '</span>');
             }
-            if (it.type && it.type !== "game") {
+            if (pic && it.type && it.type !== "game") {
                 b.push('<span class="sd-wl-badge is-type">' + esc(T.types[it.type] || it.type.toUpperCase()) + '</span>');
             }
-            if (it.isComingSoon) {
-                b.push('<span class="sd-wl-badge">' + esc(T.badgeUp) + '</span>');
-            }
-            const endLbl = endingSoonLabel(it);
+            const endLbl = pic && endingSoonLabel(it);
             if (endLbl) {
                 b.push('<span class="sd-wl-badge is-end">' + esc(endLbl) + '</span>');
             }
-            const t100 = data.top100Map.get(it.id);
+            const t100 = pic && data.top100Map.get(it.id);
             if (t100) {
                 const loc = TR ? "tr-TR" : "en-US";
                 b.push(
@@ -2435,7 +2431,7 @@
         const relInfo = fmtCardRel(it);
         const sub = tags || (it.customRel || fmtDate(it.relTs) || (en.dateAdded ? T.addedOn(fmtDate(en.dateAdded)) : ""));
         const showRelPill = Boolean(relInfo.txt && relInfo.txt !== sub);
-        const badges = renderBadgesHtml(en, it, 2);
+        const badges = renderBadgesHtml(en, it, 2, "pic");
         const loadMode = idx < 8 ? "eager" : "lazy";
         const picked = state.planIds.has(it.id);
         return '<a class="sd-wl-card' + (picked ? " is-picked" : "") + '" href="' + esc(it.url) + '" data-ds-appid="' + it.id + '">' +
@@ -2452,6 +2448,7 @@
             '<h3 class="sd-wl-name" title="' + esc(it.name) + '">' + esc(it.name) + '</h3>' +
             '<div class="sd-wl-meta-row">' +
             '<div class="sd-wl-meta">' + esc(sub || "\u00a0") + '</div>' +
+            renderBadgesHtml(en, it, 1, "tag") +
             (it.isEarlyAccess ? '<span class="sd-wl-ea-tag">' + esc(T.featEa) + '</span>' : '') +
             (showRelPill ? '<span class="sd-wl-meta-rel" title="' + esc(relInfo.tip) + '">' + esc(relInfo.txt) + '</span>' : '') +
             '</div>' +

@@ -6,7 +6,7 @@
 
 Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekranlarının baştan tasarımı — tek bir uygulama hissi için, [Millennium](https://steambrew.app) üzerinde.
 
-`0.7.1 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
+`0.7.2 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
 
 [English](https://github.com/Bahanzar/BAHADEX/blob/main/README.md) · **Türkçe** · [Kurulum](#kurulum) · [Gizlilik](#hesabın-ve-bilgilerin) · [Ayrıntılar](https://github.com/Bahanzar/BAHADEX/blob/main/docs/AYRINTILAR.md) · [Değişiklikler (EN)](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Hata bildir](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekr
 </div>
 
 > [!IMPORTANT]
-> **Bu bir beta sürümüdür (0.7.1), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
+> **Bu bir beta sürümüdür (0.7.2), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## Her şey için tek arama
 
@@ -188,7 +188,7 @@ Light, Dark, OLED ve Deep Night; 13 vurgu rengi, istersen Windows'taki rengin ya
 
 - **Paketler ve bedava oyunlar:** başka mağazalardaki güncel paketler ve sende olmayan oyunların bugün Steam'de kaça geldiği.
 - **Takvim:** istek listendeki oyunların çıkış tarihleri.
-- **Kaçırdıkların:** en az 100 incelemesi olan ve oyuncuların en az %80'inin beğendiği yeni oyunlar, ay ay; son bakışından beri girenler ayrı sekmede.
+- **Kaçırdıkların:** en az 100 incelemesi ve en az 8 puanı olan yeni oyunlar, ay ay; son bakışından beri girenler ayrı sekmede.
 - **Keşif kuyruğu klavyeyle:** sıradaki, önceki, istek listesi ve yoksay birer tuş.
 - **Fiyat çevirisi:** 39 para birimi, başta kapalı.
 - **Geniş sayfalar:** büyük pencerede bir sırada beş ya da altı oyun; eski genişlik ayarlarda.

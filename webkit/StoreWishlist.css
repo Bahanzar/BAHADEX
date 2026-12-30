@@ -1985,3 +1985,20 @@ a.sd-wl-wng-mname:hover {
     cursor: pointer;
 }
 .sd-wl-wng-mbtn:hover { text-decoration: underline; }
+
+/* The same badge in the row under the name, for what the game is to you */
+.sd-wl-meta-row .sd-wl-badge {
+    flex: none;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    white-space: nowrap;
+    border-color: color-mix(in srgb, var(--tag, var(--wl-ac-t)) 44%, transparent);
+    background: color-mix(in srgb, var(--tag, var(--wl-ac-t)) 14%, transparent);
+    color: var(--tag, var(--wl-ac-t));
+}
+.sd-wl-meta-row .sd-wl-badge.is-own { --tag: var(--wl-great); }
+.sd-wl-card.is-preview .sd-wl-meta-row { flex-wrap: wrap; justify-content: flex-start; row-gap: 4px; }
+html.sd-wl.sd-sky .sd-wl-card.is-preview .sd-wl-card-in { background: var(--wl-pop); }

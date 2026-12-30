@@ -1387,21 +1387,21 @@
         } catch (e) {}
     }
 
-    function badgesMarkup(it) {
+    const mineMarkup = (it) => (data.owned.has(it.id) ? '<span class="sd-sp-badge is-own">' + esc(T.badgeOwned) + "</span>"
+        : data.wishlist.has(it.id) ? '<span class="sd-sp-badge is-wish">' + esc(T.badgeWish) + "</span>" : "");
+    function badgesMarkup(it, most = 2) {
         const b = [];
-        if (data.owned.has(it.id)) b.push('<span class="sd-sp-badge is-own">' + esc(T.badgeOwned) + "</span>");
-        else if (data.wishlist.has(it.id)) b.push('<span class="sd-sp-badge is-wish">' + esc(T.badgeWish) + "</span>");
         const deal = dealBadgeFor(it);
         if (deal) b.push('<span class="sd-sp-badge ' + deal.cls + '">' + esc(deal.txt) + "</span>");
         const t100 = data.top100Map.get(it.id);
-        if (t100 && b.length < 2) {
+        if (t100 && b.length < most) {
             const loc = TR ? "tr-TR" : "en-US";
             b.push(
                 '<span class="sd-sp-badge is-top100" title="' + esc(T.top100Tip(t100.rank, Number(t100.ccu).toLocaleString(loc), Number(t100.peak).toLocaleString(loc))) + '">' +
                 '<i class="sd-sp-live-dot"></i>' + esc(T.top100Badge(t100.rank)) + "</span>"
             );
         }
-        return b.slice(0, 2).join("");
+        return b.slice(0, most).join("");
     }
 
     const NON_GENRE_IDS = new Set([4182, 3859, 1685, 3843, 3841, 7368, 7481, 1742, 4166, 1756, 4085, 6426, 4191, 3871, 4305, 4726, 12095, 6650, 5611, 9130, 1684, 3942, 4172, 1654, 4345, 4667]);
@@ -1525,6 +1525,7 @@
                       '<h3 class="sd-sp-name" title="' + esc(it.name) + '">' + esc(it.name) + "</h3>" +
                       '<div class="sd-sp-meta-row">' +
                         '<div class="sd-sp-meta">' + esc(genres || "\u00a0") + "</div>" +
+                        mineMarkup(it) +
                         (it.isEarlyAccess ? '<span class="sd-sp-ea-tag">' + esc(T.chipEa) + "</span>" : "") +
                         (rel.txt ? '<span class="sd-sp-meta-rel" title="' + esc(rel.tip) + '">' + esc(rel.txt) + "</span>" : "") +
                       "</div>" +
@@ -1623,7 +1624,7 @@
                 '<div class="sd-sp-row-txt">' +
                   '<div class="sd-sp-row-top">' +
                     '<h3 class="sd-sp-name" title="' + esc(it.name) + '">' + esc(it.name) + "</h3>" +
-                    badgesMarkup(it) +
+                    mineMarkup(it) + badgesMarkup(it, mineMarkup(it) ? 1 : 2) +
                   "</div>" +
                   '<div class="sd-sp-meta">' + esc(genres || "\u00a0") + "</div>" +
                 "</div>" +

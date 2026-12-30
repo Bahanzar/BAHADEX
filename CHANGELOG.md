@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.2 beta
+
+- Games You Missed goes by the score out of 10 that you see everywhere: only games with 8 or higher are on it. The filter offers 8, 8.5 and 9. The first visit reads the review history of some games once more.
+- Store pages: Wishlist, In Library and your wishlist categories moved from the picture to the row under the name, so they no longer cover the game's logo. The Upcoming badge on the wishlist is gone; the release date is already on the card.
+- Deep Night: the stars are much fainter, so they no longer show through cards, menus and text.
+- Personal Calendar: a month with no or few games fills the page instead of shrinking to the corner.
+- Fixed, Deep Night: the large card on store pages let the game below show through.
+- Fixed: in a narrow window the filter menu of Games You Missed was cut off on the left.
+- Fixed: a click on the empty part of the search box did not open the search, and inside a studio or series it went back to all results.
+
 ## 0.7.1 beta
 
 - New: click a friend's name or picture anywhere in the Feed for a card on their last two weeks: games, hours, a chart of their achievements, the rarest ones and the games they played, and a button to message them. Click a day in the chart to list its achievements; point at a game's hours for its time and achievements in total. Back returns to where you were.

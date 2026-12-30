@@ -636,11 +636,13 @@
             colMax[c] = Math.max(colMax[c], n);
             rowMax[r] = Math.max(rowMax[r], n);
         }
+        /* Empty weekdays shrink only where enough others have games to fill the page */
+        const airy = colMax.filter(Boolean).length < 4, fr = airy ? [1, 1.6, 2.4] : [0, 1, 2];
         const grid = el("div", "sd-cal-grid");
-        grid.style.gridTemplateColumns = colMax.map((n) => (n === 0 ? "44px" : n === 1 ? "minmax(0, 1fr)" : "minmax(0, 2fr)")).join(" ");
-        grid.style.gridTemplateRows = "auto " + rowMax.map((n) => (n === 0 ? "64px" : n <= 2 ? "190px" : "300px")).join(" ");
+        grid.style.gridTemplateColumns = colMax.map((n) => (n || airy ? "minmax(0, " + fr[Math.min(n, 2)] + "fr)" : "44px")).join(" ");
+        grid.style.gridTemplateRows = "auto " + rowMax.map((n) => (n === 0 ? (airy ? "104px" : "64px") : n <= 2 ? "190px" : "300px")).join(" ");
         T.days.forEach((dn, c) => {
-            const h = el("div", "sd-cal-dow" + (colMax[c] === 0 ? " is-narrow" : ""), dn);
+            const h = el("div", "sd-cal-dow" + (colMax[c] || airy ? "" : " is-narrow"), dn);
             grid.append(h);
         });
         for (let i = 0; i < weeks * 7; i++) {
