@@ -21,7 +21,7 @@ body:
     attributes:
       label: Diagnostics report
       description: |
-        BAHADEX Settings → Backup & maintenance → turn on Diagnostics. Click the small bar in the bottom right corner of the library, then Copy Report, and paste it here.
+        BAHADEX Settings → Connections & upkeep → turn on Diagnostics. Click the small bar in the bottom right corner of the library, then Copy Report, and paste it here.
         Your name, e-mail and Steam ID are left out, but the page you were on can be in it. Read it before you send it.
       render: markdown
   - type: input
