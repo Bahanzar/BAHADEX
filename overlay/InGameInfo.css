@@ -1,0 +1,178 @@
+/* Time and achievements while a game runs: the look of InGameInfo.js. */
+.Or3T-oV-fWY-[data-sd-ig] { font-size: 0 !important; }
+.Or3T-oV-fWY-[data-sd-ig]::after {
+    content: attr(data-sd-ig);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sd-ig-short,
+.sd-ig-card,
+.sd-ig-card button {
+    box-sizing: border-box;
+    margin: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: start;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+button.sd-ig-short,
+.sd-ig-card button { cursor: pointer; }
+
+.sd-ig-short {
+    display: grid;
+    gap: 7px;
+    width: 236px;
+    padding: 12px 0 4px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #dcdedf;
+}
+.sd-ig-short b { font-weight: 700; color: #fff; }
+.sd-ig-short > em { font-style: normal; font-weight: 600; color: color-mix(in srgb, var(--accent, #6b69d6) 45%, #fff); }
+
+.sd-ig-line {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    font-variant-numeric: tabular-nums;
+}
+.sd-ig-line > b { white-space: nowrap; }
+.sd-ig-line > em { margin-inline-start: auto; font-style: normal; font-weight: 600; }
+.sd-ig-card .sd-ig-line,
+.sd-ig-pad .sd-ig-line { justify-content: space-between; }
+
+.sd-ig-track {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.18);
+}
+.sd-ig-fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent, #6b69d6);
+}
+
+.sd-ig-card {
+    display: grid;
+    gap: 13px;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--bx-text, #fff);
+}
+
+/* The details hang under Steam's corner without moving it, on the darkened game: light text in every theme. */
+.E7SNe9vaRLw- { position: relative; align-self: flex-start; }
+.E7SNe9vaRLw- > .sd-ig-card {
+    --bx-text: #fff;
+    --bx-panel: #1c1c1c;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 260px;
+    padding-top: 4px;
+}
+.E7SNe9vaRLw- > .sd-ig-short,
+.E7SNe9vaRLw- > .sd-ig-card { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+
+.sd-ig-group { display: grid; gap: 9px; width: 100%; padding: 0; color: inherit; }
+.sd-ig-group + .sd-ig-group {
+    padding-top: 13px;
+    border-top: 1px solid color-mix(in srgb, var(--bx-text, #fff) 9%, transparent);
+}
+.sd-ig-group.is-more { padding-top: 0; border-top: 0; }
+
+.sd-ig-card .sd-ig-line > span { font-weight: 500; color: color-mix(in srgb, var(--bx-text, #fff) 85%, var(--bx-panel, #262626)); }
+.sd-ig-card .sd-ig-line > b { font-weight: 700; }
+.sd-ig-card .sd-ig-track { height: 7px; background: color-mix(in srgb, var(--bx-text, #fff) 16%, transparent); }
+.sd-ig-parts { display: flex; gap: 4px; }
+.sd-ig-parts > .sd-ig-track { flex-basis: 0; }
+
+.sd-ig-name { font-size: 12px; font-weight: 500; }
+.sd-ig-name,
+.sd-ig-text > span { color: color-mix(in srgb, var(--bx-text, #fff) 68%, var(--bx-panel, #262626)); }
+
+.sd-ig-item { display: flex; align-items: center; gap: 11px; }
+.sd-ig-item > img {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+.sd-ig-item.is-locked > img { filter: grayscale(1); opacity: 0.8; }
+.sd-ig-text { display: grid; flex: 1; gap: 1px; min-width: 0; }
+.sd-ig-text > b {
+    overflow: hidden;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.sd-ig-text > span:not(.sd-ig-going) {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 12px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.sd-ig-text > .sd-ig-going {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 3px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.sd-ig-card .sd-ig-going > .sd-ig-track { height: 4px; }
+.sd-ig-going .sd-ig-fill { background: color-mix(in srgb, var(--bx-text, #fff) 55%, transparent); }
+
+/* Under the game's name in the controller menu. */
+.RdBSsYl-aoM- > .sd-ig-short,
+.RdBSsYl-aoM- > .sd-ig-card {
+    flex: none;
+    width: auto;
+    margin: 0 18px;
+    font-size: 15px;
+}
+.RdBSsYl-aoM- > .sd-ig-short {
+    gap: 9px;
+    margin-bottom: 14px;
+    padding: 12px 0 14px;
+    border: solid color-mix(in srgb, var(--bx-text, #fff) 12%, transparent);
+    border-width: 1px 0;
+    color: color-mix(in srgb, var(--bx-text, #fff) 72%, transparent);
+}
+.RdBSsYl-aoM- > .sd-ig-short b { color: var(--bx-text, #fff); }
+.RdBSsYl-aoM- > .sd-ig-short .sd-ig-line > span { flex: 1; }
+.RdBSsYl-aoM- > .sd-ig-short em { color: color-mix(in srgb, var(--accent, #6b69d6) 45%, var(--bx-text, #fff)); }
+.RdBSsYl-aoM- > .sd-ig-short .sd-ig-track { background: color-mix(in srgb, var(--bx-text, #fff) 16%, transparent); }
+.RdBSsYl-aoM- > .sd-ig-card {
+    margin-top: 14px;
+    padding-top: 15px;
+    border-top: 1px solid color-mix(in srgb, var(--bx-text, #fff) 12%, transparent);
+}
+/* On a low screen the card keeps what fits under the menu. */
+@media (max-height: 1000px) {
+    .RdBSsYl-aoM- > .sd-ig-card > .is-next { display: none; }
+}
+@media (max-height: 860px) {
+    .RdBSsYl-aoM- > .sd-ig-card > .is-more { display: none; }
+}
+@media (max-height: 740px) {
+    .RdBSsYl-aoM- > .sd-ig-card { display: none; }
+}
+
+
+.sd-ig-card button:hover .sd-ig-line > span { color: var(--bx-text, #fff); }
+button.sd-ig-short:hover .sd-ig-line { color: #fff; }
+.sd-ig-short:focus-visible,
+.sd-ig-card button:focus-visible { outline: 2px solid var(--accent, #6b69d6); outline-offset: 4px; border-radius: 3px; }

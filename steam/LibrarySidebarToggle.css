@@ -1,0 +1,137 @@
+/* The library's left panel: the look of LibrarySidebarToggle.js. */
+:root {
+    --sd-lib-sidebar-strip: 28px;
+}
+
+html[data-sd-lib-sidebar-collapsed="1"] ._9sPoVBFyE_vE87mnZJ5aB {
+    width: var(--sd-lib-sidebar-strip) !important;
+    min-width: var(--sd-lib-sidebar-strip) !important;
+    max-width: var(--sd-lib-sidebar-strip) !important;
+    flex: 0 0 var(--sd-lib-sidebar-strip) !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+html[data-sd-lib-sidebar-collapsed="1"] ._9sPoVBFyE_vE87mnZJ5aB > *:not(.sd-lib-sidebar-expand):not(.sd-lib-sidebar-collapse) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+
+/* The closed list holds a "loading" text whose dots never stop: unseen, they would redraw the window on every frame. */
+html[data-sd-lib-sidebar-collapsed="1"] ._9sPoVBFyE_vE87mnZJ5aB *::after {
+    animation: none !important;
+}
+
+html[data-sd-lib-sidebar-collapsed="1"] ._276E6ijBpjMA2_iTxNhhjc {
+    display: none !important;
+}
+
+._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-expand,
+._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-collapse {
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    color: var(--accent-pale);
+    background: var(--bx-panel, #212121) !important;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-expand:hover,
+._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-collapse:hover {
+    color: var(--bx-text, #fff);
+    background: var(--bx-window, #191919) !important;
+    border-color: color-mix(in srgb, var(--accent, #785589) 50%, transparent);
+}
+
+._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-expand {
+    display: none;
+    top: 0;
+    left: 0;
+    width: var(--sd-lib-sidebar-strip);
+    height: 100%;
+    min-height: 120px;
+    border-radius: 0 4px 4px 0;
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 600;
+}
+
+html[data-sd-lib-sidebar-collapsed="1"] ._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-expand {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: all !important;
+}
+
+._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-collapse {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 96px;
+    border-radius: 4px 0 0 4px;
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 600;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.35);
+}
+
+html[data-sd-lib-sidebar-collapsed="1"] ._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-collapse {
+    display: none !important;
+}
+
+html[data-sd-lib-sidebar-collapsed="1"] ._1J21tLst5SEhBPkVRT53UV {
+    display: none !important;
+}
+
+._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-resize {
+    display: none;
+}
+
+html[data-sd-lib-sidebar-right="1"]:not([data-sd-lib-sidebar-collapsed="1"]) ._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-resize {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6px;
+    z-index: 49;
+    cursor: col-resize;
+    background: transparent;
+    transition: background 0.15s ease;
+}
+
+html[data-sd-lib-sidebar-right="1"] ._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-resize:hover,
+html[data-sd-lib-sidebar-resizing="1"] ._9sPoVBFyE_vE87mnZJ5aB .sd-lib-sidebar-resize {
+    background: color-mix(in srgb, var(--accent, #785589) 55%, transparent);
+}
+
+html[data-sd-lib-sidebar-right="1"][data-sd-lib-sidebar-resized="1"]:not([data-sd-lib-sidebar-collapsed="1"]) ._9sPoVBFyE_vE87mnZJ5aB {
+    width: var(--sd-lib-sidebar-w) !important;
+    min-width: var(--sd-lib-sidebar-w) !important;
+    max-width: var(--sd-lib-sidebar-w) !important;
+    flex: 0 0 var(--sd-lib-sidebar-w) !important;
+}
+
+html[data-sd-lib-sidebar-resizing="1"],
+html[data-sd-lib-sidebar-resizing="1"] * {
+    user-select: none !important;
+    cursor: col-resize !important;
+}
+
+.vkanknXlxnc-,
+.vkanknXlxnc- * {
+    overflow-anchor: none !important;
+}

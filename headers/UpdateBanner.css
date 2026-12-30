@@ -1,0 +1,20 @@
+/* Steam's bottom bar, moved to the top right for client updates. */
+._1_yS5UP7el0aN4vntx3dx {
+    align-items: flex-end !important;
+}
+
+._1_yS5UP7el0aN4vntx3dx > div:not(._3vCzSrrXZzZjVJFZNg9SGu) {
+    position: fixed;
+    width: 700px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+._3yD46y5pd3zOGR7CzKs0mC > * {
+    display: none !important;
+}
+._2MD8aK_Q9dU8Sax4eiNYIp .avatarHolder,
+._2MD8aK_Q9dU8Sax4eiNYIp .nibodjvvrm86uCfnnAn4g,
+._2MD8aK_Q9dU8Sax4eiNYIp .k-MmLKdmDXHuGYiRNLwcH {
+    display: none !important;
+}

@@ -1,0 +1,217 @@
+/* Steam's notifications: the look of Notifications.js. */
+html.sd-nt-on {
+    --nk: color-mix(in srgb, var(--accent, #785589) 70%, #fff);
+    --nk-glow: color-mix(in srgb, var(--nk) 45%, transparent);
+}
+
+html.sd-nt-on[data-sd-nt-kind="msg"],
+html.sd-nt-on[data-sd-nt-kind="call"] { --nk: var(--sd-vx-chat, #6dcf4a); }
+html.sd-nt-on[data-sd-nt-kind="friend"] { --nk: #57cbde; }
+html.sd-nt-on[data-sd-nt-kind="ach"] { --nk: var(--sd-gold-glow, #f2bd3a); }
+html.sd-nt-on[data-sd-nt-kind="warn"] { --nk: #f2a93a; }
+
+html.sd-nt-on .DesktopLowBattery {
+    background: transparent !important;
+    color: var(--bx-text, #fff) !important;
+}
+
+html.sd-nt-on .DesktopLowBattery > svg { filter: drop-shadow(0 0 6px var(--nk-glow)); }
+html.sd-nt-on .DesktopLowBattery > svg path { fill: var(--nk) !important; }
+html.sd-nt-on .DesktopLowBattery > :not(svg) { color: var(--bx-text, #fff) !important; }
+html.sd-nt-on .DesktopLowBattery > :last-child { color: var(--nk) !important; }
+
+html.sd-nt-on .DesktopToastPopup {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+        linear-gradient(120deg,
+            oklch(from color-mix(in srgb, var(--accent, #785589) 6%, var(--bx-panel, #15131a)) min(l, 0.33) c h) 0%,
+            oklch(from color-mix(in srgb, var(--accent, #785589) 2%, var(--bx-sunk, #111114)) min(l, 0.24) c h) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    opacity: 0;
+}
+
+html.sd-nt-on .DesktopToastBackground { opacity: 0.05; }
+
+html.sd-nt-on .DesktopToastTemplate .AvatarStatus { visibility: hidden; }
+
+html.sd-nt-on .DesktopToastPopup::before,
+html.sd-nt-on .DesktopToastPopup::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--nk);
+}
+
+html.sd-nt-on .DesktopToastPopup::before {
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 8px var(--nk-glow);
+}
+
+html.sd-nt-on[data-sd-nt-corner$="r"] .DesktopToastPopup::before {
+    left: auto;
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+html.sd-nt-on .DesktopToastPopup::after {
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    opacity: 0.7;
+    transform-origin: left center;
+}
+
+html.sd-nt-on .DesktopToastTemplate > .StandardLogoDimensions {
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1.5px var(--nk), 0 0 10px var(--nk-glow);
+}
+
+html.sd-nt-on .DesktopToastTemplate > .StandardLogoDimensions img { border-radius: 9px; }
+
+html.sd-nt-on .DesktopToastTemplate .Header .Icon,
+html.sd-nt-on .DesktopToastTemplate .GroupMessageIcon { color: var(--nk); }
+
+html.sd-nt-on .DesktopToastTemplate .Title,
+html.sd-nt-on .DesktopToastTemplate .GroupMessageTitle { color: color-mix(in srgb, var(--nk) 45%, #d9dadd); }
+
+html.sd-nt-go .DesktopToastPopup {
+    animation:
+        sd-nt-in-r 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        sd-nt-out 0.32s ease-in calc(var(--sd-nt-d, 5000ms) - 380ms) forwards;
+}
+
+html.sd-nt-go[data-sd-nt-corner$="l"] .DesktopToastPopup {
+    animation:
+        sd-nt-in-l 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        sd-nt-out 0.32s ease-in calc(var(--sd-nt-d, 5000ms) - 380ms) forwards;
+}
+
+html.sd-nt-go .DesktopToastPopup::after {
+    animation: sd-nt-count var(--sd-nt-d, 5000ms) linear forwards;
+}
+
+html.sd-nt-go .DesktopToastTemplate > .StandardLogoDimensions {
+    animation: sd-nt-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both;
+}
+
+html.sd-nt-go[data-sd-nt-kind="call"] .DesktopToastTemplate > .StandardLogoDimensions {
+    animation:
+        sd-nt-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both,
+        sd-nt-ring 1.3s ease-out 0.5s infinite;
+}
+
+@keyframes sd-nt-in-r {
+    from { opacity: 0; transform: translateX(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes sd-nt-in-l {
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes sd-nt-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes sd-nt-count {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+@keyframes sd-nt-pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes sd-nt-ring {
+    0%   { box-shadow: 0 0 0 1.5px var(--nk), 0 0 0 0 var(--nk-glow); }
+    70%  { box-shadow: 0 0 0 1.5px var(--nk), 0 0 0 7px transparent; }
+    100% { box-shadow: 0 0 0 1.5px var(--nk), 0 0 0 0 transparent; }
+}
+
+html.sd-nt-on .GamepadToastPopup > .Panel {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+        linear-gradient(120deg,
+            oklch(from color-mix(in srgb, var(--accent, #785589) 6%, var(--bx-panel, #15131a)) min(l, 0.33) c h) 0%,
+            oklch(from color-mix(in srgb, var(--accent, #785589) 2%, var(--bx-sunk, #111114)) min(l, 0.24) c h) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+html.sd-nt-on .GamepadToastPopup > .Panel::before,
+html.sd-nt-on .GamepadToastPopup > .Panel::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--nk);
+}
+
+html.sd-nt-on .GamepadToastPopup > .Panel::before {
+    right: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+    box-shadow: 0 0 8px var(--nk-glow);
+}
+
+html.sd-nt-on[data-sd-nt-corner$="l"] .GamepadToastPopup > .Panel::before {
+    right: auto;
+    left: 0;
+    border-radius: 0 3px 3px 0;
+}
+
+html.sd-nt-on .GamepadToastPopup > .Panel::after {
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    opacity: 0.7;
+    transform-origin: left center;
+}
+
+html.sd-nt-on .GamepadToastPopup > .Panel > :first-child {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1.5px var(--nk), 0 0 10px var(--nk-glow);
+}
+
+html.sd-nt-on .GamepadToastPopup .AvatarStatus { visibility: hidden; }
+html.sd-nt-on .GamepadToastPopup .Header .Icon { color: var(--nk) !important; }
+html.sd-nt-on .GamepadToastPopup .Header .Title { color: color-mix(in srgb, var(--nk) 45%, #d9dadd) !important; }
+
+html.sd-nt-go .GamepadToastPopup > .Panel {
+    animation:
+        sd-nt-in-r 0.36s cubic-bezier(0.22, 1, 0.36, 1) both,
+        sd-nt-out 0.32s ease-in calc(var(--sd-nt-d, 5000ms) - 380ms) forwards;
+}
+
+html.sd-nt-go[data-sd-nt-corner$="l"] .GamepadToastPopup > .Panel {
+    animation:
+        sd-nt-in-l 0.36s cubic-bezier(0.22, 1, 0.36, 1) both,
+        sd-nt-out 0.32s ease-in calc(var(--sd-nt-d, 5000ms) - 380ms) forwards;
+}
+
+html.sd-nt-go .GamepadToastPopup > .Panel::after { animation: sd-nt-count var(--sd-nt-d, 5000ms) linear forwards; }
+html.sd-nt-go .GamepadToastPopup > .Panel > :first-child { animation: sd-nt-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both; }
+
+html.sd-nt-on .GamepadToastPopup .LowBattery { color: var(--bx-text, #fff) !important; }
+html.sd-nt-on .GamepadToastPopup .LowBattery > svg { color: var(--nk) !important; filter: drop-shadow(0 0 6px var(--nk-glow)); }
+html.sd-nt-on .GamepadToastPopup .LowBattery > :last-child { color: var(--nk) !important; }
+html.sd-nt-on .GamepadToastPopup .LowBattery > :first-child { box-shadow: none; }

@@ -1,0 +1,4 @@
+/* Setting "Hidden Achievements" = Show. */
+:root {
+    --sd-ach-hidden: show;
+}

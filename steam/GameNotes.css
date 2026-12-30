@@ -1,0 +1,406 @@
+/* Game page: your notes at the top of the right column. */
+.sd-notes-steam {
+    display: none !important;
+}
+.sd-notes {
+    position: relative;
+    flex: none;
+    margin-bottom: 22px;
+    color: var(--bx-text);
+    font-size: 15px;
+}
+.sd-notes button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.sd-notes :is(button, textarea):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 60%, var(--bx-text));
+    outline-offset: -2px;
+}
+.sd-notes svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.sd-notes p {
+    margin: 0;
+}
+.sd-notes .sd-notes-add {
+    position: absolute;
+    top: -6px;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    color: var(--bx-text-2);
+}
+.sd-notes .sd-notes-add:hover,
+.sd-notes .sd-notes-acts button:hover {
+    background: color-mix(in srgb, var(--bx-text) 10%, transparent);
+    color: var(--bx-text);
+}
+.sd-notes.is-bare .sd-notes-add {
+    display: none;
+}
+.sd-notes .sd-notes-card {
+    overflow: hidden;
+    margin-top: 6px;
+    border: 1px solid var(--sd-card-line, color-mix(in srgb, var(--bx-text) 8%, transparent));
+    border-radius: 6px;
+    background: var(--bx-panel);
+}
+.sd-notes .sd-notes-write {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    color: var(--bx-text-2);
+    font-size: 14px;
+}
+.sd-notes .sd-notes-last {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    padding: 14px 16px 12px;
+}
+.sd-notes :is(.sd-notes-write, .sd-notes-last):hover {
+    background: color-mix(in srgb, var(--bx-text) 5%, transparent);
+    color: var(--bx-text);
+}
+.sd-notes .sd-notes-title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.sd-notes .sd-notes-title + .sd-notes-text {
+    margin-top: -4px;
+}
+.sd-notes .sd-notes-text {
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+.sd-notes .sd-notes-text:empty {
+    display: none;
+}
+.sd-notes .sd-notes-last .sd-notes-text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    user-select: none;
+}
+.sd-notes .sd-notes-text :is(ul, ol) {
+    margin: 0;
+    padding-inline-start: 22px;
+}
+.sd-notes .sd-notes-text ul {
+    list-style: disc;
+}
+.sd-notes .sd-notes-text ol {
+    list-style: decimal;
+}
+.sd-notes .sd-notes-text :is(h4, pre, blockquote) {
+    margin: 0;
+    font: inherit;
+}
+.sd-notes .sd-notes-text h4 {
+    font-weight: 600;
+}
+.sd-notes .sd-notes-text pre {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+.sd-notes .sd-notes-text img {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    margin: 4px 0;
+    border-radius: 4px;
+}
+.sd-notes .sd-notes-last img {
+    max-height: 66px;
+}
+.sd-notes .sd-notes-pic {
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--bx-text) 9%, transparent);
+    color: var(--bx-text-2);
+    font-size: 12px;
+    font-style: normal;
+}
+.sd-notes .sd-notes-foot,
+.sd-notes .sd-notes-end {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--bx-text-2);
+    font-size: 13px;
+}
+.sd-notes .sd-notes-fold {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.sd-notes .sd-notes-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px 16px 11px;
+    border-bottom: 1px solid color-mix(in srgb, var(--bx-text) 7%, transparent);
+}
+.sd-notes .sd-notes-row:is(:hover, :focus-within) {
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent);
+}
+.sd-notes .sd-notes-roll {
+    overflow-y: auto;
+    max-height: min(460px, 60vh);
+}
+.sd-notes .sd-notes-roll > :last-child {
+    border-bottom: 0;
+}
+.sd-notes .sd-notes-roll + .sd-notes-end {
+    border-top: 1px solid color-mix(in srgb, var(--bx-text) 7%, transparent);
+}
+.sd-notes .sd-notes-find {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    margin: 12px 12px 8px;
+    padding: 0 12px;
+    border: 1px solid color-mix(in srgb, var(--bx-text) 12%, transparent);
+    border-radius: 6px;
+    color: var(--bx-text-2);
+    cursor: text;
+}
+.sd-notes .sd-notes-find:focus-within {
+    border-color: color-mix(in srgb, var(--accent) 80%, var(--bx-text));
+}
+.sd-notes .sd-notes-find input {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0 !important;
+    background: none;
+    box-shadow: none;
+    color: var(--bx-text);
+    font: inherit;
+    font-size: 14px;
+}
+.sd-notes .sd-notes-find input::placeholder {
+    color: var(--bx-text-2);
+    font-style: normal;
+    opacity: 1;
+}
+.sd-notes mark {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--accent) 38%, transparent);
+    color: inherit;
+}
+.sd-notes .sd-notes-line:not(.is-open) > .sd-notes-toggle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 16px;
+}
+.sd-notes .sd-notes-line:not(.is-open) > .sd-notes-toggle:hover {
+    background: color-mix(in srgb, var(--bx-text) 5%, transparent);
+}
+.sd-notes .sd-notes-words {
+    flex: 1 1 0;
+    overflow: hidden;
+    min-width: 0;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sd-notes .sd-notes-side {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    color: var(--bx-text-2);
+    font-size: 13px;
+}
+.sd-notes .sd-notes-line.is-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    gap: 6px 14px;
+    padding: 10px 14px 10px 16px;
+    background: color-mix(in srgb, var(--bx-text) 5%, transparent);
+}
+.sd-notes .sd-notes-whole {
+    display: flex;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+.sd-notes .sd-notes-line.is-open > .sd-notes-toggle {
+    height: 22px;
+}
+.sd-notes .sd-notes-line.is-open > .sd-notes-acts {
+    align-self: end;
+    justify-self: end;
+    margin: 0 -6px -2px 0;
+    color: var(--bx-text-2);
+    opacity: 1;
+}
+.sd-notes .sd-notes-row.is-gone {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--bx-text-2);
+    font-size: 14px;
+}
+.sd-notes .sd-notes-undo {
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: var(--bx-text);
+    font-weight: 600;
+}
+.sd-notes .sd-notes-undo:hover {
+    background: color-mix(in srgb, var(--bx-text) 10%, transparent);
+}
+.sd-notes .sd-notes-acts {
+    display: flex;
+    gap: 4px;
+    margin: -5px -6px -5px 0;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+.sd-notes .sd-notes-row:is(:hover, :focus-within) .sd-notes-acts {
+    opacity: 1;
+}
+.sd-notes .sd-notes-acts button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+.sd-notes .sd-notes-end {
+    padding: 0 8px;
+}
+.sd-notes .sd-notes-end button {
+    height: 38px;
+    padding: 0 8px;
+}
+.sd-notes .sd-notes-end button:hover {
+    color: var(--bx-text);
+}
+.sd-notes .sd-notes-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 12px;
+}
+.sd-notes .sd-notes-edit:not(:last-child) {
+    border-bottom: 1px solid color-mix(in srgb, var(--bx-text) 7%, transparent);
+}
+.sd-notes textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 68px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 80%, var(--bx-text));
+    border-radius: 6px;
+    outline: 0 !important;
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent);
+    color: var(--bx-text);
+    font: inherit;
+    font-weight: 400;
+    line-height: 1.5;
+    resize: none;
+}
+.sd-notes textarea::placeholder {
+    color: var(--bx-text-2);
+    opacity: 1;
+}
+/* Notes that still lie under the game's old name. */
+.sd-notes .sd-notes-old {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px 12px 12px 16px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    font-size: 14px;
+    line-height: 1.45;
+}
+.sd-notes .sd-notes-old p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.sd-notes .sd-notes-old + * {
+    border-top: 1px solid color-mix(in srgb, var(--bx-text) 7%, transparent);
+}
+.sd-notes .sd-notes-do {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.sd-notes .sd-notes-do p {
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--bx-text-2);
+    font-size: 13px;
+}
+.sd-notes .sd-notes-do button {
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+.sd-notes .sd-notes-cancel {
+    color: var(--bx-text-2);
+}
+.sd-notes .sd-notes-cancel:hover {
+    background: color-mix(in srgb, var(--bx-text) 8%, transparent);
+    color: var(--bx-text);
+}
+.sd-notes .sd-notes-save {
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+    font-weight: 600;
+}
+.sd-notes .sd-notes-save:hover {
+    filter: brightness(1.1);
+}
+.sd-notes .sd-notes-save:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.sd-notes .sd-notes-problem {
+    padding: 12px 16px;
+    color: var(--bx-text-2);
+    font-size: 13px;
+}

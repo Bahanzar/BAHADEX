@@ -1,0 +1,3 @@
+/* Setting "Play from Cover" = Strip. */
+@import url(../steam/CoverPlay.css);
+:root { --sd-cover-play: strip; }

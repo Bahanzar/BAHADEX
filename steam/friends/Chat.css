@@ -1,0 +1,129 @@
+/* The chat window. */
+:where(.friendsui-container, #sd-fp) .titleBarContainer.ChatTabs {
+    background: var(--bx-panel) !important;
+}
+:where(.friendsui-container, #sd-fp) .chatTabSetContainer.inclient {
+    margin-bottom: 6px !important;
+}
+:where(.friendsui-container, #sd-fp) .chatTabList > * {
+    margin-inline-start: 6px !important;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .chatHeader {
+    min-height: 0 !important;
+}
+:where(.friendsui-container, #sd-fp) .unreadMessageViolator {
+    z-index: 2;
+    border-color: transparent !important;
+}
+
+:where(.friendsui-container, #sd-fp) .ScrollToBottomButton > span {
+    background: var(--bx-control) !important;
+    color: var(--bx-text) !important;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .displayRow.minHeightZero.Panel.Focusable {
+    background: var(--bx-row) !important;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .chatEntry {
+    background: var(--bx-panel) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow .chatEntry {
+    align-items: center;
+    padding: 8px !important;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .chatEntry > .compactableHeight {
+    align-self: center !important;
+    margin-block: 0 !important;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .chatEntry form {
+    align-items: center;
+    margin: 0 !important;
+    border-radius: var(--bx-corner);
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .chatEntry form > textarea {
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 40px !important;
+    max-height: 140px !important;
+    padding: 10px 8px 10px 12px !important;
+    line-height: 20px !important;
+    field-sizing: content;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .chatEntry form > button.Focusable {
+    align-self: center;
+    height: 40px !important;
+    min-height: 0 !important;
+    margin-block: 0 !important;
+}
+
+:where(.friendsui-container, #sd-fp) .chatEntry.Panel.Focusable {
+    min-height: 46px !important;
+}
+
+:where(.friendsui-container, #sd-fp) ._3Ule3rolhZJiBN4yNNtk1s {
+    background-color: var(--bx-window);
+}
+:where(.friendsui-container, #sd-fp) ._2WfNoLBdfKwyutA6ho4aSH {
+    background: none !important;
+    box-shadow: none !important;
+}
+
+:root {
+    --bx-chat-key: 40px;
+}
+:where(.friendsui-container, #sd-fp) button.VoiceToggle,
+:where(.friendsui-container, #sd-fp) button.RVIs84dAE6wHcjH9tkinc.Focusable:is(.Aupswi7-c-w3XwNO5cp2i, ._3zOBeq5W4cNK3lRz_7aroW, .jaQN2IyN4P8LZXJ6P11qy) {
+    display: inline-flex;
+    place-content: center;
+    place-items: center;
+    border: none !important;
+}
+:where(.friendsui-container, #sd-fp) button.VoiceToggle,
+:where(.friendsui-container, #sd-fp) button.RVIs84dAE6wHcjH9tkinc.Focusable:is(.Aupswi7-c-w3XwNO5cp2i, ._3zOBeq5W4cNK3lRz_7aroW) {
+    flex: 0 0 var(--bx-chat-key) !important;
+    inline-size: var(--bx-chat-key) !important;
+    block-size: var(--bx-chat-key) !important;
+    min-inline-size: 0 !important;
+    min-block-size: 0 !important;
+    margin-inline-end: 3px;
+    border-radius: var(--bx-corner) !important;
+    background: var(--bx-well);
+}
+:where(.friendsui-container, #sd-fp) button.RVIs84dAE6wHcjH9tkinc.jaQN2IyN4P8LZXJ6P11qy.Focusable {
+    background: none;
+}
+:where(.friendsui-container, #sd-fp) ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc:not(.jaQN2IyN4P8LZXJ6P11qy) {
+    background: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .ChatMessageEntryVoice,
+:where(.friendsui-container, #sd-fp) .ChatMessageEntryVoice .buttonsContainer {
+    display: flex;
+    align-items: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    inset: auto !important;
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+:where(.friendsui-container, #sd-fp) .VoiceToggle .VoiceToggleIconCtn {
+    inset: auto !important;
+    transform: none !important;
+}
+:where(.friendsui-container, #sd-fp) .ChatMessageEntryVoice.Inactive {
+    outline: none !important;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .chatHistory {
+    padding-bottom: 2px !important;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .chatHistory .msg:not(.timeDivision):hover {
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent) !important;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .inviteAnotherFriendButton {
+    background: var(--bx-control) !important;
+}
+:where(.friendsui-container, #sd-fp) .chatWindow .inviteAnotherFriendButton svg * {
+    fill: var(--bx-text-2) !important;
+}

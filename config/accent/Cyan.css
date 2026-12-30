@@ -1,0 +1,2 @@
+/* Accent colour "Cyan". */
+:root { --accent: #06b6d4 !important; --on-accent: #0c141a !important;  --sd-spin-fallback: hue-rotate(-16deg); }

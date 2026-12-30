@@ -1,0 +1,4 @@
+/* Setting "Profile Stats" = Compact. */
+:root {
+    --sd-vx-stats: compact;
+}

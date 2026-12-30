@@ -1,0 +1,15 @@
+/* Minimize, maximize and close, the same in every window. */
+:is(.SVGIcon_Minimize, .SVGIcon_Maximize, .SVGIcon_X_Line) {
+    width: 13px !important;
+    height: 13px !important;
+}
+
+.gioyPMOZttYFcnmgLnsWf .iYW5hWQwg14WYT4PV3xe_ > .SVGIcon_X_Line,
+._1_vCR1dPfyJ7_yukwDqblf._240i58XQ0w78YFrd_p-9UY > .SVGIcon_X_Line {
+    inline-size: 100% !important;
+    block-size: 100% !important;
+}
+
+.maximizeButton.windowControlButton.title-area-icon line {
+    display: none;
+}

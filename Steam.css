@@ -1,0 +1,19 @@
+/* The main window: imports the files below, in this order. */
+@import url(steam/Downloads.css);
+@import url(steam/DialogControls.css);
+@import url(headers/UpdateBanner.css);
+@import url(steam/GamePageLayout.css);
+@import url(steam/LibraryCapsuleTilt.css);
+@import url(steam/LibrarySidebarToggle.css);
+@import url(steam/ActivityFilter.css);
+@import url(steam/ReviewScores.css);
+@import url(steam/AchievementSets.css);
+@import url(steam/WorkshopSubscriptions.css);
+@import url(steam/WhatsNew.css);
+@import url(steam/DownloadBar.css);
+@import url(steam/LibraryMenu.css);
+@import url(headers/WindowButtons.css);
+@import url(themes/accent-tones.css);
+@import url(Base.css);
+@import url(steam/Icons.css);
+@import url(steam/AccentOverrides.css);

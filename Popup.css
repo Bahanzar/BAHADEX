@@ -1,0 +1,24 @@
+/* The small windows: menus, dialogs, Properties, Shutdown, the soundtrack player, the find bar. */
+@import url(steam/DialogControls.css);
+@import url(steam/LibraryMenu.css);
+@import url(headers/WindowButtons.css);
+@import url(themes/accent-tones.css);
+@import url(Base.css);
+@import url(steam/Icons.css);
+@import url(steam/AccentOverrides.css);
+
+.DialogCheckbox .SVGIcon_DialogCheck path {
+    stroke: var(--accent, #785589) !important;
+}
+
+.Shared_Radio_Group .RadioButton._3-_jME_xsuvgT3Dvq4bw_q {
+    background: radial-gradient(color-mix(in srgb, var(--accent, #785589) 73%, transparent) 0%, var(--accent, #785589) 100%) !important;
+    color: var(--on-accent, #fff) !important;
+}
+
+.Shared_Radio_Group .RadioButton {
+    text-shadow: none !important;
+}
+
+/* Offline, Online and In-Game under your own name: Steam's grey is too dark on the theme's panels. */
+.-rLUGeiOB5k- { filter: brightness(1.4); }

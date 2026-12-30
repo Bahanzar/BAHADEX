@@ -1,0 +1,156 @@
+/* Friends list and chat in the theme's colours. */
+:where(.friendsui-container, #sd-fp) .friendsTabButtonsContainer:not(:has(.socialSearchContainer)) {
+    justify-content: space-around !important;
+}
+
+:where(.friendsui-container, #sd-fp) .FriendsListContent .friendlistListContainer .friendGroup,
+:where(.friendsui-container, #sd-fp) .FriendsListContent .friendlistListContainer .friendGroup.onlineFriends,
+:where(.friendsui-container, #sd-fp) .FriendsListContent .friendlistListContainer .friendGroup.offlineFriends {
+    border: none !important;
+    background: transparent !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendGroup .groupName {
+    background: transparent !important;
+    border: none !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    color: color-mix(in srgb, var(--bx-text) 83.9%, var(--sd-paper)) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    border-radius: 2px;
+}
+
+:where(.friendsui-container, #sd-fp) .friendGroup .groupName:hover {
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendGroup.gameGroup .groupName {
+    color: var(--bx-text) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .groupName .gameGroupContainer .groupIcon {
+    display: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .groupName .groupCount {
+    color: color-mix(in srgb, var(--bx-text) 54.5%, var(--sd-paper)) !important;
+    font-weight: 400 !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendsListSectionTitle,
+:where(.friendsui-container, #sd-fp) .friendsListSectionTitle.chatSectionTitle {
+    background: transparent !important;
+    border: none !important;
+    color: color-mix(in srgb, var(--bx-text) 83.9%, var(--sd-paper)) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendsListSectionTitle .groupChatSectionTitle {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendsListSectionTitle:hover {
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendlistListContainer .friend.friendStatusHover,
+:where(.friendsui-container, #sd-fp) .ChatRoomListGroupItem {
+    background-color: transparent !important;
+    border-radius: 2px;
+}
+
+:where(.friendsui-container, #sd-fp) .friendlistListContainer .friend.friendStatusHover:hover,
+:where(.friendsui-container, #sd-fp) .friendlistListContainer .friend.Friend_ContextMenuActive,
+:where(.friendsui-container, #sd-fp) .ChatRoomListGroupItem:hover {
+    background-color: color-mix(in srgb, var(--bx-text) 5%, transparent) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendlistListContainer .friend .avatarHolder .avatar,
+:where(.friendsui-container, #sd-fp) .friendlistListContainer .friend .avatarHolder img,
+:where(.friendsui-container, #sd-fp) .ChatRoomListGroupItem .chatRoomAvatar,
+:where(.friendsui-container, #sd-fp) .ChatRoomListGroupItem img {
+    border-radius: 4px !important;
+}
+
+:where(.friendsui-container, #sd-fp) .ChatRoomListGroupItem .detailsView,
+:where(.friendsui-container, #sd-fp) .ChatRoomListGroupItem.ShowAllChannels .detailsView {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .chatWindow .chatHeaderGradient {
+    display: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .chatWindow .chatHeader {
+    background: transparent !important;
+}
+
+:where(.friendsui-container, #sd-fp) .ChatMessageBlock {
+    border-radius: 2px;
+}
+
+:where(.friendsui-container, #sd-fp) .ChatMessageBlock:hover {
+    background: color-mix(in srgb, var(--bx-text) 2.5%, transparent) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .speaker .speakerName,
+:where(.friendsui-container, #sd-fp) .ChatRoomSpeaker .speaker .speakerName {
+    font-weight: 600 !important;
+}
+
+:where(.friendsui-container, #sd-fp) .speakerTimeStamp,
+:where(.friendsui-container, #sd-fp) .FriendChatTimeStamp {
+    color: color-mix(in srgb, var(--bx-text) 49%, var(--sd-paper)) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .speaker .speakerAvatar img,
+:where(.friendsui-container, #sd-fp) .ChatRoomSpeaker .speaker .speakerAvatar img {
+    border-radius: 4px !important;
+}
+
+:where(.friendsui-container, #sd-fp) .msg.timeDivision {
+    color: color-mix(in srgb, var(--bx-text) 49%, var(--sd-paper)) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .chatWindow .ChatMessageOpenGraph,
+:where(.friendsui-container, #sd-fp) .chatWindow .chatImageContainer .BBCodeImageWrapper,
+:where(.friendsui-container, #sd-fp) .chatWindow .SteamPublishedFile,
+:where(.friendsui-container, #sd-fp) .chatWindow .ChatMessageInvite,
+:where(.friendsui-container, #sd-fp) .chatWindow .CommunityBroadcastWatch,
+:where(.friendsui-container, #sd-fp) .chatWindow ._2_QSE1Nit6wrabY5ZgDZOz,
+:where(.friendsui-container, #sd-fp) .chatWindow ._1JZstfJ6jCBChXx0ZDwfpR {
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent) !important;
+    border: none !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .chatWindow .ChatMessageOpenGraph:hover,
+:where(.friendsui-container, #sd-fp) .chatWindow .SteamPublishedFile:hover,
+:where(.friendsui-container, #sd-fp) .chatWindow ._2_QSE1Nit6wrabY5ZgDZOz:hover {
+    background: color-mix(in srgb, var(--bx-text) 6%, transparent) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .chatWindow .chatImageContainer {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .chatWindow .chatImageContainer img {
+    border-radius: 4px;
+}
+
+:where(.friendsui-container, #sd-fp) .titleBarContainer.ChatTabs {
+    border: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .titleBarContainer.ChatTabs .HorizontalMiniSliderScroll > div > .no-drag {
+    background-color: var(--bx-control) !important;
+}

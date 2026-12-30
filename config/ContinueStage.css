@@ -1,0 +1,3 @@
+/* Setting "Continue Playing" = Stage. */
+@import url(../steam/ContinuePlaying.css);
+:root { --sd-continue: stage; timeline-scope: --sd-cp; }

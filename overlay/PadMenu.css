@@ -1,0 +1,65 @@
+/* Menus that open in a game with a controller. InGameInfo.js loads this file there. */
+@import url(../themes/accent-tones.css);
+@import url(../steam/AccentOverrides.css);
+@import url(../steam/GameAchievements.css);
+@import url(InGameInfo.css);
+
+.cTzdmBsj0u8-,
+.C-IzHDNanCc-,
+._5aJxP5wMWhs-,
+.phRmOfd9fks-,
+.phRmOfd9fks- ._1SSDbziOBzk-,
+.phRmOfd9fks- .XmRaTX9nRio-,
+.phRmOfd9fks- .wX5zd8908TY- {
+    background: var(--bx-window) !important;
+}
+
+.RdBSsYl-aoM- {
+    background: var(--bx-panel) !important;
+}
+
+.d0o5myY7dEI- {
+    background: linear-gradient(90deg, transparent 2%, var(--bx-control) 50%, transparent 98%) !important;
+}
+
+/* The button under the picture of the controller. */
+.phRmOfd9fks- ._8-gNXj-2et4-:not(.gpfocus) {
+    background: var(--bx-control) !important;
+}
+
+/* Quick access. */
+.QC-urYkMmYw-,
+.fWRX0yh9hj0-,
+[data-sd-menu] .friendlist.GamepadMode,
+.ldDpFgRYF7Q- {
+    background: var(--bx-window) !important;
+}
+.ldDpFgRYF7Q- { box-shadow: 0 0 6px 6px var(--bx-window) !important; }
+[data-sd-menu] :is(.friend, .ChatRoomListGroupItem) { border-color: var(--bx-window) !important; }
+.kJMfcnIo664-::before,
+.kJMfcnIo664-::after {
+    background: var(--bx-control) !important;
+}
+
+.phRmOfd9fks- .bJnp2JbJE5I- {
+    background: var(--bx-panel) !important;
+}
+
+.phRmOfd9fks- .kkukKS4eyUo- {
+    background: var(--bx-sunk) !important;
+}
+
+/* A guide in the list. */
+.phRmOfd9fks- .Y7xsZhuwcf0-:not(.gpfocus) {
+    background: color-mix(in srgb, var(--bx-text) 7%, var(--bx-panel)) !important;
+}
+
+/* The page picked in Notes. */
+.phRmOfd9fks- ._2z011FprYp4-.KlMMMvJKCns- {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent, #785589) 24%, transparent), transparent) !important;
+}
+
+.qoFVlqx8dbI-,
+.Ehgs1xAPJUY-::before {
+    background: var(--accent, #785589) !important;
+}

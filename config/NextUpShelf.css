@@ -1,0 +1,3 @@
+/* Setting "Next Up" = Own Shelf. */
+@import url(../steam/NextUp.css);
+:root { --sd-next: shelf; }

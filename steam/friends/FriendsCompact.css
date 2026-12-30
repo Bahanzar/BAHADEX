@@ -1,0 +1,279 @@
+/* Friends list, Compact: one line per friend, the game on the right. */
+@import url(FriendsRows.css);
+
+:root {
+    --sd-flist: compact;
+    --sd-fline: color-mix(in srgb, var(--bx-text) 9%, transparent);
+}
+.friendsListContainer .friendlistListContainer .friend {
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    border-radius: 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend.friendStatusHover:hover,
+.friendsListContainer .friendlistListContainer .friend.Friend_ContextMenuActive {
+    background-color: color-mix(in srgb, var(--accent, #785589) 20%, transparent) !important;
+    box-shadow: inset 2px 0 0 var(--accent, #785589);
+}
+.friendsListContainer .friendlistListContainer .friend::before {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 10px;
+    border-radius: 4px;
+    background: var(--sd-st);
+}
+.friendsListContainer .friendlistListContainer .friend.awayOrSnooze::before {
+    border: 2px solid var(--bx-online);
+    background: none;
+}
+.friendsListContainer .friendlistListContainer .friend.ingame.awayOrSnooze::before {
+    border-color: var(--bx-ingame);
+}
+.friendsListContainer .friendlistListContainer .friend > span:first-child + div,
+.friendsListContainer .friendlistListContainer .friend .avatarHolder {
+    flex: none;
+    width: 22px !important;
+    height: 22px !important;
+    padding: 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend .avatarHolder img.avatar {
+    box-sizing: border-box !important;
+    width: 22px !important;
+    height: 22px !important;
+    border: none !important;
+    border-radius: 6px !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    margin-inline-start: 10px !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :first-child {
+    flex: 0 1 auto;
+    max-width: 62%;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :first-child > :first-child {
+    font-size: 14px !important;
+    line-height: 20px !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child {
+    flex: 1 1 0;
+    justify-content: flex-end;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child > * {
+    font-size: 13px !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child > :nth-child(2) {
+    display: none !important;
+}
+.friendsListContainer .friendlistListContainer .friend.online:not(.ingame, .awayOrSnooze) .labelHolder > :last-child {
+    display: none !important;
+}
+
+.friendsListContainer .friendGroup .groupHeaderContainer {
+    box-sizing: border-box;
+    height: 32px !important;
+    border-block: 1px solid var(--sd-fline);
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent);
+}
+.friendsListContainer .friendGroup + .friendGroup .groupHeaderContainer {
+    margin-top: -1px;
+}
+.friendsListContainer .friendGroup .friendsContainer {
+    padding-bottom: 0 !important;
+}
+.friendsListContainer .friendGroup.gameGroup .friend {
+    padding-inline-start: 38px !important;
+}
+
+.friendsListContainer .friendlistListContainer::-webkit-scrollbar {
+    width: 6px;
+}
+
+.friendsListContainer .friendListHeaderContainer .AvatarAndUser {
+    min-height: 0 !important;
+    padding: 9px 104px 7px 12px !important;
+    align-items: center;
+}
+.friendsListContainer .friendListHeaderContainer .AvatarAndUser :is(.currentUserAvatar, .currentUserAvatar > div, .avatarHolder, .avatar) {
+    width: 28px !important;
+    height: 28px !important;
+}
+.friendsListContainer .friendListHeaderContainer .AvatarAndUser .avatar {
+    border-radius: 7px !important;
+}
+.friendsListContainer .friendListHeaderContainer .AvatarAndUser .labelHolder {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: flex-start !important;
+    gap: 8px;
+    height: 28px !important;
+    margin: 0 0 0 10px !important;
+    padding: 0 !important;
+}
+.friendsListContainer .friendListHeaderContainer .AvatarAndUser .labelHolder > * {
+    flex: 0 1 auto;
+    align-self: center !important;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+}
+.friendsListContainer .friendListHeaderContainer .AvatarAndUser .labelHolder > :last-child > * {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.friendsListContainer .sd-ftab {
+    padding: 7px 6px 9px;
+}
+.friendsListContainer .friendsTabButtonsContainer .TabSearchButton {
+    border-radius: 6px !important;
+    background: var(--bx-sunk) !important;
+}
+
+.chatWindow .chatHistory .ChatMessageBlock {
+    margin-top: 10px !important;
+    padding: 1px 8px 1px 12px !important;
+    border-radius: 0;
+}
+.chatWindow .chatHistory .ChatMessageBlock::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+.chatWindow .chatHistory .ChatSpeaker {
+    position: static !important;
+    margin: 0 !important;
+}
+.chatWindow .chatHistory .ChatSpeaker::before {
+    content: "";
+    position: absolute;
+    inset-block: 3px;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--bx-text) 28%, transparent);
+}
+.chatWindow .chatHistory .ChatSpeaker.isCurrentUser::before {
+    background: color-mix(in srgb, var(--accent, #785589) 80%, var(--bx-text));
+}
+.chatWindow .chatHistory .speaker {
+    justify-content: space-between;
+}
+.chatWindow .chatHistory .speakerHoverArea > :first-child {
+    display: none !important;
+}
+.chatWindow .chatHistory .speakerName {
+    font-size: 13px !important;
+}
+.chatWindow .chatHistory .speakerTimeStamp {
+    margin: 0 !important;
+    line-height: 22px !important;
+}
+.chatWindow .chatHistory .msg:not(.timeDivision) {
+    padding: 1px 0 !important;
+}
+.chatWindow .chatHistory .msg .FriendChatTimeStamp {
+    top: 5px !important;
+    inset-inline: auto 60px !important;
+    width: auto;
+}
+.chatWindow .chatHistory .msg.timeDivision.time_passes {
+    display: none !important;
+}
+
+/* Two people: the bar tells whose message it is, and still opens the person's card and menu. */
+.chatHeader:not(.titleBarContainer) ~ .ChatRoomGroupDialog_contents .chatHistory .ChatSpeaker {
+    float: inline-end;
+    margin-inline-start: 14px !important;
+}
+.chatHeader:not(.titleBarContainer) ~ .ChatRoomGroupDialog_contents .chatHistory .speakerHoverArea {
+    position: absolute !important;
+    inset-block: 0;
+    inset-inline-start: -4px;
+    width: 12px;
+    opacity: 0;
+    cursor: pointer;
+}
+:is(html, aside).client_chat_frame .chatWindow .chatEntry.Panel.Focusable {
+    border-radius: 8px !important;
+}
+:is(html, aside).client_chat_frame .chatWindow .chatEntry form > button.Focusable {
+    border-radius: 6px !important;
+}
+
+.friendsListContainer .sd-fact .sd-fact-row {
+    border-radius: 0;
+    contain-intrinsic-size: auto 34px;
+}
+.friendsListContainer .sd-fact .sd-fact-list {
+    padding-inline-start: 0;
+}
+.friendsListContainer .sd-fact .sd-fact-day {
+    padding: 0 14px;
+}
+.friendsListContainer .sd-fact .sd-fact-top {
+    padding-inline-start: 14px;
+}
+.friendsListContainer .sd-fact .sd-fact-face img {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+}
+.friendsListContainer .sd-fact .sd-fact-go {
+    gap: 8px;
+    min-height: 34px;
+    padding: 8px 14px 8px 10px;
+    border-radius: 0;
+}
+.friendsListContainer .sd-fact .sd-fact-face {
+    margin-top: 6px !important;
+}
+.friendsListContainer .sd-fact .sd-fact-text {
+    flex-direction: row;
+    gap: 12px;
+}
+.friendsListContainer .sd-fact .sd-fact-text > b {
+    flex: 0 1 auto;
+    max-width: 50%;
+}
+.friendsListContainer .sd-fact .sd-fact-text > .sd-fact-what {
+    display: none;
+}
+.friendsListContainer .sd-fact .sd-fact-short {
+    display: block;
+    flex: 1 1 0;
+    color: var(--bx-text-3);
+    font-size: 13px;
+    line-height: 18px;
+    text-align: end;
+}
+.friendsListContainer .sd-fact .sd-fact-marks {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    padding-top: 1px;
+    color: var(--bx-text-3);
+}
+.friendsListContainer .sd-fact .sd-fact-marks > svg {
+    width: 15px;
+    height: 15px;
+}
+.friendsListContainer .sd-fact .sd-fact-go .sd-fact-when {
+    min-width: 34px;
+    text-align: end;
+}
+.friendsListContainer .sd-fact .sd-fact-more {
+    padding: 0 8px 6px 40px;
+}
+.friendsListContainer .sd-fact .sd-fact-shots {
+    padding: 0 14px 10px 46px;
+}
+.friendsListContainer .sd-fact .sd-fact-kinds > button {
+    border-radius: 6px;
+}

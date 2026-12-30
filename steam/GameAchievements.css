@@ -1,0 +1,91 @@
+/* A game's achievements page in the theme's colours. */
+.AchievementsPage,
+.AchievementsOverlayContainer,
+[data-sd-menu] [data-dull-color],
+.PopupFullWindow {
+    --color-dull-1: color-mix(in srgb, #000 30%, var(--bx-sunk, #171717));
+    --color-dull-2: var(--bx-sunk, #171717);
+    --color-dull-3: var(--bx-window, #1f1f1f);
+    --color-dull-4: var(--bx-panel, #222);
+    --color-dull-5: color-mix(in srgb, var(--bx-text, #fff) 4%, var(--bx-panel, #222));
+    --color-dull-6: color-mix(in srgb, var(--bx-text, #fff) 7%, var(--bx-panel, #222));
+    --color-dull-7: color-mix(in srgb, var(--bx-text, #fff) 11%, var(--bx-panel, #222));
+    --color-dull-8: color-mix(in srgb, var(--bx-text, #fff) 17%, var(--bx-panel, #222));
+    --color-dull-9: color-mix(in srgb, var(--bx-text, #fff) 25%, var(--bx-panel, #222));
+    --color-dull-10: color-mix(in srgb, var(--bx-text, #fff) 40%, var(--bx-panel, #222));
+    --color-dull-11: var(--bx-text-3, #999);
+    --color-dull-12: var(--bx-text-2, #ccc);
+
+    --color-accent-1: color-mix(in srgb, var(--accent, #6366f1) 6%, var(--bx-sunk, #171717));
+    --color-accent-2: color-mix(in srgb, var(--accent, #6366f1) 9%, var(--bx-window, #1f1f1f));
+    --color-accent-3: color-mix(in srgb, var(--accent, #6366f1) 14%, var(--bx-panel, #222));
+    --color-accent-4: color-mix(in srgb, var(--accent, #6366f1) 20%, var(--bx-panel, #222));
+    --color-accent-5: color-mix(in srgb, var(--accent, #6366f1) 27%, var(--bx-panel, #222));
+    --color-accent-6: color-mix(in srgb, var(--accent, #6366f1) 36%, var(--bx-panel, #222));
+    --color-accent-7: color-mix(in srgb, var(--accent, #6366f1) 52%, var(--bx-panel, #222));
+    --color-accent-8: color-mix(in srgb, var(--accent, #6366f1) 75%, var(--bx-panel, #222));
+    --color-accent-9: var(--accent, #6366f1);
+    --color-accent-10: color-mix(in srgb, var(--accent, #6366f1) 85%, var(--bx-text, #fff));
+    --color-accent-11: var(--accent-light, color-mix(in srgb, var(--accent, #6366f1) 70%, var(--bx-text, #fff)));
+    --color-accent-12: color-mix(in srgb, var(--accent, #6366f1) 30%, var(--bx-text, #fff));
+    --color-accent-contrast: var(--on-accent, #fff);
+
+    --color-text-light-title: var(--bx-text, #fff);
+    --color-text-light-subtitle: color-mix(in srgb, var(--bx-text, #fff) 88%, var(--bx-panel, #222));
+    --color-text-light-body: var(--bx-text-2, #ccc);
+    --color-text-light-description: var(--bx-text-3, #999);
+    --color-text-light-note: color-mix(in srgb, var(--bx-text, #fff) 45%, var(--bx-panel, #222));
+}
+@container style(--sd-light: 1) {
+    .AchievementsPage,
+    .AchievementsOverlayContainer,
+    .PopupFullWindow {
+        --color-dull-1: color-mix(in srgb, var(--bx-text, #232127) 6%, var(--bx-sunk, #e5e1ea));
+    }
+    .AchievementsPage {
+        --color-text-body-title: var(--color-text-light-title); --color-text-body-subtitle: var(--color-text-light-subtitle);
+        --color-text-body-body: var(--color-text-light-body); --color-text-body-description: var(--color-text-light-description);
+        --color-text-body-note: var(--color-text-light-note);
+        --text-color: var(--color-text-light-body); --text-muted-color: var(--color-text-light-description);
+        --color-greyneutral-6: var(--color-dull-6); --color-greyneutral-7: var(--color-dull-7); --color-greyneutral-8: var(--color-dull-8);
+    }
+}
+.AchievementsPage,
+[data-sd-menu] [data-dull-color],
+.PopupFullWindow {
+    --color-blue-1: var(--color-accent-1); --color-blue-2: var(--color-accent-2); --color-blue-3: var(--color-accent-3);
+    --color-blue-4: var(--color-accent-4); --color-blue-5: var(--color-accent-5); --color-blue-6: var(--color-accent-6);
+    --color-blue-7: var(--color-accent-7); --color-blue-8: var(--color-accent-8); --color-blue-9: var(--color-accent-9);
+    --color-blue-10: var(--color-accent-10); --color-blue-11: var(--color-accent-11); --color-blue-12: var(--color-accent-12);
+}
+[data-sd-menu] [data-dull-color],
+.PopupFullWindow {
+    --color-text-body-title: var(--color-text-light-title); --color-text-body-subtitle: var(--color-text-light-subtitle);
+    --color-text-body-body: var(--color-text-light-body); --color-text-body-description: var(--color-text-light-description);
+    --color-text-body-note: var(--color-text-light-note);
+    --color-blue-8: var(--accent, #6366f1);
+    --color-greyneutral-1: var(--color-dull-1); --color-greyneutral-2: var(--color-dull-2); --color-greyneutral-3: var(--color-dull-3); --color-greyneutral-4: var(--color-dull-4);
+    --color-greyneutral-5: var(--color-dull-5); --color-greyneutral-6: var(--color-dull-6); --color-greyneutral-7: var(--color-dull-7); --color-greyneutral-8: var(--color-dull-8);
+    --color-greyneutral-9: var(--color-dull-9); --color-greyneutral-10: var(--color-dull-10); --color-greyneutral-11: var(--color-dull-11); --color-greyneutral-12: var(--color-dull-12);
+}
+.AchievementsPage { color: var(--color-text-light-body); }
+.AchievementsPage.Panel { background-color: var(--color-dull-4) !important; }
+.AchievementsPage .Blur { background-image: linear-gradient(transparent, var(--color-dull-4)) !important; }
+.AchievementsPage .SummaryHeading { background: color-mix(in srgb, var(--color-dull-4) 55%, transparent) !important; }
+.AchievementsPage .FriendCompareBox {
+    background: var(--color-dull-5) !important;
+    border: 1px solid var(--color-dull-7);
+    border-radius: 10px;
+}
+/* Light: the game's picture behind the head is washed light, so dark text reads on every game. */
+@container style(--sd-light: 1) {
+    .AchievementsPage .Blur {
+        background-image: linear-gradient(color-mix(in srgb, var(--color-dull-4) 74%, transparent), var(--color-dull-4) 33%) !important;
+        backdrop-filter: blur(20px) !important;
+    }
+    .AchievementsPage input,
+    .AchievementsPage .MZdK4NNjCj8- { color: var(--color-text-light-body) !important; }
+    .AchievementsPage input::placeholder { color: var(--color-text-light-description) !important; }
+    .AchievementsPage ._2MnUdIUJr7c-,
+    .AchievementsPage .hyh2usV4JzY- { color: #624b00 !important; }
+}

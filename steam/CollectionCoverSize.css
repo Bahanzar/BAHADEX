@@ -1,0 +1,8 @@
+/* The count beside the title of All Games and the collections. */
+._2rqTSCLSSEycEiuCS_OkpX [data-sd-cnt] {
+    font-size: 0 !important;
+}
+._2rqTSCLSSEycEiuCS_OkpX [data-sd-cnt]::after {
+    content: attr(data-sd-cnt);
+    font-size: 16px;
+}

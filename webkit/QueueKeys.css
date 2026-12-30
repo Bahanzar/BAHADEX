@@ -1,0 +1,29 @@
+/* Discovery Queue: the keys and the way back beside Steam's Next in Queue. */
+.sd-qk { display: flex; align-items: center; gap: 4px; flex: none; transition: opacity .15s ease; }
+.sd-qk button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 38px; margin: 0; border: 0; font: 500 13px/1 inherit; font-family: inherit; cursor: pointer; }
+.sd-qk button:focus-visible { outline: 2px solid var(--accent, #6f5bd3); outline-offset: 1px; }
+.sd-qk-key { gap: 7px; padding: 0 9px; border-radius: 8px; background: none; color: var(--bx-text-2, #c8c8c8); transition: color .12s ease; }
+.sd-qk-key:hover, .sd-qk-key.is-on { color: var(--bx-text, #fff); }
+.sd-qk-key kbd { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px; background: color-mix(in srgb, var(--bx-text, #fff) 12%, transparent); color: var(--bx-text, #fff); font: 600 11px/1 inherit; font-family: inherit; }
+.sd-qk-key.is-on kbd { background: var(--accent, #6f5bd3); color: var(--on-accent, #fff); }
+
+.sd-qk-pair { display: flex; gap: 2px; margin-left: 8px; }
+.sd-qk .sd-qk-back, .sd-qk .sd-qk-next { background: rgb(140 114 61); color: #fff; }
+.sd-qk .sd-qk-back:hover, .sd-qk .sd-qk-next:hover { background: rgb(166 138 77); }
+.sd-qk .sd-qk-back { width: 34px; border-radius: 8px 0 0 8px; }
+.sd-qk .sd-qk-next { gap: 10px; padding: 0 12px 0 14px; border-radius: 0 8px 8px 0; font-size: 14px; font-weight: 600; }
+.sd-qk-back::before, .sd-qk-next::after { content: "\2039"; margin-top: -4px; font-size: 24px; font-weight: 400; line-height: 1; }
+.sd-qk-next::after { content: "\203A"; }
+.sd-qk .sd-qk-back:disabled, .sd-qk .sd-qk-next:disabled { background: rgb(140 114 61 / .45); color: rgb(255 255 255 / .55); cursor: default; }
+.sd-qk #nextInDiscoveryQueue { float: none !important; margin: 0 !important; }
+.sd-qk .btn_next_in_queue { border-radius: 0 8px 8px 0 !important; }
+.sd-qk.is-going { opacity: .55; }
+.sd-qk.is-going button, .sd-qk.is-going .btn_next_in_queue { cursor: progress !important; }
+
+html.sd-sm .sd-sm-head > .sd-qk { order: 3; margin: 0 0 4px auto; }
+@media (max-width: 1000px) { html.sd-sm .sd-qk-key span { display: none; } }
+
+/* Steam's own layout already has both buttons in the same row: only the way back is added there. */
+html:not(.sd-sm) .sd-qk { float: right; }
+html:not(.sd-sm) .sd-qk-key { display: none; }
+html:not(.sd-sm) .sd-qk .sd-qk-back { height: 50px; }

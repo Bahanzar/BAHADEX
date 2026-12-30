@@ -1,0 +1,37 @@
+/* Setting "Main Menu Position" = Right. */
+@import url(Vertex.css);
+
+:root {
+    --sd-vx-side: right;
+}
+
+html:root body::before {
+    left: auto;
+    right: 0;
+}
+
+html:root ._3mz8wQ6Q44B8P7pzPP4Iyw {
+    margin-left: 0 !important;
+    margin-right: var(--sd-vx-w) !important;
+}
+
+html:root #sd-vx {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 1px solid color-mix(in srgb, var(--accent, #785589) 30%, transparent);
+    box-shadow: -8px 0 28px -6px rgba(0, 0, 0, 0.7), -3px 0 8px -2px rgba(0, 0, 0, 0.45);
+}
+
+html:root #sd-vx-search {
+    left: calc((100vw - var(--sd-vx-w)) / 2);
+}
+
+html:root .vkanknXlxnc- {
+    flex-direction: row-reverse !important;
+}
+
+html:root .vCCmYvn9yQ_V8CpKupllU .Woh0kBQCmatzC1daBX9i6 {
+    left: auto !important;
+    right: var(--sd-adv-pane-right, calc(100% + 8px)) !important;
+}

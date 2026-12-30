@@ -1,0 +1,95 @@
+/* Workshop section: the look of WorkshopSubscriptions.js. */
+[data-sd-ws-hidden] {
+    display: none !important;
+}
+
+.sd-ws {
+    margin: 4px 0 12px;
+}
+
+.sd-ws-list {
+    font-size: 13px;
+    color: color-mix(in srgb, var(--bx-text) 77.6%, var(--sd-paper));
+    background: color-mix(in srgb, var(--bx-text) 3%, transparent);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.sd-ws-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 130px 90px;
+    align-items: center;
+    min-height: 30px;
+    border-bottom: 1px solid color-mix(in srgb, var(--bx-text) 5%, transparent);
+}
+
+.sd-ws-row:not(.sd-ws-head) {
+    cursor: pointer;
+}
+
+.sd-ws-row:not(.sd-ws-head):hover,
+.sd-ws-row:not(.sd-ws-head):focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent);
+}
+
+.sd-ws-row:not(.sd-ws-head):hover .sd-ws-c-name {
+    color: var(--bx-text);
+    text-decoration: underline;
+}
+
+.sd-ws-head {
+    min-height: 32px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--bx-text) 54.5%, var(--sd-paper));
+    background: color-mix(in srgb, var(--bx-text) 4%, transparent);
+}
+
+.sd-ws-c {
+    padding: 6px 10px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sd-ws-c-upd,
+.sd-ws-c-size {
+    color: color-mix(in srgb, var(--bx-text) 60.4%, var(--sd-paper));
+    font-variant-numeric: tabular-nums;
+}
+
+.sd-ws-c-size {
+    text-align: right;
+}
+
+.sd-ws-foot {
+    padding: 8px 10px;
+    font-size: 12px;
+    color: color-mix(in srgb, var(--bx-text) 54.5%, var(--sd-paper));
+}
+
+.sd-ws-empty {
+    padding: 8px 2px;
+    color: color-mix(in srgb, var(--bx-text) 54.5%, var(--sd-paper));
+}
+
+.sd-ws-more {
+    margin-top: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    text-align: center;
+    color: color-mix(in srgb, var(--bx-text) 70.6%, var(--sd-paper));
+    background: color-mix(in srgb, var(--bx-text) 5%, transparent);
+    border-radius: 2px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sd-ws-more:hover {
+    color: color-mix(in srgb, var(--bx-text) 91%, var(--sd-paper));
+    background: color-mix(in srgb, var(--accent, #785589) 22%, transparent);
+}

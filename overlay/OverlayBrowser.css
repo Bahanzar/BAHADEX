@@ -1,0 +1,24 @@
+/* The overlay's browser windows. */
+.C9tvuqqEXGcrkcAtHrQ_R.PopupFullWindow._290hvyptb3mP0rOSaapjgZ:is(.OverlayBrowser_Browser, .OverlayBrowser_Guides) {
+    background: var(--bx-window) !important;
+}
+._22LPPg9PMLlPRAP1u7N5mb {
+    background: var(--bx-panel) !important;
+}
+
+.aqvbkhC1ejt4s8QvWA-c5 {
+    border-bottom: 1px solid color-mix(in srgb, var(--bx-text) 8%, transparent) !important;
+    background: var(--bx-well) !important;
+}
+.aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8- {
+    border-color: transparent !important;
+    border-radius: var(--bx-corner) !important;
+    background: transparent !important;
+}
+.aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8-:hover {
+    background: var(--bx-panel) !important;
+}
+.TSlxCkeUMGwzmg21_WU8-._1W4bbifjEN3KdqKEhpmies {
+    border-color: transparent !important;
+    background: var(--bx-control) !important;
+}

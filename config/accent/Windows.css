@@ -1,0 +1,6 @@
+/* Accent colour "Windows", passed on by Millennium. Web pages get it under another name. */
+:root {
+    --sd-win-accent: var(--SystemAccentColor, var(--SystemAccentColorAccent, #785589));
+    --accent: var(--sd-win-accent) !important;
+    --on-accent: oklch(from var(--sd-win-accent) clamp(0.14, (0.59 - l) * 999, 1) 0 0) !important;
+}

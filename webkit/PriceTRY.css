@@ -1,0 +1,157 @@
+/* Price conversion: the look of PriceTRY.js. */
+[data-sd-try-inline]::after {
+    content: attr(data-sd-try-inline);
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 0.82em;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 0.76;
+    white-space: nowrap;
+    vertical-align: baseline;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+}
+
+.game_purchase_price[data-sd-try-inline]::after,
+.discount_final_price[data-sd-try-inline]::after {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.72;
+}
+
+[data-sd-try-replace] {
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+[data-sd-try-replace]::after {
+    content: attr(data-sd-try-replace);
+    display: inline;
+    font-size: var(--sd-try-fs, 13px) !important;
+    line-height: var(--sd-try-lh, normal) !important;
+    font-weight: inherit;
+    color: inherit;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+[data-sd-try-orig="1"][data-sd-try-replace]::after {
+    text-decoration: line-through;
+}
+
+.sd-try-tip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483640;
+    pointer-events: none;
+    min-width: 184px;
+    max-width: 290px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bx-sunk, #141518) 95%, var(--bx-text, #fff) 5%);
+    border: 1px solid color-mix(in srgb, var(--bx-text, #fff) 13%, transparent);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+    color: var(--bx-text, #f0f0f2);
+    font-family: var(--sd-font, "Motiva Sans", system-ui, -apple-system, sans-serif);
+    font-size: 12px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.sd-try-tip.is-on {
+    opacity: 1;
+    transform: translateY(0);
+}
+.sd-try-tip-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+.sd-try-tip-tl {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bx-text, #fff);
+}
+.sd-try-tip-usd {
+    font-size: 11px;
+    color: var(--bx-text-3, rgba(255, 255, 255, 0.58));
+}
+.sd-try-tip-disc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid color-mix(in srgb, var(--bx-text, #fff) 9%, transparent);
+    font-size: 11px;
+}
+.sd-try-tip-was {
+    color: var(--bx-text-3, rgba(255, 255, 255, 0.55));
+    text-decoration: line-through;
+}
+.sd-try-tip-save {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: rgba(76, 175, 80, 0.18);
+    color: #8be08f;
+}
+.sd-try-tip-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 5px;
+    font-size: 10px;
+    color: var(--bx-text-3, rgba(255, 255, 255, 0.5));
+}
+.sd-try-tip-status {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    background: rgba(122, 196, 114, 0.18);
+    color: #8be08f;
+    white-space: nowrap;
+}
+.sd-try-tip-status.is-wish {
+    background: rgba(102, 192, 244, 0.18);
+    color: #7cc9f7;
+}
+
+.sd-try-ghbar {
+    margin: 8px 12px 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bx-text, #fff) 6%, rgba(0, 0, 0, 0.28));
+    border: 1px solid color-mix(in srgb, var(--bx-text, #fff) 10%, transparent);
+    font-family: var(--sd-font, "Motiva Sans", system-ui, -apple-system, sans-serif);
+    font-variant-numeric: tabular-nums;
+}
+.hover_body .sd-try-ghbar {
+    margin: 8px 0 2px;
+}
+.sd-try-ghbar .sd-try-tip-tl { font-size: 13px; }
+.sd-try-ghbar .sd-try-tip-foot { margin-top: 3px; }
+
+@container style(--sd-light: 1) {
+    .sd-try-tip {
+        background: var(--sd-paper, #ffffff);
+        color: var(--bx-text, #1a1a1a);
+        border-color: rgba(0, 0, 0, 0.12);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+    .sd-try-tip-tl { color: #111; }
+    .sd-try-tip-usd, .sd-try-tip-was, .sd-try-tip-foot { color: rgba(0, 0, 0, 0.58); }
+    .sd-try-tip-save, .sd-try-tip-status { background: rgba(46, 125, 50, 0.14); color: #1b6b23; }
+    .sd-try-tip-status.is-wish { background: rgba(25, 118, 210, 0.14); color: #1565c0; }
+    .sd-try-ghbar {
+        background: rgba(0, 0, 0, 0.045);
+        border-color: rgba(0, 0, 0, 0.1);
+    }
+}

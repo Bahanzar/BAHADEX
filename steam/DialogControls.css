@@ -1,0 +1,56 @@
+/* A game's Properties window and the controls shared with Steam's settings and dialogs. */
+.DialogTextInputBase,
+._DialogInputContainer,
+.millenniumPluginField,
+button.DialogButton {
+    background: var(--bx-panel) !important;
+}
+.DialogTwoColLayout button.DialogButton {
+    background: var(--bx-control) !important;
+}
+.PopupFullWindow > ._2yAm5LY_eu-Vg_52l0HFlM {
+    background-color: transparent !important;
+}
+
+.DialogHeader {
+    color: var(--bx-text) !important;
+}
+._3qIXY674NedSZNa-CXtNlt {
+    color: var(--bx-text-3) !important;
+}
+.DialogBody a {
+    color: var(--accent-light) !important;
+}
+.DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+    fill: var(--accent) !important;
+}
+.BRmrC-jnwpXqye4oYB21C button.DialogButton {
+    color: var(--accent) !important;
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ:hover {
+    background: var(--bx-well) !important;
+}
+.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ:hover {
+    background: var(--bx-card) !important;
+}
+
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3sXdOJ9DEh5zdS54_ptwgW,
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody .pht3SaejGcAJEjNG8d6nd {
+    border-radius: var(--bx-corner) !important;
+    background: var(--bx-well) !important;
+}
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3sXdOJ9DEh5zdS54_ptwgW a,
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3sXdOJ9DEh5zdS54_ptwgW ._2nXS1OQvhODwzoAc75AEKR,
+.pht3SaejGcAJEjNG8d6nd ._1N6t5cU9mG4040gmQUU6-U,
+.pht3SaejGcAJEjNG8d6nd ._1N6t5cU9mG4040gmQUU6-U .Focusable > div {
+    background: var(--bx-well) !important;
+}
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3sXdOJ9DEh5zdS54_ptwgW ._2nXS1OQvhODwzoAc75AEKR {
+    margin: 0 !important;
+}
+._1FyBL6obxHQ2Z2CsaV2Gbz ._2V2nc3qHRjg_726Zc2HT28,
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3sXdOJ9DEh5zdS54_ptwgW ._1SKB0Xc7OpWlOlr-wSi8ho,
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody .ZII4C3WPvs65P3yvAtV69 ._3jITh4rujugtH2LfgXhuLE {
+    background: var(--bx-card) !important;
+}

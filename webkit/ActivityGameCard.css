@@ -1,0 +1,59 @@
+/* Friend Activity, game card: the look of ActivityGameCard.js. */
+.sd-agc {
+    position: fixed;
+    z-index: 9999;
+    width: 300px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--bx-panel, #212121);
+    border: 1px solid color-mix(in srgb, var(--bx-text, #fff) 9%, transparent);
+    color: var(--bx-text, #fff);
+    font-family: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.16s ease-out, transform 0.16s ease-out;
+}
+.sd-agc.is-on { opacity: 1; transform: none; }
+
+.sd-agc-top { position: relative; height: 140px; background: color-mix(in srgb, var(--bx-text, #fff) 5%, var(--bx-panel, #212121)); }
+.sd-agc-top.no-art { display: none; }
+.sd-agc-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sd-agc-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, var(--bx-panel, #212121)); }
+
+.sd-agc-body { display: grid; gap: 6px; padding: 10px 14px 13px; }
+.sd-agc-name { font-size: 15px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.sd-agc-year, .sd-agc-of { margin-top: -3px; font-size: 12px; color: color-mix(in srgb, var(--bx-text, #fff) 58%, var(--bx-panel, #212121)); font-variant-numeric: tabular-nums; }
+.sd-agc-of { margin-top: -4px; }
+.sd-agc-genres { display: flex; flex-wrap: wrap; gap: 4px; }
+.sd-agc-genres:empty { display: none; }
+.sd-agc-genres span {
+    padding: 2px 7px; border-radius: 4px; background: color-mix(in srgb, var(--bx-text, #fff) 8%, transparent);
+    font-size: 11px; font-weight: 600; color: color-mix(in srgb, var(--bx-text, #fff) 85%, var(--bx-panel, #212121));
+}
+
+.sd-agc-rev { display: flex; align-items: center; gap: 7px; font-size: 12px; line-height: 1.3; color: color-mix(in srgb, var(--bx-text, #fff) 62%, var(--bx-panel, #212121)); }
+.sd-agc-rev .sd-face { flex: none; width: 22px; height: 22px; }
+.sd-agc-rev b { font-size: 15px; font-weight: 700; color: var(--bx-text, #fff); font-variant-numeric: tabular-nums; }
+
+.sd-agc-foot {
+    display: flex; align-items: center; gap: 8px; margin-top: 2px; padding-top: 9px;
+    border-top: 1px solid color-mix(in srgb, var(--bx-text, #fff) 8%, transparent);
+}
+.sd-agc-grow { flex: 1; }
+.sd-agc-mark { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; }
+.sd-agc-mark.is-own { color: #00ce67; }
+.sd-agc-mark.is-wish { color: #0491bf; }
+.sd-agc-price { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.sd-agc-pct { padding: 2px 5px; border-radius: 4px; background: #4c6b22; color: #beee11; font-size: 12px; font-weight: 600; }
+.sd-agc-price s { font-size: 11.5px; color: color-mix(in srgb, var(--bx-text, #fff) 50%, var(--bx-panel, #212121)); }
+.sd-agc-now { font-weight: 600; }
+.sd-agc-na { font-size: 12px; color: color-mix(in srgb, var(--bx-text, #fff) 55%, var(--bx-panel, #212121)); }
+
+@media (prefers-reduced-motion: reduce) { .sd-agc { transition: none; } }
+
+@container style(--sd-light: 1) {
+    .sd-agc-mark.is-own { color: #1c6e34; }
+    .sd-agc-mark.is-wish { color: #0a6385; }
+}

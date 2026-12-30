@@ -1,0 +1,57 @@
+/* Download bar: the look of DownloadBar.js. */
+._2EQ7ghgqIdjKv9jsQC0Zq9,
+._2foCkpRXhqq0UGVE50BWqj {
+    display: none !important;
+}
+
+.sd-dlline {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9000;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease-out, height 0.15s ease-out;
+}
+
+.sd-dlline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12px;
+}
+
+.sd-dlline.is-on {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sd-dlline-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent, #785589), var(--accent-light, #b48ac8));
+    box-shadow: 0 0 8px var(--accent, #785589);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s linear;
+}
+
+.sd-dlline.is-paused .sd-dlline-fill {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sd-dlline, .sd-dlline-fill { transition: none; }
+}
+
+.kX-tIJx4a9vKVuUkKJARv .mA39Hqv8LacDppegb_Q_Z {
+    background: linear-gradient(to right, var(--accent, #785589), var(--accent-light, #b48ac8)) !important;
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent, #785589) 60%, transparent);
+    border-radius: 4px;
+}

@@ -1,0 +1,22 @@
+/* The overlay's windows and Game Overview. */
+.C9tvuqqEXGcrkcAtHrQ_R,
+._27m9Qbg4ShilOgwvYZWV8l {
+    background: radial-gradient(155% 100% at top left, var(--bx-well), var(--bx-window)) !important;
+}
+
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2wBK7MqJSrj6QCxf3357yL,
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2fYjCJSwdJxdjbi7ysISdL ._2NLwfYHr9KUJZ7LD9nkyva {
+    background: var(--bx-control) !important;
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2OwqXw1nhBL430bsYTeEr-,
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._3eNE5TKtDTnfNBAsCqfcP0,
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._17TJ4vdOZjHL-bjbRUKzxp.nA-LPU6mNh0- {
+    background: var(--bx-panel) !important;
+}
+
+._1UJDmU3N-pkv7oTJ_Zf9nK .DialogContent._DialogLayout.GenericConfirmDialog._DialogCenterVertically {
+    background: var(--bx-panel) !important;
+}
+._1UJDmU3N-pkv7oTJ_Zf9nK button.DialogButton:not(.Primary) {
+    background: var(--bx-control) !important;
+}

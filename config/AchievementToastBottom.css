@@ -1,0 +1,6 @@
+/* Setting "Achievement Notification" = Bottom center. */
+@import url(../steam/AchievementToast.css);
+
+:root {
+    --sd-toast-pos: bottom;
+}

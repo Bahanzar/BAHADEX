@@ -1,0 +1,307 @@
+/* The Notes window's picture editor (overlay/PictureEditor.js). It covers the window below its title bar. */
+.sd-pe {
+    position: absolute;
+    z-index: 30;
+    inset: 36px 0 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bx-window);
+    color: var(--bx-text);
+    font-size: 14px;
+    app-region: no-drag;
+    user-select: none;
+}
+.sd-pe:focus {
+    outline: none;
+}
+/* The strip of the title bar gets the same color; Steam's own buttons stay on top of it. */
+.sd-pe::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 36px;
+    background: inherit;
+}
+.sd-editing .PopupFullWindow .title-area {
+    z-index: 31;
+}
+.sd-editing .PopupFullWindow :is(.title-area, .title-area-children) {
+    height: 36px !important;
+}
+.sd-editing :is(._7WOoBmFX-uw-, .zt0l3PnZsMI-) {
+    visibility: hidden !important;
+}
+body:has(.rfZwTCnSRyg-) .sd-pe {
+    visibility: hidden;
+}
+.sd-pe button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.sd-pe button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 60%, var(--bx-text));
+    outline-offset: 2px;
+}
+.sd-pe svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.sd-pe p {
+    margin: 0;
+}
+.sd-pe [hidden] {
+    display: none !important;
+}
+.sd-pe-tools {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 20px 12px;
+}
+.sd-pe-tools > i {
+    width: 1px;
+    height: 20px;
+    margin: 0 5px;
+    background: color-mix(in srgb, var(--bx-text) 16%, transparent);
+}
+.sd-pe :is(.sd-pe-tool, .sd-pe-no, .sd-pe-yes) {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 34px;
+    border-radius: 4px;
+}
+.sd-pe :is(.sd-pe-tool, .sd-pe-no) {
+    padding: 0 13px;
+    background: var(--bx-control);
+    color: var(--bx-text);
+}
+.sd-pe .sd-pe-tool {
+    padding: 0 12px 0 9px;
+}
+.sd-pe :is(.sd-pe-tool, .sd-pe-no):hover {
+    background: color-mix(in srgb, var(--bx-text) 12%, var(--bx-control));
+}
+.sd-pe .sd-pe-tool[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+}
+.sd-pe .sd-pe-undo {
+    width: 34px;
+    margin-inline-start: auto;
+    padding: 0;
+}
+.sd-pe button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+.sd-pe-inks {
+    display: flex;
+    gap: 10px;
+    margin-inline-start: 10px;
+}
+.sd-pe .sd-pe-inks button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.sd-pe .sd-pe-inks button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 0 2px var(--bx-window), 0 0 0 4px var(--bx-text);
+}
+.sd-pe-stage {
+    position: relative;
+    flex: 1 1 0;
+    overflow: hidden;
+    min-height: 80px;
+    margin: 0 20px;
+    border-radius: 6px;
+    background: var(--bx-sunk);
+}
+.sd-pe-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+/* The side-by-side picture as it will stand in the note; a click on a part of it goes back to that picture. */
+.sd-pe-stage .sd-pe-sheet {
+    position: absolute;
+    inset: 18px;
+    display: grid;
+    place-items: center;
+}
+.sd-pe-stage .sd-pe-sheet canvas {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.sd-pe .sd-pe-bin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background: var(--bx-control);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+.sd-pe .sd-pe-bin:hover {
+    background: color-mix(in srgb, var(--bx-text) 12%, var(--bx-control));
+}
+.sd-pe-foot {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px 16px;
+}
+.sd-pe-foot p {
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--bx-text-2);
+    font-size: 13px;
+}
+.sd-pe-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 4px;
+    margin-inline-start: -4px;
+}
+.sd-pe .sd-pe-pic {
+    position: relative;
+    flex: none;
+    width: 78px;
+    height: 52px;
+    border-radius: 4px;
+}
+.sd-pe-pic :is(img, canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+    opacity: 0.65;
+}
+.sd-pe-pic:hover :is(img, canvas),
+.sd-pe-pic[aria-pressed="true"] :is(img, canvas) {
+    opacity: 1;
+}
+.sd-pe .sd-pe-pic[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--bx-window), 0 0 0 4px var(--accent);
+}
+.sd-pe-pic i {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+}
+.sd-pe-layout {
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 5px;
+    background: var(--bx-sunk);
+}
+.sd-pe .sd-pe-layout button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px 0 7px;
+    border-radius: 3px;
+    color: var(--bx-text-2);
+}
+.sd-pe .sd-pe-layout button:hover {
+    color: var(--bx-text);
+}
+.sd-pe .sd-pe-layout button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--bx-text) 16%, var(--bx-window));
+    color: var(--bx-text);
+}
+.sd-pe .sd-pe-yes {
+    padding: 0 17px;
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+    font-weight: 600;
+}
+.sd-pe .sd-pe-yes:hover {
+    filter: brightness(1.1);
+}
+.sd-pe.is-busy :is(.sd-pe-tools, .sd-pe-stage, .sd-pe-strip, .sd-pe-layout, .sd-pe-no) {
+    opacity: 0.6;
+    pointer-events: none;
+}
+@media (max-width: 760px) {
+    .sd-pe .sd-pe-tool {
+        width: 34px;
+        padding: 0;
+    }
+    .sd-pe .sd-pe-tool span {
+        display: none;
+    }
+    .sd-pe-foot {
+        justify-content: flex-end;
+    }
+    /* No room for a tip beside the choice of layout. */
+    .sd-pe-strip ~ p[data-tip] {
+        display: none;
+    }
+    .sd-pe-strip ~ p:not(:empty) {
+        flex: 1 0 100%;
+    }
+    .sd-pe-strip {
+        flex: 1 0 100%;
+        box-sizing: border-box;
+    }
+}
+@media (max-width: 480px) {
+    .sd-pe-tools {
+        padding-inline: 12px;
+    }
+    .sd-pe-stage {
+        margin-inline: 12px;
+    }
+    .sd-pe-foot {
+        padding-inline: 12px;
+    }
+    .sd-pe .sd-pe-layout button {
+        padding: 0 8px;
+    }
+    .sd-pe .sd-pe-layout button span {
+        display: none;
+    }
+}

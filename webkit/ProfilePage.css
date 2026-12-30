@@ -1,0 +1,172 @@
+/* Someone's profile: the chosen background as a band at the top, everything else on the theme's own cards. */
+.no_header.profile_page {
+    --pf-band: 250px;
+    --pf-card: var(--sd-profile-card, var(--bx-panel));
+    --pf-well: color-mix(in srgb, var(--bx-text) 5%, transparent);
+    --pf-line: color-mix(in srgb, var(--bx-text) 10%, transparent);
+    position: relative;
+    isolation: isolate;
+    background-color: transparent !important;
+    /* The picture is drawn by the band below; here it takes no room. */
+    background-size: 0 0 !important;
+}
+.no_header.profile_page.has_profile_background::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: var(--pf-band);
+    background-image: inherit;
+    background-position: center 30%;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.no_header.profile_page .profile_animated_background {
+    position: absolute !important;
+    z-index: -1 !important;
+    inset: 0 0 auto !important;
+    width: auto !important;
+    height: var(--pf-band) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    overflow: hidden;
+}
+.no_header.profile_page .profile_animated_background video {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    object-fit: cover;
+    object-position: center 30%;
+}
+.no_header.profile_page :is(.profile_header_bg, .profile_header_bg_texture, .profile_content) {
+    background: none !important;
+}
+
+/* The top: picture over the band's edge, name and level under it. */
+.no_header.profile_page.has_profile_background .profile_header_bg {
+    padding-top: calc(var(--pf-band) - 90px);
+}
+.no_header.profile_page.has_profile_background .profile_header {
+    padding-bottom: 74px;
+}
+.no_header.profile_page.has_profile_background .profile_header :is(.profile_header_centered_persona, .profile_header_summary, .profile_header_badgeinfo) {
+    position: relative;
+    top: 66px;
+}
+/* The words under the name may go on below the picture. */
+.no_header.profile_page.has_profile_background .profile_header_centered_col {
+    overflow: visible;
+}
+.no_header.profile_page .profile_header .persona_name {
+    color: var(--bx-text) !important;
+    text-shadow: none !important;
+}
+.no_header.profile_page .profile_header .friendPlayerLevelNum {
+    color: var(--bx-text) !important;
+    text-shadow: 0 0 3px var(--bx-window);
+}
+.no_header.profile_page .profile_header .actual_persona_name {
+    color: inherit;
+    font-size: 30px;
+    font-weight: 700;
+}
+.no_header.profile_page .profile_header :is(.header_real_name, .header_location, .profile_summary) {
+    color: var(--bx-text-2) !important;
+    text-shadow: none !important;
+}
+.no_header.profile_page .favorite_badge_description,
+.no_header.profile_page .favorite_badge_description :is(a, .name) {
+    color: var(--bx-text) !important;
+}
+.no_header.profile_page .favorite_badge_description .xp {
+    color: var(--bx-text-2) !important;
+}
+.no_header.profile_page .profile_header_actions .btn_profile_action {
+    border: 1px solid var(--pf-line) !important;
+    border-radius: 9px !important;
+    background: var(--pf-card) !important;
+}
+.no_header.profile_page .profile_header_actions .btn_profile_action > span {
+    background: none !important;
+    color: var(--bx-text) !important;
+}
+.no_header.profile_page .profile_header_actions .btn_profile_action:hover {
+    border-color: color-mix(in srgb, var(--bx-text) 28%, transparent) !important;
+}
+
+.no_header.profile_page .profile_leftcol {
+    background: none !important;
+    backdrop-filter: none !important;
+}
+.no_header.profile_page :is(.profile_customization, .profile_rightcol, .profile_comment_area) {
+    box-sizing: border-box;
+    border: 1px solid var(--pf-line) !important;
+    border-radius: 14px;
+    background: var(--pf-card) !important;
+    backdrop-filter: none !important;
+    color: var(--bx-text-2);
+}
+.no_header.profile_page :is(.profile_customization, .profile_comment_area) {
+    margin: 0 0 12px !important;
+    padding: 14px 9px !important;
+}
+.no_header.profile_page .profile_rightcol {
+    box-sizing: content-box;
+    padding: 16px 9px !important;
+}
+.no_header.profile_page .profile_customization_header {
+    padding: 0 0 10px !important;
+    background: none !important;
+    color: var(--bx-text) !important;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.no_header.profile_page .profile_customization_header * {
+    color: inherit !important;
+}
+.no_header.profile_page .profile_customization_block {
+    padding: 0 !important;
+    background: none !important;
+}
+.no_header.profile_page :is(.showcase_content_bg, .recent_game, .myguide_showcase_item_ctn, .myworkshop_showcase_header) {
+    border-radius: 10px;
+    background: var(--pf-well) !important;
+}
+.no_header.profile_page .recent_game {
+    margin-bottom: 8px;
+}
+
+/* The column at the right: a name at the left, its number at the right. */
+.no_header.profile_page .profile_count_link {
+    height: auto;
+    padding: 0;
+}
+.no_header.profile_page .profile_count_link > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.no_header.profile_page .count_link_label {
+    color: var(--bx-text) !important;
+    font-size: 15px;
+}
+.no_header.profile_page .profile_count_link_total {
+    color: var(--bx-text-2) !important;
+    font-size: 15px !important;
+    font-weight: 600;
+    line-height: 1.6;
+}
+.no_header.profile_page .profile_in_game_header {
+    font-size: 18px !important;
+    font-weight: 600;
+}
+.no_header.profile_page :is(.profile_group_membercount, .screenshot_showcase_itemname) {
+    color: var(--bx-text-2) !important;
+}

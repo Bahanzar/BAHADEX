@@ -1,0 +1,12 @@
+/* Theme "Dark". */
+@import url(palette.css);
+
+:root {
+    --bx-window: #1e1e1e !important;
+    --bx-panel: #232323 !important;
+    --bx-sunk: #161616 !important;
+    --bx-control: #343434 !important;
+    --bx-text: #ffffff !important;
+    --bx-text-2: #cecece !important;
+    --bx-text-3: #9b9b9b !important;
+}

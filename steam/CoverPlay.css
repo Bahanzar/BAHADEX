@@ -1,0 +1,159 @@
+/* The Play button on a hovered cover: the look of CoverPlay.js. */
+.sd-cplay {
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--accent, #6b69d6);
+    color: var(--on-accent, #fff);
+    font-family: inherit;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.14s ease-out, transform 0.12s ease-out;
+}
+.sd-cplay.is-on {
+    pointer-events: auto;
+    opacity: 1;
+}
+.sd-cplay svg {
+    position: relative;
+    flex: none;
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.sd-cplay[data-state="play"] svg {
+    fill: currentColor;
+}
+.sd-cplay[data-state="load"] {
+    background: #2f2f36;
+    color: #fff;
+}
+.sd-cplay[data-state="running"] {
+    background: #3f6b24;
+    color: #fff;
+}
+.sd-cplay[data-state="running"] svg {
+    fill: #b8ec7a;
+    stroke: none;
+}
+.sd-cplay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #fff;
+    opacity: 0;
+    transition: opacity 0.12s ease-out;
+}
+.sd-cplay:hover::after {
+    opacity: 0.14;
+}
+.sd-cplay:active::after {
+    background: #000;
+    opacity: 0.24;
+}
+.sd-cplay.is-corner:active {
+    transform: scale(0.88);
+}
+.sd-cplay[data-state="start"] svg {
+    animation: sd-cplay-turn 0.8s linear infinite;
+}
+@keyframes sd-cplay-turn {
+    to { transform: rotate(1turn); }
+}
+
+.sd-cplay.is-corner {
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+.sd-cplay.is-corner.is-small {
+    right: 7px;
+    bottom: 7px;
+    width: 36px;
+    height: 36px;
+}
+.sd-cplay.is-corner.is-small svg {
+    width: 18px;
+    height: 18px;
+}
+.sd-cplay.is-corner > span,
+.sd-cplay.is-corner > i {
+    display: none;
+}
+.sd-cplay.is-corner[data-state="load"] svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.6;
+}
+.sd-cplay.is-corner.is-small[data-state="load"] svg {
+    width: 22px;
+    height: 22px;
+}
+
+.sd-cplay.is-strip {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 44px;
+    overflow: hidden;
+    border-radius: 0;
+    font-size: 16px;
+}
+.sd-cplay.is-strip svg {
+    width: 17px;
+    height: 17px;
+}
+.sd-cplay.is-strip[data-state="load"] svg {
+    display: none;
+}
+.sd-cplay.is-strip > span {
+    position: relative;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* How far the download has come. */
+.sd-cplay.is-strip > i {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--accent, #6b69d6) 80%, #000);
+    transform: scaleX(var(--sd-part, 0));
+    transform-origin: 0 50%;
+}
+.sd-cplay.is-strip.is-small {
+    gap: 7px;
+    height: 34px;
+    font-size: 14px;
+}
+.sd-cplay.is-strip.is-small svg {
+    width: 14px;
+    height: 14px;
+}
+
+:root[data-sd-motion="off"] .sd-cplay {
+    transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .sd-cplay { transition: none; }
+}

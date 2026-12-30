@@ -1,0 +1,4 @@
+/* Setting "Store Width" = Wide. The game page also looks at the height, so the media alone never fills a low window. */
+:root { --sd-store-w: max(1360px, min(1840px, 94vw)); --sd-store-page-w: max(1280px, min(1640px, 94vw, (100vh - 470px) * 16 / 9 + 444px)); }
+@media (min-width: 1600px) { :root { --sd-store-cols: 5; --sd-store-posters: 7; } }
+@media (min-width: 1950px) { :root { --sd-store-cols: 6; --sd-store-posters: 8; } }

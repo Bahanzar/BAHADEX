@@ -1,0 +1,8 @@
+/* Setting "Profile Stats" = Hide. */
+:root {
+    --sd-vx-stats: off;
+}
+
+#sd-vx .sd-vx-stats {
+    display: none !important;
+}

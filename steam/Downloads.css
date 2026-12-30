@@ -1,0 +1,26 @@
+/* The Downloads page. */
+._3KDkLoCR8OM8xfdQysKn9t {
+    background: var(--bx-sunk) !important;
+}
+._1ugNiylO2vKXhirsGocAxa {
+    background: var(--bx-page) !important;
+}
+
+._1VNuYHM6BPBOJspC6zPf5r:is(:hover, ._3-SbBb63lDnu6LzKV-q3Cg),
+.IbePLaw-vSvhG1GTenYFg .OINnOU8K5HzPe2nzczpZi {
+    background: var(--bx-control) !important;
+}
+._1VNuYHM6BPBOJspC6zPf5r.IbePLaw-vSvhG1GTenYFg {
+    background: var(--bx-panel) !important;
+}
+
+._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC {
+    background: var(--bx-page) !important;
+}
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi {
+    background: var(--bx-control) !important;
+}
+
+.DownloadsPage .HeroAndLogo.Empty {
+    background: linear-gradient(to right, color-mix(in srgb, var(--accent, #785589) 55%, #000), var(--accent, #785589)) !important;
+}

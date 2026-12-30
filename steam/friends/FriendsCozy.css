@@ -1,0 +1,146 @@
+/* Friends list, Cozy: taller rows, the state as a ring around the avatar, the game's icon on the right. */
+@import url(FriendsRows.css);
+
+:root {
+    --sd-flist: cozy;
+}
+.friendsListContainer .friendlistListContainer .friend {
+    height: 50px !important;
+    margin: 1px 6px !important;
+    padding: 0 8px !important;
+    border-radius: 9px;
+}
+.friendsListContainer .friendlistListContainer .friend.friendStatusHover:hover,
+.friendsListContainer .friendlistListContainer .friend.Friend_ContextMenuActive {
+    background-color: color-mix(in srgb, var(--bx-text) 7%, transparent) !important;
+}
+.friendsListContainer .friendlistListContainer .friend > span:first-child + div,
+.friendsListContainer .friendlistListContainer .friend .avatarHolder {
+    flex: none;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend .avatarHolder img.avatar {
+    box-sizing: border-box !important;
+    width: 36px !important;
+    height: 36px !important;
+    border: none !important;
+    border-radius: 9px !important;
+    box-shadow: 0 0 0 2px var(--bx-panel), 0 0 0 4px var(--sd-st);
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder {
+    margin-inline-start: 13px !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :first-child > :first-child {
+    font-size: 15px !important;
+    line-height: 19px !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child > * {
+    font-size: 13px !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child > :nth-child(2) {
+    flex: 1 1 0;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child > :nth-child(2)::before {
+    content: "·";
+    margin-inline: 5px;
+}
+.friendsListContainer .friendlistListContainer .friend[data-sd-game]::after {
+    content: "";
+    flex: none;
+    width: 30px;
+    height: 30px;
+    margin-inline-start: 10px;
+    border-radius: 7px;
+    background: var(--sd-game) center / cover no-repeat;
+}
+
+.friendsListContainer .friendGroup .groupHeaderContainer {
+    height: 34px !important;
+    margin: 6px 0 2px;
+}
+.friendsListContainer .friendGroup.gameGroup .friend {
+    margin-inline-start: 24px !important;
+}
+
+.friendsListContainer .currentUserAvatar .avatarHolder .avatar {
+    border-radius: 10px !important;
+}
+.friendsListContainer .sd-ftab {
+    padding: 12px 6px 13px;
+}
+.friendsListContainer .friendsTabButtonsContainer {
+    box-sizing: border-box !important;
+    height: 46px !important;
+    align-items: center !important;
+    padding: 0 0 6px !important;
+}
+.friendsListContainer .friendsTabButtonsContainer .TabSearchButton {
+    box-sizing: border-box !important;
+    height: 36px !important;
+    align-items: center;
+    margin: 0 !important;
+    padding-inline: 4px 6px;
+    border: 1px solid var(--bx-control) !important;
+    border-radius: 9px !important;
+    background: var(--bx-sunk) !important;
+}
+
+.chatTabList .labelHolder[data-sd-sub] {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+}
+.chatTabList .labelHolder[data-sd-sub] > :first-child {
+    flex: none;
+    height: 15px !important;
+    line-height: 15px !important;
+}
+.chatTabList .labelHolder[data-sd-sub]::after {
+    content: attr(data-sd-sub);
+    overflow: hidden;
+    color: var(--bx-text-3);
+    font-size: 11px;
+    line-height: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.chatTabList .labelHolder.online[data-sd-sub]::after {
+    color: var(--bx-online);
+}
+.chatTabList .labelHolder.ingame[data-sd-sub]::after {
+    color: var(--bx-ingame);
+}
+
+.chatWindow .chatHistory .ChatMessageBlock {
+    box-sizing: border-box;
+    margin-top: 14px !important;
+    padding: 4px 8px 4px 52px !important;
+    border-radius: 9px;
+}
+.chatWindow .chatHistory .ChatSpeaker {
+    position: static !important;
+    margin: 0 !important;
+}
+.chatWindow .chatHistory .speakerHoverArea > :first-child {
+    position: absolute !important;
+    top: 7px;
+    inset-inline-start: 4px;
+    width: 36px !important;
+    height: 36px !important;
+}
+.chatWindow .chatHistory .speakerAvatar,
+.chatWindow .chatHistory .speakerAvatar img.avatar {
+    width: 36px !important;
+    height: 36px !important;
+}
+.chatWindow .chatHistory .speakerAvatar img.avatar {
+    border-radius: 9px !important;
+}
+.chatWindow .chatHistory .msg .FriendChatTimeStamp {
+    top: 6px !important;
+    inset-inline: -48px auto !important;
+    width: 36px;
+    text-align: center;
+}

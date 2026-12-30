@@ -1,0 +1,5 @@
+/* Achievements: no glow around gold and silver covers. */
+html body .WYgDg9NyCcMIVuMyZ_NBC[data-sd-tier="gold"],
+html body .WYgDg9NyCcMIVuMyZ_NBC[data-sd-tier="silver"] {
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25) !important;
+}

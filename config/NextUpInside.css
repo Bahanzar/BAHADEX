@@ -1,0 +1,3 @@
+/* Setting "Next Up" = In Continue Playing. */
+@import url(../steam/NextUp.css);
+:root { --sd-next: inside; }

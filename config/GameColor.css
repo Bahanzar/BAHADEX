@@ -1,0 +1,62 @@
+/* Setting "Game Colors" = On, with steam/GameColor.js. OLED and Deep Night keep their own look (--sd-own-colors). */
+:root {
+    --sd-game-color: on;
+    --sd-gc-window: var(--bx-window);
+    --sd-gc-panel: var(--bx-panel);
+    --sd-gc-sunk: var(--bx-sunk);
+    --sd-gc-control: var(--bx-control);
+}
+
+:is([data-sd-gc], [data-sd-gc-bar]) {
+    --accent: oklch(var(--sd-gc-l) var(--sd-gc-c) var(--sd-gc-h));
+    --on-accent: var(--sd-gc-on);
+    --accent-light: color-mix(in srgb, var(--accent) 80%, white);
+    --accent-lighter: color-mix(in srgb, var(--accent) 60%, white);
+    --accent-pale: color-mix(in srgb, var(--accent) 40%, white);
+    --accent-palest: color-mix(in srgb, var(--accent) 20%, white);
+    --accent-dark: color-mix(in srgb, var(--accent) 89%, black);
+    --accent-darker: color-mix(in srgb, var(--accent) 62%, black);
+    --gpColor-Blue: var(--accent);
+    --sd-focus: color-mix(in srgb, var(--accent) 80%, #fff);
+
+    --bx-window: oklch(from var(--sd-gc-window) calc(l * 1.04) calc(var(--sd-gc-c) * 0.12) var(--sd-gc-h));
+    --bx-panel: oklch(from var(--sd-gc-panel) calc(l * 1.1) calc(var(--sd-gc-c) * 0.19) var(--sd-gc-h));
+    --bx-sunk: oklch(from var(--sd-gc-sunk) l calc(var(--sd-gc-c) * 0.1) var(--sd-gc-h));
+    --bx-control: oklch(from var(--sd-gc-control) l calc(var(--sd-gc-c) * 0.2) var(--sd-gc-h));
+    --sd-gc-top: oklch(from var(--sd-gc-window) calc(l * 1.14) calc(var(--sd-gc-c) * 0.21) var(--sd-gc-h));
+    --bx-deep: color-mix(in srgb, var(--bx-sunk) 80%, #000);
+    --bx-well: color-mix(in srgb, var(--bx-sunk) 70%, var(--bx-window));
+    --bx-row: color-mix(in srgb, var(--bx-sunk) 25%, var(--bx-window));
+    --bx-page: color-mix(in srgb, var(--bx-window) 50%, var(--bx-panel));
+    --bx-raised: color-mix(in srgb, var(--bx-panel) 60%, var(--bx-control));
+    --bx-card: color-mix(in srgb, var(--bx-panel) 15%, var(--bx-control));
+    --bx-line: color-mix(in srgb, var(--bx-control) 93%, var(--bx-text));
+    --bx-control-2: color-mix(in srgb, var(--bx-control) 90%, var(--bx-text));
+    --surface-1: var(--bx-panel);
+    --surface-2: var(--bx-window);
+    --surface-3: var(--bx-sunk);
+    --surface-ctrl: var(--bx-control);
+}
+
+[data-sd-gc] {
+    min-height: 100%;
+    background: linear-gradient(to bottom, transparent 420px, var(--sd-gc-top) 760px, var(--bx-window) 1500px) !important;
+}
+
+/* A yellow cover would hide the golden "rare" part of the achievement bar. */
+:root.sd-gpm [data-sd-gc-gold] .sd-ach {
+    --sd-ach-common: linear-gradient(90deg, var(--accent-darker), color-mix(in srgb, var(--accent) 74%, black));
+}
+
+@container style(--sd-light: 1) {
+    :is([data-sd-gc], [data-sd-gc-bar]) {
+        --accent: oklch(min(var(--sd-gc-l), 0.53) var(--sd-gc-c) var(--sd-gc-h));
+        --on-accent: #ffffff;
+        --accent-light: color-mix(in srgb, var(--accent) 90%, #000);
+        --accent-lighter: color-mix(in srgb, var(--accent) 80%, #000);
+        --sd-focus: color-mix(in srgb, var(--accent) 55%, #000);
+        --bx-window: oklch(from var(--sd-gc-window) l calc(var(--sd-gc-c) * 0.09) var(--sd-gc-h));
+        --bx-panel: oklch(from var(--sd-gc-panel) calc(l - 0.024) calc(var(--sd-gc-c) * 0.17) var(--sd-gc-h));
+        --sd-gc-top: oklch(from var(--sd-gc-window) calc(l - 0.012) calc(var(--sd-gc-c) * 0.2) var(--sd-gc-h));
+    }
+}

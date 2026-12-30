@@ -1,0 +1,83 @@
+/* Big Picture in the theme: the game's art, name and facts, with Steam's own covers and tabs under them. */
+@import url(../steam/Icons.css);
+:root { --sd-bp-ground: var(--bx-window, #1e1e1e); --sd-bp-soft: rgb(255 255 255 / 0.72); --sd-bp-line: rgb(255 255 255 / 0.22); --sd-bp-edge: 43.9926px; }
+
+.Atj4xeM5i3U-, .g6lu19dQygE-, .xOfwJtO8ewM- { background: var(--sd-bp-ground) !important; }
+#Footer { background: var(--sd-bp-ground) !important; backdrop-filter: none !important; }
+
+.sd-bp-home, .sd-bp-top, .sd-bp-info { color: #fff; font-family: "Motiva Sans", sans-serif; }
+.sd-bp-logo { display: block; max-width: 440px; max-height: min(150px, 17vh); object-fit: contain; object-position: left bottom; filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.45)); }
+.sd-bp-name { max-width: 640px; font-size: 44px; font-weight: 700; line-height: 1.1; text-wrap: balance; text-shadow: 0 1px 12px rgb(0 0 0 / 0.5); }
+.sd-bp-facts { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 20px; text-shadow: 0 1px 8px rgb(0 0 0 / 0.5); }
+.sd-bp-fact { min-width: 0; }
+.sd-bp-fact > span:first-child { display: block; margin-bottom: 3px; font-size: 13px; line-height: 16px; color: var(--sd-bp-soft); }
+.sd-bp-fact > b { font-size: 18px; line-height: 22px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sd-bp-fact i { font-style: normal; font-weight: 400; color: var(--sd-bp-soft); }
+.sd-bp-track { display: block; min-width: 128px; height: 3px; margin-top: 7px; border-radius: 2px; background: var(--sd-bp-line); overflow: hidden; }
+.sd-bp-fill { display: block; height: 100%; border-radius: 2px; background: color-mix(in srgb, var(--accent, #6163ee) 88%, #fff); }
+
+.sd-bp-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 700ms ease; pointer-events: none; }
+.sd-bp-film.is-on { opacity: 1; }
+
+.l3JGrIrMK00- { padding-top: calc(100vh - 428px) !important; }
+.l3JGrIrMK00- .xtBr-L5Owus- { visibility: hidden; }
+.Ii-H-52Dzjw-, .sd-bp-sky { height: 80vh !important; mask-image: linear-gradient(#000 48%, transparent 98%) !important; }
+.sd-bp-sky { position: absolute; inset: 0 0 auto; z-index: 1; overflow: hidden; pointer-events: none; }
+.sd-bp-sky::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(75% 90% at 0 78%, color-mix(in srgb, var(--sd-bp-ground) 94%, transparent) 0, color-mix(in srgb, var(--sd-bp-ground) 80%, transparent) 40%, transparent 100%),
+        linear-gradient(180deg, color-mix(in srgb, var(--sd-bp-ground) 50%, transparent) 0, transparent 16%); }
+.PNqI-7IfIqw- { height: 100% !important; mask-image: none !important; overflow: hidden !important; }
+.PNqI-7IfIqw- .pkvzFzigwfA- { width: 100% !important; height: 100% !important; inset: 0 !important; }
+.PNqI-7IfIqw- img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 30% !important; filter: none !important; }
+.sd-bp-home { position: absolute; left: var(--sd-bp-edge); right: var(--sd-bp-edge); bottom: 410px; z-index: 3; display: grid; align-items: end; pointer-events: none; }
+.sd-bp-game { grid-area: 1 / 1; animation: sd-bp-in 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sd-bp-game.is-off { opacity: 0; transition: opacity 180ms ease; }
+@keyframes sd-bp-in { from { opacity: 0; transform: translateX(-10px); } }
+
+/* The covers: rounded, a clear frame on the one you are on. Its name and time stand above now. */
+.l3JGrIrMK00- [role="listitem"] img, .l3JGrIrMK00- ._8yMpZzQWXLQ-, .l3JGrIrMK00- .FMp8QXopEyQ- { border-radius: 10px !important; }
+.l3JGrIrMK00- ._8yMpZzQWXLQ-.gpfocus { outline: 2px solid #fff !important; outline-offset: 3px; }
+.l3JGrIrMK00- .bxuznikjijI-, .l3JGrIrMK00- .TO12nBtGBG0- { opacity: 0 !important; }
+.Q6pMVWlnU08- + .tnXUD5b4-eI- { margin-top: -74px !important; }
+
+.aqfOaplliDM-[data-sd-bp] .tBc3IiNaaho-, .aqfOaplliDM-[data-sd-bp] .i9KcRmbfbvg- { height: 28vh !important; min-height: 210px; overflow: hidden; }
+.aqfOaplliDM-[data-sd-bp] .oAbYPcN6xMk- { visibility: hidden; }
+.aqfOaplliDM-[data-sd-bp] :is(.C-aKiFBaz1Q-, .Qk5VHyLKkwI-, .ArI6ZTmOyrU-) { display: none !important; }
+.aqfOaplliDM-[data-sd-bp] .FxbXgQP6ze4- { background: none !important; }
+.sd-bp-art { position: absolute; inset: 0 0 auto; height: 100vh; overflow: hidden; pointer-events: none; mask-image: linear-gradient(#000 40%, transparent 96%); }
+.sd-bp-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; animation: sd-bp-fade 400ms ease; }
+@keyframes sd-bp-fade { from { opacity: 0; } }
+.sd-bp-art::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--sd-bp-ground) 96%, transparent) 0, color-mix(in srgb, var(--sd-bp-ground) 88%, transparent) 36%, color-mix(in srgb, var(--sd-bp-ground) 30%, transparent) 68%, color-mix(in srgb, var(--sd-bp-ground) 12%, transparent) 100%); }
+.sd-bp-top { position: absolute; left: var(--sd-bp-edge); top: 0; z-index: 3; box-sizing: border-box; height: max(28vh, 210px); padding: 56px 0 6px; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+.sd-bp-top .sd-bp-logo { max-width: 400px; max-height: min(112px, 13vh); }
+.sd-bp-sub { min-height: 20px; margin-top: 12px; font-size: 15px; line-height: 20px; color: rgb(255 255 255 / 0.82); }
+
+/* Steam's Play bar, controller and settings side by side. New notices stay; the two times stand below. */
+[data-sd-bp] .wQlggxDDlMM- { justify-content: flex-start !important; }
+[data-sd-bp] .XsaXvMN2zqk- { order: 1; margin-left: 6px !important; }
+[data-sd-bp] .r-2mVh4ikSM- { order: 2; margin-left: 24px; }
+[data-sd-bp] .DX26wbzR1iU- > :is(.lMK7gi3by4c-, .tool-tip-source:has(+ .lMK7gi3by4c-)), [data-sd-bp] .NVloNz72g-c- { display: none !important; }
+[data-sd-bp]:not(.sd-bp-cloud) ._705czaYU-Ik- { display: none !important; }
+[data-sd-bp] ._6zRTHazBDxM- { background: none !important; }
+[data-sd-bp] .KdVXoRuMVqo- { border-radius: 10px !important; background: var(--accent, #6163ee) !important; }
+[data-sd-bp] .XsaXvMN2zqk- ._9bDYflwE-1c- { border-radius: 10px !important; }
+[data-sd-bp] .XzQVNZx-stM- :is(.KdVXoRuMVqo-, ._9bDYflwE-1c-).gpfocus { outline: 2px solid #fff; outline-offset: 3px; }
+
+.sd-bp-info { position: relative; box-sizing: border-box; display: flex; flex-direction: column; min-height: calc(100vh - max(28vh, 210px) - 80px - 102px); padding: 0 var(--sd-bp-edge) 22px; }
+.sd-bp-slot { min-height: 72px; }
+.sd-bp-slot .sd-bp-facts { margin-top: 8px; animation: sd-bp-fade 200ms ease; }
+.sd-bp-words { max-width: 760px; margin: 16px 0 0; font-size: 16px; line-height: 1.5; color: rgb(255 255 255 / 0.88); text-shadow: 0 1px 8px rgb(0 0 0 / 0.5); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sd-bp-words:empty { display: none; }
+.sd-bp-scores { margin-top: 18px; }
+@media (max-height: 760px) { .sd-bp-words { margin-top: 10px; -webkit-line-clamp: 2; } .sd-bp-scores { margin-top: 10px; } }
+.sd-bp-shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: auto; padding-top: 18px; animation: sd-bp-fade 300ms ease; }
+.sd-bp-shot { border-radius: 10px; cursor: pointer; transition: transform 160ms ease; }
+.sd-bp-shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.sd-bp-shot:focus, .sd-bp-shot:hover { transform: scale(1.03); }
+.sd-bp-shot:focus { outline: 2px solid #fff; outline-offset: 3px; }
+
+.sd-bp-view { position: absolute; inset: 0 0 42px; z-index: 5000; display: grid; place-items: center; padding: 28px; background: rgb(0 0 0 / 0.94); animation: sd-bp-fade 160ms ease; }
+.sd-bp-view img { max-width: 100%; max-height: calc(100vh - 98px); border-radius: 10px; object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) { .sd-bp-game, .sd-bp-pic, .sd-bp-shots, .sd-bp-view, .sd-bp-slot .sd-bp-facts { animation: none; } .sd-bp-film, .sd-bp-shot { transition: none; } }

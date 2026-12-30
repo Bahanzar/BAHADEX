@@ -1,0 +1,2 @@
+/* Accent colour "Lavender". */
+:root { --accent: #785589 !important;  --sd-spin-fallback: hue-rotate(75deg) saturate(0.6); }

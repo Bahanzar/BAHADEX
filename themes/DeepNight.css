@@ -1,0 +1,228 @@
+/* Theme "Deep Night". */
+@import url(palette.css);
+
+:root {
+    --bx-window: #130e1b !important;
+    --bx-panel: #1b1526 !important;
+    --bx-sunk: #0c0912 !important;
+    --bx-control: #2b2139 !important;
+    --bx-text: #ffffff !important;
+    --bx-text-2: #d2cbdd !important;
+    --bx-text-3: #938aa6 !important;
+    --sd-theme-accent: #7a52e0;
+    --sd-own-colors: 1;
+}
+
+:root ._1ENHEsrSLcTRtPQFl1F-wL {
+    background: url(deepnight-bg.svg) center / cover no-repeat, #140e1c !important;
+}
+
+:root ._1rDh5rXSFZJOqCa4UpnI4z._1rDh5rXSFZJOqCa4UpnI4z,
+:root ._2Dd4T78PcCTUVgOtDGFY5j._2Dd4T78PcCTUVgOtDGFY5j,
+:root ._2Nq6ov7A1hGcHXVOXNt_OE._2Nq6ov7A1hGcHXVOXNt_OE,
+:root .xJCu416q0eo-.xJCu416q0eo-,
+:root ._4jbG0oe2QO4-._4jbG0oe2QO4-,
+:root .xOfwJtO8ewM-.xOfwJtO8ewM-,
+:root ._3Sb2o_mQ30IDRh0C72QUUu._3Sb2o_mQ30IDRh0C72QUUu,
+:root ._39oUCO1OuizVPwcnnv88no._39oUCO1OuizVPwcnnv88no,
+:root ._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo,
+:root .OhSdLYuggDtBcWjYP0j_9.OhSdLYuggDtBcWjYP0j_9 {
+    background: transparent !important;
+}
+
+:root .Jbe--NUNw7sxbxGsMSjVa.Jbe--NUNw7sxbxGsMSjVa {
+    background: linear-gradient(to top, transparent 0%, transparent 70%, rgba(11, 7, 22, 0.35) 100%) !important;
+}
+
+:root #sd-vx {
+    background: transparent !important;
+    backdrop-filter: none;
+    box-shadow: none !important;
+    border-right-color: var(--sd-vx-line, rgba(255, 255, 255, 0.07)) !important;
+    border-left-color: var(--sd-vx-line, rgba(255, 255, 255, 0.07)) !important;
+}
+
+:root { --sd-menu-shadow: none; --sd-menu-dark: 0; }
+
+html:root body::before {
+    background: url(deepnight-bg.svg) center / cover no-repeat fixed, #140e1c !important;
+}
+
+html:root .sd-tb-homerow::before,
+html:root ._3Sb2o_mQ30IDRh0C72QUUu[data-sd-solo] .ShowcaseHeader::before,
+html:root ._2rqTSCLSSEycEiuCS_OkpX[data-sd-tb]::before {
+    --sky-w: max(100vw, 177.7778vh);
+    --sky-h: max(56.25vw, 100vh);
+    background: #140e1c url(deepnight-bg.svg) no-repeat !important;
+    background-size: var(--sky-w) var(--sky-h) !important;
+    background-position:
+        calc((100vw - var(--sky-w)) / 2 - var(--sd-tb-x, 89px) + 26px)
+        calc((100vh - var(--sky-h)) / 2 - var(--sd-tb-y, 60px) + 14px) !important;
+}
+
+:root ._39oUCO1OuizVPwcnnv88no._39oUCO1OuizVPwcnnv88no {
+    border-bottom-color: transparent !important;
+}
+
+:root .sd-vx-field {
+    background: rgba(255, 255, 255, 0.05) !important;
+    box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.18) !important;
+}
+
+:root ._31ptFGGMZrSQc5BCX1e5lm._31ptFGGMZrSQc5BCX1e5lm {
+    background: rgba(255, 255, 255, 0.035) !important;
+    box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.12) !important;
+}
+
+body.partner_events .responsive_page_content {
+    background: url(deepnight-bg.svg) center top / cover no-repeat fixed, #140e1c !important;
+}
+
+html.sd-act-js:not(#sd-none) body {
+    background: transparent !important;
+}
+html.sd-act-js:not(#sd-none) body .responsive_page_frame,
+html.sd-act-js:not(#sd-none) body .responsive_page_content,
+html.sd-act-js:not(#sd-none) body .responsive_page_template_content,
+html.sd-act-js:not(#sd-none) body .pagecontent,
+html.sd-act-js:not(#sd-none) body #blotter_page {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+html.sd-act-js:not(#sd-none) {
+    --sd-a-card: rgba(25, 19, 36, 0.72);
+    --sd-a-edge: rgba(167, 139, 250, 0.14);
+    --sd-a-line: rgba(167, 139, 250, 0.12);
+    --sd-a-chip: rgba(255, 255, 255, 0.045);
+    --sd-a-hover: rgba(167, 139, 250, 0.12);
+}
+
+:is(body.partner_events .page_content_ctn div):has(> .EventDetail) {
+    background: color-mix(in srgb, var(--bx-panel) 72%, transparent) !important;
+    box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.14) !important;
+}
+
+body.partner_events .page_content_ctn > div > div > .Panel > div:last-child {
+    background: color-mix(in srgb, var(--bx-sunk) 80%, transparent) !important;
+}
+
+#sd-startup {
+    background: url(deepnight-bg.svg) center / cover no-repeat, #140e1c !important;
+}
+
+:root ._1lh1eoT7GUVZHTWr7-Y2sI,
+:root .iFmZ1MGFHSo-,
+:root .iFmZ1MGFHSo-._2CaoYsqAs4o-,
+:root .Fs9b97xiHiA-.mi54S6HQMRs- {
+    background: url(deepnight-bg.svg) center / cover no-repeat, #140e1c !important;
+}
+
+html:root.sd-gpm { --sd-card-line: rgba(167, 139, 250, 0.12); }
+
+html:root.sd-gpm .sd-progress-card,
+html:root.sd-gpm .sd-notes-card,
+html:root.sd-gpm ._79OZ6noNYFA-,
+html:root.sd-gpm .sd-reviews-cell {
+    background: rgba(255, 255, 255, 0.035) !important;
+}
+
+html:root.sd-gpm .sd-progress-card.is-link:hover,
+html:root.sd-gpm .sd-reviews-cell.sd-reviews-link:hover,
+html:root.sd-gpm .sd-reviews-cell.sd-mc:hover {
+    background: rgba(255, 255, 255, 0.07) !important;
+}
+
+html:root.sd-gpm ._1sZgBDTw5NH-yuVDZK1SUU ._31ptFGGMZrSQc5BCX1e5lm:has([data-sd-news]) {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Not "fixed": while the page opens with a transform, Chromium keeps a fixed sky in the wrong place. */
+:root .sd-fd,
+:root .sd-ap,
+:root .sd-cal,
+:root .sd-yr {
+    --sky-w: max(100vw, 177.7778vh);
+    --sky-h: max(56.25vw, 100vh);
+    --sky-x: right calc((100vw - var(--sky-w)) / 2);
+    background:
+        url(deepnight-bg.svg) var(--sky-x) bottom calc((100vh - var(--sky-h)) / 2) / var(--sky-w) var(--sky-h) no-repeat,
+        #140e1c !important;
+}
+:root.sd-fp-room[data-sd-fp="right"] :is(.sd-fd, .sd-ap, .sd-cal, .sd-yr) {
+    --sky-x: right calc((100vw - var(--sky-w)) / 2 - var(--sd-fp-room));
+}
+@container style(--sd-vx-side: right) {
+    :root .sd-fd,
+    :root .sd-ap,
+    :root .sd-cal,
+    :root .sd-yr,
+    :root.sd-fp-room[data-sd-fp="right"] :is(.sd-fd, .sd-ap, .sd-cal, .sd-yr) {
+        --sky-x: left calc((100vw - var(--sky-w)) / 2);
+    }
+    :root.sd-fp-room[data-sd-fp="left"] :is(.sd-fd, .sd-ap, .sd-cal, .sd-yr) {
+        --sky-x: left calc((100vw - var(--sky-w)) / 2 - var(--sd-fp-room));
+    }
+}
+:root .sd-fd {
+    --sd-f-card: rgba(27, 20, 40, 0.72);
+    --sd-f-edge: rgba(167, 139, 250, 0.14);
+    --sd-f-line: rgba(167, 139, 250, 0.12);
+}
+:root.sd-fd-open:not(.sd-fd-away):not(#sd-none) ._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo,
+:root.sd-ap-open:not(#sd-none) ._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo,
+:root.sd-cal-open:not(#sd-none) ._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo,
+:root.sd-yr-open:not(#sd-none) ._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo._3Z7VQ1IMk4E3HsHvrkLNgo {
+    background: url(deepnight-bg.svg) center / cover no-repeat fixed, #140e1c !important;
+}
+
+:root .DownloadsPage.Panel,
+:root .DownloadsPage .ItemLists {
+    background: transparent !important;
+}
+:root .DownloadsPage .GraphAndStats {
+    background: rgba(255, 255, 255, 0.035) !important;
+    box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.12) !important;
+}
+
+html.responsive:not(#sd-none),
+html.sd-act-js:not(#sd-none) {
+    background: url(deepnight-bg.svg) center / cover no-repeat fixed, #140e1c !important;
+}
+html.responsive.sd-sky:not(#sd-none),
+html.sd-act-js.sd-sky:not(#sd-none) {
+    background-size: var(--sd-sky-size, cover), auto !important;
+    background-position: var(--sd-sky-pos, center), 0 0 !important;
+}
+html.sd-sky body.partner_events .responsive_page_content {
+    background-size: var(--sd-sky-size, cover), auto !important;
+    background-position: var(--sd-sky-top, center top), 0 0 !important;
+}
+html.sd-sky .sd-sp-bar,
+html.sd-sky .sd-wl-bar {
+    background: #140e1c url(deepnight-bg.svg) no-repeat fixed !important;
+    background-size: var(--sd-sky-size, cover) !important;
+    background-position: var(--sd-sky-pos, center) !important;
+}
+html.responsive:not(#sd-none) body {
+    background: transparent !important;
+}
+html.responsive:not(#sd-none) .responsive_page_frame,
+html.responsive:not(#sd-none) .responsive_page_content,
+html.responsive:not(#sd-none) .responsive_page_template_content,
+html.responsive:not(#sd-none) .home_page_body_ctn,
+html.responsive:not(#sd-none) .page_content_ctn,
+html.responsive:not(#sd-none) .pagecontent,
+html.responsive:not(#sd-none) .apphub_background {
+    background-color: transparent !important;
+}
+
+:root .DownloadsPage .Section.Active,
+:root .DownloadsPage .Section.Active .SectionList {
+    background: transparent !important;
+}
+
+@container style(--sd-continue: stage) {
+    #sd-vx-search .sd-vx-field { background: color-mix(in srgb, var(--bx-window) 88%, transparent) !important; }
+}

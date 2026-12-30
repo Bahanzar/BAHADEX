@@ -1,0 +1,2 @@
+/* Accent colour "Gold". */
+:root { --accent: #eab308 !important; --on-accent: #111111 !important;  --sd-spin-fallback: hue-rotate(200deg); }

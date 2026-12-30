@@ -1,0 +1,403 @@
+/* Library home: "Continue Playing", in its three looks. */
+.sd-cp {
+    container-type: inline-size;
+    display: flex !important;
+    gap: 12px;
+    box-sizing: border-box;
+    margin: 8px 14px 6px;
+    color: var(--bx-text);
+    font-family: inherit;
+    font-size: 14px;
+    -webkit-app-region: no-drag;
+}
+.sd-cp button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.sd-cp button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 60%, var(--bx-text));
+    outline-offset: 2px;
+}
+.sd-cp .sd-cp-main {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--bx-panel);
+}
+.sd-cp .sd-cp-text {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+}
+.sd-cp .sd-cp-name {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sd-cp .sd-cp-name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.sd-cp .sd-cp-facts {
+    display: flex;
+    flex: none;
+    gap: 18px;
+}
+.sd-cp .sd-cp-fact {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--bx-text-2);
+    font-size: 14px;
+    white-space: nowrap;
+}
+.sd-cp .sd-cp-fact svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    opacity: 0.8;
+}
+.sd-cp .sd-cp-go {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding: 0 22px 0 18px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+    font-size: 16px;
+    font-weight: 600;
+    transition: filter 0.15s ease;
+}
+.sd-cp .sd-cp-go:hover {
+    filter: brightness(1.1);
+}
+.sd-cp .sd-cp-go svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+.sd-cp .sd-cp-go[data-state="running"] {
+    background: var(--bx-control);
+    color: var(--bx-text);
+}
+.sd-cp img[hidden] {
+    display: none;
+}
+.sd-cp .sd-cp-more {
+    display: flex;
+    flex: none;
+}
+.sd-cp .sd-cp-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 68%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 3%, rgb(0 0 0 / 0.08) 20%, rgb(0 0 0 / 0.42) 42%, #000 78%);
+    mask-image: linear-gradient(90deg, transparent 3%, rgb(0 0 0 / 0.08) 20%, rgb(0 0 0 / 0.42) 42%, #000 78%);
+}
+.sd-cp .sd-cp-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+
+.sd-cp.is-line .sd-cp-main {
+    gap: 14px;
+    height: 52px;
+    padding: 0 8px 0 10px;
+    border-radius: 10px;
+}
+.sd-cp.is-line .sd-cp-icon {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    object-fit: cover;
+}
+.sd-cp.is-line .sd-cp-text {
+    align-items: center;
+    gap: 16px;
+}
+.sd-cp.is-line .sd-cp-name {
+    font-size: 15px;
+}
+.sd-cp.is-line .sd-cp-other {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+}
+.sd-cp.is-line .sd-cp-other:hover {
+    background: color-mix(in srgb, var(--bx-text) 9%, transparent);
+}
+.sd-cp.is-line .sd-cp-other img {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+.sd-cp.is-line .sd-cp-go {
+    height: 36px;
+    padding: 0 16px 0 13px;
+    font-size: 14px;
+}
+
+.sd-cp.is-band {
+    height: 148px;
+}
+.sd-cp.is-band .sd-cp-main {
+    padding: 0 20px 0 22px;
+}
+.sd-cp.is-band .sd-cp-text {
+    flex: 0 1 420px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+.sd-cp.is-band .sd-cp-name {
+    max-width: 100%;
+    font-size: 23px;
+    line-height: 1.2;
+}
+.sd-cp.is-band .sd-cp-go {
+    margin-inline-start: auto;
+}
+.sd-cp.is-band .sd-cp-more {
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 8px;
+    width: 330px;
+}
+.sd-cp.is-band .sd-cp-other {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 14px;
+    border-radius: 9px;
+    background: var(--bx-panel);
+}
+.sd-cp.is-band .sd-cp-other > :not(.sd-cp-art) {
+    position: relative;
+    white-space: nowrap;
+}
+.sd-cp.is-band .sd-cp-other > b {
+    overflow: hidden;
+    max-width: 58%;
+    font-weight: 600;
+    text-overflow: ellipsis;
+}
+.sd-cp.is-band .sd-cp-other > span:not(.sd-cp-art) {
+    color: var(--bx-text-2);
+    font-size: 12px;
+}
+.sd-cp.is-band .sd-cp-other .sd-cp-art {
+    width: 50%;
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
+}
+.sd-cp.is-band .sd-cp-other:hover .sd-cp-art {
+    opacity: 1;
+}
+
+.sd-cp.is-stage {
+    height: clamp(260px, 32vh, 360px);
+    margin: 0 0 6px;
+}
+.sd-cp.is-stage .sd-cp-main {
+    align-items: flex-end;
+    padding: 0 24px 26px 30px;
+    border-radius: 0;
+    background: none;
+}
+:is(.sd-cp.is-stage, .sd-cp-sky) .sd-cp-art {
+    --wash:
+        linear-gradient(0deg, transparent, #000 38%),
+        linear-gradient(270deg, transparent, #000 8%),
+        linear-gradient(90deg, rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.26) max(30%, 480px), rgb(0 0 0 / 0.76) max(56%, 720px), #000 max(76%, 960px));
+    position: absolute;
+    inset: calc(-1 * var(--sd-cp-rise, 0px)) 0 0;
+    width: 100%;
+    -webkit-mask-image: var(--wash);
+    mask-image: var(--wash);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+.sd-cp-sky {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    z-index: -1;
+    height: var(--sd-cp-rise);
+    overflow: hidden;
+    pointer-events: none;
+}
+.sd-cp-sky.sd-cp-sky .sd-cp-art {
+    inset: 0 0 auto;
+    height: calc(var(--sd-cp-rise) + var(--sd-cp-tall));
+    animation: sd-cp-rise linear both;
+    animation-timeline: --sd-cp;
+    animation-range: 0px calc(var(--sd-cp-rise) + var(--sd-cp-tall));
+}
+.sd-cp-sky img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+@keyframes sd-cp-rise { to { transform: translateY(-100%); } }
+._39oUCO1OuizVPwcnnv88no[data-sd-cp][data-sd-cp] {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    border-bottom-color: transparent !important;
+}
+.sd-cp-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 260px 56px at 100% 0, color-mix(in srgb, var(--bx-window) 90%, transparent), color-mix(in srgb, var(--bx-window) 66%, transparent) 55%, transparent);
+}
+._39oUCO1OuizVPwcnnv88no[data-sd-cp][data-sd-cp] .qP17eBPXkfezFfexZ4hC3:not(:hover) {
+    opacity: 0.75;
+}
+:root:is(.sd-yr-open, .sd-cal-open, .sd-ap-open, .sd-fd-open:not(.sd-fd-away)) .sd-cp-sky {
+    display: none !important;
+}
+.sd-cp.is-stage .sd-cp-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+.sd-cp.is-stage .sd-cp-name {
+    max-width: 100%;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.12;
+    text-shadow: 0 0 22px color-mix(in srgb, var(--bx-window) 80%, transparent);
+}
+.sd-cp.is-stage .sd-cp-fact {
+    color: var(--bx-text);
+    font-size: 15px;
+    text-shadow: 0 0 3px var(--bx-window), 0 0 9px var(--bx-window);
+}
+.sd-cp .sd-cp-acts {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.sd-cp.is-stage .sd-cp-more {
+    position: relative;
+    gap: 10px;
+}
+.sd-cp.is-stage .sd-cp-other {
+    width: 84px;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--bx-panel);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.45);
+    transition: transform 0.18s ease;
+}
+.sd-cp.is-stage .sd-cp-other:hover {
+    transform: translateY(-4px);
+}
+.sd-cp.is-stage .sd-cp-other img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* "Next Up" (steam/NextUp.js) in the place of the games before. */
+.sd-cp .sd-cp-more:has(> .sd-cp-next) {
+    flex-direction: column;
+    gap: 10px;
+}
+.sd-cp .sd-cp-next {
+    display: flex;
+}
+.sd-cp .sd-cp-head {
+    align-self: flex-start;
+    font-size: 15px;
+    font-weight: 600;
+}
+.sd-cp .sd-cp-head small {
+    margin-inline-start: 7px;
+    color: var(--bx-text-2);
+    font-size: 14px;
+    font-weight: 400;
+}
+.sd-cp .sd-cp-head:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.sd-cp.is-stage .sd-cp-head,
+.sd-cp.is-stage .sd-cp-head small {
+    color: var(--bx-text);
+    text-shadow: 0 0 2px var(--bx-window), 0 0 4px var(--bx-window), 0 0 10px var(--bx-window), 0 0 18px var(--bx-window);
+}
+.sd-cp.is-stage .sd-cp-next {
+    gap: 10px;
+}
+.sd-cp.is-stage .sd-cp-other {
+    position: relative;
+}
+.sd-cp.is-line .sd-cp-more:has(> .sd-cp-next) {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+.sd-cp.is-line .sd-cp-head {
+    align-self: center;
+    color: var(--bx-text-2);
+    font-size: 14px;
+    font-weight: 500;
+}
+.sd-cp.is-band .sd-cp-more:has(> .sd-cp-next) {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 7px;
+}
+.sd-cp.is-band .sd-cp-next {
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 6px;
+}
+
+@container (max-width: 1050px) {
+    .sd-cp.is-band .sd-cp-more { display: none; }
+    .sd-cp.is-stage .sd-cp-more { display: none; }
+    .sd-cp.is-stage .sd-cp-name { font-size: 34px; }
+}
+@container (max-width: 760px) {
+    .sd-cp.is-line .sd-cp-more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sd-cp * { transition: none !important; }
+}

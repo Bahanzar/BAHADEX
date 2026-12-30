@@ -1,0 +1,4 @@
+/* Setting "Page Transition" = Off. */
+:root {
+    --sd-motion: off;
+}

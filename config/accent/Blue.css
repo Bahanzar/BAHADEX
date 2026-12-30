@@ -1,0 +1,2 @@
+/* Accent colour "Blue". */
+:root { --accent: #2a70e3 !important;  --sd-spin-fallback: hue-rotate(12deg); }

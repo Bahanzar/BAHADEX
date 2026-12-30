@@ -1,0 +1,4 @@
+/* Setting "Friends Who Play" = Hide. */
+:root {
+    --sd-friends-section: off;
+}

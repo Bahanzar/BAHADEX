@@ -1,0 +1,69 @@
+/* Friend Activity, purchases: the look of ActivityPurchases.js. */
+.sd-ap-on:not(.is-single) > .blotter_gamepurchase_logo,
+.sd-ap-on:not(.is-single) > .blotter_gamepurchase_details,
+.sd-ap-on:not(.is-single) ~ .blotter_gamepurchase_details,
+.sd-ap-on > .plus_block { display: none !important; }
+
+.sd-ap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 20px; }
+.sd-ap-grid > .sd-ap-item:only-child { grid-column: 1 / -1; max-width: 520px; }
+.sd-ap-item {
+    position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; margin: 0 -8px; padding: 5px 8px; box-sizing: border-box; border-radius: 8px;
+    transition: background 0.15s ease;
+}
+.sd-ap-item:hover { background: var(--sd-a-hover, rgba(255, 255, 255, 0.08)); }
+.sd-ap-cov { position: relative; flex: none; width: 92px; height: 43px; border-radius: 6px; overflow: hidden; background: var(--sd-a-hover, rgba(255, 255, 255, 0.08)); }
+.sd-ap-cov > a { display: block !important; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; float: none !important; border: 0 !important; }
+.sd-ap-cov > a > img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; border: 0 !important; border-radius: 0 !important; margin: 0 !important; }
+.sd-ap-txt { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 0 6px; box-sizing: border-box; font-size: 10px; font-weight: 600; line-height: 1.15; text-align: center; color: var(--sd-a-muted, #b2b2b2); }
+
+.sd-ap-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.sd-ap-name {
+    display: block; font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--sd-a-text, #fff) !important; text-decoration: none !important;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sd-ap-item.is-own .sd-ap-name, .sd-ap-cn.sd-ds-owned { color: var(--sd-a-ownname, #8cd070) !important; }
+.sd-ap-item.is-wish .sd-ap-name, .sd-ap-cn.sd-ds-wish { color: var(--sd-a-wishname, #8dc9f7) !important; }
+.sd-ap-name::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.sd-ap-name:focus-visible { outline: none; }
+.sd-ap-item:has(.sd-ap-name:focus-visible) { outline: 2px solid var(--accent, #785589); outline-offset: -2px; }
+.sd-ap-price { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; line-height: 1.45; color: var(--sd-a-muted, #b2b2b2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sd-ap-pct { font-weight: 500; color: #b7d84b; }
+.sd-ap-mark { flex: none; display: inline-flex; }
+.sd-ap-mark svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sd-ap-mark.is-own { color: var(--sd-a-own, #6cc24a); }
+.sd-ap-mark.is-wish { color: var(--sd-a-wish, #6dbaf5); }
+.sd-ap-mark.is-wish svg { width: 15px; height: 15px; }
+
+.sd-ap-on.is-single > .sd-ap-item { max-width: 420px; }
+#blotter_content .sd-ap-on.is-single > .blotter_gamepurchase_text, .sd-ap-single-info {
+    display: block; float: none !important; width: auto !important; margin: 6px 0 0 !important; padding: 0 !important; max-width: 76ch; font-size: 14px !important; line-height: 1.55 !important;
+    color: var(--sd-a-muted, #b2b2b2) !important;
+}
+
+.sd-act-gline.is-games > span { display: none !important; }
+.sd-act-gline:not(.is-games) > .sd-act-gbox { display: none; }
+
+.sd-ap-more { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.sd-ap-more:not(:empty) { margin-top: 6px; }
+.sd-ap-btn, .sd-ap-dlcbar { user-select: none; cursor: pointer; border-radius: 4px; font-size: 13px; line-height: 1.5; color: var(--sd-a-link, #b9baf8); }
+.sd-ap-btn { padding: 3px 0; }
+.sd-ap-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sd-ap-dlcbar { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--sd-a-muted, #b2b2b2); }
+.sd-ap-dlcbar:hover { color: var(--sd-a-text, #fff); }
+.sd-ap-dlcbar svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s ease; }
+.sd-ap-dlcbar.is-on svg { transform: rotate(180deg); }
+.sd-ap-btn:focus-visible, .sd-ap-dlcbar:focus-visible { outline: 2px solid var(--accent, #785589); outline-offset: 2px; }
+
+.sd-ap-lists { display: flex; flex-direction: column; gap: 12px; }
+.sd-ap-lists:not(:empty) { margin-top: 10px; }
+.sd-ap-dlcs { display: flex; flex-direction: column; gap: 4px; padding-left: 104px; }
+.sd-ap-dh { font-size: 13px; color: var(--sd-a-muted, #b2b2b2); }
+.sd-ap-dl { display: flex; flex-direction: column; }
+.sd-ap-chip { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; font-size: 14px; color: var(--sd-a-text, #fff) !important; text-decoration: none !important; }
+.sd-ap-chip:hover .sd-ap-cn { text-decoration: underline; text-underline-offset: 3px; }
+.sd-ap-cn.sd-ds-owned::after { content: " ✓"; color: var(--sd-a-own, #6cc24a); }
+.sd-ap-cn.sd-ds-wish::after { content: " ♥"; color: var(--sd-a-wish, #6dbaf5); }
+.sd-ap-cd { order: 1; font-size: 13px; font-weight: 500; color: #b7d84b; }
+.sd-ap-cp { font-size: 13px; color: var(--sd-a-muted, #b2b2b2); }
+@media (max-width: 700px) { .sd-ap-dlcs { padding-left: 0; } }
+@container style(--sd-light: 1) { .sd-ap-pct, .sd-ap-cd { color: #4a6500; } }

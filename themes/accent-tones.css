@@ -1,0 +1,12 @@
+/* Lighter and darker tones made from --accent. */
+@import url(palette.css);
+
+:root {
+    --accent-light: color-mix(in srgb, var(--accent, #785589) 80%, white);
+    --accent-lighter: color-mix(in srgb, var(--accent, #785589) 60%, white);
+    --accent-pale: color-mix(in srgb, var(--accent, #785589) 40%, white);
+    --accent-palest: color-mix(in srgb, var(--accent, #785589) 20%, white);
+    --accent-dark: color-mix(in srgb, var(--accent, #785589) 89%, black);
+    --accent-darker: color-mix(in srgb, var(--accent, #785589) 62%, black);
+    --gpColor-Blue: var(--accent);
+}

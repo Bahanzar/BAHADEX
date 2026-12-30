@@ -1,0 +1,108 @@
+# Changelog
+
+## 0.7.1 beta
+
+- New: click a friend's name or picture anywhere in the Feed for a card on their last two weeks: games, hours, a chart of their achievements, the rarest ones and the games they played, and a button to message them. Click a day in the chart to list its achievements; point at a game's hours for its time and achievements in total. Back returns to where you were.
+- Steam's Friend Activity page is the Friends tab of the Feed: the same rows, order, favorites, picture window, cards and settings. Steam's own like and comment buttons open under a row.
+- Feed, Friends: a Favorites tab beside the list of friends. Click a favorite to see what they did. A + button at the top opens the box for a status post.
+- Feed, Friends: point at an achievement for a card with what it is for, how many players have it, its game and when it was unlocked. Pictures come after the text of a day, ten or more games played for the first time are one short line, hidden pictures say Show, and prices are on the card of a game instead of in the row.
+- One icon for settings and one for filters: two sliders open settings everywhere in Steam, in place of Steam's gears, and a funnel opens every filter.
+- The same things look and read the same across pages: one name for Steam's score in the store, prices without "USD" and whole hours on the store game page, and one order of kinds in the Feed and on Friend Activity.
+- Deep Night: the night sky behind the Feed, the Personal Calendar, the achievements page and Year in Review lines up with the sky behind the menu and the top bar.
+- Light, game page: the game's picture ends in a clean line above Play instead of fading into the page, so dark pictures no longer turn gray.
+- Fixed: Only favorite friends in the Feed's settings showed nobody.
+- Fixed: with the accent color set to Windows, a blue or a purple turned gray on the store search, community and account pages.
+- Fixed: hard to read or invisible text on the buttons of your screenshots, videos and artwork pages, on the open tab of publisher pages, on the picked filters of the store search and at the top of your purchase history.
+- Fixed, Light: dark text on dark parts of Steam's web pages (event and category pages, Steam Replay, Steam Charts, the discovery queue, Remote Play, Steam Deck, the Workshop and curators), colors too pale to read, black lines between achievements and hard to read day names in the Personal Calendar.
+- Fixed, all themes: small gray texts on community hubs, links and numbers on the community page, buttons on Steam Labs and Family View, and your own status in the friends list were hard to read.
+
+## 0.7.0 beta
+
+First public beta. The version number goes to 1.0 when the theme is finished and stable.
+
+- New: Games You Missed, a store page of its own (Store menu, under Specials). New games with at least 100 reviews that 80% of players or more liked: this month, the two months before, the past year, and the ones that got there weeks after their release. New Additions keeps what you have not seen yet. The minimum score and number of reviews can be raised; adult games are hidden at first, by Steam's own marking and not by player tags.
+- The first store or community page after Steam starts no longer shows Steam's own look for a moment.
+- New: the large card on the home page, Specials, Games You Missed and the wishlist says who you can play with: Online Co-op, Online PvP, Local Co-op or Single-player, from Steam's own categories.
+- Pages and menus of Steam could wait up to a minute while play times were being read from HowLongToBeat, and menus came up without the theme's colors. The theme now asks for one game at a time.
+- Steam no longer waits half a minute when you leave a store page while it is still opening. The parts of the theme on a page now ask Millennium for its settings once, together.
+- The store's home page loads much less: Steam's own page behind it went on loading hundreds of pictures nobody saw.
+- The picture of newer games is back on the game card, in Continue Playing, in search, in Year in Review and in Big Picture. Steam had changed where it keeps it.
+- Search: the preview is wider and shows about two thirds of the game's picture instead of one third. The game a friend is playing has its picture there again when it is a newer one.
+- Store: a card near the bottom of the window moves up as it grows, so all of it stays in sight.
+- Feed, Friends: no more cards to open. Each friend's day is a row like in the other tabs, one line per kind of activity, with prices next to what they bought. Screenshots and artwork open in a small window with all the pictures below, and you can like them there.
+- Steam's Friend Activity page has the same rows and picture window as the Feed. Steam's own posts, with their like and comment buttons, open under the row.
+- Specials, Games You Missed and the wishlist have a View button next to Filter: cards or a list, and 24, 48 or 96 games at a time. Each page remembers your choice.
+- New: this PC under the system requirements of a store page (Modern). Your processor, graphics card and memory next to what the game asks for, and one line that says whether it should run. An estimate from approximate hardware strength, no guarantee. The names of your parts stay on the page and are not sent anywhere.
+- New: the lowest price a game has had on Steam, with your own IsThereAnyDeal key. On the game page it stands under the name, and pointing at it shows the day; where Steam changed the currency, as in Turkey, the lowest price in the old one is there too. The same line is in the cards of the store home, Specials and the wishlist, and in lists a tag marks games at their lowest price. The wishlist now compares the prices of your own region instead of the discount in US dollars.
+- New: the library's filter menu works the same way in every sort order. Last Played, Size on Disk, Friends Playing and the two dates have groups of their own now, more than one group can be picked, and Metacritic and Steam scores take a range with two ends, such as 40 to 70. Games without achievements, a date or a score, free games, games in Early Access, demos, playtests, non-Steam games and hidden games can each be shown, hidden or shown alone.
+- New: Friends Playing means something. Steam only counts friends who are in the game at this moment; the theme goes on with what your friends played in the last two weeks and what they ever played, more friends first. The tag under a cover says how many and for how long, and the game card says who.
+- New: sorted by achievements, the library has sections for Gold, Silver, Bronze, in progress, not started and games without achievements, and you can jump between them.
+- New: What's new. After an update of the theme a small card in the corner of the library offers a short list of what changed, in English or Turkish. Click the version number in BAHADEX Settings to open it again. The text comes with the theme; nothing is downloaded.
+- New: a guide in English, page by page (docs/GUIDE.md).
+- Diagnostics: the copied report now starts with the versions of the theme, Millennium and Steam and your other plugins, and leaves out Steam IDs, e-mail addresses and profile names.
+- Year in Review: **Hide Amounts** now also hides the total you saved.
+- Side menu: only the page you are on is highlighted.
+- Store game pages: How Long To Beat uses the same progress bar as the library.
+- Store game pages: DLC you own has a green tick.
+- Without an IsThereAnyDeal key, the OpenCritic box says "Needs a key" instead of "No Score".
+- Non-Steam games: playtime is counted while you play. Hours from before can be entered in the game's Properties, and everything is part of the backup.
+- New setting, off by default: Dim Uninstalled Games. Their covers are gray and faded until you point at them.
+- New: Avatar (BAHADEX Settings, Side menu). Your picture in the side bar can be round or square.
+- New, off by default: Blur personal details (BAHADEX Settings, Appearance). Blurs your balance, account name, e-mail and friend code, or names and avatars as well. Point at something to see it.
+- Profile pages: the profile's background is a band at the top and the rest sits on the theme's own cards, readable in all four themes.
+- New accent color: Windows, which follows the color you picked in Windows.
+- New: Switch by time (BAHADEX Settings, Appearance). Light between the hours you pick, a dark theme for the rest of the day. Off by default.
+- New: BAHADEX Settings is one list now, in the order of the places in Steam. Each setting is one line and its choices open under it. The search understands everyday words, and Changed by you shows only what differs from the default. No setting is gone.
+- New: Library data in BAHADEX Settings shows when each list was last read, with a button to refresh one or all of them.
+- New: a small ring beside the search box while the theme reads a lot of library data, such as achievements or Early Access. It shows what is read and how far it is, and a click opens the list. Short daily updates stay out of sight. If something still fails after a few tries, the ring says so, with a button to try again; until then the data from before stays in use.
+- Game page: the search box is fainter until you point at it.
+- New: games in Early Access are marked. A small flask in the corner of their covers in All Games and collections, and a label on the game page and the game card. The filter menu can show, hide or single them out. The theme asks the store itself, not the store's tags, so the mark goes away when a game is released.
+- Personal Calendar: the day a game plans to leave Early Access, for your own games and your wishlist, marked "1.0 planned" and with a filter of its own. The developer enters the date, so many games have none and it can change.
+- Store game pages: the Early Access box is one line now and opens with a click anywhere on it. A yellow band over it has the day of the planned full release, if the developer has given one, and a red band says when the developer has not updated the game for years. Open, it shows how long the game will stay in Early Access and whether the price will change, in the developer's words; the other answers are one more click away.
+- New: when one of your games leaves Early Access, a small card in the corner of the library says so, once for each game. Click a cover to open the game's page. Hidden games are left out.
+- The library's View menu lists what is drawn on the covers from top to bottom, each with a small picture of its place: New, Coming Soon (Steam's ribbon), Early Access, and Date, hours, score. Each can be switched off.
+- New: Cover Position on the game page. Right or left, with the texts aligned left or right; can also be set for a single game in its Properties.
+- New, off by default: Colors from the Cover. The game page takes on the main color of the game's cover, in the Light and Dark themes, including the bar that stays at the top while you scroll.
+- New: Friends and Chat (BAHADEX Settings, Menu & window). Cozy (default) has taller rows and game icons, One Line has one friend per line, and Showcase draws the game's picture behind friends who are playing and sets the rest side by side; the chat window follows the same choice. All three show unread message counts. Cozy puts your friend's status or game on the chat tab; One Line leaves only the messages, with a thin bar for who wrote them; Showcase uses bubbles, with your friend's game above the chat. In group chats the bar above the messages is gone: its three buttons sit on the member panel, and the narrow panel rings who is online or in a game.
+- New: the friends list and the chats can open inside the Steam window (BAHADEX Settings, Menu & window; off by default). The Friends & Chat button opens and closes a panel over the page, so nothing moves. A pin keeps it beside the page, where it can be folded to a strip of pictures. It stands next to the side menu or across from it. A chat takes the place of the list, and an arrow brings the list back; a small picture over the list shows whose chat is open and leads back to it. One click shows both side by side, another moves the chats to a window of their own. Closing the panel closes its chats, except one with something unfinished, such as a message that is being written or a voice chat.
+- New: during a voice chat the Friends & Chat button in the side menu turns into a microphone, green while yours is on and red while it is off. A voice chat goes on when the friends list is closed, so it is always in sight.
+- Changed: links in chats are quiet cards with the picture, the name, two lines of text and the price, instead of a bubble in the accent color. This also makes the names and prices of store games readable in Light.
+- New, off by default: Continue Playing (BAHADEX Settings, Library). Your last played game at the top of the library home, as One Line, Band or Stage, with Play, your playtime and the games before it.
+- New, off by default: Next Up (BAHADEX Settings, Library). The games you mean to play, in your own order, beside Continue Playing or on a shelf of their own. Right-click a game to add it; it leaves the list by itself once you have played it for 30 minutes.
+- New, off by default: Play from the cover (BAHADEX Settings, Library). Point at a cover and a button starts the game or opens Steam's install window; small in the corner, or a strip at the bottom.
+- The game card beside a cover now comes in three sizes (BAHADEX Settings, Library). Compact is two lines with the Steam score. Standard, the default, adds Metacritic, size on disk and your progress against the How Long To Beat times. Detailed also has OpenCritic and achievements.
+- New: while a game runs (BAHADEX Settings, Achievements & notifications). The Shift + Tab overlay and the controller menu show the time of this session in hours and minutes, your achievements and what you earned since you started. Detailed adds your progress against the How Long To Beat times and the two achievements closest to you. The overlay now opens clean: Game Overview and the friends list no longer open by themselves. The controller menu and quick access now wear the theme's colors.
+- New: Big Picture in the theme (BAHADEX Settings, Library). The home page and the game pages open with the art of the game you are on, its logo, your progress and achievements; game pages add the description, Steam, Metacritic and OpenCritic scores and screenshots you can enlarge with the controller. After two seconds the game's trailer from the store plays behind it, muted unless you choose otherwise; Y turns its sound on and off. Steam's own look is one setting away.
+- New: Store Width (BAHADEX Settings, Store). Wide, the default, uses the room of a wide window: five or six games in a row on the store home, specials and wishlist, larger media on game pages. Standard keeps the old width.
+- New: the Discovery Queue with the keyboard. Right goes to the next game, left back to the one before, W adds to the wishlist and I ignores.
+- Big Picture: Steam's Game Slideshow screensaver shows a large clock, the date and the name of the game. The clock changes sides with every picture, which is kinder to OLED screens.
+- Big Picture: opening its Library could freeze Steam when the library home had a cover size of its own. Fixed.
+- Faster: pointing at covers costs Steam about a third to two thirds less style work, and the library no longer redraws itself on every frame while nothing moves. After some starts the side menu kept doing the same; it no longer does.
+- Faster: large PNG covers you added yourself hold up fast scrolling less. While you scroll fast they can appear a moment later; other covers are not affected. JPG covers are still the better choice.
+- Faster: store pages that keep Steam's own layout, such as search and statistics, no longer stay blank for about half a second before they appear.
+- Light: the name on a game's library page is white with a shadow close to the letters, without the dark stain behind it. On a very bright picture, or without a picture, it is dark.
+- Light: now readable: a game's achievements page, the boxes of Edit Profile, the store and market search, the filters of your screenshots page, the DLC list and Account in Steam's windows, the lower half of Steam's own store home, and the pale grey text of community pages.
+- Light: the Points Shop is light too. The window buttons are easier to see and turn white over a dark game picture, and the game menu and the friends list have softer shadows.
+- The side menu's shadow falls on store and community pages too, on the side where the menu is. Moving the menu to the other side while such a page is open no longer leaves the page over the menu.
+- Recordings & Screenshots: when a screenshot is on this PC and in Steam Cloud, Delete asks where to delete it from: this PC, the cloud or both. One deleted from the cloud alone can be uploaded again.
+- Recordings & Screenshots: a 4:3 picture no longer covers the title of the group below it.
+- Game pages of non-Steam games: the number of recordings and screenshots is the one of that game. Steam counted every screenshot in your account.
+- Cover Hover: Classic is now Zoom. The cover only grows and stays still, it no longer tilts.
+- New: Notes on the game page. Your Steam notes at the top of the right column: the latest one, all of them with a click, and a place to write, edit and delete without another window. They stay in Steam, so notes from the in-game overlay are here too. With more than four they become a list of lines, and from eight on you can search inside them. Can be hidden in BAHADEX Settings, Library.
+- New: a Screenshots button in Steam's Notes window, in the game (Shift + Tab) and in the library. Pick screenshots of the game in the order you want and they go into the note, numbered, with room for a caption. Edit lets you crop and turn them, add circles, arrows and lines, or set them side by side first; the pencil on a picture in the note opens it again. Pin the note to keep them on the screen, where only the note itself is drawn.
+- Notes of a non-Steam game are kept by Steam under the game's name, so renaming the game hides them. The Notes card notices and offers to move them, pictures included.
+- Backup: your notes and their pictures can be saved to the backup file and brought back; notes you have are never overwritten. The page now says that the file is not encrypted.
+- Backup: the theme settings and your own accent color are in the file too, and apply right away when you import it.
+- Steam's Notes window: the Delete Note button also works on notes you have just written.
+- New: Players now (BAHADEX Settings, Library) hides the number of people playing on the game page.
+- BAHADEX Settings opens higher, in proportion to Steam's window, and keeps the size you give it.
+- Game page: every card has the same rounded corners and the same thin outline.
+- Light: Steam's Notes window is readable.
+- New: the card on a person now opens in the friends list and in chats too, in place of Steam's own. Recently played games each have their own row.
+- New: Activity tab in the friends window. One card a day for each friend: achievements, screenshots, purchases, wishlists, first plays and reviews, each with its own filter. Games you own are green, wishlisted ones blue. Can be turned off in BAHADEX Settings, Menu & window.
+- New: one search for games, studios, publishers, series, friends, collections, Steam pages, theme settings and the store. Ctrl + Space opens it on any page; a preview beside the list lets you play, message or change a setting right there. Settings are found by their name in English or Turkish, and by their page, description or choices when nothing else matches.
+- New: the search box runs commands too: restart Steam (asks for a second Enter), reload the interface, Big Picture, add a non-Steam game, Millennium, a random game, and your status in Friends & Chat. The pages of Steam's own settings are in it as well ("storage"). Ctrl + Enter plays or installs the selected game, Shift + Enter or the button in the preview opens its store page. The empty box has shortcuts under the last played games.
+- Fixed: Steam changed its menus, and the Sort By menu on the library home had lost the look of the theme; collections you pinned were no longer first in the menu of a shelf.
+- Fixed: the back and forward arrows beside the search box did not take a click of the mouse, and they are dimmed again when there is nowhere to go.
+- The search box and the arrows are on game pages and Friend Activity too. On a game page they are as faint as the window buttons until you point at them, and make room for the bar with Play when you scroll down.
+- The list of collections under a shelf's name on the library home looks like the sort menu, with a tick on the current one. The line under your pinned collections no longer disappears when you point at a row.

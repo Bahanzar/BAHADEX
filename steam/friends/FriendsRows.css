@@ -1,0 +1,392 @@
+/* Shared by the layouts of the friends list and the chats. */
+@import url(ChatLinks.css);
+
+.friendsListContainer .friendlistListContainer .friend {
+    --sd-st: transparent;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    transition: background-color 0.15s ease !important;
+}
+.friendsListContainer .friendlistListContainer .friend.online {
+    --sd-st: var(--bx-online);
+}
+.friendsListContainer .friendlistListContainer .friend.ingame {
+    --sd-st: var(--bx-ingame);
+}
+.friendsListContainer .friendlistListContainer .friend.awayOrSnooze {
+    --sd-st: color-mix(in srgb, var(--bx-online) 45%, var(--bx-panel));
+}
+.friendsListContainer .friendlistListContainer .friend.ingame.awayOrSnooze {
+    --sd-st: color-mix(in srgb, var(--bx-ingame) 45%, var(--bx-panel));
+}
+.friendsListContainer .friendlistListContainer .friend > span:first-child {
+    height: 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :first-child {
+    height: auto !important;
+    min-width: 0;
+    align-items: center;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :first-child > :first-child {
+    height: auto !important;
+    color: var(--bx-text) !important;
+    font-weight: 500 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.friendsListContainer .friendlistListContainer .friend:is(.offline, .awayOrSnooze) .labelHolder > :first-child > :first-child {
+    color: var(--bx-text-2) !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child {
+    flex-direction: row !important;
+    height: auto !important;
+    min-width: 0;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child > * {
+    display: block !important;
+    height: auto !important;
+    margin-top: 0 !important;
+    padding-inline-end: 0 !important;
+    color: var(--bx-text-3) !important;
+    line-height: 17px !important;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.friendsListContainer .friendlistListContainer .friend.ingame .labelHolder > :last-child > :first-child {
+    flex: 0 1 auto;
+    color: var(--bx-ingame) !important;
+}
+.friendsListContainer .friendlistListContainer .friend.online:not(.ingame, .awayOrSnooze) .labelHolder > :last-child > * {
+    color: var(--bx-online) !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :first-child[data-sd-new]::after {
+    content: attr(data-sd-new);
+    order: 1;
+    flex: none;
+    box-sizing: border-box;
+    min-width: 18px;
+    height: 18px;
+    margin-inline-start: 8px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--accent, #785589);
+    color: var(--on-accent, #fff);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :first-child > .ContextMenuButton {
+    order: 2;
+}
+
+.friendsListContainer .friendGroup .groupName,
+.friendsListContainer .friendsListSectionTitle .groupChatSectionTitle {
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+.friendsListContainer .friendGroup {
+    margin-top: 0 !important;
+}
+.friendsListContainer .sd-ftab {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.friendsListContainer .sd-ftab.is-active::after {
+    left: 0;
+    right: 0;
+}
+.friendsListContainer .friendGroup .groupHeaderContainer:empty {
+    display: none !important;
+}
+.friendsListContainer .TabSearchButton :is(.socialSearchContainer, .socialInputContainer, .inputContainer.no-drag, .inputContainer.no-drag > input) {
+    border-color: transparent !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+.chatWindow .chatHistory .speaker {
+    --sd-st: transparent;
+    align-items: baseline;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.chatWindow .chatHistory .speaker.online {
+    --sd-st: var(--bx-online);
+}
+.chatWindow .chatHistory .speaker.ingame {
+    --sd-st: var(--bx-ingame);
+}
+.chatWindow .chatHistory .speakerStatus {
+    display: none !important;
+}
+.chatWindow .chatHistory .speakerName {
+    height: auto !important;
+    margin: 0 !important;
+    color: var(--bx-text) !important;
+    line-height: 20px !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.chatWindow .chatHistory .isCurrentUser .speakerName {
+    color: color-mix(in srgb, var(--accent, #785589) 50%, var(--bx-text)) !important;
+}
+.chatWindow .chatHistory .speakerTimeStamp {
+    flex: none !important;
+    height: auto !important;
+    color: var(--bx-text-3) !important;
+    font-size: 12px !important;
+    line-height: 20px !important;
+}
+.chatWindow .chatHistory .msg:not(.timeDivision) {
+    margin: 0 !important;
+    padding: 2px 0 !important;
+}
+.chatWindow .chatHistory .msg .msgText {
+    height: auto !important;
+    color: var(--bx-text-2) !important;
+    line-height: 20px !important;
+}
+.chatWindow .chatHistory .msg.timeDivision {
+    gap: 12px;
+    margin: 18px 8px 0 0 !important;
+    padding: 0 !important;
+    color: var(--bx-text-3) !important;
+    font-size: 13px !important;
+}
+.chatWindow .chatHistory .msg.timeDivision > :is(.preHorizDivider, .horizDivider) {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    margin-inline: 0 !important;
+    background: color-mix(in srgb, var(--bx-text) 12%, transparent) !important;
+}
+
+.chatWindow .chatHistory .msg.timeDivision.time_passes {
+    gap: 0;
+    margin-block: 10px 0 !important;
+}
+
+/* The tab and the member panel do the work of the bar above the messages. data-sd-bar: Steam's bar is still needed. */
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatHeader.titleBarContainer {
+    position: absolute !important;
+    top: 0;
+    inset-inline-end: 0;
+    z-index: 5;
+    width: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatHeader.titleBarContainer :is(.chatRoomGroupStats, .chatHeaderGradient) {
+    display: none !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatRoomOptions {
+    position: absolute !important;
+    top: 6px;
+    inset-inline-end: 8px;
+    display: flex !important;
+    gap: 2px;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatRoomOptions .chatRoomButton {
+    display: grid !important;
+    place-items: center;
+    flex: none;
+    box-sizing: border-box !important;
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatRoomOptions .chatRoomButton svg {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatRoomOptions .chatRoomButton svg * {
+    fill: var(--bx-text-3) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatRoomOptions .chatRoomButton:hover svg * {
+    fill: var(--bx-text) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatRoomOptions .invitePlus line {
+    stroke: var(--bx-text-3) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .chatRoomOptions .chatRoomButton:hover .invitePlus line {
+    stroke: var(--bx-text) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) :is(.chatRoomButton, .ToggleMemberListView):hover {
+    background: color-mix(in srgb, var(--bx-text) 9%, transparent) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListColumn {
+    box-sizing: border-box;
+    border-inline-start: 1px solid color-mix(in srgb, var(--bx-text) 9%, transparent) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListColumn :is(.chatRoomMembers, .friendGroup) {
+    border-color: transparent !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListOptionsContainer {
+    flex-flow: row wrap !important;
+    align-content: flex-start;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    height: 84px !important;
+    padding-top: 6px !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .ToggleMemberListView {
+    order: -1;
+    display: grid !important;
+    place-items: center;
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 auto 0 6px !important;
+    padding: 0 !important;
+    border-radius: 8px;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .ToggleMemberListView svg {
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .ToggleMemberListView polyline {
+    stroke: var(--bx-text-3) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .ToggleMemberListView:hover polyline {
+    stroke: var(--bx-text) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListOptionsContainer .socialInputContainer {
+    flex: 1 0 100% !important;
+    box-sizing: border-box !important;
+    margin: 6px 0 0 !important;
+    padding: 0 10px !important;
+}
+
+/* Narrow: the buttons stand in a column, and a ring tells who is around. */
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]):has(.MemberListViewCompact) .chatRoomOptions {
+    top: 40px;
+    inset-inline-end: 7px;
+    flex-direction: column;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .MemberListOptionsContainer {
+    height: 146px !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .ToggleMemberListView {
+    margin: 0 7px !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .MemberListOptionsContainer .socialInputContainer {
+    display: none !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .chatRoomMembers .groupName > * {
+    display: none !important;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .chatRoomMembers .groupName::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 24px;
+    height: 1px;
+    background: color-mix(in srgb, var(--bx-text) 18%, transparent);
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .chatRoomMembers .friend {
+    --sd-st: transparent;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .chatRoomMembers .friend.online {
+    --sd-st: var(--bx-online);
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .chatRoomMembers .friend.ingame {
+    --sd-st: var(--bx-ingame);
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .chatRoomMembers .friend .avatar {
+    border-radius: 7px !important;
+    box-shadow: 0 0 0 2px var(--bx-row), 0 0 0 4px var(--sd-st);
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .chatRoomMembers .friend.awayOrSnooze .avatar {
+    opacity: 0.7;
+}
+:is(html, aside).client_chat_frame .chatWindow:not([data-sd-bar]) .MemberListViewCompact .chatRoomMembers .friend.offline .avatar {
+    opacity: 0.8;
+    filter: grayscale(1);
+}
+
+:is(html, aside).client_chat_frame .chatWindow .chatEntry.Panel.Focusable {
+    align-items: center;
+    min-height: 0 !important;
+    margin: 10px !important;
+    padding: 4px !important;
+    border: 1px solid color-mix(in srgb, var(--bx-text) 13%, transparent) !important;
+    border-radius: 12px !important;
+    background: var(--bx-sunk) !important;
+}
+:is(html, aside).client_chat_frame .chatWindow .chatEntry.Panel.Focusable:focus-within {
+    border-color: color-mix(in srgb, var(--accent, #785589) 65%, var(--bx-text)) !important;
+}
+.chatWindow .chatEntry form {
+    display: contents !important;
+}
+.chatWindow .chatEntry form > textarea {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    margin: 0 !important;
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+.chatWindow .chatEntry button.Focusable {
+    border: none !important;
+    outline-color: transparent;
+    background: none !important;
+    box-shadow: none !important;
+}
+.chatWindow .chatEntry .VoiceToggle.Focusable * {
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+:is(html, aside).client_chat_frame .chatWindow .chatEntry form > button.Focusable {
+    display: inline-flex;
+    place-content: center;
+    place-items: center;
+    order: 1;
+    flex: none;
+    align-self: center;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 1px 0 4px !important;
+    padding: 0 !important;
+    border-radius: 9px !important;
+    background: var(--accent, #785589) !important;
+}
+.chatWindow .chatEntry form > button.Focusable svg {
+    position: static !important;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+}
+.chatWindow .chatEntry form > button.Focusable svg path {
+    fill: var(--on-accent, #fff) !important;
+}
+.chatWindow {
+    background: var(--bx-row) !important;
+}

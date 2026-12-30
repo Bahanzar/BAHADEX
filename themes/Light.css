@@ -1,0 +1,450 @@
+/* Theme "Light". */
+@import url(palette.css);
+@import url(LightText.css);
+
+:root {
+    --sd-light: 1;
+    --sd-off: #1f6313;
+    --bx-window: #e9e9e9 !important;
+    --bx-panel: #f2f2f2 !important;
+    --bx-sunk: #dedede !important;
+    --bx-control: #dcdcdc !important;
+    --bx-text: #000000 !important;
+    --sd-profile-card: #f7f7f7;
+    --bx-text-2: #333333 !important;
+    --bx-text-3: #595959 !important;
+    --sd-paper: #ffffff !important;
+    --bx-ingame: #2e7d20 !important;
+    --bx-online: #15738a !important;
+    --sd-fact-own: #256b17 !important;
+    --sd-fact-wish: #155d94 !important;
+    --sd-card: #ffffff !important;
+    --sd-bubble: #ffffff !important;
+    --sd-focus: color-mix(in srgb, var(--accent, #785589) 55%, #000) !important;
+    --sd-lit: #c8c8cc !important;
+    --sd-lit-2: #b4b4ba !important;
+    --accent-light: color-mix(in srgb, var(--accent, #785589) 90%, #000) !important;
+    --accent-lighter: color-mix(in srgb, var(--accent, #785589) 80%, #000) !important;
+    color-scheme: light;
+}
+:root .btnv6_blue_hoverfade, :root .btnv6_blue_hoverfade > span,
+:root .btn_grey_black, :root .btn_grey_black > span { color: color-mix(in srgb, var(--accent, #785589) 60%, #000) !important; }
+:root .sd-cal, :root .sd-ap, :root .sd-yr { --sd-cal-muted: color-mix(in srgb, var(--bx-text) 70%, var(--sd-paper)) !important; --sd-ap-muted: color-mix(in srgb, var(--bx-text) 70%, var(--sd-paper)) !important; --sd-yr-muted: color-mix(in srgb, var(--bx-text) 70%, var(--sd-paper)) !important; --sd-yr-sky: #08537b !important; }
+:root .sd-fd {
+    --sd-f-card: #f5f5f7 !important;
+    --sd-f-own: #256b17 !important; --sd-f-up: #256b17 !important; --sd-f-down: #b3261e !important;
+    --sd-f-fol: #9a5b00 !important; --sd-f-warn: #9a5b00 !important; --sd-f-wish: #155d94 !important; --sd-f-soon: #8a5200 !important;
+    --sd-f-head: color-mix(in srgb, var(--bx-text) 68%, var(--sd-paper, #fff)) !important;
+}
+:root .sd-fd .sd-fd-gcp .sd-fd-cut { color: var(--sd-f-own) !important; }
+:root .sd-fd .is-buy { --sd-k: color-mix(in srgb, var(--accent, #785589) 60%, #000) !important; }
+:root .sd-fd .is-wish { --sd-k: #9a1f52 !important; }
+:root .sd-fd .is-first { --sd-k: #13776c !important; }
+:root .sd-fd .is-ach { --sd-k: #8a5a00 !important; }
+:root .sd-fd .is-shot { --sd-k: #3f4fc4 !important; }
+:root .sd-fd .is-workshop { --sd-k: #8a4a14 !important; }
+:root .sd-fd .is-social { --sd-k: #4f5661 !important; }
+:root .sd-fd .sd-fd-link, :root .sd-fd .sd-fd-new, :root .sd-fd .sd-fd-inlink,
+:root .sd-fd .sd-fd-lg, :root .sd-fd .sd-fd-chipb, :root .sd-fd .sd-fd-rc.is-mine { color: color-mix(in srgb, var(--accent, #785589) 48%, #000) !important; }
+
+:root:not(.sd-nt-on):not(.sd-at-on) .DesktopUI,
+:root ._1ENHEsrSLcTRtPQFl1F-wL,
+:root .xOfwJtO8ewM- { color: var(--bx-text-2) !important; }
+
+:root a._2j8Xh4pPOOgF4MF6FVUI28.Name { color: var(--bx-text-2) !important; }
+:root button._3Cdin80d-hVsakHUZboheb.AppDetailsButton { color: var(--bx-text-3) !important; }
+:root button._3TbvbA43LhIlIEKsH7eqhI.AccessibilityOptionsButton { color: var(--bx-text) !important; }
+:root div.DialogDropDown_CurrentDisplay { color: var(--bx-text) !important; }
+:root div.DialogToggle_Label > span { color: var(--bx-text) !important; }
+:root div._117rQTHH1RIewY7sSlvg3Z.AutoUpdateHours { color: var(--bx-text-3) !important; }
+:root div._1J1LQ0vGtpM3n0xw7XwQM6.CollectionLabel { color: var(--bx-text) !important; }
+:root div._1VoVzLPXjhlaguJLgO8htG.Label { color: var(--bx-text-3) !important; }
+:root div._1iulCOMUxV6sBbqoKo_yXw.LegendText { color: var(--bx-text-2) !important; }
+:root div._1ljKTq3H58WbDZGNPfM0TY.SortingDropDownLabel { color: var(--bx-text-3) !important; }
+:root div._1nCT-M7nZcoNzedbVzbXha.Text { color: var(--bx-text-2) !important; }
+:root div._1vYL2q-91QLy-FBzntE7E5.Label { color: var(--bx-text-3) !important; }
+:root div._2890MptFADbe-IUQFQ8L1O.MoreInfoIconQuestionMark { color: var(--bx-text) !important; }
+:root div._29uten9Yy8q-n7woDEOXVF.SectionCount { color: var(--bx-text) !important; }
+:root div._2QCkjbh7DpjfulLt-gMSxB.InstructionText { color: var(--bx-text-3) !important; }
+:root div._2TYVGoD27ZMfjRirKQNLfk.PlayBarDetailLabel { color: var(--bx-text) !important; }
+:root div._2_WwnsAHFIrNtqmPP5HSYz.NoneTaken { color: var(--bx-text-3) !important; }
+:root div._2qm05e8tWSAb-_fAHytQCP.CountDisplay { color: var(--bx-text-3) !important; }
+:root div._34lrt5-Fc3usZU6trA1P0-.PlayBarLabel { color: var(--bx-text) !important; }
+:root div._36QQLBgXFUVTOhU9jMkCWD.CollectionLabelCount { color: var(--bx-text) !important; }
+:root div._3GkV1NVDKuXYTLyRt2Uirz.GameDescription { color: var(--bx-text-3) !important; }
+:root div._3ONu7-h8EhRcUI72YoSVbD.Label { color: var(--bx-text) !important; }
+:root div._3i0kopAostOz2IDi9HqmeN.LabelText,
+:root ._1SQ30LQnUhED7sXI79rmas > div._3i0kopAostOz2IDi9HqmeN { color: var(--bx-text-3) !important; }
+:root div.eXF8xL2LUtzeWMbK-FSRz.Figure { color: var(--bx-text) !important; }
+:root div.izVv8jajo7mehdAkZozAK.Date { color: var(--bx-text) !important; }
+:root div.sd-dlc-c.sd-dlc-c-added { color: var(--bx-text-3) !important; }
+:root div.sd-dlc-c.sd-dlc-c-name { color: var(--bx-text-2) !important; }
+:root div.sd-dlc-c.sd-dlc-c-size { color: var(--bx-text-3) !important; }
+:root div.sd-dlc-foot { color: var(--bx-text-3) !important; }
+:root div.sd-reviews-title { color: var(--bx-text-3) !important; }
+:root .sd-news-sum:not(#sd-x) { color: #525252 !important; }
+:root div.sd-vx-item.is-active > span { color: var(--bx-text) !important; }
+:root div.sd-vx-link { color: var(--bx-text-3) !important; }
+:root div.sd-vx-link.is-active { color: var(--bx-text) !important; }
+:root div.sd-vx-name > small { color: var(--bx-text-3) !important; }
+:root div.sd-vx-stat > span { color: var(--bx-text-3) !important; }
+:root div.sd-vx-stat.is-link > span { color: var(--bx-text-3) !important; }
+:root span.TK9wvF55dyA6RcOclozC8.Title { color: var(--bx-text) !important; }
+:root span._13fGPw2BaM5wWIahr2xNKt.Title { color: var(--bx-text) !important; }
+:root span._1CGnw50aAma6AYKF51Qzsm.Count { color: var(--bx-text-3) !important; }
+:root span._2mZ8LlvoUiyeEUtIWuTri.SectionName { color: var(--bx-text) !important; }
+:root span._2sNDjgK9EWiPLdNGkjun-w.Text { color: var(--bx-text) !important; }
+:root span._3kSh7qVSTDcPDePx9kya8C.ViewName { color: var(--bx-text-2) !important; }
+:root span._3rpUkswF6xc_ste4Ros_xM.PlayBarGameName { color: var(--bx-text-2) !important; }
+:root span.sd-ach-count { color: var(--bx-text) !important; }
+:root span.sd-hltb-label { color: var(--bx-text-3) !important; }
+:root span.sd-hltb-time { color: var(--bx-text) !important; }
+
+:root .MillenniumDesktopSidebar_Title > div,
+:root .FieldLabel { color: var(--bx-text) !important; }
+:root .PanelSectionTitle,
+:root .PanelSectionTitle .Text,
+:root .FieldDescription { color: var(--bx-text-3) !important; }
+:root .DialogButton:not(.Primary),
+:root .SVGIcon_DownArrowContextMenu { color: var(--bx-text-2) !important; }
+
+:root #sd-vx, :root #sd-vx-search, :root .sd-vx-pop {
+    --sd-vx-line: rgba(0, 0, 0, 0.08);
+    --sd-vx-hover: rgba(0, 0, 0, 0.05);
+    --sd-vx-muted: var(--bx-text-3);
+    --sd-vx-chat: #256b17;
+    --sd-vx-mic-off: #a82a2a;
+}
+html.sd-vx-mini #sd-vx .sd-vx-dl::after {
+    background: linear-gradient(to right, var(--accent, #785589) var(--sd-vx-pct, 0%), rgba(0, 0, 0, 0.14) 0);
+}
+:root #sd-vx .sd-vx-bell,
+:root #sd-vx .sd-vx-item.is-active,
+:root #sd-vx .sd-vx-toggle:hover,
+:root #sd-vx .sd-vx-link:hover,
+:root #sd-vx .sd-vx-link.is-active,
+:root #sd-vx .sd-vx-listtoggle.is-open,
+:root .sd-vx-pop-item:hover { color: var(--bx-text) !important; }
+:root #sd-vx .sd-vx-badge { color: #ffffff !important; }
+:root #sd-vx .sd-vx-voice::before { background: #ffffff !important; }
+html:root.sd-vx-mini #sd-vx .sd-vx-bell.is-new { color: var(--sd-vx-bg, #f2f2f2) !important; }
+:root #sd-vx .sd-vx-toggle:hover { background: rgba(0, 0, 0, 0.06) !important; }
+:root #sd-vx .sd-vx-link.is-active { background: rgba(0, 0, 0, 0.04) !important; }
+:root #sd-vx .sd-vx-link.is-active .sd-vx-lico,
+:root .sd-vx-pop-item.has-ico.is-on .sd-vx-pop-ico,
+:root .contextMenuItem.sd-vx-nm-on.sd-vx-nm-has-ico .sd-vx-nm-ico { color: var(--accent, #785589) !important; }
+:root .sd-vx-pop-item.has-ico.is-on:not(:hover),
+:root .contextMenuItem.sd-vx-nm-on.sd-vx-nm-has-ico:not(:hover) {
+    color: var(--bx-text) !important;
+    background: color-mix(in srgb, var(--accent, #785589) 14%, transparent) !important;
+}
+
+:root .contextMenuItem:not(.Z5iAXBkRFGnwpXsO8ANTl) { color: var(--bx-text-2) !important; }
+:root .contextMenuItem:not(.Z5iAXBkRFGnwpXsO8ANTl):hover,
+:root .contextMenuItem.gpfocus:not(.Z5iAXBkRFGnwpXsO8ANTl),
+:root .contextMenuItem.active:not(.Z5iAXBkRFGnwpXsO8ANTl) { background: var(--bx-control) !important; color: var(--bx-text) !important; }
+:root .contextMenuItemHR { background-color: var(--bx-control) !important; }
+
+:root ._28eIRmQ229ntDIyQXTn3Ub,
+:root ._28eIRmQ229ntDIyQXTn3Ub ._2X6Uf9dpYzWmrq3hGfefrI { color: var(--bx-text) !important; }
+
+:root .Toggle:not(.On) .ToggleRail { background: rgba(0, 0, 0, 0.18) !important; }
+:root button._17SQWViInfB-hmYYLoK4Yw.BasicHomeDropDownControlButton,
+:root div.YxhO6W2VNKG69k4WqIrip.AppName,
+:root div._1rihlgVMF4Q_fFZDnXeVt5.DriveName,
+:root div._27r3CjIYhU20TsukVgm25C.Toggles > div,
+:root div._2PPbMrzl8PKBwpkjYs9b0i.PageListItem_Title,
+:root div._3C9nRrwzQk9qHlJx6NaXDI.RoleName,
+:root div._3_uaa39SNrhTAYH7hF9tbE.AppHeader,
+:root div._3bHXGgU3pyHzjiqLy0xUk9.Sound,
+:root div._3wadwgMy2-9k8uOKh3iSdT.Label,
+:root div._5bG9Iwr014pu3H1SPRwYh.DriveSize,
+:root div.mohK9opGjpCsWNdUuJuFE.AppSize,
+:root span._1DFCGL1HyqZkIjEaoNLdjf.DriveUsageText { color: var(--bx-text) !important; }
+
+:root #sd-vx { border-right-color: color-mix(in srgb, var(--accent, #785589) 35%, transparent) !important; }
+:root[data-sd-vx-side="right"] #sd-vx { border-left-color: color-mix(in srgb, var(--accent, #785589) 35%, transparent) !important; }
+:root ._1ENHEsrSLcTRtPQFl1F-wL { background-color: var(--bx-panel) !important; }
+
+html:root.sd-nt-on { --nk: color-mix(in srgb, var(--accent, #785589) 85%, #000); }
+html:root.sd-nt-on[data-sd-nt-kind="msg"],
+html:root.sd-nt-on[data-sd-nt-kind="call"] { --nk: #3c9a22; }
+html:root.sd-nt-on[data-sd-nt-kind="friend"] { --nk: #1d8599; }
+html:root.sd-nt-on[data-sd-nt-kind="ach"] { --nk: #a87508; }
+html:root.sd-nt-on[data-sd-nt-kind="warn"] { --nk: #b0620a; }
+
+html:root.sd-nt-on .DesktopToastPopup {
+    background: linear-gradient(120deg,
+        color-mix(in srgb, var(--accent, #785589) 4%, #ffffff) 0%,
+        color-mix(in srgb, var(--accent, #785589) 1%, #f2f2f2) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+html:root.sd-nt-on .GamepadToastPopup > .Panel {
+    background: linear-gradient(120deg,
+        color-mix(in srgb, var(--accent, #785589) 4%, #ffffff) 0%,
+        color-mix(in srgb, var(--accent, #785589) 1%, #f2f2f2) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+html:root.sd-nt-on .GamepadToastPopup .Body,
+html:root.sd-nt-on .GamepadToastPopup .Body * { color: var(--bx-text-2) !important; }
+html:root.sd-nt-on .GamepadToastPopup .Header .Title,
+html:root.sd-nt-on .GamepadToastPopup .Header .Title * { color: color-mix(in srgb, var(--nk) 75%, #000) !important; }
+
+html:root.sd-nt-on .DesktopToastBackground { filter: invert(1); opacity: 0.05; }
+
+html:root.sd-nt-on .DesktopToastTemplate,
+html:root.sd-nt-on .DesktopToastTemplate * { color: var(--bx-text-2) !important; }
+
+html:root.sd-nt-on .DesktopToastTemplate .StandardNotificationDescription,
+html:root.sd-nt-on .DesktopToastTemplate .GroupMessageUserName,
+html:root.sd-nt-on .DesktopToastTemplate .GroupMessageTitle,
+html:root.sd-nt-on .DesktopToastTemplate .FriendName,
+html:root.sd-nt-on .DesktopToastTemplate .PlayerNickName,
+html:root.sd-nt-on .DesktopToastTemplate .Name { color: var(--bx-text) !important; }
+
+html:root.sd-nt-on .DesktopToastTemplate .StandardNotificationSubText,
+html:root.sd-nt-on .DesktopToastTemplate .Timestamp { color: var(--bx-text-3) !important; }
+
+html:root.sd-nt-on .DesktopToastTemplate .Title { color: color-mix(in srgb, var(--nk) 75%, #000) !important; }
+
+html:root.sd-nt-on .DesktopToastTemplate .Icon,
+html:root.sd-nt-on .DesktopToastTemplate .Icon *,
+html:root.sd-nt-on .DesktopToastTemplate .GroupMessageIcon,
+html:root.sd-nt-on .DesktopToastTemplate .GroupMessageIcon * { color: var(--nk) !important; }
+
+html:root.sd-nt-on .DesktopToastTemplate .FriendInGameAppColor { color: var(--bx-ingame, #2e7d20) !important; }
+html:root.sd-nt-on .DesktopToastTemplate .FriendOnlineColor { color: var(--bx-online, #15738a) !important; }
+html:root.sd-nt-on .DesktopToastTemplate .Yellow { color: #9a7100 !important; }
+
+html:root.sd-at-on #sd-at .sd-at-card {
+    background: linear-gradient(120deg,
+        color-mix(in srgb, var(--accent, #785589) 4%, #ffffff) 0%,
+        color-mix(in srgb, var(--accent, #785589) 1%, #f2f2f2) 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+html:root.sd-at-on #sd-at.is-b1 .sd-at-card,
+html:root.sd-at-on #sd-at.is-b2 .sd-at-card {
+    background: linear-gradient(120deg,
+        color-mix(in srgb, var(--tier) 30%, #ffffff) 0%,
+        color-mix(in srgb, var(--tier) 10%, #f4f4f4) 100%);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.18),
+        0 0 9px var(--glow),
+        inset 0 0 0 1px color-mix(in srgb, var(--tier) 80%, #000);
+}
+
+html:root.sd-at-on #sd-at .sd-at-ico { background: rgba(0, 0, 0, 0.06); color: color-mix(in srgb, var(--tier) 75%, #000); }
+html:root.sd-at-on #sd-at .sd-at-txt b,
+html:root.sd-at-on #sd-at.is-b1 .sd-at-txt b,
+html:root.sd-at-on #sd-at.is-b2 .sd-at-txt b { color: var(--bx-text); }
+html:root.sd-at-on #sd-at .sd-at-txt small { color: var(--bx-text-2); }
+html:root.sd-at-on #sd-at .is-one .sd-at-txt small { color: color-mix(in srgb, var(--tier) 60%, #000); }
+html:root.sd-at-on #sd-at.is-b1 { --sheen: rgba(255, 255, 255, 0.55); }
+html:root.sd-at-on #sd-at.is-b2 { --sheen: rgba(255, 255, 255, 0.5); }
+
+html:root ._11iUUsCpGW7-08wUrrGpge,
+html:root ._11iUUsCpGW7-08wUrrGpge * { color: var(--bx-text) !important; }
+html:root ._11iUUsCpGW7-08wUrrGpge ._3NeZL0dgMqGQ3V7NZz6EpF,
+html:root ._11iUUsCpGW7-08wUrrGpge ._3Yvj5yqGgGYMcXE-Fr_Pqf { color: var(--bx-text-2) !important; }
+
+/* The game's picture ends in a clean line between the developer's name and Play: fading turned it grey. */
+html:root.sd-gpm .NZMJ6g2iVnFsOOp-lDmIP ._1IX7FPSY9Jb82KhBVBSkZa {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
+html:root.sd-gpm:not(.sd-gpm-logoedit) .NZMJ6g2iVnFsOOp-lDmIP ._1IX7FPSY9Jb82KhBVBSkZa {
+    clip-path: inset(0 0 calc(var(--sd-gpm-lift, 40px) + var(--sd-gpm-head-gap, 36px) / 2) 0);
+}
+html:root.sd-gpm .NZMJ6g2iVnFsOOp-lDmIP ._1IX7FPSY9Jb82KhBVBSkZa img { filter: saturate(1.15) contrast(1.06); }
+
+html:root #sd-vx { box-shadow: 6px 0 22px -6px rgba(0, 0, 0, 0.2), 2px 0 6px -2px rgba(0, 0, 0, 0.12); }
+:root { --sd-menu-shadow: 6px 0 22px -6px rgba(0, 0, 0, 0.2), 2px 0 6px -2px rgba(0, 0, 0, 0.12); --sd-menu-dark: 0.28; }
+html:root[data-sd-vx-side="right"] #sd-vx { box-shadow: -6px 0 22px -6px rgba(0, 0, 0, 0.2), -2px 0 6px -2px rgba(0, 0, 0, 0.12); }
+
+html:root.sd-cartfull {
+    --ci-own: #256b17;
+    --ci-sale: #3a750a;
+    --ci-sale-bg: #4c7a19;
+    --ci-sale-fg: #ffffff;
+    --ci-warn: #9a5b00;
+    --ci-line: rgba(0, 0, 0, 0.09);
+    --ci-ctl: rgba(0, 0, 0, 0.06);
+    --ci-cat-game: #18181b;
+    --ci-cat-game-bg: rgba(0, 0, 0, 0.055);
+    --ci-cat-game-bd: rgba(0, 0, 0, 0.11);
+    --ci-cat-bundle: color-mix(in srgb, var(--accent, #785589) 68%, #000);
+    --ci-cat-bundle-bg: color-mix(in srgb, var(--accent, #785589) 13%, transparent);
+    --ci-cat-bundle-bd: color-mix(in srgb, var(--accent, #785589) 30%, transparent);
+    --ci-cat-dlc: #7e22ce;
+    --ci-cat-dlc-bg: rgba(126, 34, 206, 0.09);
+    --ci-cat-dlc-bd: rgba(126, 34, 206, 0.24);
+    --ci-cat-ed: #27272a;
+    --ci-cat-ed-bg: rgba(0, 0, 0, 0.06);
+    --ci-cat-ed-bd: rgba(0, 0, 0, 0.14);
+    --ci-cat-pill-bg: rgba(0, 0, 0, 0.09);
+    --ci-acc-txt: color-mix(in srgb, var(--accent, #785589) 65%, #000);
+    --ci-acc-bg: color-mix(in srgb, var(--accent, #785589) 15%, transparent);
+    --ci-acc-bd: color-mix(in srgb, var(--accent, #785589) 36%, transparent);
+    --ci-del: #c62828;
+}
+
+html:root .DesktopUI .AlbumName,
+html:root .DesktopUI .Disc { color: var(--bx-text) !important; }
+html:root .DesktopUI .ArtistName,
+html:root .DesktopUI .TrackName,
+html:root .DesktopUI .AlbumStats,
+html:root .DesktopUI .AlbumStatsContainer,
+html:root .DesktopUI .AlbumStatsContainer a,
+html:root .DesktopUI .AlbumStatsContainer div,
+html:root .DesktopUI .AlbumStatsContainer span,
+html:root .DesktopUI .ParentGameLinkContainer,
+html:root .DesktopUI .ParentGameLinkContainer * { color: var(--bx-text-2) !important; }
+
+html:root .PagedSettingsDialog .Field.Background,
+html:root .PagedSettingsDialog .FakeContainer {
+    background: var(--bx-panel) !important;
+    color: var(--bx-text-2) !important;
+}
+html:root .PagedSettingsDialog .FakeContainer .SettingsDialogBodyText { color: var(--bx-text) !important; }
+html:root .PagedSettingsDialog .BetaHeaderRow {
+    background: var(--bx-sunk) !important;
+    color: var(--bx-text-2) !important;
+}
+html:root .PagedSettingsDialog .BetaHeaderRow .BetaName,
+html:root .PagedSettingsDialog .BetaHeaderRow .BetaLastUpdated { color: var(--bx-text-2) !important; }
+html:root .PagedSettingsDialog .BetaRow {
+    background: var(--bx-panel) !important;
+    color: var(--bx-text) !important;
+}
+html:root .PagedSettingsDialog .BetaRow.EvenRow { background: var(--bx-window) !important; }
+html:root .PagedSettingsDialog .BetaRow.Selected {
+    background: color-mix(in srgb, var(--accent, #785589) 14%, var(--bx-panel)) !important;
+}
+html:root .PagedSettingsDialog .BetaRow .NameText { color: var(--bx-text) !important; }
+html:root .PagedSettingsDialog .BetaRow .DescText,
+html:root .PagedSettingsDialog .BetaRow .BetaLastUpdated { color: var(--bx-text-2) !important; }
+
+html:root.friendsui-container .ChatTabs .ChatTab.Active {
+    background: var(--bx-control) !important;
+    color: var(--bx-text) !important;
+}
+html:root.friendsui-container .ChatTabs .ChatTab.Active * { color: var(--bx-text) !important; }
+html:root.friendsui-container .ChatTabs .ChatTab:not(.Active) {
+    background: var(--bx-window) !important;
+    color: var(--bx-text-2) !important;
+}
+html:root.friendsui-container .ChatTabs .ChatTab:hover {
+    background: color-mix(in srgb, var(--bx-text) 8%, var(--bx-panel)) !important;
+}
+html:root.friendsui-container .chatWindow a,
+html:root.friendsui-container .msgText a,
+html:root.friendsui-container .NonInlinedEmbed a { color: #0b57a4 !important; }
+
+html:root.friendsui-container .online:not(.ingame) .gameName,
+html:root.friendsui-container .online:not(.ingame) .richPresenceLabel { color: #126378 !important; }
+html:root.friendsui-container .quickAccessFriendsMessage { color: var(--bx-text-3) !important; }
+html:root .PagedSettingsDialog .BlueHighlight { color: #0b57a4 !important; }
+html:root .PagedSettingsDialog .PagedSettingsDialog_Title { color: color-mix(in srgb, var(--accent, #785589) 48%, #000) !important; }
+
+/* The name on the game's picture: white, with a shadow close to the letters. */
+html:root.sd-gpm .sd-gpm-head:not([data-sd-dark]) { text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 1px 5px rgba(0, 0, 0, 0.7), 0 2px 16px rgba(0, 0, 0, 0.5); }
+html:root.sd-gpm .sd-gpm-head:not([data-sd-dark]) :is(.sd-gpm-dev, .sd-gpm-dev :not(.sd-ea-pill, .sd-ea-pill *)) {
+    color: #fff;
+    text-shadow: 0 0 1px #000, 0 0 3px rgba(0, 0, 0, 0.9), 0 1px 5px rgba(0, 0, 0, 0.75), 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+/* No picture behind the name, or a clearly bright one: GamePageMinimal.js says so. */
+html:root.sd-gpm .sd-gpm-head[data-sd-dark] { text-shadow: none; }
+html:root.sd-gpm .sd-gpm-head[data-sd-dark] :is(.sd-gpm-title, .sd-gpm-dev, .sd-gpm-dev b, .sd-gpm-devlink, .sd-gpm-year) { color: var(--bx-text); }
+
+.friends_nav .icon_item > .title {
+    color: #ffffff !important;
+    filter: invert(0.84) !important;
+}
+.friends_nav .icon_item.active > .title,
+.friends_nav .icon_item:hover > .title {
+    color: #ffffff !important;
+    filter: invert(0.92) !important;
+}
+
+/* Links in Steam's settings. */
+:root .FHENA8XwNQA-,
+:root ._7IQ7dO6JJsQ- a { color: color-mix(in srgb, var(--accent, #785589) 75%, #000) !important; }
+
+/* Steam's own white text and icons on what is a light surface here. */
+:root button._0MmUrot5OVQ- svg { color: var(--bx-text-2) !important; }
+:root .-hjN0N-oUHA-,
+:root .knHav0fSqh4- { color: var(--bx-text) !important; }
+:root .IN3GpAx-C90- { background-color: var(--bx-panel) !important; }
+
+/* Community: filter menus. */
+:root .sharedfiles_filterselect .option { color: var(--bx-text-2) !important; }
+:root .sharedfiles_filterselect_activeoption {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23333' stroke-width='1.4'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 4px center !important;
+}
+
+/* The store's own home: parts that Steam paints dark blue, and text on dark pictures. */
+:root .home_tab_bg_ctn { background-image: linear-gradient(var(--bx-sunk), transparent) !important; }
+:root .tab_preview .tab_preview_details { background-color: var(--bx-panel) !important; }
+:root .home_section_title { text-shadow: none !important; }
+:root .home_gift_card_link .home_gift_card_text,
+:root .broadcast_live_stream_icon,
+:root .imgWallHoverDescription q,
+:root .home_seasonal_banner.steamreplay .home_seasonal_banner_title { color: #ffffff !important; }
+:root .search_platforms .platform_img { filter: invert(0.75); }
+:root :is(input, textarea)::placeholder { color: var(--bx-text-3) !important; }
+
+/* The Points Shop: cards and shelves with a picture. */
+:root ._216R8aJbhUM- { background: var(--bx-panel) !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14); }
+:root .E7oxZCRd9I0- { background-image: none !important; }
+:root .xsaI2OSfN2I- { display: none; }
+:root ._1atpGrHdHs0- { color: var(--bx-text-2) !important; }
+:root .E4DS2G3IwKU- { background: var(--bx-sunk) !important; }
+:root .fHJpsy--17U- { background: var(--bx-panel) !important; }
+:root .uVF0d7J4pnw- { color: var(--bx-text) !important; }
+:root .tzrApHrBQDw-[style*="/images/items/"] { opacity: 0.28; }
+:root .yu4-si75KQE- { background-image: linear-gradient(color-mix(in srgb, var(--bx-window) 94%, transparent), color-mix(in srgb, var(--bx-window) 82%, transparent)) !important; }
+
+/* Minimize, maximize and close: darker, and white where GamePageMinimal.js finds the game's picture dark. */
+:root ._39oUCO1OuizVPwcnnv88no .qP17eBPXkfezFfexZ4hC3:not(:hover) { opacity: 0.75; }
+:root .title-area-icon svg { color: var(--bx-text-2) !important; }
+:root .title-area-icon svg :is(line, rect, path, polyline) { stroke: currentColor !important; }
+:root.sd-gpm-capwhite ._39oUCO1OuizVPwcnnv88no .title-area-icon svg { color: #ffffff !important; filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6)); }
+:root.sd-gpm-capwhite ._39oUCO1OuizVPwcnnv88no .title-area-icon:hover { background: rgba(0, 0, 0, 0.5) !important; }
+
+/* The search box on the game page, by the same rule. */
+:root.sd-gpm-page:not(.sd-gpm-away):not(.sd-gpm-low) #sd-vx-search:not(.is-open, :hover, :has(:focus-visible)) { opacity: 0.55; }
+:root.sd-gpm-page:not(.sd-gpm-away):not(.sd-gpm-midwhite) #sd-vx-search:not(.is-open, :hover, :has(:focus-visible)) .sd-vx-field { border-color: color-mix(in srgb, var(--bx-text) 45%, transparent); box-shadow: none; }
+:root.sd-gpm-page:not(.sd-gpm-away):not(.sd-gpm-midwhite) #sd-vx-search:not(.is-open, :hover, :has(:focus-visible)) .sd-vx-hist-btn { color: var(--bx-text-2); filter: none; }
+
+/* Softer shadows: the game menu, the head of the friends list. */
+:root .JFSzUCtMXFw- { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 1px 4px rgba(0, 0, 0, 0.14) !important; }
+:root .doqBDS-zTtg- { background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.04) 30%, transparent) !important; }
+:root .friendListHeaderContainer { box-shadow: none !important; }
+
+/* Steam's web pages: white text on pictures, and colours too pale for a light page. */
+:root .RSXs4rVtOK8- > a,
+:root .appCover .appNumItems,
+:root .l9by-6sJDpM-,
+:root .o8gkSlk3zsY- :is(div, span) { color: #ffffff !important; }
+:root ._5qMqVivZRIU- > div { color: var(--bx-text) !important; text-shadow: none !important; }
+:root .apphub_CardBG { background-image: none !important; }
+:root .btnv6_lightblue_blue, :root .btnv6_lightblue_blue > span { color: var(--on-accent, #fff) !important; }
+:root .btn_grey_grey > span { color: var(--bx-text) !important; }
+:root :is(.TtzbM79RcOo-, .CI7Kfj6g0IA-) { opacity: 0.16 !important; filter: blur(60px) !important; }
+:root :is(.S8JsHzHuIMA-, .lsjYiHotCwA-) { color: var(--bx-text-2) !important; }
+:root .SWQ4gmR-Kcs- { background: var(--bx-sunk) !important; }
+:root .discount_block_inline.corner_cap_discount { background: var(--bx-panel) !important; }
+:root .corner_cap_discount .discount_final_price { color: var(--bx-text) !important; }
+:root #package_savings_bar .savings { color: #465900 !important; }
+:root .friendPlayerLevelNum { color: var(--bx-text) !important; }
+:root :is(.commentthread_count_label, .commentthread_count_label span, .commentthread_subscribe_ctn, .commentthread_subscribe_desc, .apphub_CardCommentCount, .joinchat_bg) { color: var(--bx-text-3) !important; }
+:root ._2TAxQjx4kkI- { opacity: 0.7 !important; }
+
+/* Friends list and Steam's settings: greys and the online blue just under the limit. */
+:root .groupName .groupCount, :root .nfWSB1OoQTQ- { color: var(--bx-text-3) !important; }
+:root .Shared_Radio_Group .RadioButton._3-_jME_xsuvgT3Dvq4bw_q { background: var(--accent, #785589) !important; }
+:root .-rLUGeiOB5k- { filter: brightness(0.78); }

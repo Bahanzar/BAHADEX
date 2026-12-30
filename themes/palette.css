@@ -1,0 +1,36 @@
+/* The theme's colour names, loaded with every theme. */
+:root {
+    --bx-window: #1e1e1e;
+    --bx-panel: #232323;
+    --bx-sunk: #161616;
+    --bx-control: #343434;
+    --bx-text: #ffffff;
+    --bx-text-2: #cecece;
+    --bx-text-3: #9b9b9b;
+    --sd-paper: #000000;
+    --on-accent: #ffffff;
+    --fg-1: var(--bx-text);
+    --fg-2: var(--bx-text-2);
+    --fg-3: var(--bx-text-3);
+    --surface-1: var(--bx-panel);
+    --surface-2: var(--bx-window);
+    --surface-3: var(--bx-sunk);
+    --surface-ctrl: var(--bx-control);
+    --bx-ingame: #90ba3c;
+    --bx-online: #57cbde;
+    --bx-offline: #898989;
+    --sd-focus: color-mix(in srgb, var(--accent, #785589) 80%, #fff);
+    --sd-lit: var(--bx-text-2);
+    --sd-lit-2: var(--bx-text-3);
+}
+:root {
+    --bx-deep: color-mix(in srgb, var(--bx-sunk) 80%, #000) !important;
+    --bx-well: color-mix(in srgb, var(--bx-sunk) 70%, var(--bx-window)) !important;
+    --bx-row: color-mix(in srgb, var(--bx-sunk) 25%, var(--bx-window)) !important;
+    --bx-page: color-mix(in srgb, var(--bx-window) 50%, var(--bx-panel)) !important;
+    --bx-raised: color-mix(in srgb, var(--bx-panel) 60%, var(--bx-control)) !important;
+    --bx-card: color-mix(in srgb, var(--bx-panel) 15%, var(--bx-control)) !important;
+    --bx-line: color-mix(in srgb, var(--bx-control) 93%, var(--bx-text)) !important;
+    --bx-control-2: color-mix(in srgb, var(--bx-control) 90%, var(--bx-text)) !important;
+    --bx-corner: 5px;
+}

@@ -1,0 +1,2 @@
+/* Accent colour "Teal". */
+:root { --accent: #14b8a6 !important; --on-accent: #061614 !important;  --sd-spin-fallback: hue-rotate(-32deg); }

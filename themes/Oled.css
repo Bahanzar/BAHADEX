@@ -1,0 +1,14 @@
+/* Theme "Oled". */
+@import url(palette.css);
+
+:root {
+    --sd-own-colors: 1;
+    --bx-window: #000000 !important;
+    --bx-panel: #0b0b0b !important;
+    --bx-sunk: #000000 !important;
+    --bx-control: #1c1c1c !important;
+    --bx-track: #262626 !important;
+    --bx-text: #ffffff !important;
+    --bx-text-2: #d9dadd !important;
+    --bx-text-3: #a3a3a3 !important;
+}

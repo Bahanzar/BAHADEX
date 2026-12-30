@@ -1,0 +1,141 @@
+/* The card on a person, for the Feed, Friend Activity and the store. */
+.sd-fd .sd-fd-hv {
+    position: fixed; z-index: 940; width: 320px; pointer-events: none; overflow: hidden;
+    border-radius: 12px; display: flex; flex-direction: column;
+    background: color-mix(in srgb, var(--bx-text) 6%, var(--bx-window, #1f1f1f));
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52); outline: 1px solid color-mix(in srgb, var(--bx-text) 14%, transparent);
+    animation: sd-fd-hvin 0.14s ease-out;
+}
+@keyframes sd-fd-hvin { from { opacity: 0; transform: translateY(4px) scale(0.985); } to { opacity: 1; transform: none; } }
+.sd-fd .sd-fd-hv-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.sd-fd .sd-fd-hv-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 14px; border-top: 1px solid var(--sd-f-line);
+    background: color-mix(in srgb, var(--bx-text) 3%, transparent);
+}
+.sd-fd .sd-fd-hv-hint { font-size: 11px; color: var(--sd-f-muted); white-space: nowrap; }
+.sd-fd .sd-fd-hv.is-user { width: 320px; --sd-uc-red: #ffaaa2; --sd-uc-redbg: rgba(225, 70, 60, 0.2); }
+.sd-fd .sd-fd-hvu-top { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; }
+.sd-fd .sd-fd-hvu-lvl {
+    position: absolute; right: 14px; top: 14px; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; line-height: 1.25;
+    font-variant-numeric: tabular-nums; color: var(--sd-f-text); background: var(--sd-f-chip); outline-offset: -1px; outline: 1px solid var(--sd-f-edge);
+}
+.sd-fd .sd-fd-hvu-now {
+    display: flex; align-items: center; gap: 10px; margin: 0 14px 12px; padding: 7px 8px; border-radius: 8px;
+    background: color-mix(in srgb, var(--sd-f-own) 14%, transparent);
+}
+.sd-fd .sd-fd-hvu-now img { flex: none; width: 74px; height: 28px; border-radius: 4px; object-fit: cover; display: block; }
+.sd-fd .sd-fd-hvu-now div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+.sd-fd .sd-fd-hvu-now span { font-size: 11px; font-weight: 600; color: color-mix(in srgb, var(--sd-f-own) 78%, var(--sd-f-text)); }
+.sd-fd .sd-fd-hvu-now b { font-size: 12.5px; font-weight: 600; color: var(--sd-f-text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd-fd .sd-fd-hvu-avw { position: relative; flex: none; width: 56px; height: 56px; border-radius: 12px; }
+.sd-fd .sd-fd-hvu-avw .sd-fd-av { width: 56px; height: 56px; border-radius: 12px; font-size: 17px; outline: 0 solid transparent; outline-offset: -2px; }
+.sd-fd .sd-fd-hvu-avw.is-ingame .sd-fd-av { outline: 2px solid var(--sd-f-own); }
+.sd-fd .sd-fd-hvu-avw.is-online .sd-fd-av { outline: 2px solid var(--sd-f-wish); }
+.sd-fd .sd-fd-hvu-frame {
+    position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px);
+    object-fit: contain; pointer-events: none;
+}
+.sd-fd .sd-fd-hvu-id { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sd-fd .sd-fd-hvu-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; min-width: 0; padding-right: 62px; }
+.sd-fd .sd-fd-hvu-name b { flex: 0 1 auto; min-width: 0; max-width: 100%; font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--sd-f-text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd-fd .sd-fd-hvu-nick:not(:last-child) { max-width: calc(100% - 82px); }
+.sd-fd .sd-fd-hvu-nick { flex: 0 1 auto; min-width: 0; font-size: 12px; color: var(--sd-f-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd-fd .sd-fd-hvu-rel { flex: none; font-size: 11.5px; font-weight: 500; white-space: nowrap; color: color-mix(in srgb, var(--sd-f-own) 78%, var(--sd-f-text)); }
+.sd-fd .sd-fd-hvu-rel.is-fav { color: color-mix(in srgb, var(--sd-f-warn) 85%, var(--sd-f-text)); }
+.sd-fd .sd-fd-hvu-st { display: flex; align-items: center; gap: 6px; min-height: 16px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--sd-f-text); }
+.sd-fd .sd-fd-hvu-st span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd-fd .sd-fd-hvu-flag { flex: none; width: 16px; height: 11px; border-radius: 2px; display: block; }
+.sd-fd .sd-fd-hvu-ban {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; padding: 8px 14px;
+    font-size: 12px; line-height: 1.35; color: var(--sd-uc-red) !important; background: var(--sd-uc-redbg) !important;
+}
+.sd-fd .sd-fd-hvu-ban:empty { display: none; }
+.sd-fd .sd-fd-hvu-ban span { color: var(--sd-uc-red) !important; }
+.sd-fd .sd-fd-hvu-ban.is-none { padding: 0 14px 10px; font-size: 11.5px; background: transparent !important; }
+.sd-fd .sd-fd-hvu-ban.is-none span { color: var(--sd-f-muted) !important; }
+.sd-fd .sd-fd-hvu-ban svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.sd-fd .sd-fd-hvu-bans { flex: 0 1 auto; max-width: 268px; font-weight: 600; }
+.sd-fd .sd-fd-hvu-when { flex: 1 0 auto; padding-left: 23px; font-weight: 500; text-align: right; }
+.sd-fd .is-two .sd-fd-hvu-when { flex-basis: 100%; text-align: left; }
+.sd-fd .is-user .sd-fd-hv-body { gap: 11px; border-top: 1px solid var(--sd-f-line); }
+.sd-fd .sd-fd-hvu-here { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; color: var(--sd-f-muted); background: var(--sd-f-chip); }
+.sd-fd .sd-fd-hvu-here .sd-fd-gi { width: 22px; height: 22px; border-radius: 4px; }
+.sd-fd .sd-fd-hvu-here b { flex: 1; min-width: 0; font-weight: 600; color: var(--sd-f-text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd-fd .sd-fd-hvu-here span { flex: none; font-variant-numeric: tabular-nums; }
+.sd-fd .sd-fd-hvu-here .is-h { font-weight: 600; color: var(--sd-f-text); }
+.sd-fd .sd-fd-hvu-here .is-ach { display: flex; align-items: center; gap: 4px; }
+.sd-fd .sd-fd-hvu-here svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.sd-fd .sd-fd-hvu-sum { font-size: 12px; color: var(--sd-f-muted); font-variant-numeric: tabular-nums; }
+.sd-fd .sd-fd-hvu-sum span + span::before { content: " · "; }
+.sd-fd .sd-fd-hvu-sum b { font-weight: 600; color: var(--sd-f-text); }
+.sd-fd .sd-fd-hvu-sum .is-perf b { color: color-mix(in srgb, var(--sd-f-warn) 78%, var(--sd-f-text)); }
+.sd-fd .sd-fd-hvu-glist { display: flex; flex-direction: column; gap: 10px; }
+.sd-fd .sd-fd-hvu-gh { font-size: 11.5px; font-weight: 600; margin-bottom: -2px; color: var(--sd-f-muted); }
+.sd-fd .sd-fd-hvu-grow { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sd-fd .sd-fd-hvu-grow .sd-fd-gi { width: 30px; height: 30px; border-radius: 6px; flex: none; }
+.sd-fd :is(.sd-fd-hvu-grow, .sd-fd-hvu-lrow, .sd-fd-hvu-here, .sd-fd-hvu-common) .sd-fd-gi { overflow: hidden; }
+.sd-fd :is(.sd-fd-hvu-grow, .sd-fd-hvu-lrow, .sd-fd-hvu-here, .sd-fd-hvu-common) .sd-fd-gi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sd-fd .sd-fd-hvu-gm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.sd-fd .sd-fd-hvu-gt { display: flex; align-items: baseline; gap: 7px; min-width: 0; font-size: 12.5px; line-height: 1.25; }
+.sd-fd .sd-fd-hvu-gn { min-width: 0; color: var(--sd-f-text); font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd-fd .sd-fd-hvu-late { flex: none; font-size: 11.5px; white-space: nowrap; color: color-mix(in srgb, var(--sd-f-own) 78%, var(--sd-f-text)); }
+.sd-fd .sd-fd-hvu-ghrs { flex: none; margin-left: auto; font-weight: 600; color: var(--sd-f-text); font-variant-numeric: tabular-nums; }
+.sd-fd .sd-fd-hvu-bar { height: 4px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--bx-text) 9%, transparent); }
+.sd-fd .sd-fd-hvu-bar i { display: block; height: 100%; border-radius: 4px; background: color-mix(in srgb, var(--bx-text) 58%, transparent); }
+.sd-fd .sd-fd-hvu-lately { display: flex; flex-direction: column; gap: 6px; }
+.sd-fd .sd-fd-hvu-lately .sd-fd-hvu-gh { margin-bottom: 1px; }
+.sd-fd .sd-fd-hvu-lrow { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; line-height: 20px; }
+.sd-fd .sd-fd-hvu-lrow .sd-fd-gi { flex: none; width: 20px; height: 20px; border-radius: 4px; font-size: 8px; }
+.sd-fd .sd-fd-hvu-lrow .is-n { flex: 1; min-width: 0; color: var(--sd-f-text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd-fd .sd-fd-hvu-lrow .is-h { flex: none; color: var(--sd-f-muted); font-variant-numeric: tabular-nums; }
+.sd-fd .sd-fd-hvu-priv { font-size: 12px; color: var(--sd-f-muted); }
+.sd-fd .sd-fd-hvu-badge { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--sd-f-muted); }
+.sd-fd .sd-fd-hvu-badge img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.sd-fd .sd-fd-hvu-badge span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd-fd .is-user .sd-fd-hv-hint { margin-left: auto; font-size: 11.5px; }
+.sd-fd .sd-fd-hvu-common { display: flex; align-items: center; gap: 3px; min-width: 0; font-size: 12px; font-weight: 500; color: var(--sd-f-text); }
+.sd-fd .sd-fd-hvu-common .sd-fd-gi { width: 18px; height: 18px; border-radius: 4px; font-size: 8px; }
+.sd-fd .sd-fd-hvu-common > span:last-child { margin-left: 6px; white-space: nowrap; }
+.sd-fd .sd-fd-hvu-common > span:only-child { margin-left: 0; }
+@container style(--sd-light: 1) {
+    .sd-fd .sd-fd-hv.is-user { --sd-uc-red: #9c1f19; --sd-uc-redbg: rgba(190, 40, 30, 0.12); }
+}
+
+.sd-fd.sd-uc {
+    --sd-f-edge: var(--sd-a-edge); --sd-f-line: var(--sd-a-line); --sd-f-chip: var(--sd-a-chip);
+    --sd-f-text: var(--sd-a-text); --sd-f-muted: var(--sd-a-muted);
+    --sd-f-own: var(--sd-a-own); --sd-f-wish: var(--sd-a-wish); --sd-f-warn: var(--sd-a-warn);
+    font-size: 14px; line-height: normal; color: var(--sd-a-text);
+}
+html:is(.sd-sm, .friendsui-container) .sd-uc,
+.sd-sr .sd-uc {
+    --sd-a-edge: color-mix(in srgb, var(--bx-text, #fff) 8%, transparent);
+    --sd-a-line: color-mix(in srgb, var(--bx-text, #fff) 9%, transparent);
+    --sd-a-chip: color-mix(in srgb, var(--bx-text, #fff) 5%, transparent);
+    --sd-a-hover: color-mix(in srgb, var(--bx-text, #fff) 8%, transparent);
+    --sd-a-text: var(--bx-text, #fff);
+    --sd-a-muted: color-mix(in srgb, var(--bx-text, #fff) 70%, var(--sd-paper, #000));
+    --sd-a-own: #6cc24a;
+    --sd-a-wish: #6dbaf5;
+    --sd-a-warn: #e9b44c;
+}
+@container style(--sd-light: 1) {
+    html:is(.sd-sm, .friendsui-container) .sd-uc, .sd-sr .sd-uc { --sd-a-own: #256b17; --sd-a-wish: #155d94; --sd-a-warn: #9a5b00; }
+}
+.sd-uc .sd-fd-hv { z-index: 9999; }
+.sd-uc :is(.sd-fd-av, .sd-fd-gi) {
+    position: relative; flex: none; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--sd-a-muted); background: var(--sd-a-hover);
+}
+.sd-uc :is(.sd-fd-av, .sd-fd-gi) img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:root.sd-uc-on .miniprofile_hover { display: none !important; }
+/* Steam's card stays unseen while the theme's is on its way, and comes back if that fails. */
+html.friendsui-container .miniProfileHoverInner { opacity: 0; animation: sd-uc-back 0s 1.6s forwards; }
+html.friendsui-container .miniProfileHoverInner.sd-steams { opacity: 1; animation: none; }
+html.friendsui-container .miniProfileHoverInner.sd-swapped { position: absolute; visibility: hidden; animation: none; }
+@keyframes sd-uc-back { to { opacity: 1; } }
+html.HoverPopup body.miniProfileHover { overflow: hidden; background: transparent !important; }
+html.HoverPopup .sd-uc .sd-fd-hv { left: 0; top: 0; box-shadow: none; outline-offset: -1px; animation-name: sd-uc-in; }
+@keyframes sd-uc-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sd-uc .sd-fd-hv { animation: none; } }

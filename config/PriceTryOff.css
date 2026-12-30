@@ -1,0 +1,9 @@
+/* Setting "Price Conversion" = Off. */
+:root {
+    --sd-try-mode: off;
+}
+[data-sd-try-inline]::after,
+.sd-try-tip,
+.sd-fd .sd-fd-try {
+    display: none !important;
+}

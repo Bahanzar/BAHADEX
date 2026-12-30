@@ -1,0 +1,7 @@
+/* Setting "Avatar Shape" = Square. */
+:root {
+    --sd-avatar-square: 1;
+}
+#sd-vx .sd-vx-avatar {
+    border-radius: 6px !important;
+}

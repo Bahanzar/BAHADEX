@@ -1,0 +1,875 @@
+/* Base of Steam's web pages. */
+@import "../colors.css";
+@import url(../themes/accent-tones.css);
+
+:root {
+    --sd-web-radius: 4px;
+    --sd-web-link: color-mix(in srgb, var(--accent, #785589) 45%, var(--bx-text));
+}
+html {
+    --store-body-background: var(--bx-page) !important;
+}
+
+*:not([class^="sd-"]) {
+    box-shadow: none !important;
+}
+
+[data-sd-banner] :not(a) {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html,
+.responsive_page,
+.responsive_page_content,
+.pagecontent,
+.maincontent,
+.browse_ctn_background,
+.page_content_ctn:is(.dark, .light_container),
+.page_content.browse_reviews,
+.home_ctn,
+.home_page_body_ctn,
+.home_discounts_ctn,
+.discovery_queue_customize_ctn,
+#about_header_area,
+#main,
+.apphub_background,
+.apphub_CardContentGuideTitle,
+.profile_small_header_texture,
+.friends_container,
+.grouppage_membertiles_overlay,
+.headerOverride,
+.searchApps,
+.help_purchase_detail_box,
+.newmodal_header,
+.linkbar {
+    background: var(--bx-page) !important;
+}
+.responsive_page_frame {
+    background: var(--bx-control) !important;
+}
+
+.top_new_releases_background,
+.background_header_ctn,
+.page_background,
+.game_page_background.game,
+.home_tab_bg,
+.apphub_HeaderBottomBG,
+.apphub_HubDivider,
+.page_header_ctn,
+.game_background_lighten,
+.game_page_autocollapse_fade,
+.hover_arrow_left,
+.hover_arrow_right,
+.discussionSearchTextContainer,
+.searchTextContainer,
+.apphub_CardContentType,
+.group_content_rule,
+.friends_header_bg,
+.rightbox_list_selection_bg,
+.detailBox,
+.grouppage_logo,
+.primary_panel,
+.avatar_workshop_overlay,
+.apphub_HeaderTop.workshop,
+.highlight_selector,
+.group_content,
+.profile_small_header_bg,
+.primary_panel_border,
+.workshopAppsRow,
+.modal_top_bar,
+.profile_xp_block_remaining_bar_progress,
+.friends_search_text_box,
+.groups_search_text_box,
+h2 {
+    background-image: none !important;
+}
+.background_header_ctn,
+.PlaceholderInner,
+#BG_top_workshop,
+.games_list_tab_separator,
+.appHubIconHolder.greyOverlay,
+.blotter_day_header_divider {
+    display: none !important;
+}
+
+body.v6,
+.tab_item_name {
+    color: var(--bx-text-2) !important;
+}
+a,
+body.v6 h2,
+.home_content.single h1,
+.discount_block.no_discount .discount_final_price {
+    color: var(--bx-text) !important;
+}
+a:hover,
+body.v6 h2 a,
+body.v6 .deep_dive_tag,
+.LoadingWrapper .LoadingText {
+    color: var(--accent-light) !important;
+}
+body.v6 h2 .header_inline,
+.home_content.single,
+.home_page_content .more_content_desc,
+.workshopItemAuthorLine,
+.workshopItemAuthorName,
+.workshopItemShortDesc {
+    color: var(--bx-text-3) !important;
+}
+.tab_item_details,
+.new_items_num,
+.new_items_text {
+    color: var(--sd-web-link) !important;
+}
+.LoadingWrapper .LoadingThrobber .Bar {
+    background-color: var(--accent-light) !important;
+}
+.discussionSearchTextContainer,
+.community_search_container h2,
+.community_search_text_box {
+    color: var(--bx-text) !important;
+}
+.joinchat_label,
+.joinchat_membercount,
+.joinchat_membercount .count {
+    color: var(--accent-light) !important;
+}
+.discussion_primary_header {
+    font-size: 40px !important;
+}
+.discussion_tab_content_area > h2 {
+    font-size: 25px !important;
+}
+
+::selection {
+    background: var(--accent-dark) !important;
+    color: var(--bx-sunk) !important;
+}
+
+body::-webkit-scrollbar {
+    background: transparent !important;
+}
+body::-webkit-scrollbar-track {
+    background: var(--bx-page) !important;
+}
+body::-webkit-scrollbar-thumb {
+    border: 3px solid var(--bx-page) !important;
+    border-radius: 10px !important;
+    background-color: var(--bx-control) !important;
+}
+
+img,
+.store_capsule,
+.capsule,
+.home_content.single,
+.sale_capsule,
+.carousel_items,
+.gameTexture,
+.gameColor,
+.backgroundImg,
+.hero_capsule,
+.content_hub_capsule_ctn,
+.dq_item_cap,
+.category_icon,
+.reward_btn_icon,
+.badge_icon,
+.guide_category_icon,
+.block:not(.search_collapse_block),
+.panel,
+.rightbox,
+.rightSectionHolder,
+.shadow_content,
+.game_hover_box,
+.hover_arrow_left,
+.hover_arrow_right,
+.icon_item,
+.item,
+.recommendation,
+.steam_curator_recommendation,
+.hero_data,
+.home_rightcol,
+.tab_preview,
+#tab_preview_container,
+.tab_review_summary,
+.game_area_purchase_game,
+.game_purchase_action_bg,
+.game_area_play_stats,
+.DRM_notice,
+.glance_ctn,
+#queueCtn,
+.review_controls,
+.highlight_player_item,
+.explore_rightcol_box,
+.tag_browse_tag,
+.tag_browse_option,
+.option_lists,
+.nav_right_side,
+.badge_row,
+.badge_row_inner,
+.profile_xp_block_remaining_bar_progress,
+.game_info_stats,
+.game_info_achievement,
+.friends_container,
+.title_bar,
+.invite_row,
+.search_results_none,
+.apphub_Card,
+.apphub_CardContentType,
+.apphub_CardContentPreviewImage,
+.apphub_CardContentPlayVideoIcon,
+.commentthread_header,
+.commentthread_footer,
+.forum_paging,
+.forum_topic,
+.forum_topic_overlay,
+.unread,
+.itemHolder,
+.blotter_day,
+.badge_progress_card.unowned,
+.badge_empty,
+.screenshot_showcase_screenshot,
+.achievement_progress_bar_ctn,
+.announcement_control_container,
+.appHubNewsIconHolder,
+.commentthread_subscribe_checkbox,
+.commentthread_entry_quotebox,
+.friends_link_block,
+.readmore_link,
+.group_overview_announcement_readmore,
+.group_content_header_viewmore,
+.discussions_forum_row,
+.recent_game_discussion,
+.announcement,
+.group_content.bottomless,
+.group_tabs,
+.grouppage_member_tiles,
+.community_home_shortcut_content,
+.view_inventory_page,
+#footer,
+footer,
+.btn_addtocart,
+.btnv6_blue_hoverfade,
+.general_btn,
+.linkbar,
+.sectionTab,
+.group_tab,
+.games_list_tab,
+.rightbox_list_selection_background,
+.primary_panel,
+.game_page_autocollapse_readmore,
+.search_crouton_icon,
+.forum_paging_summary,
+.discount_block,
+.discount_pct,
+.discount_prices,
+.discount_original_price,
+.game_purchase_price,
+.ds_flag,
+.showcase_content_bg,
+.score {
+    border-radius: var(--sd-web-radius) !important;
+}
+.dselect_container a {
+    border-radius: 0 0 var(--sd-web-radius) var(--sd-web-radius) !important;
+}
+.arrow:not(.right),
+.navigation_bar > *,
+.browse_filters a.selected {
+    border-radius: var(--sd-web-radius) !important;
+}
+.ds_options > div {
+    border-radius: 10px !important;
+}
+.newmodal_header,
+.games_list_tabs {
+    border-radius: var(--sd-web-radius) var(--sd-web-radius) 0 0 !important;
+}
+.carousel_thumbs > div {
+    height: 15px !important;
+    border-radius: 0 !important;
+}
+
+.block:not(.game_media_and_summary_ctn, .myactivity_block, .search_collapse_block, .steam_curators_block),
+.panel,
+.primary_panel,
+.store_capsule,
+.steam_curator_recommendation,
+.curator_page,
+#tab_preview_container,
+.tab_row_item.focus,
+.tag_browse_tag.active,
+.game_area_purchase_not_refundable,
+.game_area_dlc_row.selected,
+.unread,
+.forum_topic,
+.recent_game_discussion,
+.apphub_CardContentType,
+.rightbox_list_selection_background,
+.browseApps,
+.browseAppsTitleContainer,
+.community_home_search_apps,
+.community_home_search_players,
+.community_home_search_app_input,
+#SearchPlayers,
+#search_text_box,
+#search_text_box_sent {
+    background: var(--bx-card) !important;
+}
+
+.tab_content_items,
+.tab_preview,
+.deep_dive_key_tags,
+.hero_data,
+.home_discount_games_ctn,
+.newmodal,
+.rightbox,
+.friend_block_v2,
+.icon_item.active,
+.workshopItemCollection,
+.guide_home_category_selection,
+.discussionSearchTextContainer,
+#game_select_suggestions {
+    background: var(--bx-well) !important;
+}
+
+.badge_row,
+.badge_row_inner,
+.profile_xp_block {
+    background: var(--bx-row) !important;
+}
+
+body.v6 #footer,
+footer.bV2ueI7Mam8-,
+.apphub_Card,
+.commentthread_header,
+.forum_paging,
+.workshop_item_header,
+.curator_buttons_ctn,
+.tag_browse_option:not(.tab),
+.tag_browse_option.active,
+.community_home_shortcut_content,
+.tab_preview_details .tags a {
+    background: var(--bx-well) !important;
+}
+.apphub_CardContentNewsFade,
+.apphub_Card .gradient {
+    background: var(--bx-well) !important;
+}
+
+.tab_row_item,
+.joinchat_bg,
+#modalContentTitleBar {
+    background: var(--bx-page) !important;
+}
+#game_select_suggestions_ctn,
+.popup_body {
+    background: var(--bx-deep) !important;
+}
+.group_content.bottomless,
+.game_purchase_action_bg {
+    background: var(--bx-raised) !important;
+}
+
+.game_purchase_action .discount_prices {
+    background: var(--bx-raised) !important;
+}
+
+.itemHolder .item {
+    background-color: transparent !important;
+}
+.games_list_tab {
+    background: var(--bx-panel) !important;
+}
+.games_list_tab.active {
+    background: var(--bx-control) !important;
+}
+.games_list_tabs_ctn,
+.games_list_tabs,
+#tabcontent_inventory {
+    background: var(--bx-window) !important;
+}
+.view_inventory_page {
+    background: var(--bx-sunk) !important;
+}
+
+.showcase_content_bg,
+.recent_game {
+    background-color: rgba(0, 0, 0, 0.55) !important;
+}
+.invite_row,
+.sectionTab.active,
+.sectionTab:hover,
+div.gray_bevel:not(.abuseDescriptionCtn),
+.recommendation .box {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+}
+.title_bar,
+.explore_rightcol_box {
+    background-color: color-mix(in srgb, var(--bx-text) 9%, transparent) !important;
+}
+
+.queue_ctn,
+.discount_prices,
+.steam_curator_for_app,
+.group_tab,
+.highlight_strip_item,
+.store_capsule_frame.highlighted_app,
+.home_page_content,
+.review_controls,
+.highlight_player_item,
+.game_purchase_price,
+.profile_header_badge,
+.game_info_stats,
+.commentthread_entry,
+#inventories,
+.itemHolder,
+.btnv6_white_transparent,
+.btn_profile_action > span,
+.badge_title_rule,
+.game_info_stats_rule,
+.rule,
+hr {
+    background: transparent !important;
+}
+.review_ctn,
+.games_list_tab,
+.discussion_tab_content_rule,
+.community_home_search_apps,
+.community_home_search_players,
+#tabcontent_inventory,
+#headerSearch,
+.profileFriendSearchBox,
+.profile_xp_block,
+.badge_progress_card.unowned,
+.achievement_progress_bar_ctn,
+.commentthread_footer,
+.group_overview_announcement_readmore,
+.apphub_CardContentAuthorBlock.tall,
+.steam_curators_for_app,
+.discovery_queue_customize_ctn,
+.popup_body.popup_menu,
+.btn_green_steamui {
+    border: 0 !important;
+}
+.badge_row,
+.badge_empty,
+.screenshot_showcase_screenshot,
+#inventories {
+    border-color: transparent !important;
+}
+:is(.badge_title_rule, .game_info_stats_rule, .rightcol_controls_rule, .profile_options_divider, .rule, .hr) {
+    opacity: 0 !important;
+}
+[class^="shadow_"]:not(.shadow_content) {
+    visibility: hidden !important;
+}
+
+:is(.btn_green_white_innerfade, .btn_grey_white_innerfade, .btn_grey_grey_outer_bevel),
+:is(.btn_green_white_innerfade, .btn_darkblue_white_innerfade, .btn_grey_white_innerfade, .btn_grey_grey_outer_bevel) > span {
+    border: 0 !important;
+    border-radius: var(--sd-web-radius) !important;
+    background: var(--bx-line) !important;
+}
+.btn_green_white_innerfade > span {
+    color: var(--bx-text-2) !important;
+}
+.btn_darkblue_white_innerfade {
+    border-radius: var(--sd-web-radius) !important;
+    background: none !important;
+}
+.btn_darkblue_white_innerfade > span {
+    color: var(--bx-text) !important;
+}
+.btn_grey_white_innerfade:hover,
+.btn_grey_white_innerfade:hover > span,
+.btn_green_white_innerfade:hover > span {
+    color: var(--bx-text) !important;
+}
+
+.btn_grey_grey > span,
+.filter_tag_button_content,
+.btn_grey_black,
+.btn_grey_black > span,
+.btnv6_blue_hoverfade,
+.see_more_link {
+    border-radius: var(--sd-web-radius) !important;
+}
+.btn_grey_black,
+.btn_grey_black > span,
+.btnv6_blue_hoverfade {
+    color: var(--bx-text) !important;
+}
+#ScreenshotManagementToggle,
+#ScreenshotUploadLink,
+#VideoUploadLink {
+    border-radius: var(--sd-web-radius) !important;
+    background-color: var(--bx-line) !important;
+    color: var(--bx-text) !important;
+}
+.navigation_bar > a.selected {
+    background-color: var(--accent) !important;
+}
+.navigation_bar > a.selected,
+.wallet_history_table th,
+.tab_filter_control_row:not(.disabled).checked .tab_filter_control_label {
+    color: var(--on-accent, #fff) !important;
+}
+.supernav.supernav_active::after {
+    background-color: var(--accent, #785589) !important;
+}
+.btnv6_blue_hoverfade > span,
+.manage_link > span,
+.browse_all_btn > span {
+    border-radius: var(--sd-web-radius) !important;
+}
+.btn_grey_black.btn_medium > span,
+.btn_profile_action > span {
+    padding: 0 15px !important;
+}
+.btnv6_blue_hoverfade,
+.pagebtn {
+    background: var(--bx-card) !important;
+}
+.see_more_link {
+    background: none !important;
+}
+.home_discounts_ctn .see_more_link {
+    color: var(--sd-web-link) !important;
+}
+
+.btnv6_white_transparent > span {
+    border: 1px solid var(--bx-card) !important;
+    border-radius: var(--sd-web-radius) !important;
+    background: var(--bx-card) !important;
+    color: var(--sd-web-link) !important;
+}
+.btnv6_white_transparent:hover > span,
+.home_discounts_ctn .see_more_link:hover {
+    border-color: var(--accent) !important;
+    background: var(--accent) !important;
+    color: var(--on-accent, #fff) !important;
+}
+
+.btnv6_lightblue_blue,
+.btnv6_lightblue_blue > span {
+    border: 0 !important;
+    border-radius: var(--sd-web-radius) !important;
+    background: var(--accent-lighter) !important;
+    color: #000 !important;
+}
+
+.subscribeText,
+.apphub_BackToTopButton,
+.queue_btn_menu > .queue_menu_arrow:hover {
+    background: var(--bx-line) !important;
+}
+
+.game_page_autocollapse_readmore,
+.game_description_column .block_header .right a,
+.group_content_header_viewmore,
+.readmore_link {
+    background-color: var(--accent-darker) !important;
+    color: var(--bx-text) !important;
+}
+
+input:is([type="text"], [type="number"], [type="password"]),
+select {
+    border-color: transparent !important;
+    border-radius: 99px !important;
+}
+.searchApps,
+.community_home_search_apps,
+.community_home_search_players {
+    border-radius: 99px !important;
+}
+#term {
+    border-radius: var(--sd-web-radius) !important;
+    border-color: var(--bx-control-2) !important;
+    background-color: var(--bx-line) !important;
+}
+.gray_bevel,
+#game_recommendation,
+#filter_control,
+.commentthread_subscribe_checkbox,
+.commentthread_entry_quotebox {
+    border: 0 !important;
+}
+#headerSearch,
+.profileFriendSearchBox,
+.profile_comment_area .commentthread_textarea,
+.commentthread_entry_quotebox,
+.commentthread_subscribe_checkbox,
+#EnableReviewComments,
+#ReviewReceivedCompensation {
+    background-color: var(--bx-raised) !important;
+}
+.gray_bevel,
+#game_recommendation {
+    border-radius: var(--sd-web-radius) !important;
+}
+#game_recommendation {
+    background-color: var(--bx-card) !important;
+}
+
+.hover_box,
+.shadow_content .hover_box {
+    background: var(--bx-line) !important;
+    color: var(--bx-text-3) !important;
+}
+.shadow_content {
+    margin: 0 !important;
+}
+.popup_menu_item {
+    color: var(--bx-text-3) !important;
+}
+.popup_menu_item:hover {
+    border-radius: var(--sd-web-radius) !important;
+    background-color: var(--bx-control-2) !important;
+    color: var(--bx-text) !important;
+}
+.forum_topic_tooltip {
+    border: 1px solid var(--bx-line) !important;
+    background-color: var(--bx-control-2) !important;
+}
+.newmodal {
+    border: 0 !important;
+}
+#modalContent.modal_frame {
+    border: 2px solid var(--bx-page) !important;
+}
+.newmodal_background {
+    opacity: 0.8 !important;
+}
+
+.bb_code,
+.bb_wysiwyg pre,
+.bb_blockquote,
+.bb_wysiwyg blockquote {
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: var(--bx-page) !important;
+}
+
+.help_wizard_button {
+    border-color: var(--bx-card) !important;
+    background: var(--bx-card) !important;
+}
+.help_wizard_button_large > span {
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+}
+#help_search_support_input {
+    background: transparent !important;
+}
+
+.browse_tabs a:is(:hover, .selected),
+.sysreq_tab:hover,
+.friend_block_v2:hover,
+.tab_item:hover {
+    border-radius: var(--sd-web-radius) !important;
+    background-color: var(--bx-card) !important;
+}
+.profile_friends .friend_block_v2:hover,
+.friends_nav a:hover {
+    background-color: var(--bx-deep) !important;
+}
+.discussions_forum_row:hover,
+a.recent_game_discussion:hover {
+    background-color: var(--bx-well) !important;
+}
+.sectionTab.active > span {
+    background: var(--bx-well) !important;
+}
+.joinchat_button,
+.group_tab.active > span,
+a.group_tab:hover {
+    border-radius: var(--sd-web-radius) !important;
+    background: var(--accent) !important;
+    color: var(--on-accent, #fff) !important;
+}
+.btn_blue_white_innerfade {
+    background: var(--accent) !important;
+}
+.btn_blue_white_innerfade > span {
+    background: none !important;
+    color: var(--on-accent, #fff) !important;
+}
+.apphub_sectionTab:hover {
+    background: none !important;
+}
+.apphub_Card.interactable:hover {
+    border-color: transparent !important;
+}
+.apphub_Card.interactable:hover :is(.apphub_CardContentAuthorBlock, .apphub_CardContentDiscussionType) {
+    background-color: transparent !important;
+}
+
+#game_highlights,
+.queue_ctn {
+    background: none !important;
+}
+#responsive_page_template_content {
+    padding-top: 0 !important;
+}
+button.btnv6_blue_hoverfade.btn_small {
+    height: 26px !important;
+    padding-top: 3px !important;
+}
+.btn_medium:is(.btn_green_steamui, .btnv6_grey_black, .btnv6_white_transparent) > span {
+    line-height: 30px !important;
+}
+.game_purchase_discount,
+.game_purchase_price,
+.btn_addtocart {
+    margin-left: 1px !important;
+}
+.linkbar {
+    padding: 5px 10px !important;
+}
+.tab_item.tablet_list_item {
+    margin: 5px 5px 0 !important;
+    border-radius: var(--sd-web-radius) !important;
+}
+.game_rating_area {
+    border-radius: var(--sd-web-radius) !important;
+}
+#package_header_container {
+    border-radius: var(--sd-web-radius) !important;
+}
+.game_area_purchase_not_refundable {
+    border-radius: var(--sd-web-radius) !important;
+    color: var(--bx-text) !important;
+}
+
+:is(.playerAvatar, .player_avatar, .friend_block_avatar, .profile_avatar_frame, .appHubIconHolder) :is(img, picture) {
+    border-radius: 0 !important;
+}
+
+.grouppage_membertiles_overlay {
+    opacity: 0.9;
+}
+.profile_header_badge {
+    border-radius: 10px !important;
+}
+.profile_comment_area .commentthread_header {
+    padding: 10px 10px 15px !important;
+    background: transparent !important;
+}
+#filter_control,
+.handle {
+    border-radius: var(--sd-web-radius) !important;
+    background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+.game_area_play_stats #review_create,
+.game_area_play_stats:has(#review_create) hr {
+    display: none !important;
+}
+
+.apphub_CardRow > .apphub_Card {
+    box-sizing: border-box !important;
+}
+
+#footer.compact {
+    position: static !important;
+    width: auto !important;
+    margin: 32px auto 0 !important;
+    text-align: center !important;
+    background: transparent !important;
+}
+
+#footer.compact #footerText {
+    padding-bottom: 26px !important;
+}
+
+.html5_video_overlay {
+    --bx-key: 22px;
+    background: var(--bx-card) !important;
+    border-radius: var(--bx-corner) var(--bx-corner) 0 0 !important;
+}
+.html5_video_overlay .control_container {
+    background: none !important;
+}
+.html5_video_overlay :is(.play_button, .volume_icon, .fullscreen_button, .autoplay_checkbox) {
+    cursor: pointer !important;
+    background: var(--bx-text) !important;
+    -webkit-mask: var(--sd-sym) center / 20px no-repeat !important;
+}
+.html5_video_overlay :is(.play_button, .autoplay_checkbox) {
+    inline-size: var(--bx-key) !important;
+    block-size: var(--bx-key) !important;
+}
+.html5_video_overlay .play_button.play {
+    --sd-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 7 4.6z'/%3E%3C/svg%3E");
+}
+.html5_video_overlay .play_button.pause {
+    --sd-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4h4v16H6zM14 4h4v16h-4z'/%3E%3C/svg%3E");
+}
+.html5_video_overlay .volume_icon {
+    --sd-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5v5h3.5L11 19V5L6.5 9.500z' fill='%23000'/%3E%3Cpath d='M15 9a4.2 4.2 0 0 1 0 6M17.8 6a8.4 8.4 0 0 1 0 12'/%3E%3C/svg%3E");
+}
+.html5_video_overlay .volume_icon.muted {
+    --sd-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5v5h3.5L11 19V5L6.5 9.500z' fill='%23000'/%3E%3Cpath d='m15.5 9.5 5 5m0-5-5 5'/%3E%3C/svg%3E");
+}
+.html5_video_overlay .fullscreen_button {
+    --sd-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E");
+}
+.html5_video_overlay .autoplay_checkbox {
+    border-color: transparent !important;
+    --sd-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='3'/%3E%3C/svg%3E");
+}
+.html5_video_overlay .autoplay_checkbox.checked {
+    --sd-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='3'/%3E%3Cpath d='m8 12.3 2.8 2.800L16 9.5'/%3E%3C/svg%3E");
+}
+.html5_video_overlay .volume_slider {
+    background: linear-gradient(var(--bx-control-2), var(--bx-control-2)) center / 100% 4px no-repeat !important;
+}
+.html5_video_overlay .volume_slider .volume_handle {
+    border-radius: 99px !important;
+    background: var(--bx-text) !important;
+}
+.html5_video_overlay .progress_bar_wrapper {
+    border-radius: 99px !important;
+    background: var(--bx-page) !important;
+}
+.html5_video_overlay .progress_bar_container {
+    inset: 0 !important;
+}
+.html5_video_overlay .progress_bar_background {
+    background-color: color-mix(in srgb, var(--accent, #785589) 6%, transparent) !important;
+}
+.html5_video_overlay .progress_bar {
+    background-color: var(--accent) !important;
+}
+[role="slider"][data-keepcontrols] > div > div:nth-child(2) {
+    background-color: var(--accent, #785589) !important;
+}
+.html5_video_titlebar_ctn {
+    border-bottom-right-radius: 10px !important;
+    background: rgba(46, 46, 47, 0.7) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="sd-"], [class*="sd-"]::before, [class*="sd-"]::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* Steam's greys and buttons that are too close to the ground they stand on. */
+.apphub_Card :is(.apphub_CardContentMoreLink, .apphub_CardContentDiscussionDate, .apphub_CardCommentCount, .apphub_CardContentDiscussionType, .apphub_CardContentTitle, .apphub_CardContentAuthorName, .found_helpful),
+.sd-cp-mut > span,
+#appHubsSearchText {
+    color: var(--bx-text-3) !important;
+}
+.workshop_apps_paging_pagelink.active {
+    color: var(--bx-text) !important;
+}
+.experiment-button,
+.selectTagsFilter {
+    background: var(--bx-control) !important;
+    color: var(--bx-text) !important;
+}

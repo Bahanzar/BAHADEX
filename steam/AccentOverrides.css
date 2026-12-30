@@ -1,0 +1,223 @@
+/* Steam's fixed blues in the accent colour. */
+:root,
+html,
+body,
+.DesktopUI,
+.fullheight,
+.ModalOverlayContent,
+.ModalDialogPopup,
+.ContextMenuPopupBody {
+    --gpColor-Blue: var(--accent, #785589);
+    --virtualmenu-accent: var(--accent, #785589);
+    --left-track-color: var(--accent, #785589);
+}
+
+._2AzIX5kl9k6JnxLfR5H4kX,
+._2AzIX5kl9k6JnxLfR5H4kX:hover,
+._2AzIX5kl9k6JnxLfR5H4kX:active,
+._3bkDosCzN8XKYX4oEnqgwc,
+._3bkDosCzN8XKYX4oEnqgwc:hover,
+._25n_zgE_sgrYzl4G-YE8VN,
+._25n_zgE_sgrYzl4G-YE8VN:hover,
+._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX,
+._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi,
+.-YWIHa-tKEw-,
+button.DialogButton.Primary,
+button.DialogButton.Primary:hover,
+button.DialogButton.Primary:enabled,
+button.DialogButton.Primary:enabled:hover,
+button.DialogButton.Primary:enabled:active,
+button.DialogButton.Primary:enabled:active:hover {
+    background: linear-gradient(to right, var(--accent-light) 0%, var(--accent, #785589) 60%) !important;
+    background-color: var(--accent, #785589) !important;
+    background-position: 25% !important;
+    background-size: 330% 100% !important;
+    border-color: var(--accent, #785589) !important;
+    color: var(--on-accent, #ffffff) !important;
+}
+
+._2AzIX5kl9k6JnxLfR5H4kX ._33cnXIqTRgRr49_FNXIHj6,
+.-YWIHa-tKEw- .oNbJXtHMb95AACbcdOgiX {
+    color: var(--on-accent, #ffffff) !important;
+}
+
+._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi,
+._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi {
+    background: linear-gradient(to right, var(--accent, #785589) 0%, var(--accent, #785589) 60%) !important;
+}
+
+.Z5iAXBkRFGnwpXsO8ANTl:is(.Install, .PurchaseApp, .BorrowApp, .Download, .PreLoad, .Update, .Pause, .Resume, .Stop, .Cancel),
+.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl:is(.Install, .PurchaseApp, .BorrowApp, .Download, .PreLoad, .Update, .Pause, .Resume, .Stop, .Cancel) {
+    background: linear-gradient(-45deg, var(--accent-darker) 8%, var(--accent, #785589) 90%) !important;
+    color: var(--on-accent, #fff) !important;
+}
+
+.Z5iAXBkRFGnwpXsO8ANTl:is(.Install, .PurchaseApp, .BorrowApp, .Download, .PreLoad, .Update, .Pause, .Resume, .Stop, .Cancel):is(:hover, :focus),
+.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl:is(.Install, .PurchaseApp, .BorrowApp, .Download, .PreLoad, .Update, .Pause, .Resume, .Stop, .Cancel):is(:hover, :focus) {
+    background: linear-gradient(-45deg, var(--accent, #785589) 8%, var(--accent-light) 90%) !important;
+}
+
+.ModalPosition_TopBar {
+    background: linear-gradient(to right, var(--accent-light), var(--accent, #785589)) !important;
+}
+
+.Destructive .ModalPosition_TopBar {
+    background: linear-gradient(to right, #c44848, #c44848) !important;
+}
+
+.qATftCMqS2s-,
+._12aBP1DmpEKuMxfFuCMbiN.qATftCMqS2s-,
+.DesktopUI .qATftCMqS2s-,
+.ModalOverlayContent .qATftCMqS2s- {
+    background-color: var(--accent, #785589) !important;
+    background: var(--accent, #785589) !important;
+}
+
+.qATftCMqS2s- ._1rihlgVMF4Q_fFZDnXeVt5,
+.qATftCMqS2s- ._5bG9Iwr014pu3H1SPRwYh,
+.qATftCMqS2s- svg {
+    color: var(--on-accent, #fff) !important;
+}
+
+._22KCiI1IJ7Op5fP8OZtqa- {
+    background-color: var(--accent, #785589) !important;
+}
+
+._3Rm36_oeAhvIg6ZYP9l1Jj,
+._1OIatPEED_bSmd_CNyMv7C ._3Rm36_oeAhvIg6ZYP9l1Jj,
+._1FnTqlsi2_-TJf1d5apoS6 {
+    background-color: var(--accent, #785589) !important;
+    background: var(--accent, #785589) !important;
+}
+
+.bhfWNpXbH4Q-,
+.SQNxSZeoBHU- {
+    --left-track-color: var(--accent, #785589) !important;
+}
+
+.bhfWNpXbH4Q-::before,
+.SQNxSZeoBHU-::before {
+    background-color: var(--accent, #785589) !important;
+    background: var(--accent, #785589) !important;
+}
+
+._1-nHjRywUoX7Mpyc6JOPaQ ._2_0JonK7eKEvh8IoOvq0-B,
+._2_0JonK7eKEvh8IoOvq0-B,
+._1hmVCZyRFdcU4msDxjW1N3,
+._1f7qD1HD8b01m7JUphBILr,
+._1cpd2EVhu3enwXF7ZaEIuE,
+.AK_Ax_siTCH1_LT3APMlx,
+.u8QEaEpjqBM8RuPzRLjMy.j418S4TEV2LS3JHn6an4s,
+.DialogProgressBar_Value {
+    background: var(--accent, #785589) !important;
+    background-color: var(--accent, #785589) !important;
+}
+
+.DialogProgressBar_Value {
+    background: linear-gradient(to bottom, var(--accent-light) 0%, var(--accent, #785589) 80%) !important;
+}
+
+._3raSL6OYLHmLlbF96kGtnr {
+    color: color-mix(in srgb, var(--accent, #785589) 50%, transparent) !important;
+}
+
+._1BxZDLT8KveuJzn-1q4NTP .OS07NfYlp6v-Eh5oQ7dwn,
+.OS07NfYlp6v-Eh5oQ7dwn {
+    color: color-mix(in srgb, var(--accent, #785589) 50%, transparent) !important;
+}
+
+.Ayu--dDVVaKmP2gNYPAQ0._33jqEbo2sBXJZ08w9BkdEM svg,
+._33jqEbo2sBXJZ08w9BkdEM svg {
+    color: color-mix(in srgb, var(--accent, #785589) 90%, transparent) !important;
+}
+
+._5TdA4FjU9OYsTIaHzloD._33jqEbo2sBXJZ08w9BkdEM .eXF8xL2LUtzeWMbK-FSRz,
+._5TdA4FjU9OYsTIaHzloD._33jqEbo2sBXJZ08w9BkdEM ._34H1wIZZZBEL43X2j8RFu6 {
+    color: var(--accent-light) !important;
+}
+
+.throbber > div {
+    background-color: var(--accent-light) !important;
+}
+
+._2wAKy-0ZkO_vhbiQCP9MgE .SVGIcon_Throbber path,
+._2wAKy-0ZkO_vhbiQCP9MgE .SVGIcon_Throbber circle {
+    stroke: var(--accent-light) !important;
+}
+
+._2wAKy-0ZkO_vhbiQCP9MgE .SVGIcon_Throbber path[fill] {
+    fill: var(--accent-light) !important;
+}
+
+._2rjVTGz8aLvqOdz5v2gq5C,
+._2TFwkTHFarPR6odqac3Cp ._1ho9h4BUEDODxwgDLQIUxv {
+    color: var(--accent, #785589) !important;
+}
+
+.NoRFSLSfwRijJQt7R51OT.CX4Dp8XyHswkGEEnWeUpq,
+._1llZalHthucWjyKqSkf7fR.CX4Dp8XyHswkGEEnWeUpq,
+._3yP_pf4vx1Q4W0mt2DR32P.CX4Dp8XyHswkGEEnWeUpq,
+._19SMSHLlXqSLnXM3NjDNBS.CX4Dp8XyHswkGEEnWeUpq,
+._1Ze1RZ7I8e5cSlaWAl48bh.CX4Dp8XyHswkGEEnWeUpq,
+._2swvcAycL4d0UoHFDoe6-d.CX4Dp8XyHswkGEEnWeUpq,
+._3s28A0XlOXUOAWRIuBKHuH.CX4Dp8XyHswkGEEnWeUpq,
+._3U3h5KQ5DocAUo4lO8cL5l.CX4Dp8XyHswkGEEnWeUpq {
+    background-color: var(--accent, #785589) !important;
+    border-color: var(--accent, #785589) !important;
+}
+
+._2bl0iQ9xigbq4Zd1NI6NZl::before {
+    background: var(--accent, #785589) !important;
+}
+
+._1CwIxtn7jzsKgebTf7Vep9 ._2mYcP1SoccbqWVf6VWV5e1._1Z6fdnsbwK1iTVmPQynYRi,
+._11VWkpWTaRCptZe9_D-Twj ._1AHwgG8SLF8QL4SPHixfq {
+    background-color: var(--accent, #785589) !important;
+}
+
+._1kCN0pAntrcGCSmcc-vYdk:not(.Z3L6KGVxi4ZjGUzbYUjBC):hover,
+._2-dSBTJ6PQzCGvK48gjCCf ._3h6sHYHa8EFm2_xoGiVAnh:hover {
+    background: linear-gradient(-60deg, var(--accent-darker) 5%, var(--accent-light) 95%) !important;
+}
+
+._3oSHTIvUhbK90D9Uvj438V {
+    border-bottom-color: var(--accent-light) !important;
+}
+
+._3lJb_YN8uykqLcm4eG1jRF._8XjrTFzaSA8ubHvHCu44L,
+._3lJb_YN8uykqLcm4eG1jRF:hover {
+    border-bottom-color: var(--accent-light) !important;
+}
+
+._3hS8NFdPTrUehJGNVT0PtV {
+    border-right-color: var(--accent-light) !important;
+}
+
+._2AzIX5kl9k6JnxLfR5H4kX {
+    transition:
+        background-position 0.35s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease,
+        transform 0.12s ease !important;
+}
+
+._2AzIX5kl9k6JnxLfR5H4kX:hover {
+    background-position: 0% !important;
+    filter: brightness(1.1);
+    box-shadow:
+        0 0 14px color-mix(in srgb, var(--accent, #785589) 55%, transparent),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+}
+
+._2AzIX5kl9k6JnxLfR5H4kX:active {
+    transform: translateY(1px);
+    filter: brightness(0.95);
+}
+
+._2AzIX5kl9k6JnxLfR5H4kX svg {
+    transition: transform 0.2s ease;
+}
+
+._2AzIX5kl9k6JnxLfR5H4kX:hover svg {
+    transform: scale(1.15);
+}

@@ -1,0 +1,9 @@
+/* Setting "Last Update" = Hide. */
+:root {
+    --sd-last-update: off;
+}
+
+html.sd-sm .sd-sm-fact-upd,
+.sd-gpm-stat[data-k="updated"] {
+    display: none !important;
+}

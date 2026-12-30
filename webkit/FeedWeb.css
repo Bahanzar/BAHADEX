@@ -1,0 +1,23 @@
+/* Friend Activity as the Friends tab of the Feed. The look itself is steam/Feed.css. */
+:root.sd-fw, :root.sd-fw body { overflow: hidden !important; }
+:root.sd-fw #blotter_page > :not(#blotter_content), :root.sd-fw #blotter_content > :not(.sd-fd) { display: none !important; }
+:root:root .sd-fd.is-web { left: 0; right: 0; top: 0; background: transparent !important; }
+.sd-fd.is-web a { color: inherit; }
+
+/* The link to Steam's own post shows when the pointer is on the line */
+.sd-fd.is-web .sd-fw-rx { flex: none; opacity: 0; transition: opacity 0.12s ease; }
+.sd-fd.is-web .sd-fd-al:hover > .sd-fw-rx, .sd-fd.is-web .sd-fw-rx:is(:focus-visible, .is-open), .sd-fd.is-web .sd-fd-rate .sd-fd-link.is-open { opacity: 1; }
+
+.sd-fd.is-web .sd-fw-steam { display: block; padding: 8px 0 10px; border: 0; content-visibility: visible; cursor: default; }
+.sd-fd.is-web .sd-fw-steam .sd-act-item { display: block !important; }
+
+.sd-fd.is-web .sd-fw-post { width: min(640px, 100%); margin: 0; box-sizing: border-box; }
+.sd-fd.is-web .sd-fw-post[hidden] { display: none !important; }
+.sd-fd.is-web .sd-fw-post .sd-act-postbtn { flex-direction: row-reverse; }
+.sd-fd.is-web .sd-fw-sent:not(:empty) { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--sd-f-line); font-size: 14px; }
+/* The row above already says it: only Steam's buttons and comments are left */
+.sd-fd-prb .sd-fw-steam [data-sd-kind="buy"] :is(.blotter_author_block, .blotter_gamepurchase_content, .blotter_gamepurchase_details),
+.sd-fd-prb .sd-fw-steam [data-sd-kind="review"] :is(.blotter_author_block, .blotter_group_announcement_header, .found_helpful, .vote_header, .apphub_CardTextContent),
+.sd-fd-prb .sd-fw-steam [data-sd-kind="status"] :is(.blotter_author_block, .blotter_userstatus_header, .blotter_userstatus_content) { display: none !important; }
+/* Pictures stay hidden here too when the Feed hides them */
+.sd-fd.is-web.is-noshots .sd-fw-steam [data-sd-kind="shot"] img:is(.blotter_screenshot_image img, .highlight_strip_item img, .blotter_screenshot_image):not(:hover) { filter: blur(18px) brightness(0.8); }

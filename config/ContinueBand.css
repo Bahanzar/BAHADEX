@@ -1,0 +1,3 @@
+/* Setting "Continue Playing" = Band. */
+@import url(../steam/ContinuePlaying.css);
+:root { --sd-continue: band; }

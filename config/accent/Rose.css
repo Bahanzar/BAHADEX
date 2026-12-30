@@ -1,0 +1,2 @@
+/* Accent colour "Rose". */
+:root { --accent: #df274e !important;  --sd-spin-fallback: hue-rotate(142deg); }

@@ -1,0 +1,4 @@
+/* Setting "Price Conversion" = Replace. */
+:root {
+    --sd-try-mode: replace;
+}

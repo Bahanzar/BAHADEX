@@ -1,0 +1,99 @@
+/* Tooltips: the look of Tooltips.js. */
+.sd-tip {
+    position: fixed;
+    z-index: 100000;
+    display: none;
+    max-width: 340px;
+    padding: 6px 9px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bx-window, #191919) 96%, transparent);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px color-mix(in srgb, var(--bx-text, #fff) 12%, transparent);
+    color: var(--bx-text, #fff);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+
+.sd-tip.is-on {
+    display: block;
+    animation: sd-tip-in 0.12s ease-out;
+}
+
+@keyframes sd-tip-in { from { opacity: 0; } to { opacity: 1; } }
+
+.AchievementTooltip {
+    --sd-tt-r: color-mix(in srgb, var(--bx-text-2) 70%, transparent);
+}
+.AchievementTooltip:has(.RareAchievementIconGlowContainerRoot) {
+    --sd-tt-r: #f2bd3a;
+}
+.AchievementTooltip .AchievementTooltipBody {
+    background: var(--bx-window) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bx-text) 8%, transparent), 0 18px 48px rgba(0, 0, 0, 0.5) !important;
+    animation: sd-tt-in 0.14s ease-out both;
+}
+@keyframes sd-tt-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.AchievementTooltip .AchievementIconBackground,
+.AchievementTooltip .RareAchievementIconGlowContainerRoot {
+    display: none !important;
+}
+.AchievementTooltip .AchievementTooltipBody > .MinWidth {
+    padding: 16px 16px 12px !important;
+    gap: 14px !important;
+    align-items: flex-start !important;
+}
+.AchievementTooltip .AchievementTooltipBody > .MinWidth > .AchievementIconWrapper {
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px var(--sd-tt-r);
+    overflow: hidden;
+}
+.AchievementTooltip .AchievementTooltipBody > .MinWidth > .AchievementIconWrapper > img {
+    width: 64px !important;
+    height: 64px !important;
+}
+.AchievementTooltip .AchievementTooltipBody > .MinWidth .FlexGrow {
+    justify-content: flex-start !important;
+    gap: 4px;
+}
+.AchievementTooltip .AchievementTooltipBody > .MinWidth .FlexGrow > span:first-child {
+    color: var(--bx-text) !important;
+    font-weight: 600;
+    font-size: 15px !important;
+}
+.AchievementTooltip .AchievementTooltipBody > .MinWidth .FlexGrow > span + span {
+    color: var(--bx-text-2) !important;
+    font-size: 13px !important;
+    line-height: 1.35;
+}
+.AchievementTooltip .UnlockInfo {
+    background: none !important;
+    border-top: 1px solid color-mix(in srgb, var(--bx-text) 8%, transparent);
+    padding: 10px 16px 14px !important;
+    gap: 6px !important;
+}
+.AchievementTooltip .UnlockInfo > span:first-child:not(:last-child) {
+    color: var(--bx-text-3) !important;
+    font-size: 12px !important;
+}
+.AchievementTooltip .UnlockInfo > span:last-child {
+    align-self: flex-start;
+    width: auto !important;
+    color: color-mix(in srgb, var(--sd-tt-r) 45%, var(--bx-text)) !important;
+    background: color-mix(in srgb, var(--sd-tt-r) 16%, transparent);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px !important;
+    font-weight: 600;
+}

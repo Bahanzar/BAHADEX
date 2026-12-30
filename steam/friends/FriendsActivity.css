@@ -1,0 +1,276 @@
+/* The Activity tab of the friends window. */
+:root {
+    --sd-fact: on;
+    --sd-fact-own: #6cc24a;
+    --sd-fact-wish: #6dbaf5;
+}
+.sd-fact {
+    display: none;
+}
+.friendsListContainer[data-sd-tab="activity"] .FriendsListContent {
+    display: none !important;
+}
+.friendsListContainer[data-sd-tab="activity"] .sd-fact {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--bx-panel);
+    color: var(--bx-text);
+}
+.sd-fact button {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.sd-fact button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent, #785589) 60%, var(--bx-text));
+    outline-offset: -2px;
+}
+.sd-fact svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.sd-fact-kinds {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    padding: 10px 12px 6px;
+}
+.sd-fact .sd-fact-kinds > button {
+    display: grid;
+    flex: 1 1 0;
+    place-items: center;
+    height: 34px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bx-text) 5%, transparent);
+    color: var(--bx-text-3);
+}
+.sd-fact .sd-fact-kinds > button:hover {
+    color: var(--bx-text);
+}
+.sd-fact .sd-fact-kinds > button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--accent, #785589) 45%, var(--bx-panel));
+    color: var(--bx-text);
+}
+.sd-fact-note {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    align-self: flex-end;
+    height: 0;
+    padding-inline-end: 20px;
+    color: var(--bx-text-3);
+    font-size: 12px;
+    line-height: 28px;
+    text-align: end;
+}
+.sd-fact-list {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden auto;
+    padding: 0 0 8px 6px;
+    outline: none;
+}
+.sd-fact-list::-webkit-scrollbar {
+    width: 6px;
+}
+.sd-fact-day {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    padding: 0 8px;
+    background: var(--bx-panel);
+    color: var(--bx-text-2);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 28px;
+}
+.sd-fact-row + .sd-fact-day {
+    margin-top: 10px;
+}
+.sd-fact-row {
+    border-radius: 9px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 48px;
+}
+.sd-fact-top {
+    display: flex;
+    padding-inline-start: 8px;
+}
+.sd-fact-face {
+    flex: none;
+    align-self: flex-start;
+    margin-top: 8px !important;
+}
+.sd-fact-face img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+}
+.sd-fact .sd-fact-go {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 6px 8px 6px 12px;
+    border-radius: 9px;
+}
+.sd-fact-row:hover {
+    background: color-mix(in srgb, var(--bx-text) 5%, transparent);
+}
+.sd-fact-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+}
+.sd-fact-text > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sd-fact-text > b {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+}
+.sd-fact-text > .sd-fact-what {
+    display: -webkit-box;
+    color: var(--bx-text-3);
+    font-size: 13px;
+    line-height: 18px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.sd-fact-short,
+.sd-fact-marks {
+    display: none;
+}
+.sd-fact-game {
+    color: var(--bx-text-2);
+}
+.sd-fact-game.is-own {
+    color: color-mix(in srgb, var(--sd-fact-own) 78%, var(--bx-text));
+}
+.sd-fact-game.is-wish {
+    color: color-mix(in srgb, var(--sd-fact-wish) 78%, var(--bx-text));
+}
+.sd-fact-when {
+    flex: none;
+    color: var(--bx-text-3);
+    font-size: 12px;
+    line-height: 18px;
+}
+.sd-fact img.is-lost {
+    visibility: hidden;
+}
+.sd-fact-shots {
+    display: grid;
+    gap: 4px;
+    padding: 0 8px 10px 52px;
+}
+.sd-fact-shots.is-many {
+    grid-template-columns: 1fr 1fr;
+}
+.sd-fact-shots > button {
+    position: relative;
+}
+.sd-fact-shots > button > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+.sd-fact-shots img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    background: var(--bx-control);
+    object-fit: cover;
+}
+.sd-fact-row.is-open {
+    background: color-mix(in srgb, var(--bx-text) 5%, transparent);
+    content-visibility: visible;
+}
+.sd-fact-more {
+    padding: 0 8px 8px 46px;
+}
+.sd-fact-more .sd-fact-shots {
+    padding: 6px 0 4px 6px;
+}
+.sd-fact .sd-fact-line {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 28px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 18px;
+}
+.sd-fact .sd-fact-line:hover {
+    background: color-mix(in srgb, var(--bx-text) 7%, transparent);
+}
+.sd-fact .sd-fact-line > svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    color: var(--bx-text-3);
+}
+.sd-fact-line > .sd-fact-game {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.sd-fact .sd-fact-line.is-more {
+    padding-inline-start: 30px;
+    color: var(--bx-text-3);
+}
+.sd-fact-say {
+    padding: 28px 24px;
+    color: var(--bx-text-3);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+.sd-fact .sd-fact-say > button {
+    display: block;
+    margin: 10px auto 0;
+    color: var(--bx-text);
+    text-decoration: underline;
+}
+.sd-fact .sd-fact-all {
+    flex: none;
+    height: 38px;
+    margin: 6px 12px 12px;
+    border-radius: 8px;
+    background: var(--bx-control);
+    font-size: 13px;
+    text-align: center;
+}
+.sd-fact .sd-fact-all:hover {
+    background: color-mix(in srgb, var(--bx-text) 9%, var(--bx-control));
+}

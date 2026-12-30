@@ -1,0 +1,8 @@
+/* Setting "Player Count" = Hide. */
+:root {
+    --sd-players: off;
+}
+
+.sd-gpm-stat[data-k="players"] {
+    display: none !important;
+}

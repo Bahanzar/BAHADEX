@@ -1,0 +1,53 @@
+/* Sign-in window. */
+._1lh1eoT7GUVZHTWr7-Y2sI,
+.iFmZ1MGFHSo-,
+.iFmZ1MGFHSo-._2CaoYsqAs4o- {
+    background: var(--bx-sunk, #141414) !important;
+    animation: none !important;
+}
+
+.Fs9b97xiHiA-.mi54S6HQMRs- {
+    background: var(--bx-sunk, #141414) !important;
+}
+
+._1TR3CCCdSmI-0MXucYBuP2 ._3sa1NXudhvcc1U7HrlLdNQ,
+._1TR3CCCdSmI-0MXucYBuP2 .Fs9b97xiHiA- {
+    background: transparent !important;
+}
+
+._3sa1NXudhvcc1U7HrlLdNQ img._39-WTtOSEPJqAEjOcNGE3j,
+._3sa1NXudhvcc1U7HrlLdNQ img._1DWH_4M4yAq8O2T06-3ckY,
+.SpinnerLoaderContainer > img,
+.SteamLogoThrobber,
+.RwxfguS9Nxc- img,
+.RwxfguS9Nxc- svg,
+img[alt="Steam Spinner"],
+img[src*="steam_spinner"],
+#sd-startup img,
+#sd-startup svg,
+#sd-startup .SteamLogoThrobber {
+    filter: var(--sd-spin-filter, var(--sd-spin-fallback, none)) !important;
+}
+
+._1TR3CCCdSmI-0MXucYBuP2 ._234vZnlQxRbmkpJ5Qq82Mc {
+    margin-top: 6px;
+    color: var(--bx-text-2, #d9dadd) !important;
+    font-size: 15px !important;
+    letter-spacing: 0.02em;
+}
+
+._1TR3CCCdSmI-0MXucYBuP2 ._6Z2AOU-R-8aK7KZevey0W {
+    gap: 10px !important;
+    padding: 6px 12px 6px 6px !important;
+    background: color-mix(in srgb, var(--bx-text, #ffffff) 5%, transparent) !important;
+    border-radius: 4px !important;
+}
+
+._1TR3CCCdSmI-0MXucYBuP2 ._6Z2AOU-R-8aK7KZevey0W ._3YzgVE15q0lUY1uAwRQm1U > img {
+    border-radius: 3px;
+}
+
+._1TR3CCCdSmI-0MXucYBuP2 ._6Z2AOU-R-8aK7KZevey0W ._2tyxJwWA7FRwarLgRU2dWa {
+    color: var(--bx-text-2, #d9dadd) !important;
+    font-size: 13px !important;
+}

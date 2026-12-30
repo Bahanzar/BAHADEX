@@ -1,0 +1,31 @@
+/* Setting "Blur Personal Details" = Account and People: also your name and picture, and your friends'. */
+@import url(BlurAccount.css);
+:root { --sd-blur: people; }
+
+/* Pictures: Steam keeps them under "avatars"; the moving ones are known by their place. Groups stay clear. */
+:is(img[src*="/avatars/"], img[src*="://avatars."], [style*="://avatars."]):not(.profile_group_avatar img, .sd-fd-av.is-clan img),
+:is(.avatarHolder, .playerAvatar, .player_avatar, .friend_block_avatar, .profile_avatar_frame, .speakerAvatar, .friends_header_avatar) img {
+    filter: blur(7px) !important;
+}
+
+/* Names on web pages. In Steam's own windows steam/BlurPrivate.js marks them. */
+:is(
+    .actual_persona_name, .profile_header .nickname, .header_real_name bdi, .myworkshop_playerName, .guide_showcase_author, .workshopItemAuthorName, .apphub_CardContentAuthorName, .friendsName,
+    a[data-miniprofile]:not(.playerAvatar):not(:has(img)), .friendBlockContent, .friend_block_content,
+    .profile_small_header_name, .friends_header_name, .commentthread_author_link,
+    .sd-act-cname, .sd-act-cnick, .sd-fd-hvu-name, .sd-sm-fdname, .sd-rv-friend b, .sd-ghc-fname, [data-sd-user]:not(:has(img)),
+    .is-web :is(.sd-fd-pname, .sd-fd-nick, .sd-fd-gname[data-hover-user], .sd-fd-fctx-main[data-hover-user] .sd-fd-fctx-info, .sd-fd-srow[data-hover-user] .sd-fd-srl, .sd-fd-person[data-hover-user] > span:last-child, .sd-fd-viewh > b, .sd-fd-cm > b)
+) {
+    filter: blur(6px) !important;
+}
+
+/* A row clears as a whole. */
+:root:root:root :is(.friend, .friendBlock, .friend_block_v2, .sd-act-ch, .sd-vx-account, .AvatarAndUser, .commentthread_comment, .profile_header, .sd-sm-fdrow, .sd-rv-friend):hover :is([data-sd-priv], img, .friendBlockContent, .friend_block_content, .actual_persona_name, .nickname, .header_real_name bdi, .commentthread_author_link, .sd-act-cname, .sd-act-cnick, .sd-sm-fdname, b),
+:root:root:root :is(
+    img[src*="/avatars/"], img[src*="://avatars."], [style*="://avatars."], .playerAvatar img, .player_avatar img, .speakerAvatar img, .avatarHolder img,
+    .myworkshop_playerName, .guide_showcase_author, .workshopItemAuthorName, .apphub_CardContentAuthorName, .friendsName, a[data-miniprofile],
+    .profile_small_header_name, .friends_header_name, .friends_header_avatar img, .commentthread_author_link, .sd-act-cname, .sd-act-cnick, .sd-fd-hvu-name, [data-sd-user],
+    .is-web :is(.sd-fd-pname, .sd-fd-nick, .sd-fd-gname[data-hover-user], .sd-fd-fctx-info, .sd-fd-srl, .sd-fd-person > span:last-child, .sd-fd-viewh > b, .sd-fd-cm > b)
+):hover {
+    filter: none !important;
+}

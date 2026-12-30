@@ -1,0 +1,224 @@
+/* Game card on a cover: the look of GameHoverCard.js. */
+.sd-ghc {
+    position: fixed;
+    z-index: 950;
+    width: 280px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--bx-panel, #212121);
+    border: 1px solid color-mix(in srgb, var(--bx-text, #fff) 9%, transparent);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    color: var(--bx-text, #fff);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.16s ease-out, transform 0.16s ease-out;
+}
+
+.sd-ghc.is-left { transform: translateX(6px); }
+.sd-ghc.is-on { opacity: 1; transform: none; }
+
+.sd-ghc-top {
+    position: relative;
+    height: 118px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--bx-text, #fff) 5%, var(--bx-panel, #212121));
+}
+
+.sd-ghc-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.sd-ghc-top::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 45%, var(--bx-panel, #212121));
+}
+
+.is-standard > .sd-ghc-top { height: 96px; }
+
+.sd-ghc-top.no-art { display: none; }
+.sd-ghc-top.no-art + .sd-ghc-body { padding-top: 14px; }
+
+.sd-ghc-body {
+    display: grid;
+    gap: 12px;
+    padding: 10px 15px 15px;
+}
+
+.sd-ghc-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.sd-ghc-body > .sd-ghc-year { margin-top: -8px; }
+
+.sd-ghc-year {
+    min-height: 1.3em;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: color-mix(in srgb, var(--bx-text, #fff) 68%, var(--bx-panel, #212121));
+    font-variant-numeric: tabular-nums;
+}
+
+.sd-ghc-facts {
+    display: grid;
+    grid-template-columns: repeat(var(--sd-n, 3), minmax(0, 1fr));
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--bx-text, #fff) 9%, transparent);
+}
+
+/* The line between the scores and your own numbers when they share a row. */
+.sd-ghc-fact.is-first { position: relative; }
+.sd-ghc-fact.is-first::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -5px;
+    width: 1px;
+    background: color-mix(in srgb, var(--bx-text, #fff) 12%, transparent);
+}
+
+.sd-ghc-fact {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.sd-ghc-fact > b {
+    height: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 18px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.sd-ghc-fact > span {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: color-mix(in srgb, var(--bx-text, #fff) 68%, var(--bx-panel, #212121));
+}
+
+/* The number is on its way. */
+.sd-ghc .is-wait > b::before {
+    content: "";
+    display: inline-block;
+    width: 34px;
+    height: 10px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--bx-text, #fff) 12%, transparent);
+}
+
+.sd-ghc-hltb {
+    padding-top: 11px;
+    border-top: 1px solid color-mix(in srgb, var(--bx-text, #fff) 9%, transparent);
+}
+
+.sd-ghc-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: color-mix(in srgb, var(--bx-text, #fff) 85%, var(--bx-panel, #212121));
+}
+
+.sd-ghc .sd-progress-bar { height: 7px; margin: 9px 0 2px; }
+
+.sd-ghc-head > span {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Compact: two lines and the score. */
+.sd-ghc.is-compact {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: auto;
+    max-width: 280px;
+    min-width: 180px;
+    padding: 12px 14px;
+}
+
+.sd-ghc-side {
+    display: grid;
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+}
+
+.sd-ghc-side b {
+    font-weight: 500;
+    color: color-mix(in srgb, var(--bx-text, #fff) 85%, var(--bx-panel, #212121));
+}
+
+.is-compact > .sd-ghc-fact { flex: none; justify-items: end; }
+
+.sd-ghc.is-detailed { width: 310px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .sd-ghc { transition: none; }
+}
+
+/* Who plays it, in the "Friends Playing" order. */
+.sd-ghc-friends {
+    display: grid;
+    gap: 7px;
+    margin: 0 15px;
+    padding: 11px 0 14px;
+    border-top: 1px solid color-mix(in srgb, var(--bx-text, #fff) 9%, transparent);
+}
+
+.sd-ghc-friend {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    line-height: 20px;
+}
+
+.sd-ghc-friend > :is(img, i) {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--bx-text, #fff) 10%, transparent);
+}
+
+.sd-ghc-fname {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sd-ghc-friend > b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.sd-ghc-friend.is-now > .sd-ghc-fname { color: var(--bx-ingame, #90ba3c); }
+
+.sd-ghc-more {
+    font-size: 12px;
+    color: color-mix(in srgb, var(--bx-text, #fff) 68%, var(--bx-panel, #212121));
+}

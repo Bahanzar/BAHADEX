@@ -1,0 +1,44 @@
+name: Something looks wrong
+description: Report a bug in the theme
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Tell us which page you were on and what you expected to see. English or Turkish, both are fine.
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Which theme do you use?
+      options: [Dark, OLED, Deep Night, Light]
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostics report
+      description: |
+        BAHADEX Settings → Backup & maintenance → turn on Diagnostics. Click the small bar in the bottom right corner of the library, then Copy Report, and paste it here.
+        Your name, e-mail and Steam ID are left out, but the page you were on can be in it. Read it before you send it.
+      render: markdown
+  - type: input
+    id: versions
+    attributes:
+      label: Theme and Millennium versions
+      description: Only if you could not copy the report.
+      placeholder: "BAHADEX 0.7.1 beta, Millennium 3.10"
+  - type: checkboxes
+    id: update
+    attributes:
+      label: Did this start after an update?
+      options:
+        - label: Steam updated recently
+        - label: I updated the theme recently
+  - type: textarea
+    id: shot
+    attributes:
+      label: Screenshot
+      description: Drag a picture here. Turn on Blur Personal Details in BAHADEX Settings first, so your friends' names and your balance don't show.

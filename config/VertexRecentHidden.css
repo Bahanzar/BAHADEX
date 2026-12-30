@@ -1,0 +1,8 @@
+/* Setting "Recently Played" = Hide. */
+:root {
+    --sd-vx-recent: off;
+}
+
+#sd-vx .sd-vx-recent {
+    display: none !important;
+}

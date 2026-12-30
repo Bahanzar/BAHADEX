@@ -1,0 +1,197 @@
+/* The friends window; loads the chat window's styles too. */
+@import url(../../headers/WindowButtons.css);
+@import url(Chat.css);
+@import url(FriendsModern.css);
+@import url(../UserCard.css);
+@import url(../Icons.css);
+
+:where(.friendsui-container, #sd-fp) .friendListHeaderContainer,
+:where(.friendsui-container, #sd-fp) .friendlistListContainer,
+:where(.friendsui-container, #sd-fp) .chatRoomListContainer {
+    background: var(--bx-panel) !important;
+}
+:where(.friendsui-container, #sd-fp) .friendListHeaderContainer {
+    z-index: 2;
+}
+:where(.friendsui-container, #sd-fp) .friendStatusHover.ingame:is(:hover, .Friend_ContextMenuActive),
+:where(.friendsui-container, #sd-fp) .activeTab .TabSearchButton {
+    background: var(--bx-control) !important;
+}
+
+:where(.friendsui-container, #sd-fp) ._2EstNjFIIZm_WUSKm5Wt7n.friendsContextMenu.currentUserContextMenu {
+    background: var(--bx-window);
+}
+:where(.friendsui-container, #sd-fp) .PP7LM0Ow1K5qkR8WElLpt {
+    border-radius: var(--bx-corner) !important;
+    background: var(--bx-window) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendTab.socialListTab.activeTab {
+    background: transparent !important;
+    padding: 0 6px 6px 8px !important;
+}
+:where(.friendsui-container, #sd-fp) .activeTab {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+:where(.friendsui-container, #sd-fp) .friendsTabButtonsContainer {
+    padding-inline: 0 !important;
+}
+:where(.friendsui-container, #sd-fp) .inputContainer.no-drag > input {
+    background-color: var(--bx-control) !important;
+}
+:where(.friendsui-container, #sd-fp) .tabSearchTransitionGroup[data-bx-hint]:empty::before {
+    content: attr(data-bx-hint);
+    display: block;
+    line-height: 24px;
+    padding-inline-start: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--bx-text-3);
+    pointer-events: none;
+}
+
+:where(.friendsui-container, #sd-fp) .friend.quickAccessFriend .avatarHolder .avatar {
+    border-color: transparent !important;
+    border-radius: var(--bx-corner) !important;
+    outline: 1px solid var(--bx-line);
+    outline-offset: -1px;
+}
+:where(.friendsui-container, #sd-fp) .ingame .ContextMenuButton .SVGIcon_DownArrowContextMenu {
+    fill: var(--bx-ingame) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friend.offline .avatarHolder {
+    opacity: .5;
+}
+:where(.friendsui-container, #sd-fp) .friend.offline .labelHolder {
+    opacity: .96;
+}
+:where(.friendsui-container, #sd-fp) .friend.offline .labelHolder > :last-child > * {
+    color: var(--bx-text-3) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friend.awayOrSnooze .labelHolder {
+    opacity: .8;
+}
+
+:where(.friendsui-container, #sd-fp) img._3fM0F85j3aWVzr4RJM9-eu,
+:where(.friendsui-container, #sd-fp) ._3xUpb5DWXPFNcHHIcv-9pe.avatarStatus,
+:where(.friendsui-container, #sd-fp) .statusHeaderGlow,
+:where(.friendsui-container, #sd-fp) .tabLabel,
+:where(.friendsui-container, #sd-fp) .friendListFooter,
+:where(.friendsui-container, #sd-fp) .title-area-highlight {
+    display: none !important;
+}
+:where(.friendsui-container, #sd-fp) .singleWindowFocusBar {
+    background: var(--accent, #785589) !important;
+}
+:where(.friendsui-container, #sd-fp) .window_resize_grip {
+    width: 0 !important;
+    height: 0 !important;
+}
+
+:where(.friendsui-container, #sd-fp) .sd-ftabs {
+    display: flex;
+    flex: 0 0 auto;
+    background: var(--bx-panel);
+    border-bottom: 1px solid color-mix(in srgb, var(--bx-text, #fff) 8%, transparent);
+    position: relative;
+    z-index: 2;
+}
+
+:where(.friendsui-container, #sd-fp) .sd-ftab {
+    flex: 1 1 0;
+    position: relative;
+    padding: 9px 6px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bx-text-3, #8b8b8b);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+:where(.friendsui-container, #sd-fp) .sd-ftab:hover,
+:where(.friendsui-container, #sd-fp) .sd-ftab:focus-visible {
+    color: var(--bx-text-2, #d6d6d6);
+    background: color-mix(in srgb, var(--bx-text, #fff) 4%, transparent);
+}
+
+:where(.friendsui-container, #sd-fp) .sd-ftab.is-active {
+    color: var(--bx-text, #ffffff);
+}
+
+:where(.friendsui-container, #sd-fp) .sd-ftab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent, #785589);
+}
+
+:where(.friendsui-container, #sd-fp) .friendsListContainer[data-sd-tab="friends"] .FriendsListChatSection {
+    display: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendsListContainer[data-sd-tab="chats"] .friendlistListContainer {
+    display: none !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendsListContainer[data-sd-tab="chats"] .FriendsListContent {
+    overflow-y: auto !important;
+}
+
+:where(.friendsui-container, #sd-fp) .FriendsListContent,
+:where(.friendsui-container, #sd-fp) .FriendsListChatSection {
+    background-color: var(--bx-panel) !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendsListContainer[data-sd-tab="chats"] .FriendsListChatSection {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendsListContainer[data-sd-tab="chats"] .chatRoomListContainer {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow-y: visible !important;
+}
+
+:where(.friendsui-container, #sd-fp) .friendlist > .friendListHeaderContainer + div {
+    background-color: var(--bx-panel) !important;
+}
+:where(.friendsui-container, #sd-fp) .friendlist > .friendListHeaderContainer + div:not(.FriendsListContent) > div > div:nth-child(1) {
+    color: var(--bx-text, #fff) !important;
+}
+:where(.friendsui-container, #sd-fp) .friendlist > .friendListHeaderContainer + div:not(.FriendsListContent) > div > div:nth-child(2) {
+    color: var(--bx-text-3, #999) !important;
+}
+:where(.friendsui-container, #sd-fp) .friendlist > .friendListHeaderContainer + div:not(.FriendsListContent) button {
+    background: var(--accent, #785589) !important;
+    color: var(--on-accent, #fff) !important;
+    font-family: inherit !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+:where(.friendsui-container, #sd-fp) .friendlist > .friendListHeaderContainer + div:not(.FriendsListContent) button:hover {
+    filter: brightness(1.1);
+}
+:where(.friendsui-container, #sd-fp) .friendsTabButtonsContainer .TabSearchButton .ColorSelector {
+    stroke: var(--bx-text-2) !important;
+    fill: var(--bx-text-2) !important;
+}
+
+/* Offline, Online and In-Game under your own name: Steam's grey is too dark on the theme's panels. */
+.-rLUGeiOB5k- { filter: brightness(1.4); }

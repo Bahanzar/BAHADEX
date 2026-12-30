@@ -1,0 +1,8 @@
+/* Setting "Game Notes" = Hide. */
+:root {
+    --sd-notes: off;
+}
+
+.sd-notes {
+    display: none !important;
+}

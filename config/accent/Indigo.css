@@ -1,0 +1,2 @@
+/* Accent colour "Indigo". */
+:root { --accent: #6163ee !important; --sd-spin-fallback: hue-rotate(34deg); }

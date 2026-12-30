@@ -1,0 +1,14 @@
+/* Hides Steam's Special Offers popup before it is drawn. */
+html,
+body {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+.OHqriWEZ3J0-,
+._1QsiTyNL-86QdLgg0F0ArV,
+.jdr423QSddvvrymBOD45H,
+.CDZGBLU0BV8- {
+    display: none !important;
+}

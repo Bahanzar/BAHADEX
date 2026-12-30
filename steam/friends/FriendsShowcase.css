@@ -1,0 +1,291 @@
+/* Friends list, Showcase: picture cards for friends in a game, avatars side by side for the rest, bubbles in chats. */
+@import url(FriendsCozy.css);
+
+:root {
+    --sd-flist: showcase;
+    --sd-card: color-mix(in srgb, var(--bx-text) 5%, var(--bx-panel));
+    --sd-bubble: color-mix(in srgb, var(--bx-text) 9%, var(--bx-row));
+}
+.friendsListContainer .friendGroup .groupList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    gap: 2px;
+    padding: 0 8px;
+}
+.friendsListContainer .friendGroup .groupList > * {
+    min-width: 0;
+}
+.friendsListContainer .friendGroup .groupList > :has(> .friend.ingame) {
+    grid-column: 1 / -1;
+}
+
+.friendsListContainer .friendlistListContainer .friend.ingame {
+    isolation: isolate;
+    overflow: hidden;
+    height: 70px !important;
+    margin: 2px !important;
+    padding: 0 12px 0 14px !important;
+    border-radius: 10px;
+    background-color: var(--sd-card) !important;
+}
+.friendsListContainer .friendlistListContainer .friend.ingame.friendStatusHover:hover,
+.friendsListContainer .friendlistListContainer .friend.ingame.Friend_ContextMenuActive {
+    background-color: color-mix(in srgb, var(--bx-text) 12%, var(--bx-panel)) !important;
+}
+.friendsListContainer .friendlistListContainer .friend[data-sd-game]::after {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: 62%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 0.05) 46%, rgb(0 0 0 / 0.45) 64%, #000 88%);
+    mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 0.05) 46%, rgb(0 0 0 / 0.45) 64%, #000 88%);
+    animation: sd-fshow 0.35s ease;
+}
+@keyframes sd-fshow {
+    from { opacity: 0; }
+}
+.friendsListContainer .friendlistListContainer .friend > span:first-child + div,
+.friendsListContainer .friendlistListContainer .friend .avatarHolder,
+.friendsListContainer .friendlistListContainer .friend .avatarHolder img.avatar {
+    width: 42px !important;
+    height: 42px !important;
+}
+.friendsListContainer .friendlistListContainer .friend.ingame .avatarHolder img.avatar {
+    box-shadow: 0 0 0 2px var(--sd-card), 0 0 0 4px var(--sd-st);
+}
+.friendsListContainer .friendlistListContainer .friend.ingame .labelHolder {
+    margin-inline: 15px 32% !important;
+}
+.friendsListContainer .friendlistListContainer .friend.ingame .labelHolder > :last-child {
+    flex-direction: column !important;
+    align-items: stretch;
+}
+.friendsListContainer .friendlistListContainer .friend.ingame .labelHolder > :last-child > :first-child {
+    font-weight: 500;
+}
+.friendsListContainer .friendlistListContainer .friend.ingame .labelHolder > :last-child > :nth-child(2) {
+    flex: none;
+    color: var(--bx-text-2) !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+}
+.friendsListContainer .friendlistListContainer .friend .labelHolder > :last-child > :nth-child(2)::before {
+    content: none;
+}
+
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) {
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    height: 76px !important;
+    margin: 0 !important;
+    padding: 8px 2px 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder {
+    flex: none !important;
+    width: 100% !important;
+    margin: 7px 0 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder > :first-child {
+    justify-content: center;
+}
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder > :first-child > :first-child {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 16px !important;
+}
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder > :last-child {
+    display: none !important;
+}
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder > :first-child > .ContextMenuButton {
+    position: absolute !important;
+    top: 2px;
+    inset-inline-end: 2px;
+    margin: 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder > :first-child[data-sd-new]::after {
+    position: absolute;
+    top: 0;
+    inset-inline-start: calc(50% + 10px);
+    margin: 0;
+}
+/* Steam's nickname star, phone and "asleep" marks leave the name's line; the last two sit at the picture's corners. */
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder > :first-child > span {
+    display: none !important;
+}
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder > :first-child > div:not(:first-child, .ContextMenuButton) {
+    position: absolute !important;
+    top: 6px;
+    inset-inline-start: calc(50% - 35px);
+    margin: 0 !important;
+}
+.friendsListContainer .friendlistListContainer .friend:not(.ingame) .labelHolder > :first-child > div:has(> [data-text]) {
+    inset-inline-start: calc(50% + 25px);
+}
+.friendsListContainer .friendlistListContainer .friend.awayOrSnooze:not(.ingame) .avatarHolder img.avatar {
+    opacity: 0.6;
+}
+.friendsListContainer .friendGroup.gameGroup .friend {
+    margin-inline-start: 2px !important;
+}
+
+:is(html, aside).client_chat_frame .chatWindow .chatHeader[data-sd-play] {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box !important;
+    height: 56px !important;
+    padding: 0 56px 0 18px !important;
+    background:
+        linear-gradient(90deg, var(--sd-card), color-mix(in srgb, var(--sd-card) 88%, transparent) 25%, color-mix(in srgb, var(--sd-card) 55%, transparent) 50%, transparent 85%) right / 60% 100% no-repeat,
+        var(--sd-game, none) right / 60% auto no-repeat,
+        var(--sd-card) !important;
+}
+.chatHeader[data-sd-play]::before,
+.chatHeader[data-sd-rich]::after {
+    content: attr(data-sd-play);
+    max-width: 60%;
+    overflow: hidden;
+    color: var(--bx-ingame);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.chatHeader[data-sd-rich]::after {
+    content: attr(data-sd-rich);
+    color: var(--bx-text-2);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+}
+.chatTabList .labelHolder[data-sd-sub]::after {
+    content: none;
+}
+
+.chatWindow .chatHistory .ChatMessageBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin-top: 12px !important;
+    padding: 0 8px 0 44px !important;
+}
+.chatWindow .chatHistory .ChatMessageBlock > .isCurrentUser {
+    align-self: flex-end;
+}
+.chatWindow .chatHistory {
+    overflow-x: clip;
+}
+.chatWindow .chatHistory .ChatSpeaker,
+.chatWindow .chatHistory .speakerHoverArea {
+    min-width: 0;
+    max-width: 100%;
+}
+.chatWindow .chatHistory .msg:not(.timeDivision) {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 78%;
+    padding: 0 !important;
+}
+:is(html, aside).client_chat_frame .chatWindow .chatHistory .msg:not(.timeDivision):hover {
+    background: none !important;
+}
+.chatWindow .chatHistory .msg:not(.timeDivision) .msgText {
+    box-sizing: border-box;
+    padding: 7px 12px !important;
+    border-radius: 14px;
+    background: var(--sd-bubble);
+    color: var(--bx-text) !important;
+    overflow-wrap: anywhere;
+}
+.chatWindow .chatHistory .ChatMessageBlock > .msg:last-child .msgText {
+    border-end-start-radius: 4px;
+}
+.chatWindow .chatHistory .msg.isCurrentUser .msgText {
+    background: var(--accent, #785589);
+    color: var(--on-accent, #fff) !important;
+}
+.chatWindow .chatHistory .ChatMessageBlock > .msg.isCurrentUser:last-child .msgText {
+    border-end-start-radius: 14px;
+    border-end-end-radius: 4px;
+}
+.chatWindow .chatHistory .msgText :is(a, .NonInlinedEmbed) {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+.chatWindow .chatHistory .msg.isCurrentUser .msgText a {
+    color: inherit !important;
+    text-decoration: underline;
+}
+/* Steam sizes a picture by its row's width, so a row with one cannot shrink to its content. */
+.chatWindow .chatHistory .msg:has(> .msgText > .chatImageContainer) {
+    width: 78%;
+}
+.chatWindow .chatHistory .msg:not(.timeDivision) .msgText:has(> .chatImageContainer) {
+    padding: 0 !important;
+    background: none;
+}
+.chatWindow .chatHistory .msgText > .chatImageContainer {
+    display: block !important;
+    width: 100%;
+}
+.chatWindow .chatHistory .chatImageContainer .BBCodeImageWrapper {
+    overflow: hidden;
+    border-radius: 12px;
+}
+.chatWindow .chatHistory .msg.isCurrentUser .chatImageContainer .BBCodeImageWrapper {
+    margin-inline-start: auto;
+}
+.chatWindow .chatHistory .speakerHoverArea > :first-child {
+    top: 0;
+    inset-inline-start: 6px;
+}
+.chatWindow .chatHistory .speakerHoverArea > :first-child,
+.chatWindow .chatHistory .speakerAvatar,
+.chatWindow .chatHistory .speakerAvatar img.avatar {
+    width: 30px !important;
+    height: 30px !important;
+}
+.chatWindow .chatHistory .ChatMessageBlock {
+    position: relative;
+}
+.chatHeader:not(.titleBarContainer) ~ .ChatRoomGroupDialog_contents .chatHistory .ChatMessageBlock {
+    padding-inline: 8px !important;
+}
+.chatHeader:not(.titleBarContainer) ~ .ChatRoomGroupDialog_contents .chatHistory .ChatSpeaker {
+    order: 1;
+}
+.chatWindow .chatHistory .isCurrentUser .speaker,
+.chatHeader:not(.titleBarContainer) ~ .ChatRoomGroupDialog_contents .chatHistory .speaker {
+    position: relative;
+    padding-inline: 4px !important;
+}
+.chatWindow .chatHistory .isCurrentUser .speakerTimeStamp,
+.chatHeader:not(.titleBarContainer) ~ .ChatRoomGroupDialog_contents .chatHistory .speakerTimeStamp {
+    margin: 0 !important;
+    line-height: 16px !important;
+}
+/* The person's card and menu open from the time where the name and picture are not drawn. */
+.chatWindow .chatHistory .isCurrentUser .speakerHoverArea,
+.chatHeader:not(.titleBarContainer) ~ .ChatRoomGroupDialog_contents .chatHistory .speakerHoverArea {
+    position: absolute !important;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    cursor: pointer;
+}
+.chatWindow .chatHistory .msg .FriendChatTimeStamp {
+    top: 9px !important;
+    inset-inline: auto -46px !important;
+    width: 40px;
+}
+.chatWindow .chatHistory .msg.isCurrentUser .FriendChatTimeStamp {
+    inset-inline: -46px auto !important;
+}
+.chatWindow .chatHistory .msg.timeDivision.time_passes {
+    display: none !important;
+}

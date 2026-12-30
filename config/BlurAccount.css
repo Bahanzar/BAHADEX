@@ -1,0 +1,13 @@
+/* Setting "Blur Personal Details" = Account. Point at a blurred word to read it. */
+:root { --sd-blur: account; }
+
+/* Steam's own windows: marked by steam/BlurPrivate.js. */
+[data-sd-priv],
+/* Web pages: account page, market, purchase history, header; friend code and invitation link. */
+:is(.youraccount_pageheader, .youraccount_steamid, .account_data_field, .accountData.price a, .accountBalance .price, #header_wallet_balance, #marketWalletBalanceAmount, .wht_wallet_balance, #account_dropdown .account_name, .friends_content :is(h1, div):not(:has(*)):has(+ button)) {
+    filter: blur(6px) !important;
+}
+[data-sd-priv]:hover,
+:is(.youraccount_pageheader, .youraccount_steamid, .account_data_field, .accountData.price a, .accountBalance .price, #header_wallet_balance, #marketWalletBalanceAmount, .wht_wallet_balance, #account_dropdown .account_name, .friends_content :is(h1, div):not(:has(*)):has(+ button)):hover {
+    filter: none !important;
+}

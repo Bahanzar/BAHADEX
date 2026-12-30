@@ -1,0 +1,56 @@
+/* Game page, play bar. */
+[data-sd-cloud] ._3m_zjRTQBqcfzCjXLXUHcR {
+    display: none !important;
+}
+
+[data-sd-cloud] {
+    cursor: default;
+}
+
+[data-sd-hide] {
+    display: none !important;
+}
+
+.sd-stat-card {
+    position: fixed;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    background: var(--bx-panel, #212121);
+    border: 1px solid color-mix(in srgb, var(--bx-text) 8%, transparent);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    font-size: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.sd-stat-card.is-on {
+    opacity: 1;
+    transform: none;
+}
+
+.sd-stat-card-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    white-space: nowrap;
+}
+
+.sd-stat-card-key {
+    color: color-mix(in srgb, var(--bx-text) 54.5%, var(--sd-paper));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 11px;
+    align-self: center;
+}
+
+.sd-stat-card-val {
+    color: var(--bx-text-2, #d9dadd);
+}

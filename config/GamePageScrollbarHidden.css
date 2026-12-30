@@ -1,0 +1,10 @@
+/* Setting "Game Page Scrollbar" = Hide. */
+._2l416KfEtI4CL0mCUEmOBw:has(.NZMJ6g2iVnFsOOp-lDmIP) {
+    scrollbar-width: none !important;
+    scrollbar-gutter: auto !important;
+}
+
+._2l416KfEtI4CL0mCUEmOBw:has(.NZMJ6g2iVnFsOOp-lDmIP)::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+}

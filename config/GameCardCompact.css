@@ -1,0 +1,4 @@
+/* Setting "Game Card" = Compact. */
+:root {
+    --sd-ghc: compact;
+}

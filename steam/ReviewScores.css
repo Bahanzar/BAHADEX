@@ -1,0 +1,129 @@
+/* Review scores: the look of ReviewScores.js. */
+.sd-reviews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    margin: 0 0 16px 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    order: -1;
+}
+
+.sd-reviews[data-state="empty"] {
+    display: none !important;
+}
+
+.sd-reviews-cell {
+    flex: 1 1 190px;
+    padding: 10px 14px 12px;
+    background: var(--bx-panel, #212121);
+    min-width: 0;
+}
+
+.sd-reviews:has(> .sd-mc) > .sd-hltb {
+    flex-basis: 100%;
+}
+
+.sd-reviews-link,
+.sd-mc,
+.sd-hltb {
+    cursor: pointer;
+}
+
+.sd-reviews-link:focus-visible,
+.sd-mc:focus-visible,
+.sd-hltb:focus-visible,
+.sd-progress-card.is-link:focus-visible {
+    outline: 2px solid var(--sd-focus, var(--accent, #785589));
+    outline-offset: -2px;
+}
+
+.sd-reviews-link:hover,
+.sd-mc:hover,
+.sd-hltb:hover {
+    background: color-mix(in srgb, var(--accent, #785589) 10%, var(--bx-panel, #212121));
+}
+
+.sd-reviews-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9a9a9a;
+    margin-bottom: 6px;
+}
+
+.sd-reviews .sd-reviews-cell.sd-rc.sd-rc {
+    position: relative; overflow: hidden; box-sizing: border-box; min-width: 0; height: 112px; padding: 9px 9px 0 10px !important;
+    display: grid; grid-template: "k v" auto "s v" auto / minmax(0, 1fr) auto; align-content: start !important; align-items: center; column-gap: 1px; row-gap: 0;
+    border-image: none !important; border-radius: 6px !important;
+}
+.sd-reviews .sd-rc::after {
+    content: ""; position: absolute; inset: 0; box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--bx-text) 9%, transparent); border-right-color: transparent; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(to top, var(--fc) var(--fv, 0%), color-mix(in srgb, var(--bx-text) 9%, transparent) 0) right / 5px 100% no-repeat border-box;
+}
+.sd-rc > :is(.sd-reviews-title, .sd-rc-v, .sd-rc-s) { position: relative; margin: 0 !important; min-width: 0; }
+.sd-rc > :is(.sd-reviews-title, .sd-rc-s) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd-reviews .sd-rc.sd-rc > .sd-reviews-title { grid-area: k; font-size: 12px; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--bx-text); }
+.sd-rc-s { grid-area: s; display: flex; flex-wrap: wrap; column-gap: 0.28em; height: 1.25em; font-size: 11px; line-height: 1.25; color: var(--bx-text-2); font-variant-numeric: tabular-nums; }
+.sd-rc-s > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sd-rc-v { grid-area: v; font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: var(--bx-text); font-variant-numeric: tabular-nums; }
+.sd-rc:is(.is-none, .is-few) .sd-rc-v { color: var(--bx-text-2); }
+.sd-reviews .sd-reviews-cell.sd-rcat.sd-rcat { flex: 1 1 100%; grid-column: 1 / -1; padding: 0 !important; border-image: none !important; border-radius: 6px !important; }
+.sd-rc-logo { position: absolute; right: -22px; bottom: -22px; width: 108px; height: 108px; opacity: 0.16; transform: rotate(-14deg); pointer-events: none; transition: opacity 0.2s ease; color: var(--bx-text); }
+.sd-rc.is-opencritic .sd-rc-logo { color: #fc430a; }
+.sd-rc.is-metacritic .sd-rc-logo { color: #ffcc34; }
+.sd-rc-logo svg { display: block; width: 100%; height: 100%; }
+.sd-rc:hover .sd-rc-logo { opacity: 0.28; }
+.sd-reviews .sd-reviews-cell.sd-rc.sd-rc.sd-rc:hover { background: color-mix(in srgb, var(--fc) 13%, var(--bx-panel, #212121)) !important; }
+.sd-reviews .sd-reviews-cell.sd-rc.sd-rc.is-plain { padding-bottom: 11px !important; grid-template: "k" auto "s" auto "v" 1fr / minmax(0, 1fr); align-content: stretch !important; }
+.sd-rc.is-plain .sd-rc-v { align-self: end; margin: 0 0 0 -2px !important; font-size: 46px; line-height: 0.78; letter-spacing: -0.02em; color: var(--fi); }
+
+.sd-hltb-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.sd-hltb-stat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sd-hltb-time {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #e8e8e8;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sd-hltb-time.is-empty {
+    color: #5a5a5a;
+}
+
+.sd-hltb-label {
+    margin-top: 3px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8b8b8b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#hltb-for-millennium {
+    display: none !important;
+}
+
+.sd-progress { display: none; }
+
+.sd-reviews-head { display: none; }

@@ -1,0 +1,4 @@
+/* Setting "Cover Hover" = Zoom: a flat cover that only grows and stays still. */
+:root {
+    --sd-cover-hover: zoom;
+}

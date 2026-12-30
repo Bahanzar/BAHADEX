@@ -1,0 +1,6 @@
+/* Setting "Notifications" = Bottom right. */
+@import url(../steam/Notifications.css);
+
+:root {
+    --sd-note-pos: br;
+}

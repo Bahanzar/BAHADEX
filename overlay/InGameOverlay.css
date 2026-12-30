@@ -1,0 +1,184 @@
+/* The in-game overlay (Shift+Tab). */
+@import url(../themes/accent-tones.css);
+@import url(../steam/AccentOverrides.css);
+@import url(OverlayWindows.css);
+@import url(OverlayBrowser.css);
+@import url(../steam/GameAchievements.css);
+@import url(../steam/Icons.css);
+
+._3OzkVrQFFPv0aV41N4MrHV ._3ZLaTxSHxeGcoKlIy_-Z0L,
+.fi6UDkxJq66MLo2z9wabQ .mh8m9p4PBg_Qrev1bfTzc,
+.fi6UDkxJq66MLo2z9wabQ .BoygotvcKo4DC4dSix8G3 {
+    background: var(--bx-well) !important;
+}
+
+._3OzkVrQFFPv0aV41N4MrHV ._3ZLaTxSHxeGcoKlIy_-Z0L:hover,
+.fi6UDkxJq66MLo2z9wabQ .mh8m9p4PBg_Qrev1bfTzc:hover {
+    background: var(--bx-line) !important;
+}
+
+._3OzkVrQFFPv0aV41N4MrHV ._3ZLaTxSHxeGcoKlIy_-Z0L._1BXjK5v8XI_SEhGola5ftn {
+    background: var(--accent, #785589) !important;
+}
+
+._3OzkVrQFFPv0aV41N4MrHV ._3ZLaTxSHxeGcoKlIy_-Z0L._1BXjK5v8XI_SEhGola5ftn:hover {
+    background: var(--accent-light) !important;
+}
+
+.fi6UDkxJq66MLo2z9wabQ .BoygotvcKo4DC4dSix8G3:hover {
+    background: #c44848 !important;
+}
+
+.C9tvuqqEXGcrkcAtHrQ_R ._3JV6-V6z0SKmNu6TlI1Bdr {
+    background: var(--bx-panel) !important;
+}
+
+.C9tvuqqEXGcrkcAtHrQ_R ._3EcEdRFCaMHk3xQ16qirtm._1dJ6yrpvLYTTBOt2IhFPua,
+.C9tvuqqEXGcrkcAtHrQ_R .EMpALkio49OZ9ttf0_k55._34zIwYKgEUJFl89eBq-bJh {
+    color: var(--accent-lighter) !important;
+}
+
+._27m9Qbg4ShilOgwvYZWV8l .-AETeIlbutpdtPQANmNIa ._2wBK7MqJSrj6QCxf3357yL,
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6.P46KVvNDqOUONCIHBwKgU,
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._1zaACxBAyMqq2MspuISjix .nzZlhFJAzKTdsKCWil0F9 {
+    background: var(--bx-panel) !important;
+}
+
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2fYjCJSwdJxdjbi7ysISdL ._2NLwfYHr9KUJZ7LD9nkyva:hover,
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._1zaACxBAyMqq2MspuISjix .nzZlhFJAzKTdsKCWil0F9:hover {
+    background: var(--bx-line) !important;
+}
+
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2OwqXw1nhBL430bsYTeEr-:hover,
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._3eNE5TKtDTnfNBAsCqfcP0:hover {
+    background: var(--bx-line) !important;
+    color: var(--bx-text, #fff) !important;
+}
+
+._3FQHgRosfNJYE44Fsd_U6z,
+.ZIP-MWMiskE-,
+.Zq-h9GbGs8Y- {
+    background: var(--bx-window) !important;
+}
+
+.ODpLjkbgMnhnQTcm8ZCMO ._3Fjw7Sm_QUgOr8r3khWTSm {
+    background: linear-gradient(to bottom, transparent, var(--bx-window)) !important;
+}
+
+._2cIsMgTamV-qptkDKO0XNC,
+._2Kmn7fJOkLT4KyWl467a9M,
+._3SGC6De_ZUjSViw20mnvYv,
+._316Uo4SBrQ_beBdSYn2HNO,
+._1tTuIhabs4uQQmR2udzw_P,
+._2Q5XpOy6hQxvdISYSpM2uM ._gDkIgrqhJq-FtbuR9wJi {
+    background: var(--bx-panel) !important;
+}
+
+._2cIsMgTamV-qptkDKO0XNC ._1GexwAUhhfR9pV4hZKQqQB,
+._2Kmn7fJOkLT4KyWl467a9M ._2R7YmAl504ZKKGFZJbu9Q1,
+._3SGC6De_ZUjSViw20mnvYv ._1HHLcoc2RojOP6yDCiMitt .ySY47YjOVEzyDBtKsXrId,
+._316Uo4SBrQ_beBdSYn2HNO .UWkKthLfz_5MM3NdASE2W ._2lgHVJbZwxb10Md7bZ6USU,
+._gDkIgrqhJq-FtbuR9wJi {
+    background: color-mix(in srgb, var(--bx-text, #fff) 7%, transparent) !important;
+}
+
+.HruWVPwIDh2FFOOH7OiSs .gioyPMOZttYFcnmgLnsWf > div {
+    background-image: radial-gradient(ellipse at top left, var(--bx-line), var(--bx-panel)) !important;
+}
+
+._1UJDmU3N-pkv7oTJ_Zf9nK .Shared_Radio_Group:not(.L2J24Sa_dQql2exoKoBMi),
+._1UJDmU3N-pkv7oTJ_Zf9nK .Shared_Radio_Group:not(.L2J24Sa_dQql2exoKoBMi) .RadioButton {
+    background: var(--bx-well) !important;
+    color: var(--bx-text-3) !important;
+}
+
+._1UJDmU3N-pkv7oTJ_Zf9nK .Shared_Radio_Group:not(.L2J24Sa_dQql2exoKoBMi) .RadioButton:not(._3hmGW9wIxNIoPPu1aS7rFm):hover {
+    background: var(--bx-line) !important;
+    color: var(--bx-text, #fff) !important;
+}
+
+._1UJDmU3N-pkv7oTJ_Zf9nK .Shared_Radio_Group .RadioButton._3-_jME_xsuvgT3Dvq4bw_q,
+._1UJDmU3N-pkv7oTJ_Zf9nK .Shared_Radio_Group .RadioButton._3-_jME_xsuvgT3Dvq4bw_q:hover {
+    background: var(--accent, #785589) !important;
+    color: var(--on-accent, #fff) !important;
+}
+
+._2fICi3Sa-9RSsaGQXtgYxE ._1BfvGliHSf2eWZCE__10m1 .kjBAvLwkb1RetQQxFsPjM {
+    background: var(--bx-control) !important;
+}
+
+._2fICi3Sa-9RSsaGQXtgYxE ._2j-W28YC1xAizcE7x9KkDT .DialogButton._30yh2Wd7sU_xpk8Z1gaTqE {
+    background: var(--accent, #785589) !important;
+    color: var(--on-accent, #fff) !important;
+}
+
+.C9tvuqqEXGcrkcAtHrQ_R.rfZwTCnSRyg-,
+.C9tvuqqEXGcrkcAtHrQ_R:has(.rfZwTCnSRyg-),
+.rfZwTCnSRyg- .C9tvuqqEXGcrkcAtHrQ_R,
+.rfZwTCnSRyg-,
+.rfZwTCnSRyg- ._3JV6-V6z0SKmNu6TlI1Bdr,
+.rfZwTCnSRyg- ._1UJDmU3N-pkv7oTJ_Zf9nK,
+.C9tvuqqEXGcrkcAtHrQ_R:has(.rfZwTCnSRyg-) ._3JV6-V6z0SKmNu6TlI1Bdr,
+.C9tvuqqEXGcrkcAtHrQ_R:has(.rfZwTCnSRyg-) ._1UJDmU3N-pkv7oTJ_Zf9nK {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+._1f9_BgoyE1cjqyeKD8dh9u .YzIcpcz4oFx-nndxro5jE {
+    background: linear-gradient(0.68deg, transparent 0.62%, var(--bx-window) 40%) !important;
+    box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.18) !important;
+}
+
+._162CJAH8jPwIYGGg5Q2YIc {
+    background: linear-gradient(transparent 0.62%, var(--bx-window) 40%) !important;
+    box-shadow: 0 -6px 10px -6px rgba(0, 0, 0, 0.18) !important;
+}
+
+.hXJt8CFzzitOG3moJEGg- {
+    color: var(--accent, #785589) !important;
+}
+
+._1mBfWZuIhnM- {
+    margin-inline-start: 7px !important;
+}
+._7WOoBmFX-uw- {
+    background: var(--bx-control) !important;
+}
+
+.DialogSlider_Slider {
+    background: var(--bx-sunk, #171717) !important;
+    border-color: var(--bx-control, #333) !important;
+    box-shadow: none !important;
+}
+.DialogSlider_Value {
+    background: var(--accent, #785589) !important;
+}
+.DialogSlider_Grabber {
+    background: color-mix(in srgb, var(--accent, #785589) 60%, #fff) !important;
+}
+
+.PopupFullWindow[class*="OverlayBrowser_"] > div:has(> .Focusable + .Focusable) {
+    background: var(--bx-panel, #222) !important;
+}
+.PopupFullWindow[class*="OverlayBrowser_"] > div:has(> .Focusable + .Focusable) > :last-child div {
+    color: var(--bx-text-3, #999) !important;
+}
+
+/* What lies on the darkened game itself: the same in every theme. */
+:root ._5WeQYVbKKuQ- ._02s34cKbqgg- { color: #b8bcbf !important; }
+:root .KbOXXb3oaVo-.DialogButton:not(.Primary) { color: var(--on-accent, #fff) !important; }
+@container style(--sd-light: 1) {
+    ._5WeQYVbKKuQ- .uWrnFHQrZ1I-.DialogButton { filter: none !important; }
+
+    /* Game Overview: its title and the names of its parts. */
+    :root .NNz4ERMAOQY-,
+    :root .AQGPOVQwkG0- > div { color: var(--bx-text) !important; }
+
+    /* The controller window stays dark in Steam: its texts stay light. */
+    .BasicUI.GamepadMode {
+        --bx-text: #fff;
+        --bx-text-2: #cecece;
+        --bx-text-3: #9b9b9b;
+    }
+}

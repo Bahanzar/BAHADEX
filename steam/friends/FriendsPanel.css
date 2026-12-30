@@ -1,0 +1,316 @@
+/* The look of FriendsPanel.js: the panel's place, its strip, and the room the page gives it. */
+@import url(Friends.css);
+
+:root { --sd-fp: on; }
+
+html.sd-fp-room ._3mz8wQ6Q44B8P7pzPP4Iyw { background: var(--bx-panel); }
+html.sd-fp-room[data-sd-fp="left"] ._3mz8wQ6Q44B8P7pzPP4Iyw > :nth-child(2) { margin-left: var(--sd-fp-room) !important; }
+html.sd-fp-room[data-sd-fp="right"] ._3mz8wQ6Q44B8P7pzPP4Iyw > :nth-child(2) { margin-right: var(--sd-fp-room) !important; }
+
+/* The theme's own pages stand over Steam's, beside the menu. */
+html.sd-fp-room[data-sd-fp="left"] body > :is(.sd-fd, .sd-cal, .sd-ap, .sd-yr) { margin-left: var(--sd-fp-room); }
+html.sd-fp-room[data-sd-fp="right"] body > :is(.sd-fd, .sd-cal, .sd-ap, .sd-yr) { margin-right: var(--sd-fp-room); }
+
+#sd-fp {
+    position: fixed;
+    top: var(--sd-vx-row, 56px);
+    bottom: 0;
+    left: var(--sd-vx-w, 0px);
+    z-index: 898;
+    display: flex;
+    box-sizing: border-box;
+    border-right: 1px solid color-mix(in srgb, var(--bx-text) 9%, transparent);
+    background: var(--bx-panel);
+    color: var(--bx-text);
+    user-select: none;
+    outline: none;
+}
+#sd-fp[hidden] { display: none; }
+/* Up to the top of the window. For Steam "no-drag" wins over everything in it: only what can be clicked gets it. */
+#sd-fp.is-tall { top: 0; }
+#sd-fp:not(.is-tall) :is(.ChatTabs, .chatTitleBar, .chatTitleBar *) { -webkit-app-region: no-drag; }
+/* The list to the top, the chats beside it below the search box. */
+#sd-fp.is-step { border: 0; background: none; box-shadow: none !important; pointer-events: none; }
+#sd-fp.is-step > * { box-shadow: 0 0 28px rgb(0 0 0 / 0.45); pointer-events: auto; }
+#sd-fp.is-step > .sd-fp-chat { height: calc(100% - var(--sd-vx-row, 56px)); margin-top: var(--sd-vx-row, 56px); }
+#sd-fp.is-tall :is(.currentUserContainer, .ChatTabs, .chatTitleBar, .chatTitleBar *) { -webkit-app-region: drag; }
+#sd-fp :is(.labelHolder, .chatTabSetContainer .no-drag, .sd-fp-key, .sd-fp-grip) { -webkit-app-region: no-drag; }
+html.sd-fp-on #sd-vx .sd-vx-friends { background: var(--sd-vx-hover); }
+/* Over the page: its own shadow, and a short slide from the menu's side. */
+#sd-fp.is-over {
+    box-shadow: 0 0 28px rgb(0 0 0 / 0.45);
+    animation: sd-fp-in 0.16s ease-out;
+}
+html[data-sd-fp="right"] #sd-fp.is-over { animation-name: sd-fp-in-right; }
+@keyframes sd-fp-in { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes sd-fp-in-right { from { opacity: 0; transform: translateX(14px); } }
+@media (prefers-reduced-motion: reduce) { #sd-fp.is-over { animation: none; } }
+html[data-sd-fp="right"] #sd-fp {
+    left: auto;
+    right: var(--sd-vx-w, 0px);
+    flex-direction: row-reverse;
+    border-right: 0;
+    border-left: 1px solid color-mix(in srgb, var(--bx-text) 9%, transparent);
+}
+#sd-fp > .sd-fp-side { position: relative; flex: none; width: var(--sd-fp-w); height: 100%; overflow: hidden; background: var(--bx-panel); }
+
+/* Chats in the place of the list, or beside it over the page. */
+#sd-fp > .sd-fp-chat {
+    position: relative;
+    display: none;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--sd-fp-cw);
+    height: 100%;
+    overflow: hidden;
+    border-left: 1px solid color-mix(in srgb, var(--bx-text) 9%, transparent);
+    background: var(--bx-panel);
+    user-select: text;
+}
+html[data-sd-fp="right"] #sd-fp > .sd-fp-chat { border-left: 0; border-right: 1px solid color-mix(in srgb, var(--bx-text) 9%, transparent); }
+#sd-fp.is-chat:is(.is-strip, :not(.is-one)) { box-shadow: 0 0 28px rgb(0 0 0 / 0.45); }
+#sd-fp.is-chat > .sd-fp-chat { display: block; }
+#sd-fp.is-one > .sd-fp-side { display: none; }
+#sd-fp.is-one > .sd-fp-chat { border: 0; animation: sd-fp-in-right 0.14s ease-out; }
+@media (prefers-reduced-motion: reduce) { #sd-fp.is-one > .sd-fp-chat { animation: none; } }
+#sd-fp :is(.sd-fp-chatbody, .sd-fp-chatroot, .popup_chat_frame, .multiChatDialog) { width: 100%; height: 100%; min-width: 0; }
+/* Steam's window bar has nothing to move here, and it lies over the tabs and the buttons: the mouse goes through it. */
+#sd-fp .sd-fp-chat .chatTitleBar, #sd-fp .sd-fp-chat .chatTitleBar * { pointer-events: none !important; }
+#sd-fp .sd-fp-chat .title-bar-actions { display: none !important; }
+#sd-fp .sd-fp-chat .chatTabSetContainer { box-sizing: border-box; max-width: 100%; padding-inline-end: 116px; }
+#sd-fp.is-one .sd-fp-chat .chatTabSetContainer { padding-inline-start: 40px; }
+#sd-fp .sd-fp-chat .sd-fp-key { top: 9px; width: 32px; height: 32px; }
+#sd-fp .sd-fp-chat .sd-fp-own { right: 42px; }
+#sd-fp .sd-fp-chat .sd-fp-beside { right: 78px; }
+#sd-fp .sd-fp-chat:has(> .sd-fp-beside[hidden]) .chatTabSetContainer { padding-inline-end: 80px; }
+#sd-fp .sd-fp-chat .sd-fp-back { right: auto; left: 6px; }
+#sd-fp:not(.is-one) .sd-fp-chat .sd-fp-back { display: none; }
+
+html.sd-fp-far[data-sd-fp="left"] #sd-fp { left: 0; }
+html.sd-fp-far[data-sd-fp="right"] #sd-fp { right: 0; }
+
+#sd-fp :is(.sd-fp-body, .chat_main, .chat_main_flex, .friendsListContainer) {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+#sd-fp .friendlist { height: 100%; }
+#sd-fp .chat_main_flex { display: flex; }
+/* The side menu shows the user's picture already; the name keeps its menu. */
+#sd-fp .currentUserAvatar { display: none !important; }
+#sd-fp .currentUserContainer .AvatarAndUser {
+    box-sizing: border-box;
+    align-items: center;
+    height: 60px !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
+    padding-inline-start: 16px !important;
+}
+#sd-fp .currentUserContainer .labelHolder { flex: 0 1 auto !important; width: auto !important; margin: 0 !important; }
+#sd-fp .currentUserContainer { padding-inline-end: 48px !important; }
+#sd-fp.is-pinned .currentUserContainer { padding-inline-end: 84px !important; }
+#sd-fp.has-talk .currentUserContainer { padding-inline-end: calc(48px + var(--sd-fp-tw, 47px)) !important; }
+#sd-fp.is-pinned.has-talk .currentUserContainer { padding-inline-end: calc(84px + var(--sd-fp-tw, 47px)) !important; }
+
+#sd-fp .sd-fp-key {
+    position: absolute;
+    top: 12px;
+    right: 8px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--bx-text-2);
+    cursor: pointer;
+}
+#sd-fp .sd-fp-key[hidden] { display: none; }
+#sd-fp .sd-fp-key:hover { background: var(--bx-control); color: var(--bx-text); }
+#sd-fp .sd-fp-key:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, var(--bx-text)); outline-offset: -2px; }
+#sd-fp .sd-fp-key svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#sd-fp.is-pinned .sd-fp-pin { right: 44px; color: var(--bx-text); }
+#sd-fp.is-pinned .sd-fp-pin svg { fill: currentColor; }
+/* The way back to the open chats: whose they are, and an arrow. */
+#sd-fp .sd-fp-talk { right: 44px; display: flex; align-items: center; justify-content: center; width: auto; padding: 0 5px 0 7px; }
+#sd-fp.is-pinned .sd-fp-talk { right: 80px; }
+#sd-fp .sd-fp-face {
+    position: relative;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--bx-control);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--bx-panel);
+}
+#sd-fp .sd-fp-face + .sd-fp-face { margin-inline-start: -7px; }
+#sd-fp .sd-fp-more { margin-inline-start: 5px; font-size: 11px; font-weight: 700; }
+#sd-fp .sd-fp-talk svg { flex: none; width: 14px; height: 14px; margin-inline-start: 2px; stroke-width: 2.2; }
+#sd-fp:not(.is-pinned) .sd-fp-pin svg { transform: rotate(35deg); }
+html[data-sd-fp="right"] #sd-fp:not(.is-strip) .sd-fp-fold svg,
+html[data-sd-fp="left"] #sd-fp.is-strip .sd-fp-fold svg { transform: scaleX(-1); }
+
+#sd-fp .sd-fp-grip {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 6;
+    width: 6px;
+    cursor: ew-resize;
+}
+html[data-sd-fp="right"] #sd-fp .sd-fp-grip { right: auto; left: 0; }
+#sd-fp .sd-fp-grip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+#sd-fp .sd-fp-grip:hover::after,
+#sd-fp .sd-fp-grip.is-drag::after { opacity: 0.6; }
+
+/* The strip: the same list, only the pictures. */
+#sd-fp.is-strip .sd-fp-fold { right: 15px; }
+#sd-fp.is-strip .sd-fp-talk { top: 50px; right: 0; left: 0; }
+#sd-fp.is-strip .sd-fp-talk > :is(.sd-fp-face + .sd-fp-face, .sd-fp-more) { display: none; }
+#sd-fp.is-strip :is(.friendListHeaderContainer, .sd-ftabs, .sd-fact, .groupHeaderContainer, .FriendsListChatSection, .friendListFooter) { display: none !important; }
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer {
+    display: block !important;
+    height: 100% !important;
+    padding: 56px 0 12px !important;
+    box-sizing: border-box;
+    overflow: hidden auto !important;
+    scrollbar-width: none;
+}
+#sd-fp.is-strip .friendlistListContainer::-webkit-scrollbar { display: none; }
+#sd-fp.is-strip.has-talk .friendsListContainer .friendlistListContainer { padding-top: 96px !important; }
+
+/* Steam's bar of a voice chat: clear of the search box, and in the strip only its buttons, at the bottom. */
+#sd-fp .activeVoiceControls { margin-bottom: 6px; }
+#sd-fp.is-strip .friendListHeaderContainer:has(.activeVoiceControls) {
+    display: block !important;
+    position: absolute !important;
+    inset: auto 0 0 0 !important;
+    z-index: 4;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--bx-panel) !important;
+}
+#sd-fp.is-strip .friendListHeaderContainer > :not(:has(.activeVoiceControls), .activeVoiceControls),
+#sd-fp.is-strip :is(.activeVoiceLabels, .activeVoiceButtonsSpacer, .activeVoiceButtonsSpacerAfter, .connectionStatusLabels, .activeVoicePushToTalk) { display: none !important; }
+#sd-fp.is-strip :is(.activeVoiceControls, .buttonsContainer, .activeVoiceFlexBox) { width: 100% !important; height: auto !important; margin: 0 !important; }
+#sd-fp.is-strip .activeVoiceButtons {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 0 !important;
+}
+#sd-fp.is-strip .friendsListContainer .friendlist:has(.activeVoiceControls) .friendlistListContainer { padding-bottom: 150px !important; }
+
+#sd-fp.is-strip .friendsListContainer .friendGroup .groupList {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 !important;
+}
+#sd-fp.is-strip .friendGroup:has(.friend) ~ .friendGroup:has(.friend)::before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 1px;
+    margin: 8px auto;
+    background: color-mix(in srgb, var(--bx-text) 14%, transparent);
+}
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend.friend {
+    position: relative;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 50px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+    border-radius: 0;
+    background: none !important;
+    cursor: pointer;
+}
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend.friend::before { content: none !important; }
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend :is(.avatarHolder, .avatarHolder img.avatar),
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend > span:first-child + div {
+    flex: none;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend .avatarHolder img.avatar {
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 0 0 2px var(--bx-panel), 0 0 0 4px var(--sd-st);
+    transition: box-shadow 0.15s ease;
+}
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend:hover .avatarHolder img.avatar { box-shadow: 0 0 0 2px var(--bx-panel), 0 0 0 5px var(--bx-text); }
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend .labelHolder {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2;
+    overflow: visible !important;
+    align-self: stretch !important;
+    width: auto !important;
+    margin: 0 !important;
+    pointer-events: none;
+}
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend .labelHolder > :last-child,
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend .labelHolder > :first-child > * { display: none !important; }
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend .labelHolder > :first-child[data-sd-new]::after {
+    position: absolute;
+    top: 1px;
+    left: calc(50% + 8px);
+    margin: 0;
+    box-shadow: 0 0 0 2px var(--bx-panel);
+}
+#sd-fp.is-strip .friendsListContainer .friendlistListContainer .friend.friend[data-sd-game]::after {
+    content: "";
+    position: absolute;
+    inset: auto auto 3px calc(50% + 8px);
+    z-index: 1;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    border-radius: 5px;
+    background: var(--sd-game) center / cover no-repeat;
+    box-shadow: 0 0 0 2px var(--bx-panel);
+    -webkit-mask: none;
+    mask: none;
+    animation: none;
+}

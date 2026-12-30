@@ -1,0 +1,8 @@
+/* Setting "Price Conversion" = On hover. */
+:root {
+    --sd-try-mode: hover;
+}
+[data-sd-try-inline]::after,
+.sd-fd .sd-fd-try:not(.is-keep) {
+    display: none !important;
+}

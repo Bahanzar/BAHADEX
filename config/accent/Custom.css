@@ -1,0 +1,5 @@
+/* Accent colour "Custom". */
+:root {
+    --accent: var(--accent-custom, #785589) !important;
+    --on-accent: oklch(from var(--accent-custom, #785589) clamp(0.14, (0.59 - l) * 999, 1) 0 0) !important;
+}

@@ -1,0 +1,8 @@
+/* Setting "Game Card" = Off. */
+:root {
+    --sd-ghc: off;
+}
+
+.sd-ghc {
+    display: none !important;
+}

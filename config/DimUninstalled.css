@@ -1,0 +1,17 @@
+/* Setting "Dim Uninstalled Games" = On. */
+:root {
+    --sd-dim: on;
+}
+
+.WYgDg9NyCcMIVuMyZ_NBC[data-sd-off] img {
+    opacity: 0.42;
+    filter: grayscale(1);
+    transition: opacity 0.2s ease;
+}
+
+.WYgDg9NyCcMIVuMyZ_NBC[data-sd-off]:hover img,
+.WYgDg9NyCcMIVuMyZ_NBC[data-sd-off]:focus-within img,
+.WYgDg9NyCcMIVuMyZ_NBC[data-sd-off].sd-lib-tilt-active img {
+    opacity: 1;
+    filter: none;
+}

@@ -1,0 +1,1765 @@
+{
+    "Conditions": {
+        "Theme": {
+            "tab": "Appearance",
+            "description": "Colours of the whole theme.",
+            "default": "Dark",
+            "values": {
+                "Deep Night": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "themes/DeepNight.css"
+                    }
+                },
+                "Oled": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "themes/Oled.css"
+                    }
+                },
+                "Dark": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "themes/Dark.css"
+                    }
+                },
+                "Light": {
+                    "TargetCss": {
+                        "affects": ["^(?!(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)).*"],
+                        "src": "themes/Light.css"
+                    }
+                }
+            }
+        },
+        "Accent Color": {
+            "tab": "Appearance",
+            "description": "Highlight colour. Theme Default uses each theme's own accent, Windows the colour picked in Windows; Custom opens a colour picker right below.",
+            "default": "Lavender",
+            "values": {
+                "Theme Default": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/ThemeDefault.css"
+                    }
+                },
+                "Custom": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Custom.css"
+                    }
+                },
+                "Windows": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Windows.css"
+                    }
+                },
+                "Lavender": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Lavender.css"
+                    }
+                },
+                "Violet": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Violet.css"
+                    }
+                },
+                "Indigo": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Indigo.css"
+                    }
+                },
+                "Blue": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Blue.css"
+                    }
+                },
+                "Steam Blue": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/SteamBlue.css"
+                    }
+                },
+                "Cyan": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Cyan.css"
+                    }
+                },
+                "Teal": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Teal.css"
+                    }
+                },
+                "Green": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Green.css"
+                    }
+                },
+                "Gold": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Gold.css"
+                    }
+                },
+                "Orange": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Orange.css"
+                    }
+                },
+                "Red": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Red.css"
+                    }
+                },
+                "Rose": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Rose.css"
+                    }
+                },
+                "Pink": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/accent/Pink.css"
+                    }
+                }
+            }
+        },
+        "Font": {
+            "tab": "Appearance",
+            "description": "Font of the whole Steam window. Steam keeps Steam's own Motiva Sans.",
+            "default": "Outfit",
+            "values": {
+                "Steam": {},
+                "Inter": {
+                    "TargetCss": {
+                        "affects": ["^(?!https?://|.*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)).*", "^https://store\\.steampowered\\.com/(\\?.*|#.*)?$", "^https://store\\.steampowered\\.com/app/.*", "^https://store\\.steampowered\\.com/specials.*", "^https://store\\.steampowered\\.com/wishlist.*", "^https://store\\.steampowered\\.com/recommended/morelike/.*", "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*"],
+                        "src": "config/font/Inter.css"
+                    }
+                },
+                "IBM Plex Sans": {
+                    "TargetCss": {
+                        "affects": ["^(?!https?://|.*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)).*", "^https://store\\.steampowered\\.com/(\\?.*|#.*)?$", "^https://store\\.steampowered\\.com/app/.*", "^https://store\\.steampowered\\.com/specials.*", "^https://store\\.steampowered\\.com/wishlist.*", "^https://store\\.steampowered\\.com/recommended/morelike/.*", "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*"],
+                        "src": "config/font/IBMPlexSans.css"
+                    }
+                },
+                "Outfit": {
+                    "TargetCss": {
+                        "affects": ["^(?!https?://|.*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)).*", "^https://store\\.steampowered\\.com/(\\?.*|#.*)?$", "^https://store\\.steampowered\\.com/app/.*", "^https://store\\.steampowered\\.com/specials.*", "^https://store\\.steampowered\\.com/wishlist.*", "^https://store\\.steampowered\\.com/recommended/morelike/.*", "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*"],
+                        "src": "config/font/Outfit.css"
+                    }
+                }
+            }
+        },
+        "Page Transition": {
+            "tab": "Appearance",
+            "description": "Pages slide and fade as you move between them.",
+            "default": "Fluid",
+            "values": {
+                "Fluid": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*", "^https://steamcommunity\\.com/.*"],
+                        "src": "config/PageTransition.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "config/PageTransition.js"
+                    }
+                },
+                "Off": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*", "^https://steamcommunity\\.com/.*"],
+                        "src": "config/PageTransitionOff.css"
+                    }
+                }
+            }
+        },
+        "Main Menu Position": {
+            "tab": "Menu & Window",
+            "description": "The main menu side bar with your account, sections and games: left or right.",
+            "default": "Left",
+            "values": {
+                "Left": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Vertex.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Vertex.js"
+                    }
+                },
+                "Right": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/VertexRight.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Vertex.js"
+                    }
+                }
+            }
+        },
+        "Profile Stats": {
+            "tab": "Menu & Window",
+            "description": "Counts under your account. Full: games, DLC, wishlist, hours played, achievements.",
+            "default": "Compact",
+            "values": {
+                "Full": {},
+                "Compact": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/VertexStatsCompact.css"
+                    }
+                },
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/VertexStatsHidden.css"
+                    }
+                }
+            }
+        },
+        "Avatar Shape": {
+            "tab": "Menu & Window",
+            "description": "Your picture at the top of the side bar, round or square.",
+            "default": "Round",
+            "values": {
+                "Round": {},
+                "Square": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/AvatarSquare.css"
+                    }
+                }
+            }
+        },
+        "Blur Personal Details": {
+            "tab": "Menu & Window",
+            "description": "For screenshots and streams: blurs your account details, or names and avatars too.",
+            "default": "Off",
+            "values": {
+                "Off": {},
+                "Account": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/BlurAccount.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^(?!https?://)"],
+                        "src": "steam/BlurPrivate.js"
+                    }
+                },
+                "Account and People": {
+                    "TargetCss": {
+                        "affects": [".*"],
+                        "src": "config/BlurPeople.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^(?!https?://)"],
+                        "src": "steam/BlurPrivate.js"
+                    }
+                }
+            }
+        },
+        "Recently Played": {
+            "tab": "Menu & Window",
+            "description": "Your five most recently played games in the side bar, under the sections.",
+            "default": "Hide",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/VertexRecentHidden.css"
+                    }
+                }
+            }
+        },
+        "Friends and Chat": {
+            "tab": "Menu & Window",
+            "description": "Friends list and chat: roomy rows, one line for each, or cards with the game's picture.",
+            "default": "Cozy",
+            "values": {
+                "Cozy": {
+                    "TargetCss": {
+                        "affects": ["friendsui-container", "^Steam$"],
+                        "src": "steam/friends/FriendsCozy.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["friendsui-container", "^Steam$"],
+                        "src": "steam/friends/FriendsRows.js"
+                    }
+                },
+                "One Line": {
+                    "TargetCss": {
+                        "affects": ["friendsui-container", "^Steam$"],
+                        "src": "steam/friends/FriendsCompact.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["friendsui-container", "^Steam$"],
+                        "src": "steam/friends/FriendsRows.js"
+                    }
+                },
+                "Showcase": {
+                    "TargetCss": {
+                        "affects": ["friendsui-container", "^Steam$"],
+                        "src": "steam/friends/FriendsShowcase.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["friendsui-container", "^Steam$"],
+                        "src": "steam/friends/FriendsRows.js"
+                    }
+                }
+            }
+        },
+        "Friends Activity": {
+            "tab": "Menu & Window",
+            "description": "A third tab in the friends window: what your friends did, with a filter for each kind.",
+            "default": "Show",
+            "values": {
+                "Show": {
+                    "TargetCss": {
+                        "affects": ["friendsui-container", "^Steam$"],
+                        "src": "steam/friends/FriendsActivity.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["friendsui-container", "^Steam$"],
+                        "src": "steam/friends/FriendsActivity.js"
+                    }
+                },
+                "Hide": {}
+            }
+        },
+        "Friends Window": {
+            "tab": "Menu & Window",
+            "description": "Friends list and chats open in their own windows, or in a panel inside Steam.",
+            "default": "Separate Window",
+            "values": {
+                "Separate Window": {},
+                "Inside Steam": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/friends/FriendsPanel.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/friends/FriendsPanel.js"
+                    }
+                }
+            }
+        },
+        "Friends Panel Side": {
+            "tab": "Menu & Window",
+            "description": "Where the friends panel stands inside Steam: next to the side menu, or across from it.",
+            "default": "Beside the Menu",
+            "values": {
+                "Beside the Menu": {},
+                "Opposite Side": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/FriendsPanelOpposite.css"
+                    }
+                }
+            }
+        },
+        "Navigation Bar": {
+            "tab": "Menu & Window",
+            "description": "Address bar over store and community pages, and the back and forward buttons in the title row.",
+            "default": "Address",
+            "values": {
+                "Address and Buttons": {},
+                "Address": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/NavHistoryVisibility.css"
+                    }
+                },
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/NavigationBarHidden.css"
+                    }
+                }
+            }
+        },
+        "Cover Hover": {
+            "tab": "Library",
+            "description": "A hovered cover turns like a 3D game box, or only grows and stays still.",
+            "default": "3D Box",
+            "values": {
+                "3D Box": {},
+                "Zoom": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/CoverHoverZoom.css"
+                    }
+                }
+            }
+        },
+        "Game Card": {
+            "tab": "Library",
+            "description": "The card beside a hovered cover: short, with scores and progress, or with achievements too.",
+            "default": "Standard",
+            "values": {
+                "Off": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/GameHoverCardHidden.css"
+                    }
+                },
+                "Compact": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/GameCardCompact.css"
+                    }
+                },
+                "Standard": {},
+                "Detailed": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/GameCardDetailed.css"
+                    }
+                }
+            }
+        },
+        "Play from Cover": {
+            "tab": "Library",
+            "description": "A button on the cover you point at starts the game, or installs it.",
+            "default": "Off",
+            "values": {
+                "Off": {},
+                "Corner": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/CoverPlayCorner.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/CoverPlay.js"
+                    }
+                },
+                "Strip": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/CoverPlayStrip.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/CoverPlay.js"
+                    }
+                }
+            }
+        },
+        "Dim Uninstalled Games": {
+            "tab": "Library",
+            "description": "Covers of games that aren't installed are gray and faded until you point at them.",
+            "default": "Off",
+            "values": {
+                "On": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/DimUninstalled.css"
+                    }
+                },
+                "Off": {}
+            }
+        },
+        "Continue Playing": {
+            "tab": "Library",
+            "description": "Top of the library home: your last played game, as a line, a band or a stage.",
+            "default": "Off",
+            "values": {
+                "Off": {},
+                "One Line": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/ContinueLine.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/ContinuePlaying.js"
+                    }
+                },
+                "Band": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/ContinueBand.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/ContinuePlaying.js"
+                    }
+                },
+                "Stage": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/ContinueStage.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/ContinuePlaying.js"
+                    }
+                }
+            }
+        },
+        "Next Up": {
+            "tab": "Library",
+            "description": "Games you mean to play, in your order: beside Continue Playing or on their own shelf.",
+            "default": "Off",
+            "values": {
+                "Off": {},
+                "In Continue Playing": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/NextUpInside.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/NextUp.js"
+                    }
+                },
+                "Own Shelf": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/NextUpShelf.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/NextUp.js"
+                    }
+                }
+            }
+        },
+        "Cover Position": {
+            "tab": "Library",
+            "description": "On a game's page: the cover right or left, with the texts beside it or aligned right.",
+            "default": "Right",
+            "values": {
+                "Right": {},
+                "Left": {
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "config/CoverLeft.css"
+                    }
+                },
+                "Split": {
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "config/CoverSplit.css"
+                    }
+                },
+                "End": {
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "config/CoverEnd.css"
+                    }
+                }
+            }
+        },
+        "Game Colors": {
+            "tab": "Library",
+            "description": "A game's page takes on the main color of its cover. Works in the Light and Dark themes only.",
+            "default": "Off",
+            "values": {
+                "On": {
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "config/GameColor.css"
+                    }
+                },
+                "Off": {}
+            }
+        },
+        "What's New Band": {
+            "tab": "Library",
+            "description": "News and updates of the games in your library, on the library home.",
+            "default": "Hide",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/WhatsNewHidden.css"
+                    }
+                }
+            }
+        },
+        "Friends Who Play": {
+            "tab": "Library",
+            "description": "The section with friends who play the game, on its game page.",
+            "default": "Hide",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/FriendsWhoPlayOff.css"
+                    }
+                }
+            }
+        },
+        "Game Notes": {
+            "tab": "Library",
+            "description": "Your Steam notes on the game page: read, write and edit them in place.",
+            "default": "Show",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/GameNotesHidden.css"
+                    }
+                }
+            }
+        },
+        "Player Count": {
+            "tab": "Library",
+            "description": "How many people play the game on Steam right now, on the game page.",
+            "default": "Show",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/PlayerCountHidden.css"
+                    }
+                }
+            }
+        },
+        "Last Update": {
+            "tab": "Library",
+            "description": "When the game was last updated, with patch notes. Asks api.steamcmd.net with the game's number.",
+            "default": "Hide",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/app/.*"],
+                        "src": "config/LastUpdateHidden.css"
+                    }
+                }
+            }
+        },
+        "Big Picture": {
+            "tab": "Library",
+            "description": "Big Picture in the theme: the game's art, facts, scores and screenshots, or Steam's own look.",
+            "default": "Theme",
+            "values": {
+                "Theme": {
+                    "TargetCss": {
+                        "affects": ["^(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)"],
+                        "src": "bigpicture/BigPicture.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)"],
+                        "src": "bigpicture/BigPicture.js"
+                    }
+                },
+                "Steam": {}
+            }
+        },
+        "Big Picture Trailer": {
+            "tab": "Library",
+            "description": "In Big Picture, the game's store trailer plays behind the page after two seconds.",
+            "default": "Muted",
+            "values": {
+                "Off": {
+                    "TargetCss": {
+                        "affects": ["^(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)"],
+                        "src": "config/BigPictureTrailerOff.css"
+                    }
+                },
+                "Muted": {},
+                "With Sound": {
+                    "TargetCss": {
+                        "affects": ["^(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)"],
+                        "src": "config/BigPictureTrailerSound.css"
+                    }
+                }
+            }
+        },
+        "Store Game Page": {
+            "tab": "Store",
+            "description": "Game pages in the store: modern layout or Steam's own classic layout.",
+            "default": "Modern",
+            "values": {
+                "Modern": {
+                    "TargetCss": {
+                        "affects": ["^https://store\\.steampowered\\.com/app/.*", "^https://store\\.steampowered\\.com/recommended/morelike/.*"],
+                        "src": "config/StoreModern.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^https://store\\.steampowered\\.com/app/.*", "^https://store\\.steampowered\\.com/recommended/morelike/.*"],
+                        "src": "webkit/StoreModern.js"
+                    }
+                },
+                "Classic": {}
+            }
+        },
+        "Store Width": {
+            "tab": "Store",
+            "description": "In a wide window the theme's store pages use more of the room.",
+            "default": "Wide",
+            "values": {
+                "Wide": {
+                    "TargetCss": {
+                        "affects": ["^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/StoreWide.css"
+                    }
+                },
+                "Standard": {}
+            }
+        },
+        "Price Conversion": {
+            "tab": "Store",
+            "description": "Shows Store and Feed prices in your chosen currency at live market rates.",
+            "default": "Off",
+            "values": {
+                "Replace Price": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/PriceTryReplace.css"
+                    }
+                },
+                "Hover Only": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/PriceTryHover.css"
+                    }
+                },
+                "Off": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/PriceTryOff.css"
+                    }
+                }
+            }
+        },
+        "Target Currency": {
+            "tab": "Store",
+            "description": "The currency prices are converted to when Price Conversion is on.",
+            "default": "TRY - Turkish Lira (₺)",
+            "values": {
+                "TRY - Turkish Lira (₺)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/TRY.css"
+                    }
+                },
+                "USD - U.S. Dollar ($)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/USD.css"
+                    }
+                },
+                "EUR - Euro (€)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/EUR.css"
+                    }
+                },
+                "GBP - British Pound (£)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/GBP.css"
+                    }
+                },
+                "ARS - Argentine Peso (ARS$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/ARS.css"
+                    }
+                },
+                "AED - U.A.E. Dirham (AED)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/AED.css"
+                    }
+                },
+                "AUD - Australian Dollar (A$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/AUD.css"
+                    }
+                },
+                "BRL - Brazilian Real (R$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/BRL.css"
+                    }
+                },
+                "CAD - Canadian Dollar (CDN$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/CAD.css"
+                    }
+                },
+                "CHF - Swiss Franc (CHF)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/CHF.css"
+                    }
+                },
+                "CLP - Chilean Peso (CLP$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/CLP.css"
+                    }
+                },
+                "CNY - Chinese Yuan (¥)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/CNY.css"
+                    }
+                },
+                "COP - Colombian Peso (COL$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/COP.css"
+                    }
+                },
+                "CRC - Costa Rican Colon (₡)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/CRC.css"
+                    }
+                },
+                "HKD - Hong Kong Dollar (HK$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/HKD.css"
+                    }
+                },
+                "IDR - Indonesian Rupiah (Rp)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/IDR.css"
+                    }
+                },
+                "ILS - Israeli New Shekel (₪)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/ILS.css"
+                    }
+                },
+                "INR - Indian Rupee (₹)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/INR.css"
+                    }
+                },
+                "JPY - Japanese Yen (¥)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/JPY.css"
+                    }
+                },
+                "KRW - South Korean Won (₩)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/KRW.css"
+                    }
+                },
+                "KWD - Kuwaiti Dinar (KD)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/KWD.css"
+                    }
+                },
+                "KZT - Kazakhstani Tenge (₸)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/KZT.css"
+                    }
+                },
+                "MXN - Mexican Peso (Mex$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/MXN.css"
+                    }
+                },
+                "MYR - Malaysian Ringgit (RM)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/MYR.css"
+                    }
+                },
+                "NOK - Norwegian Krone (kr)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/NOK.css"
+                    }
+                },
+                "NZD - New Zealand Dollar (NZ$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/NZD.css"
+                    }
+                },
+                "PEN - Peruvian Sol (S/.)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/PEN.css"
+                    }
+                },
+                "PHP - Philippine Peso (₱)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/PHP.css"
+                    }
+                },
+                "PLN - Polish Zloty (zł)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/PLN.css"
+                    }
+                },
+                "QAR - Qatari Riyal (QR)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/QAR.css"
+                    }
+                },
+                "RUB - Russian Ruble (₽)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/RUB.css"
+                    }
+                },
+                "SAR - Saudi Riyal (SR)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/SAR.css"
+                    }
+                },
+                "SGD - Singapore Dollar (S$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/SGD.css"
+                    }
+                },
+                "THB - Thai Baht (฿)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/THB.css"
+                    }
+                },
+                "TWD - Taiwan Dollar (NT$)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/TWD.css"
+                    }
+                },
+                "UAH - Ukrainian Hryvnia (₴)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/UAH.css"
+                    }
+                },
+                "UYU - Uruguayan Peso ($U)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/UYU.css"
+                    }
+                },
+                "VND - Vietnamese Dong (₫)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/VND.css"
+                    }
+                },
+                "ZAR - South African Rand (R)": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/currency/ZAR.css"
+                    }
+                }
+            }
+        },
+        "Silver Tier From": {
+            "tab": "Achievements & Notifications",
+            "description": "Covers at this completion or higher get the silver tier; 100% is gold.",
+            "default": "80%",
+            "values": {
+                "70%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Silver-70.css"
+                    }
+                },
+                "75%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Silver-75.css"
+                    }
+                },
+                "80%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Silver-80.css"
+                    }
+                },
+                "85%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Silver-85.css"
+                    }
+                },
+                "90%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Silver-90.css"
+                    }
+                }
+            }
+        },
+        "Bronze Tier From": {
+            "tab": "Achievements & Notifications",
+            "description": "Covers at this completion or higher get the bronze tier, always below silver.",
+            "default": "60%",
+            "values": {
+                "40%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-40.css"
+                    }
+                },
+                "45%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-45.css"
+                    }
+                },
+                "50%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-50.css"
+                    }
+                },
+                "55%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-55.css"
+                    }
+                },
+                "60%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-60.css"
+                    }
+                },
+                "65%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-65.css"
+                    }
+                },
+                "70%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-70.css"
+                    }
+                },
+                "75%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-75.css"
+                    }
+                },
+                "80%": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/Bronze-80.css"
+                    }
+                }
+            }
+        },
+        "Cover Glow": {
+            "tab": "Achievements & Notifications",
+            "description": "A glowing frame around the covers of gold and silver tier games.",
+            "default": "Show",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/CoverGlowOff.css"
+                    }
+                }
+            }
+        },
+        "Hidden Achievements": {
+            "tab": "Achievements & Notifications",
+            "description": "Show reveals hidden achievements you haven't unlocked yet. May spoil the story.",
+            "default": "Hide",
+            "values": {
+                "Show": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/Achievements/HiddenShow.css"
+                    }
+                },
+                "Hide": {}
+            }
+        },
+        "Achievement Notification": {
+            "tab": "Achievements & Notifications",
+            "description": "An unlocked achievement pops up as an animated card at the bottom or top centre.",
+            "default": "Bottom Center",
+            "values": {
+                "Bottom Center": {
+                    "TargetCss": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "config/AchievementToastBottom.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid", "^Steam$", "^(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)"],
+                        "src": "steam/AchievementToast.js"
+                    }
+                },
+                "Top Center": {
+                    "TargetCss": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "config/AchievementToastTop.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid", "^Steam$", "^(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)"],
+                        "src": "steam/AchievementToast.js"
+                    }
+                },
+                "Steam": {}
+            }
+        },
+        "In-Game Info": {
+            "tab": "Achievements & Notifications",
+            "description": "In a game: time this session and achievements, or a card with progress and what is next.",
+            "default": "Simple",
+            "values": {
+                "Off": {
+                    "TargetCss": {
+                        "affects": [".*SP Overlay:.*"],
+                        "src": "config/InGameInfoHidden.css"
+                    }
+                },
+                "Simple": {},
+                "Detailed": {
+                    "TargetCss": {
+                        "affects": [".*SP Overlay:.*"],
+                        "src": "config/InGameInfoDetailed.css"
+                    }
+                }
+            }
+        },
+        "Notifications": {
+            "tab": "Achievements & Notifications",
+            "description": "Steam's other notifications in the theme's card, in the corner you choose.",
+            "default": "Bottom Right",
+            "values": {
+                "Bottom Right": {
+                    "TargetCss": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "config/NotificationsBottomRight.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "steam/Notifications.js"
+                    }
+                },
+                "Bottom Left": {
+                    "TargetCss": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "config/NotificationsBottomLeft.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "steam/Notifications.js"
+                    }
+                },
+                "Top Right": {
+                    "TargetCss": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "config/NotificationsTopRight.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "steam/Notifications.js"
+                    }
+                },
+                "Top Left": {
+                    "TargetCss": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "config/NotificationsTopLeft.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^notificationtoasts_.*_desktop$", "^notificationtoasts_uid"],
+                        "src": "steam/Notifications.js"
+                    }
+                },
+                "Steam": {}
+            }
+        },
+        "Backup": {
+            "tab": "Backup & Maintenance",
+            "description": "Back up, restore and clean up your BAHADEX data from this tab.",
+            "default": "Backup",
+            "values": {
+                "Backup": {}
+            }
+        },
+        "Diagnostics": {
+            "tab": "Backup & Maintenance",
+            "description": "Live performance HUD (FPS, frametime graph, stutter log, RAM) and theme diagnostics modal. Shortcut: Ctrl+Alt+Shift+D.",
+            "default": "Off",
+            "values": {
+                "Off": {},
+                "On": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/Diagnostics.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/Diagnostics.js"
+                    }
+                }
+            }
+        },
+        "Secret": {
+            "tab": "Backup & Maintenance",
+            "description": "Nobody knows what this does.",
+            "default": "Off",
+            "values": {
+                "Off": {},
+                "On": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^Menu$", "^notificationtoasts_.*_desktop$", "^notificationtoasts_uid", "^https://store\\.steampowered\\.com/.*"],
+                        "src": "config/Secret.css"
+                    }
+                }
+            }
+        }
+    },
+    "Patches": [
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/TimerGuard.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/DataJobs.css",
+            "TargetJs": "steam/DataJobs.js"
+        },
+        {
+            "MatchRegexString": "^Steam$|Steam.*Login|Anmeldung bei Steam|Connexion à Steam|Вход в аккаунт Steam|تسجيل الدخول إلى Steam|登录蒸汽平台|Log på Steam|Přihlášení do služby Steam|Kirjaudu Steamiin|Вписване в Steam|Se connecter à Steam|Bejelentkezés a Steambe|Σύνδεση στο Steam|Logg inn på Steam|Войти в Steam|登录 Steam|Aanmelden bij Steam|Bei Steam anmelden|Iniciar sesión en Steam|Conectează-te la Steam|Logga in på Steam|Steam'e Giriş Yap|เข้าสู่ระบบ Steam|Вхід до Steam|Đăng nhập vào Steam|Login ke Steam|Iniciar sessão no Steam|Iniciar a sessão no Steam|Steam 로그인|Steamにサインイン|Sign in to Steam|登入 Steam|Accedi a Steam|Zaloguj się do Steam|Daftar masuk ke Steam",
+            "TargetCss": "steam/Login.css",
+            "TargetJs": "steam/AccentSpinner.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "config/StartupScreen.js"
+        },
+        {
+            "MatchRegexString": "SteamBrowser_Find",
+            "TargetCss": "Popup.css"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "config/GamePageScrollbarHidden.css",
+            "TargetJs": "steam/GamePageLayout.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/Franchise.css",
+            "TargetJs": "steam/Franchise.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/GameColor.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/SearchPanel.css",
+            "TargetJs": "steam/SearchPanel.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "config/GamePageMinimal.css",
+            "TargetJs": "steam/GamePageMinimal.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "config/TrademarkHidden.css",
+            "TargetJs": "steam/GameOverrides.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/Playtime.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "webkit/RatingFaces.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/SteamRatings.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/EarlyAccess.css",
+            "TargetJs": "steam/EarlyAccess.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/GameMakers.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/ReleaseCalendar.css",
+            "TargetJs": "steam/ReleaseCalendar.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/YearInReview.css",
+            "TargetJs": "steam/YearInReview.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/FeedData.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/Feed.css",
+            "TargetJs": "steam/Feed.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/FeedBridge.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/UserCard.css"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/FeedBundles.css",
+            "TargetJs": "steam/FeedBundles.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/FeedEvents.css",
+            "TargetJs": "steam/FeedEvents.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/SpecialOffersBlock.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/LibraryCapsuleTilt.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/LibraryJump.css",
+            "TargetJs": "steam/LibraryJump.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/CollectionFan.css",
+            "TargetJs": "steam/CollectionFan.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/CollectionCoverSize.css",
+            "TargetJs": "steam/CollectionCoverSize.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/LibraryToolbar.css",
+            "TargetJs": "steam/LibraryToolbar.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/LibrarySortDir.css",
+            "TargetJs": "steam/LibrarySortDir.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/LibrarySizes.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/GameHoverCard.css",
+            "TargetJs": "steam/GameHoverCard.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/Tooltips.css",
+            "TargetJs": "steam/Tooltips.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/LibrarySidebarToggle.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/SettingsPanel.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/BackupPanel.css",
+            "TargetJs": "steam/BackupPanel.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/SettingsWindow.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/ThemeClock.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/UpdateNotesList.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/UpdateNotes.css",
+            "TargetJs": "steam/UpdateNotes.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/ThemeColorsInTheme.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/ReviewScores.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/PlayBarStats.css"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/AchievementSets.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/AchievementTiers.css",
+            "TargetJs": "steam/AchievementTiers.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/AchievementStats.css",
+            "TargetJs": "steam/AchievementStats.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/GameAchievements.css",
+            "TargetJs": "steam/AchievementCache.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/WorkshopSubscriptions.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/WhatsNew.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/ActivityNews.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/GameNotes.css",
+            "TargetJs": "steam/GameNotes.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/FriendsPlay.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/LibrarySortFilter.css",
+            "TargetJs": "steam/LibrarySortFilter.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/ReleaseDates.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/DownloadBar.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/LibraryMenu.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/MediaManager.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/DelistedGames.css",
+            "TargetJs": "steam/DelistedGames.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/LibraryFilterReset.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/CoverRetry.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/FirstWebPage.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/MenuShadow.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/StoreFriends.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/PageMotion.css",
+            "TargetJs": "steam/PageMotion.js"
+        },
+        {
+            "MatchRegexString": ".*ContextMenuPopup|_75X6HzwBhoc-|MillenniumWindow_ContextMenu|.*Menu$|.*Supernav$",
+            "TargetCss": "steam/MenuMotion.css",
+            "TargetJs": "steam/MenuMotion.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "TargetCss": "webkit/StorePages.css"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "TargetCss": "webkit/PriceTRY.css",
+            "TargetJs": "webkit/PriceTRY.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/app/.*",
+            "TargetCss": "webkit/StoreReviews.css",
+            "TargetJs": "webkit/StoreReviews.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/(app/|explore).*",
+            "TargetCss": "webkit/QueueKeys.css",
+            "TargetJs": "webkit/QueueKeys.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/specials.*",
+            "TargetCss": "webkit/StoreSpecials.css",
+            "TargetJs": "webkit/StoreSpecials.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/specials/?\\?(.*&)?sd=missed.*",
+            "TargetCss": "webkit/StoreMissed.css",
+            "TargetJs": "webkit/StoreMissed.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/(\\?.*|#.*)?$",
+            "TargetCss": "webkit/StoreHome.css",
+            "TargetJs": "webkit/StoreHome.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/wishlist.*",
+            "TargetCss": "webkit/StoreWishlist.css",
+            "TargetJs": "webkit/StoreWishlist.js"
+        },
+        {
+            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/.*",
+            "TargetJs": "webkit/SiteColors.js"
+        },
+        {
+            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/.*",
+            "TargetJs": "themes/WebTheme.js"
+        },
+        {
+            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/.*",
+            "TargetJs": "webkit/DeepNightSky.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "TargetJs": "webkit/ItadKey.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "TargetJs": "webkit/GameData.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/app/.*",
+            "TargetJs": "webkit/Hardware.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "TargetJs": "webkit/RatingFaces.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "TargetJs": "webkit/StoreCart.js"
+        },
+        {
+            "MatchRegexString": "^https://(store\\.steampowered\\.com/account/history|help\\.steampowered\\.com/en/wizard/HelpWithTransaction).*",
+            "TargetJs": "webkit/YearRevHistory.js"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
+            "TargetJs": "webkit/FriendActivity.js"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/?#]+/?([?#].*)?$",
+            "TargetCss": "webkit/ProfilePage.css"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
+            "TargetCss": "webkit/ActivityPage.css",
+            "TargetJs": "webkit/ActivityPage.js"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
+            "TargetCss": "steam/Feed.css",
+            "TargetJs": "steam/Feed.js"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
+            "TargetCss": "webkit/FeedWeb.css",
+            "TargetJs": "webkit/FeedWeb.js"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
+            "TargetCss": "webkit/ActivityPurchases.css",
+            "TargetJs": "webkit/ActivityPurchases.js"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
+            "TargetJs": "webkit/RatingFaces.js"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
+            "TargetCss": "webkit/ActivityGameCard.css",
+            "TargetJs": "webkit/ActivityGameCard.js"
+        },
+        {
+            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
+            "TargetCss": "steam/UserCard.css",
+            "TargetJs": "webkit/ActivityUserCard.js"
+        },
+        {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/app/.*",
+            "TargetCss": "steam/UserCard.css",
+            "TargetJs": "webkit/ActivityUserCard.js"
+        },
+        {
+            "MatchRegexString": "^Steam Root Menu$",
+            "TargetJs": "steam/RootMenuRestart.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "Steam.css"
+        },
+        {
+            "MatchRegexString": "Shutdown",
+            "TargetCss": "Popup.css"
+        },
+        {
+            "MatchRegexString": "friendsui-container",
+            "TargetCss": "steam/friends/Friends.css",
+            "TargetJs": "steam/friends/FriendsTabs.js"
+        },
+        {
+            "MatchRegexString": "friendsui-container",
+            "TargetJs": "steam/friends/FriendsCard.js"
+        },
+        {
+            "MatchRegexString": "ModalDialogPopup",
+            "TargetCss": "Popup.css"
+        },
+        {
+            "MatchRegexString": "ModalDialogPopup",
+            "TargetCss": "overlay/InGameOverlay.css"
+        },
+        {
+            "MatchRegexString": "ModalDialogPopup",
+            "TargetCss": "overlay/NoteScreenshots.css",
+            "TargetJs": "overlay/NoteScreenshots.js"
+        },
+        {
+            "MatchRegexString": "ModalDialogPopup",
+            "TargetCss": "overlay/PictureEditor.css",
+            "TargetJs": "overlay/PictureEditor.js"
+        },
+        {
+            "MatchRegexString": ".*Supernav$",
+            "TargetCss": "Popup.css"
+        },
+        {
+            "MatchRegexString": ".*Menu$",
+            "TargetCss": "Popup.css"
+        },
+        {
+            "MatchRegexString": ".*Properties.*",
+            "TargetCss": "Popup.css"
+        },
+        {
+            "MatchRegexString": "Special Offers|Özel Teklif|Özel Fırsat|^(?:العروض المميزة|Særtilbud|Aktualizace a nabídky|Erikoistarjoukset|Специални оферти|Offres spéciales|Különleges ajánlatok|Ειδικές προσφορές|Spesialtilbud|Специальные предложения|特惠|Speciale aanbiedingen|Sonderangebote|Ofertas especiales|Oferte speciale|Specialerbjudanden|ข้อเสนอพิเศษ|Особливі пропозиції|Ưu đãi đặc biệt|Penawaran Spesial|Promoções especiais|Ofertas especiais|특별 할인|スペシャル|特別優惠|Offerte speciali|Oferty specjalne|Tawaran Istimewa)$",
+            "TargetCss": "config/SpecialOffersVisibility.css",
+            "TargetJs": "config/SpecialOffersVisibility.js"
+        },
+        {
+            "MatchRegexString": ".*SP Overlay:.*",
+            "TargetCss": "overlay/InGameOverlay.css"
+        },
+        {
+            "MatchRegexString": ".*SP Overlay:.*",
+            "TargetCss": "overlay/InGameInfo.css",
+            "TargetJs": "overlay/InGameInfo.js"
+        },
+        {
+            "MatchRegexString": "Achievements",
+            "TargetCss": "Popup.css"
+        },
+        {
+            "MatchRegexString": "SoundtrackPlayer",
+            "TargetCss": "Popup.css"
+        }
+    ],
+    "RootColors": "colors.css",
+    "Steam-WebKit": "webkit/SitePages.css",
+    "author": "BAHA",
+    "description": "Your games deserve a better Steam.",
+    "github": {
+        "owner": "Bahanzar",
+        "repo_name": "BAHADEX"
+    },
+    "header_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/banner.webp",
+    "name": "BAHADEX",
+    "splash_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/library.webp",
+    "tags": ["Dark", "Light", "OLED", "Redesign", "Customizable"],
+    "version": "0.7.1-beta"
+}

@@ -1,0 +1,7 @@
+:root {
+    /**
+    * @name Custom Accent Color
+    * @description Pick any highlight colour.
+    */
+    --accent-custom: #785589;
+}

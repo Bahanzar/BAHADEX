@@ -1,0 +1,6 @@
+/* Steam's menu windows: the look of MenuMotion.js. */
+html[data-sd-menu="wait"] body.ContextMenuPopupBody #popup_target > *,
+html[data-sd-menu="wait"] .contextMenu { opacity: 0; }
+
+html[class] body.ContextMenuPopupBody #popup_target [role="menuitem"],
+html[class] body .contextMenuItem { transition: color 0.14s ease, background-color 0.14s ease; }
