@@ -26,10 +26,10 @@
           name: TR ? "Kütüphane" : "Library",
           sub: TR ? "Koleksiyon boyutları, sabitlemeler ve sıraları, Tüm Oyunlar seçimleri, sıralama yönü, yan panel, Sıradakiler listesi"
                   : "Collection sizes, pins and order, All Games choices, sort direction, side panel, the Next Up list" },
-        { id: "feed", keys: ["sd-feed-v1", "sd-nw-read-v1", "sd-nw-follow-v1", "sd-fnews-follow-v1", "sd-itad-set-v1", "sd-news-src"],
+        { id: "feed", keys: ["sd-feed-v1", "sd-nw-read-v1", "sd-nw-follow-v1", "sd-fnews-follow-v1", "sd-news-src"],
           name: TR ? "Akış" : "Feed",
-          sub: TR ? "Ayarlar, okundu bilgileri, takip edilen oyunlar, Paketler ayarları (IsThereAnyDeal anahtarı hariç)"
-                  : "Settings, read marks, followed games, Bundles settings (without the IsThereAnyDeal key)" },
+          sub: TR ? "Ayarlar, okundu bilgileri, takip edilen oyunlar"
+                  : "Settings, read marks, followed games" },
         { id: "menu", keys: ["sd-vx-width", "sd-vx-mini", "sd-vx-list-init", "sd-fp-pin", "sd-fp-open", "sd-fp-fold", "sd-fp-width", "sd-fp-chat-width", "sd-fp-chat-beside"],
           name: TR ? "Ana menü" : "Main menu",
           sub: TR ? "Genişlik, dar ya da geniş, arkadaş paneli" : "Width, compact or wide, friends panel" },
@@ -46,13 +46,13 @@
     /* Millennium keeps these, not the theme. Clean Up leaves them alone; Reset everything puts them back. */
     const SETS = { id: "settings",
         name: TR ? "Tema ayarları" : "Theme settings",
-        sub: TR ? "BAHADEX Ayarları'ndaki seçimlerin ve kendi vurgu rengin. IsThereAnyDeal anahtarı girmez."
-                : "Your choices in BAHADEX Settings and your own accent color. Not the IsThereAnyDeal key." };
+        sub: TR ? "BAHADEX Ayarları'ndaki seçimlerin ve kendi vurgu rengin."
+                : "Your choices in BAHADEX Settings and your own accent color." };
     const sets = () => { const s = window.__sdSettings; return s && typeof s.dump === "function" ? s : null; };
-    const CACHE_LS = ["sd-fr-wish-v1", "sd-itad-app-v1", "sd-itad-free-v1", "sd-itad-cache-v1", "sd-fx-rates-v1",
+    const CACHE_LS = ["sd-fr-wish-v1", "sd-fx-rates-v1",
         "sd-cg-stats-v4", "sd-vx-counts-v1", "sd-feed-items-v3", "sd-feed-pkgs-v1", "sd-cal-v5", "sd-news-v2",
         "sd-achpage-v1", "sd-vx-apptypes-v1", "sd-franchise-v1", "sd-ach-cache-v1", "sd-nw-v1", "sd-hltb-v1",
-        "sd-reldates-v1", "sd-rvcount-v1", "sd-early-v1", "sd-friends-play", "sd-makers-v1", "sd-rs-itad-mc-v1", "sd-fnews-news-v1", "sd-fnews-apps-v1", "sd-ghc-genres-v1", "sd-gpm-upd-v1", "sd-yearrev-v1", "sd-cf-snap-v1", "sd-game-color-v1", "BAHADEX.delisted.v1"];
+        "sd-reldates-v1", "sd-rvcount-v1", "sd-early-v1", "sd-friends-play", "sd-makers-v1", "sd-critics-v1", "sd-fnews-news-v1", "sd-fnews-apps-v1", "sd-ghc-genres-v1", "sd-gpm-upd-v1", "sd-yearrev-v1", "sd-cf-snap-v1", "sd-game-color-v1", "BAHADEX.delisted.v1"];
 
     const T = TR ? {
         backup: "Yedekle", backupP: "BAHADEX verini bir dosyaya kaydet; Steam'i yeniden kurunca ya da başka bir bilgisayarda geri yükle.",

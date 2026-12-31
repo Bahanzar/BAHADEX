@@ -1,0 +1,4 @@
+/* Setting "Critic Scores" = Show. */
+:root {
+    --sd-critics: on;
+}

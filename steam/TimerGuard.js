@@ -120,9 +120,9 @@
     "use strict";
     if (window.__sdStorageGuard) return;
     window.__sdStorageGuard = true;
-    const TIER1 = ["sd-feed-items-v3", "sd-cal-v5", "sd-news-v2", "sd-franchise-v1", "sd-itad-cache-v1",
+    const TIER1 = ["sd-feed-items-v3", "sd-cal-v5", "sd-news-v2", "sd-franchise-v1",
         "sd-nw-v1", "sd-hltb-v1", "sd-ghc-genres-v1", "sd-reldates-v1", "sd-fnews-news-v1", "sd-feed-pkgs-v1",
-        "sd-gpm-upd-v1", "sd-fnews-apps-v1", "sd-itad-free-v1", "sd-fx-rates-v1", "sd-cg-stats-v4", "sd-vx-counts-v1"];
+        "sd-gpm-upd-v1", "sd-fnews-apps-v1", "sd-fx-rates-v1", "sd-cg-stats-v4", "sd-vx-counts-v1", "sd-critics-v1"];
     const TIER2 = ["sd-vx-apptypes-v1", "sd-ach-cache-v1", "sd-achpage-v1"];
     let P = null, ls = null;
     try { P = Storage.prototype; ls = window.localStorage; } catch (e) { return; }
@@ -155,16 +155,17 @@
     "use strict";
     if (window.sdCache) return;
     const KEYS = ["sd-cal-v5", "sd-news-v2", "sd-achpage-v1", "sd-vx-apptypes-v1", "sd-franchise-v1",
-        "sd-feed-items-v3", "sd-feed-pkgs-v1", "sd-itad-cache-v1", "sd-ach-cache-v1", "sd-nw-v1", "sd-hltb-v1",
+        "sd-feed-items-v3", "sd-feed-pkgs-v1", "sd-ach-cache-v1", "sd-nw-v1", "sd-hltb-v1",
         "sd-reldates-v1", "sd-fnews-news-v1", "sd-fnews-apps-v1", "sd-ghc-genres-v1", "sd-gpm-upd-v1",
-        "sd-fevents-v1",
         "sd-sizes-v1",
         "sd-yearrev-v1",
         "sd-rvcount-v1",
         "sd-makers-v1",
-        "sd-rs-itad-mc-v1",
+        "sd-critics-v1",
         "sd-friends-play",
         "sd-early-v1"];
+    /* Left by the Bundles & Events page of older versions, the IsThereAnyDeal key included. */
+    const GONE = ["sd-itad-key", "sd-itad-set-v1", "sd-itad-app-v1", "sd-itad-free-v1", "sd-itad-cache-v1", "sd-fevents-v1", "sd-rs-itad-mc-v1"];
     const moved = new Set(KEYS);
     const mem = new Map();
     const dirty = new Set();
@@ -201,6 +202,7 @@
     }
     function start() {
         let rq;
+        GONE.forEach(lsDel);
         try { rq = indexedDB.open("sd-cache", 1); } catch (e) { toLs(); return; }
         rq.onupgradeneeded = () => { try { if (!rq.result.objectStoreNames.contains("kv")) rq.result.createObjectStore("kv"); } catch (e) {} };
         rq.onerror = rq.onblocked = () => toLs();
@@ -226,6 +228,11 @@
                     });
                     early.clear();
                     state = "idb";
+                    const gone = GONE.filter((k) => ks.includes(k));
+                    if (gone.length) {
+                        const o = db.transaction("kv", "readwrite").objectStore("kv");
+                        gone.forEach((k) => o.delete(k));
+                    }
                     db.onversionchange = () => { try { db.close(); } catch (e) {} };
                     flush();
                     done();

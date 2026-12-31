@@ -468,7 +468,7 @@
         const R = O.SP_REACT, D = O.SP_REACTDOM, tabs = chats && chats.tab_set;
         if (!tabs || !parts || (chatTree && chatTree.tabs === tabs)) return;
         wipe();
-        const h = R.createElement, F = app(), box = el("div", "sd-fp-chatroot");
+        const h = R.createElement, box = el("div", "sd-fp-chatroot");
         chatBody.replaceChildren(box);
         const Guard = guard(R, () => { alone = true; if (hooked) hooked(); release(true); });
         /* A chat that is drawn anew starts at its newest message. */

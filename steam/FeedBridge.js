@@ -46,7 +46,7 @@
         });
         return values({ p: Array.from(w.p), g: Array.from(w.g), k: Array.from(w.k), c: Array.from(w.c), a: Array.from(w.a.values()) });
     }
-    const CALLS = ["status", "review", "thread", "moreComments", "announcement", "eventBody", "legacyAnn", "gameDetail", "userDetail", "userExtra", "recentStats", "personLoad", "clanLoad", "votes", "voteUp", "clanRecentEvents", "fxRates"];
+    const CALLS = ["status", "review", "thread", "moreComments", "announcement", "eventBody", "legacyAnn", "gameDetail", "userDetail", "userExtra", "recentStats", "personLoad", "clanLoad", "votes", "voteUp", "clanRecentEvents", "fxRates", "playing"];
     const OPS = {
         init(q) {
             const css = getComputedStyle(document.documentElement), vars = {}, me = P().prefs(), r = fresh(null);

@@ -93,9 +93,10 @@
         { id: "care", name: t("Connections & upkeep", "Bağlantılar ve bakım"),
           icon: "M4 7c0-2 3.600-3 8-3s8 1 8 3-3.600 3-8 3-8-1-8-3ZM4 7v10c0 2 3.600 3 8 3s8-1 8-3V7M4 12c0 2 3.600 3 8 3s8-1 8-3",
           rows: [
-              { kind: "itad", name: "IsThereAnyDeal", desc: t("Bundles, free games, scores and lowest prices.", "Paketler, bedava oyunlar, notlar ve en düşük fiyatlar."), w: "key api opencritic metacritic anahtar bağlantı puan" },
+              { c: "Critic Scores", on: yes, off: no, name: t("OpenCritic and Metacritic scores", "OpenCritic ve Metacritic notları"), desc: t("Asks Wikidata and PCGamingWiki with only the game's number or name.", "Wikidata ve PCGamingWiki'ye yalnız oyunun numarası ya da adı gider."), w: "critics press score rating wikidata pcgamingwiki basın eleştirmen puan bağlantı" },
               { kind: "hltb", name: "HLTB for Steam", desc: t("How long games take.", "Oyunların ne kadar sürdüğü."), w: "how long to beat plugin eklenti süre" },
               { kind: "data", name: t("Library data", "Kütüphane verileri"), desc: t("The theme refreshes it by itself.", "Tema kendiliğinden yeniler."), w: "refresh update cache yenile veri güncelle" },
+              { kind: "welcome", name: t("Welcome window", "Karşılama penceresi"), desc: t("The first choices and tips, in one place.", "İlk seçimler ve ipuçları, tek yerde."), w: "first start tour tips intro help ilk kurulum tanıtım ipucu yardım" },
               { kind: "care", name: t("Back up, restore, clean up, reset", "Yedekle, geri yükle, temizle, sıfırla"), w: "export import backup yedek" },
               { c: "Diagnostics", on: "On", off: "Off", name: t("Diagnostics", "Tanılama"), desc: t("Live performance panel. Ctrl + Alt + Shift + D.", "Canlı performans paneli. Ctrl + Alt + Shift + D."), w: "fps performance debug hata performans" },
           ] },
@@ -147,28 +148,14 @@
         art: t("Custom artwork", "Özel görseller"), artD: t("Steam keeps your covers in its own folder. Copy it to keep them.", "Kapaklarını Steam kendi klasöründe tutar. Saklamak için kopyala."), artB: t("Open folder", "Klasörü aç"),
         cl: t("Clean up", "Temizle"), clD: t("Remove downloaded data. The theme fetches it again.", "İndirilen verileri siler. Tema yeniden indirir."), clB: t("Clean up…", "Temizle…"),
         rs: t("Reset everything", "Her şeyi sıfırla"), rsD: t("Back to a fresh install: all data and all settings.", "İlk kurulum hâline döner: bütün veriler ve bütün ayarlar."), rsB: t("Reset…", "Sıfırla…"),
-        rsAsk: t("This removes everything the theme has stored: names and dates you gave, pins, read marks, the IsThereAnyDeal key, downloaded data and all settings here. Your games, collections and Steam account are not touched. Steam restarts.",
-            "Temanın sakladığı her şey silinir: verdiğin adlar ve tarihler, sabitlemeler, okundu bilgileri, IsThereAnyDeal anahtarı, indirilen veriler ve buradaki bütün ayarlar. Oyunlarına, koleksiyonlarına ve Steam hesabına dokunulmaz. Steam yeniden başlar."),
+        rsAsk: t("This removes everything the theme has stored: names and dates you gave, pins, read marks, downloaded data and all settings here. Your games, collections and Steam account are not touched. Steam restarts.",
+            "Temanın sakladığı her şey silinir: verdiğin adlar ve tarihler, sabitlemeler, okundu bilgileri, indirilen veriler ve buradaki bütün ayarlar. Oyunlarına, koleksiyonlarına ve Steam hesabına dokunulmaz. Steam yeniden başlar."),
+        show: t("Open", "Aç"), welcome: t("Welcome window", "Karşılama penceresi"),
         all: t("Refresh all", "Hepsini yenile"), allBusy: (n) => t(n + " left", n + " kaldı"), again: t("Refresh", "Yenile"),
         keeps: t("Until new data arrives, the theme keeps using the old.", "Yenisi gelene kadar tema eski veriyi kullanır."),
         never: t("Not read yet", "Henüz okunmadı"), today: t("Today", "Bugün"), yesterday: t("Yesterday", "Dün"), queue: t("Waiting", "Sırada"), reading: t("Refreshing", "Yenileniyor"),
         failed: t("No answer came. The old data is still in use.", "Yanıt gelmedi. Eski veri kullanılmaya devam ediyor."),
-        noKey: t("Needs the IsThereAnyDeal key.", "IsThereAnyDeal anahtarı gerekir."),
         empty: t("Empty until then", "O zamana kadar boş kalanlar"),
-        itadD: t("Needs your own free key. It takes about a minute.", "Kendi ücretsiz anahtarın gerekir. Yaklaşık bir dakika sürer."),
-        itadHas: t("Your key ends in ", "Anahtarının sonu "),
-        itadG: [t("Bundles and games that are free now", "Paketler ve şu an bedava oyunlar"), t("OpenCritic scores", "OpenCritic notları"),
-            t("Metacritic scores Steam lacks", "Steam'de olmayan Metacritic notları"), t("Player counts in the store", "Mağazada oyuncu sayıları"),
-            t("The lowest price a game has had, on store pages", "Mağaza sayfalarında oyunun en düşük fiyatı")],
-        itadHow: t("On its site: sign in, register an app with any name, copy its API key.", "Sitesinde giriş yap, istediğin adla bir uygulama kaydet, API anahtarını kopyala."),
-        itadStays: t("The key stays on this computer and is sent only to api.isthereanydeal.com.", "Anahtar bu bilgisayarda kalır, yalnız api.isthereanydeal.com adresine gönderilir."),
-        paste: t("Paste your key here", "Anahtarını buraya yapıştır"), keyL: t("API key", "API anahtarı"),
-        test: t("Test and save", "Dene ve kaydet"), testing: t("Testing…", "Deneniyor…"), get: t("Get a free key", "Ücretsiz anahtar al"),
-        change: t("Change key", "Anahtarı değiştir"), remove: t("Remove", "Kaldır"), sure: t("Remove it?", "Kaldırılsın mı?"),
-        badKey: t("IsThereAnyDeal did not accept this key. Check that it was copied whole.", "IsThereAnyDeal bu anahtarı kabul etmedi. Eksiksiz kopyalandığından emin ol."),
-        busy: t("IsThereAnyDeal did not answer just now. Try again in a few minutes.", "IsThereAnyDeal şu an yanıt vermedi. Birkaç dakika sonra yeniden dene."),
-        offline: t("IsThereAnyDeal could not be reached. Check your internet connection.", "IsThereAnyDeal'a ulaşılamadı. İnternet bağlantını kontrol et."),
-        stNone: t("No key", "Anahtar yok"), stOk: t("Connected", "Bağlı"), stSaved: t("Key saved", "Anahtar kayıtlı"), stBad: t("Key not accepted", "Anahtar kabul edilmedi"),
         hlD: t("A Millennium plugin. How Long To Beat times come from it.", "Bir Millennium eklentisi. How Long To Beat süreleri buradan gelir."),
         hlG: [t("Play times on game pages", "Oyun sayfalarında oynama süreleri"), t("Game length in store lists", "Mağaza listelerinde oyun uzunluğu"),
             t("Short-game picks in Year in Review", "Yıllık Özet'te kısa oyun önerileri")],
@@ -306,7 +293,6 @@
         });
     }
     let win = null, d = null, page = "look", unfold = "", only = false, q = "", ui = {}, openCare = "", care = null;
-    const itad = { text: "", edit: false, busy: false, err: "", sure: false, state: "", asked: 0 };
     let plugin = "";
     function mk(tag, cls, text) {
         const e = d.createElement(tag);
@@ -336,7 +322,6 @@
         const w = win;
         nextGone = null;
         win = null; d = null; ui = {}; care = null; openCare = ""; q = "";
-        itad.text = itad.err = ""; itad.edit = itad.sure = false;
         if (!w || w.closed) return;
         try { w.SteamClient.Window.Close(); } catch (e) { try { w.close(); } catch (x) {} }
     }
@@ -441,6 +426,11 @@
         ui.ver = news && news.has() ? button("ver", "", () => news.open(d), T.news) : mk("div", "ver");
         try { ui.ver.textContent = String(O.PLUGIN_LIST.core.activeTheme.data.version || "").replace("-", " "); } catch (e) {}
         if (ui.ver.type === "button") { ui.ver.setAttribute("aria-label", ui.ver.textContent + ", " + T.news); ui.ver.append(mk("span", "", T.news)); }
+        if (window.__sdWelcome) {
+            const w = button("ver is-wel", null, welcome);
+            w.append(mk("span", "", T.welcome));
+            side.append(w);
+        }
         side.append(ui.ver);
         const head = mk("header", "head"), lab = mk("label", "find"), x = button("x", null, shut, T.close);
         lab.append(icon("M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4", 16));
@@ -477,7 +467,7 @@
         ui.only.setAttribute("aria-pressed", String(only));
     }
     function go(id) {
-        page = id; seek = "#" + id; unfold = ""; q = ""; only = false; openCare = ""; itad.sure = false;
+        page = id; seek = "#" + id; unfold = ""; q = ""; only = false; openCare = "";
         ui.search.value = "";
         draw();
     }
@@ -500,8 +490,7 @@
         const c = conf(), at = d.activeElement && d.activeElement.getAttribute && d.activeElement.getAttribute("data-k"), top = ui.list.scrollTop, list = [];
         light();
         if (!c) { ui.list.replaceChildren(mk("p", "none", T.noMil)); return; }
-        if (unfold === "itad") checkKey();
-        const show = q || only ? hits(c) : every(), alone = !!q && show.length === 1;
+        const show = q || only ? hits(c) : every().filter((x) => x.r.kind !== "welcome"), alone = !!q && show.length === 1;
         PAGES.forEach((p) => {
             const mine = show.filter((x) => x.p === p);
             if (!mine.length) return;
@@ -538,11 +527,10 @@
         if (r.kind === "accent") { const a = ACCENTS.find((x) => x[0] === v); return a ? (TR ? a[1] : a[0]) : t("Theme default", "Tema varsayılanı"); }
         if (r.kind === "tiers") return ["Bronze Tier From", "Silver Tier From"].map((k) => { const n = parseInt(valueOf(c, k), 10); return TR ? "%" + n : n + "%"; }).join(" · ");
         if (r.kind === "corner") { const x = CORNERS.find((y) => y[0] === v); return x ? x[1] : STEAM_OWN; }
-        if (r.kind === "itad") return !savedKey() ? T.stNone : itad.state === "key" ? T.stBad : itad.state === "ok" ? T.stOk : T.stSaved;
         if (r.kind === "hltb") return plugin === "on" ? T.hlOn : plugin === "none" ? T.hlNone : plugin === "off" ? T.hlOff : plugin ? T.hlDunno : T.hlAsk;
         return o ? o[1] : "";
     }
-    const warnOf = (r) => (r.kind === "itad" ? !savedKey() || itad.state === "key" : r.kind === "hltb" ? plugin === "off" || plugin === "none" : false);
+    const warnOf = (r) => r.kind === "hltb" && (plugin === "off" || plugin === "none");
     function choices(c, r) {
         const v = nowIn(c, r), pic = PICS[r.c], g = mk("div", pic ? "tiles" : "seg");
         g.setAttribute("role", "group");
@@ -561,7 +549,6 @@
         if (r.kind === "accent") return inner(accents(c, r));
         if (r.kind === "tiers") return inner(tiers(c));
         if (r.kind === "corner") return [corner(c, r).lastChild];
-        if (r.kind === "itad") return inner(itadCard());
         if (r.kind === "hltb") return inner(hltbCard());
         if (r.kind === "clock") return clock(r);
         if (r.kind === "data") {
@@ -589,6 +576,7 @@
         if (r.kind === "care") return careRows();
         if (r.pin) { const box = themes(c, r); box.dataset.row = idOf(r); return box; }
         if (r.kind === "clock" && !window.__sdClock) return [];
+        if (r.kind === "welcome") return welcomeRow(r);
         const id = idOf(r), box = mk("div", "r"), line = mk("div", "r-line"), turn = !!r.on || r.kind === "clock", on = r.on ? valueOf(c, r.c) === r.on : turn && window.__sdClock.get().on;
         const isOpen = r.kind === "clock" ? on : !turn && (unfold === id || alone);
         const b = key(button("r-main", null, () => {
@@ -622,6 +610,15 @@
         box.append(line);
         if (isOpen) { const m = mk("div", "r-more"); m.append(...insideOf(c, r)); box.append(m); }
         return box;
+    }
+    function welcome() { shut(); window.__sdWelcome.open(); }
+    /* Only in a search: the way in is at the bottom of the side. */
+    function welcomeRow(r) {
+        if (!window.__sdWelcome) return [];
+        const w = mk("div", "row has-more");
+        w.dataset.row = idOf(r);
+        w.append(words(r.name, r.desc), key(button("btn", T.show, welcome, T.show + ": " + r.name), "welcome"));
+        return w;
     }
     let coins = null;
     function coin(v) {
@@ -1102,11 +1099,8 @@
         return row;
     }
 
-    const ITAD_KEYS = "https://isthereanydeal.com/apps/my/";
     const HLTB = { name: "hltb-for-millennium", code: "f685622bace6", url: "https://steambrew.app/plugin?id=f685622bace6" };
-    const FB = () => window.__sdFeedBundles || null;
-    const savedKey = () => { try { return (localStorage.getItem("sd-itad-key") || "").trim(); } catch (e) { return ""; } };
-    const missing = () => (!savedKey() || itad.state === "key" ? 1 : 0) + (plugin === "off" || plugin === "none" ? 1 : 0);
+    const missing = () => (plugin === "off" || plugin === "none" ? 1 : 0);
     const web = (url) => { try { O.SteamClient.System.OpenInSystemBrowser(url); } catch (e) { try { O.SteamClient.URL.ExecuteSteamURL("steam://openurl_external/" + url); } catch (x) {} } };
 
     async function askPlugin() {
@@ -1122,39 +1116,6 @@
         if (now === plugin) return;
         plugin = now;
         draw();
-    }
-    function checkKey() {
-        const k = savedKey(), f = FB();
-        if (!k) { itad.state = ""; itad.asked = 0; return; }
-        if (!f || !f.testKey || itad.busy || Date.now() - itad.asked < 3600e3) return;
-        itad.asked = Date.now();
-        f.testKey(k).then((x) => {
-            if (savedKey() !== k) return;
-            itad.state = x || "ok";
-            if (x && x !== "key") itad.asked = Date.now() - 3540e3;
-            draw();
-        }, () => {});
-    }
-    function useKey(k) {
-        const f = FB();
-        if (!f || !f.useKey) return;
-        f.useKey(k);
-        itad.text = itad.err = ""; itad.edit = itad.sure = false;
-        itad.state = k ? "ok" : "";
-        itad.asked = k ? Date.now() : 0;
-        try { O.MainWindowBrowserManager.m_browser.PostMessage("sd-itad-changed", "1"); } catch (e) {}
-        draw();
-    }
-    async function tryKey() {
-        const k = itad.text.trim(), f = FB();
-        if (!k || itad.busy || !f || !f.testKey) return;
-        if (!/^[\w-]{8,128}$/.test(k)) { itad.err = "key"; draw(); return; }
-        itad.busy = true; itad.err = "";
-        draw();
-        let x = "offline";
-        try { x = await f.testKey(k); } catch (e) {}
-        itad.busy = false;
-        if (x) { itad.err = x; draw(); } else useKey(k);
     }
     function card(name, desc, dot, state) {
         const box = mk("div", "card conn"), h = mk("div", "line"), st = mk("span", "st " + dot, state);
@@ -1172,32 +1133,6 @@
         const b = key(button("btn", label, () => web(url)), k);
         b.append(icon("M9 5h10v10M19 5 6 18", 13));
         return b;
-    }
-    function itadCard() {
-        const k = savedKey(), bad = itad.state === "key", form = !k || bad || itad.edit;
-        const box = card("IsThereAnyDeal", k ? T.itadHas + "••••" + k.slice(-4) : T.itadD, !k ? "no" : bad ? "bad" : "ok", !k ? T.stNone : bad ? T.stBad : itad.state === "ok" ? T.stOk : T.stSaved);
-        const on = !!k && !bad, acts = mk("div", "acts");
-        if (!on) box.append(mk("div", "cap", T.empty));
-        box.append(gives(T.itadG, on));
-        if (form) {
-            if (!k) box.append(mk("div", "dim", T.itadHow));
-            const inp = key(mk("input", "kin"), "itad|key"), go1 = key(button("btn is-main", itad.busy ? T.testing : T.test, tryKey), "itad|go");
-            inp.placeholder = T.paste;
-            inp.value = itad.text;
-            inp.spellcheck = false;
-            inp.autocomplete = "off";
-            inp.disabled = go1.disabled = itad.busy;
-            inp.setAttribute("aria-label", T.keyL);
-            inp.addEventListener("input", () => { itad.text = inp.value; });
-            inp.addEventListener("keydown", (e) => { if (e.key === "Enter") tryKey(); });
-            acts.append(inp, go1, away(T.get, ITAD_KEYS, "itad|get"));
-            if (itad.edit && !bad) acts.append(key(button("btn", T.cancel, () => { itad.edit = false; itad.text = itad.err = ""; draw(); }), "itad|no"));
-        } else acts.append(key(button("btn", T.change, () => { itad.edit = true; itad.sure = false; draw(); const e = d.querySelector(".kin"); if (e) e.focus(); }), "itad|edit"));
-        if (k && !itad.edit) acts.append(key(button("btn" + (itad.sure ? " is-danger" : ""), itad.sure ? T.sure : T.remove, () => { if (itad.sure) useKey(""); else { itad.sure = true; draw(); } }), "itad|del"));
-        box.append(acts);
-        if (itad.err) { const m = mk("div", "wrong", itad.err === "key" ? T.badKey : itad.err === "busy" ? T.busy : T.offline); m.setAttribute("role", "alert"); box.append(m); }
-        if (form) box.append(mk("div", "dim", T.itadStays));
-        return box;
     }
     function hltbCard() {
         const on = plugin === "on", none = plugin === "none", off = plugin === "off";
@@ -1236,7 +1171,6 @@
             ["sizes", t("The order of the same name. Every week, while you use it.", "Aynı adlı sıralama. Kullandıkça haftada bir.")],
             ["friends", t("The Friends Playing order. Every day, while you use it.", "Oynayan arkadaşlar sıralaması. Kullandıkça günde bir.")]],
         prices: [["fx", t("Prices in your currency. Every four hours, while you use it.", "Kendi para birimindeki fiyatlar. Kullandıkça dört saatte bir.")],
-            ["itad", t("In the Feed, from IsThereAnyDeal. Every six hours, while you use it.", "Akış'ta, IsThereAnyDeal'dan. Kullandıkça altı saatte bir.")],
             ["cal", t("Dates of the games you wait for. Every six hours.", "Beklediğin oyunların tarihleri. Altı saatte bir.")]],
     };
     const AGAIN = "M20 11a8 8 0 0 0-14.500-4.200L4 8.500M4 4v4.500h4.500M4 13a8 8 0 0 0 14.500 4.200l1.500-1.700M20 20v-4.500h-4.500";
@@ -1278,16 +1212,16 @@
                 i.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">' + ({ ok: '<path d="M4.5 10.5l3.6 3.6 7.4-8"/>', bad: '<path d="M10 3.2l7.4 13H2.6zM10 8.2v3.6M10 14.1v.1"/>', run: dot + '<circle class="arc" cx="10" cy="10" r="8"/>' }[kind] || dot) + "</svg>";
             }
             if (kind === "run") i.querySelector(".arc").setAttribute("stroke-dasharray", (RING * part).toFixed(1) + " " + RING.toFixed(1));
-            say(row.children[1].children[1], kind === "bad" ? T.failed : j.locked ? T.noKey : row.dataset.sub);
+            say(row.children[1].children[1], kind === "bad" ? T.failed : row.dataset.sub);
             say(row.children[2], kind === "run" ? (j.total > 1 ? j.done.toLocaleString(LOC) + " / " + j.total.toLocaleString(LOC) : T.reading) : kind === "queue" ? T.queue : whenOf(j));
-            const stop = busyJob(j) || !!j.locked;
+            const stop = busyJob(j);
             if (row.children[3].disabled !== stop) row.children[3].disabled = stop;
         });
         if (!ui.reset || !ui.reset.isConnected) return;
         say(ui.reset, left ? T.allBusy(left) : T.all);
         ui.reset.disabled = !!left;
     }
-    function refreshAll() { DATA.library.concat(DATA.prices).forEach((x) => { const j = jobOf(x[0]); if (j && !j.locked && !busyJob(j)) window.sdJobs.refresh(x[0]); }); }
+    function refreshAll() { DATA.library.concat(DATA.prices).forEach((x) => { const j = jobOf(x[0]); if (j && !busyJob(j)) window.sdJobs.refresh(x[0]); }); }
     document.addEventListener("sd-jobs", paintData);
     function openPlugins() {
         try {
@@ -1408,5 +1342,8 @@
         if (sw && HEX.test(rec.accent || "") && rec.accent.toLowerCase() !== String(sw.now()).toLowerCase()) { sw.show(rec.accent); sw.save(rec.accent); out.done++; }
         return out;
     }
-    window.__sdSettings = { open: open, close: shut, set: set, rows: rows, forms: forms, dump: dump, changed: changed, restore: restore, get doc() { return closed() ? null : win.document; } };
+    window.__sdSettings = { open: open, close: shut, set: set, themes: THEMES, accents: ACCENTS, coin: coin,
+        get: (name) => { const c = conf(); return c ? valueOf(c, name) : ""; },
+        valuesOf: (name) => { const c = conf(); return c && c.defs[name] ? Object.keys(c.defs[name].values) : []; },
+        rows: rows, forms: forms, dump: dump, changed: changed, restore: restore, get doc() { return closed() ? null : win.document; } };
 })();

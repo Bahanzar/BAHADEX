@@ -22,9 +22,9 @@
     const LANG = TR ? 21 : 0;
     const T = TR ? {
         title: "Akış", unread: (n) => n + " okunmamış", allRead: "Hepsi okundu",
-        search: "Haber, oyun ya da arkadaş ara", markAll: "Hepsini okundu say", markAllTip: (n) => "Tüm günlerdeki " + n + " okunmamış haberi okundu say", close: "Kapat", settings: "Ayarlar",
-        tabs: { all: "Özet", games: "Oyunlar", friends: "Arkadaşlar", groups: "Gruplar ve Küratörler", steam: "Steam Haberleri", bundles: "Paketler", free: "Şu an bedava", events: "İndirimler ve etkinlikler" },
-        shopTitle: "Paketler ve Etkinlikler", gs: { all: "Tüm oyunlar", library: "Kütüphanem", following: "Takip ettiklerim" },
+        search: "Haber, oyun ya da arkadaş ara", markAll: "Hepsini okundu say", markAllTip: (n) => "Tüm günlerdeki " + n + " okunmamış haberi okundu say", close: "Kapat",
+        tabs: { all: "Özet", games: "Oyunlar", friends: "Arkadaşlar", groups: "Gruplar ve Küratörler", steam: "Steam Haberleri" },
+        gs: { all: "Tüm oyunlar", library: "Kütüphanem", following: "Takip ettiklerim" },
         nCards: (n, d) => (d === "today" ? "Bugün " : d === "week" ? "Bu hafta " : "") + n + " gönderi", isNew: "Yeni", all: (n) => "Tümü (" + n + ")",
         ovSpanL: { "24h": "Son 24 saat", week: "Bu hafta" }, yourGames: "Oyunların", show: "Göster", everything: "Hepsi", hiddenKind: "Gizli",
         kindsNote: "Hiç istemediğin türleri gizlemek için:", kindsLink: "Akış ayarları", allFriends: (n) => "Tüm arkadaşlar (" + n + ")", allGames: (n) => "Tüm oyunlar (" + n + ")",
@@ -34,9 +34,6 @@
         cgLine: (v, rel) => (rel ? "yayınladı: " : v === 1 ? "önermiyor: " : v === 2 ? "yazdı: " : "öneriyor: "), andMoreG: (n) => " ve " + n + " oyun daha",
         gear: { title: "Akış ayarları", back: "Geri", shows: "Neler görünsün", kinds: "Gönderi türleri", nHidden: (n) => n + " gizli", none: "Yok", fav: "Yalnız favori arkadaşlar", installed: "Yalnız yüklü oyunlar", hidden: "Gizlenen kişi ve oyunlar",
             looks: "Görünüş", more: "Gönderi okuma", badge: "Yan menüdeki sayı", bNews: "Okunmamış oyun haberleri", bSocial: "Arkadaşlar, gruplar ve küratörler", bSteam: "Steam haberleri", activity: "Arkadaş etkinliği sayfası", status: "Durum paylaş" },
-        bSearch: "Paket veya oyun ara…", bMissing: "Paketler dosyası yüklenemedi (steam/FeedBundles.js).",
-        eSearch: "Etkinlik veya düzenleyen ara…",
-        eMissing: "Etkinlikler dosyası yüklenemedi (steam/FeedEvents.js).",
         sk: { news: "Steam duyuruları", client: "İstemci güncellemeleri", os: "SteamOS ve donanım", vr: "SteamVR", dev: "Steamworks" },
         today: "Bugün", yesterday: "Dün", week: "Bu hafta",
         filtersAll: "Hepsi", allOn: "Hepsini aç", fAll: "Hepsi", fNone: "Hiçbiri",
@@ -125,7 +122,7 @@
         fhTwo: "Son 2 hafta", fhWeek: "Bu hafta", fhGames: () => "oyun", fhAch: () => "başarım", fhDone: () => "tamamlanan oyun", fhBuys: () => "satın alma", fhFirst: () => "ilk kez oynanan oyun", fhMsg: "Mesaj", fhRare: "En nadirleri", fhTotal: "Toplam", fhToRare: "En nadirleri göster", fhNoName: "Başarım",
         fhRareN: (n) => n + " nadir", pctN: (p) => "%" + p, achHave: "oyuncularda var", achBand: ["Nadir", "Seyrek", "Yaygın", "Çok yaygın"], achHidden: "Gizli başarım",
         fhByDay: "Günlere göre başarımlar", fhBusy: "Başarımlar yükleniyor…", fhNoTime: "oynama süresi gizli", fhTimeOff: "Oynama süresi gizli", fhNoGames: "Hiç oyun oynamadı", fhNone: "Başarım, satın alma ya da ilk kez oynanan oyun yok", fhMore: (n) => n + " oyun daha göster",
-        uTopH: "En çok oynadıkları", uPrivate: "Oyun ayrıntıları gizli", uPlaying: "Şu an oynuyor",
+        uTopH: "En çok oynadıkları", uPrivate: "Oyun ayrıntıları gizli", uPlaying: "Şu an oynuyor", nowH: "Şu an oynayanlar",
         uFavFriend: "Favori", uFriendLbl: "Arkadaşın",
         uVac: (n) => (n < 0 ? "Birden çok VAC yasağı" : n + " VAC yasağı"), uVacOld: "Eski VAC yasağı",
         uGameBan: (n) => (n < 0 ? "Birden çok oyun yasağı" : n + " oyun yasağı"), uCommBan: "Topluluk yasağı", uNoBans: "Yasak bilgisi alınamadı", uTradeBan: "Takas yasağı", uTradeProb: "Takas kısıtlaması",
@@ -134,9 +131,9 @@
         uSince: (y, m) => y >= 1 ? "Steam'de " + y + " yıl" : "Steam'de " + Math.max(1, m) + " ay", uSinceTip: (d) => "Hesap açılışı: " + d,
     } : {
         title: "Feed", unread: (n) => n + " unread", allRead: "All read",
-        search: "Search news, games, friends…", markAll: "Mark all as read", markAllTip: (n) => "Mark all " + n + " unread news items across all days as read", close: "Close", settings: "Settings",
-        tabs: { all: "Overview", games: "Games", friends: "Friends", groups: "Groups & Curators", steam: "Steam News", bundles: "Bundles", free: "Free now", events: "Sales & events" },
-        shopTitle: "Bundles & Events", gs: { all: "All games", library: "My library", following: "Following" },
+        search: "Search news, games, friends…", markAll: "Mark all as read", markAllTip: (n) => "Mark all " + n + " unread news items across all days as read", close: "Close",
+        tabs: { all: "Overview", games: "Games", friends: "Friends", groups: "Groups & Curators", steam: "Steam News" },
+        gs: { all: "All games", library: "My library", following: "Following" },
         nCards: (n, d) => n + (n === 1 ? " post" : " posts") + (d === "today" ? " today" : d === "week" ? " this week" : ""), isNew: "New", all: (n) => "All " + n,
         ovSpanL: { "24h": "Last 24 hours", week: "This week" }, yourGames: "Your games", show: "Show", everything: "Everything", hiddenKind: "Hidden",
         kindsNote: "Kinds you never want can be hidden in", kindsLink: "Feed settings", allFriends: (n) => "All " + n + " friends", allGames: (n) => "All " + n + " games",
@@ -146,9 +143,6 @@
         cgLine: (v, rel) => (rel ? "released " : v === 1 ? "does not recommend " : v === 2 ? "wrote about " : "recommends "), andMoreG: (n) => " and " + n + " more",
         gear: { title: "Feed settings", back: "Back", shows: "What shows", kinds: "Kinds of posts", nHidden: (n) => n + " hidden", none: "None", fav: "Only favorite friends", installed: "Only installed games", hidden: "Hidden people and games",
             looks: "How it looks", more: "Reading posts", badge: "Badge on the side menu", bNews: "Unread game news", bSocial: "Friends, groups and curators", bSteam: "Steam news", activity: "Friend activity page", status: "Post a status" },
-        bSearch: "Search bundles or games…", bMissing: "The Bundles file did not load (steam/FeedBundles.js).",
-        eSearch: "Search events or organisers…",
-        eMissing: "The Events file did not load (steam/FeedEvents.js).",
         sk: { news: "Steam announcements", client: "Client updates", os: "SteamOS & hardware", vr: "SteamVR", dev: "Steamworks" },
         today: "Today", yesterday: "Yesterday", week: "This week",
         filtersAll: "All", allOn: "Turn all on", fAll: "All", fNone: "None",
@@ -240,7 +234,7 @@
         fhBuys: (n) => (n === 1 ? "purchase" : "purchases"), fhFirst: () => "first played", fhMsg: "Message", fhRare: "Rarest", fhTotal: "In total", fhToRare: "Show rarest", fhNoName: "Achievement",
         fhRareN: (n) => n + " rare", pctN: (p) => p + "%", achHave: "of players have it", achBand: ["Rare", "Uncommon", "Common", "Very common"], achHidden: "Hidden achievement",
         fhByDay: "Achievements by day", fhBusy: "Loading achievements…", fhNoTime: "playtime is hidden", fhTimeOff: "Playtime is hidden", fhNoGames: "No games played", fhNone: "No achievements, purchases or new games", fhMore: (n) => "Show " + n + " more",
-        uTopH: "Most played", uPrivate: "Game details private", uPlaying: "Playing now",
+        uTopH: "Most played", uPrivate: "Game details private", uPlaying: "Playing now", nowH: "Playing now",
         uFavFriend: "Favorite", uFriendLbl: "Friend",
         uVac: (n) => (n < 0 ? "Multiple VAC bans" : n + (n === 1 ? " VAC ban" : " VAC bans")), uVacOld: "Old VAC ban",
         uGameBan: (n) => (n < 0 ? "Multiple game bans" : n + (n === 1 ? " game ban" : " game bans")), uCommBan: "Community ban", uNoBans: "Bans not checked", uTradeBan: "Trade ban", uTradeProb: "Trade probation",
@@ -251,9 +245,6 @@
 
     if (HOST) T.title = HOST.title;
     const FEED_TABS = HOST ? HOST.tabs : ["all", "games", "friends", "groups", "steam"];
-    const SHOP_TABS = ["bundles", "free", "events"];
-    const TABS = FEED_TABS.concat(SHOP_TABS);
-    const isShop = (t) => SHOP_TABS.indexOf(t) >= 0;
     const GSCOPE = ["all", "library", "following"];
     const STEAM_APPS = [593110, 1675200, 4165890, 250820, 766, 221410, 1675180];
     const STEAM_SET = new Set(STEAM_APPS);
@@ -350,7 +341,7 @@
     function FD() { return window.__sdFeedData || null; }
 
     const DEF = {
-        tab: "all", shop: "bundles", gs: "all", off: ["s:vr", "s:dev"], scope: { installed: false, fav: false, unread: false },
+        tab: "all", gs: "all", off: ["s:vr", "s:dev"], scope: { installed: false, fav: false, unread: false },
         badge: { on: true, src: { library: true, following: true, steam: false, groups: false, curators: false, friends: false } },
         seen: { groups: 0, curators: 0, friends: 0 },
         disp: { inline: true, comments: false, shots: false, long: false, rating: true, nick: false },
@@ -380,7 +371,6 @@
         const s = got.data || {};
         const c = JSON.parse(JSON.stringify(DEF));
         if (FEED_TABS.indexOf(s.tab) >= 0) c.tab = s.tab;
-        if (SHOP_TABS.indexOf(s.shop) >= 0) c.shop = s.shop;
         if (GSCOPE.indexOf(s.gs) >= 0) c.gs = s.gs;
         if (s.tab === "library" || s.tab === "following") { c.tab = "games"; c.gs = s.tab; }
         if (s.side === "favs") c.side = "favs";
@@ -953,7 +943,7 @@
         const t = e.target;
         if (!t || !t.closest || !t.closest("#sd-vx") || t.closest(".sd-vx-toggle")) return;
         const it = t.closest(".sd-vx-item, .sd-vx-link");
-        if (!it || it.dataset.sdFeed || it.matches(".sd-vx-feed, .sd-vx-friends, .sd-vx-steam, .sd-vx-listtoggle, .sd-vx-top")) return;
+        if (!it || it.matches(".sd-vx-feed, .sd-vx-friends, .sd-vx-steam, .sd-vx-listtoggle, .sd-vx-top")) return;
         setTimeout(() => { if (page && !away) close(false); }, 150);
     }
     function onDown(e) { if (pop && !pop.wrap.contains(e.target)) popShut(); }
@@ -992,8 +982,7 @@
         }
     }
     function setTab(tab) {
-        if (TABS.indexOf(tab) < 0) return;
-        if (isShop(tab) !== isShop(st.tab)) st.q = "";
+        if (FEED_TABS.indexOf(tab) < 0) return;
         popShut();
         hoverHide();
         closeSheet();
@@ -1010,7 +999,7 @@
         st.sideAll = false;
         st.sideQ = "";
         st.limit = PAGE_N;
-        if (isShop(tab)) cfg.shop = tab; else cfg.tab = tab;
+        cfg.tab = tab;
         seeTab(tab);
         save();
     }
@@ -1022,12 +1011,7 @@
     }
     function open(opts) {
         opts = Object.assign({}, opts);
-        if (opts.tab === "shop") opts.tab = cfg.shop;
-        else if (opts.tab === "library" || opts.tab === "following") { cfg.gs = opts.tab; opts.tab = "games"; }
-        if (opts.feed) {
-            if (resume && isShop(resume.tab)) resume = null;
-            if (isShop(st.tab) && !resume) opts.tab = cfg.tab;
-        }
+        if (opts.tab === "library" || opts.tab === "following") { cfg.gs = opts.tab; opts.tab = "games"; }
         const opener = !page ? document.activeElement : pageOpener;
         try { if (window.__sdCal) window.__sdCal.close(); } catch (e) {}
         try { if (window.__sdAchPage && typeof window.__sdAchPage.close === "function") window.__sdAchPage.close(); } catch (e) {}
@@ -1040,7 +1024,7 @@
                 Object.assign(st, { tab: r.tab, day: r.day, game: r.game, actor: r.actor || null, q: r.q, limit: r.limit, folManage: !!r.folManage, autoDay: true });
                 back = r.top || 0;
                 opts = {};
-            } else { st.day = 0; st.game = null; st.actor = null; st.steamKind = ""; st.friend = ""; st.friendKind = ""; st.q = ""; st.limit = PAGE_N; st.autoDay = false; st.folManage = false; st.folQ = ""; st.folFilter = "all"; st.folSort = "recent"; st.sideAll = false; st.sideQ = ""; openCards.clear(); }
+            } else { st.day = 0; st.game = null; st.actor = null; st.steamKind = ""; st.friend = ""; st.friendKind = ""; st.q = ""; st.limit = PAGE_N; st.autoDay = false; st.folManage = false; st.folQ = ""; st.folFilter = "all"; st.folSort = "recent"; st.sideAll = false; st.sideQ = ""; st.nowOpen = false; openCards.clear(); }
         }
         if (opts.tab) setTab(opts.tab); else seeTab(st.tab);
         if (back) [80, 700].forEach((ms) => setTimeout(() => { if (scroll && !away) scroll.scrollTop = back; }, ms + (/^\/library(\/|$)/.test(((history() || {}).location || {}).pathname || "") ? 0 : 250)));
@@ -1230,12 +1214,11 @@
 
     let els = {};
     function build() {
-        const shop = isShop(st.tab);
         const wrap = el("div", "sd-fd-wrap");
         const head = el("header", "sd-fd-head");
         const tt = el("div", "sd-fd-titles");
         const sub = el("p", "sd-fd-sub");
-        tt.append(el("h1", "", shop ? T.shopTitle : T.title), sub);
+        tt.append(el("h1", "", T.title), sub);
         const tools = el("div", "sd-fd-tools");
         const lab = el("label", "sd-fd-search");
         const q = el("input", "sd-fd-q");
@@ -1254,7 +1237,7 @@
         const post = btn("sd-fd-ib", "", T.gear.status, postStatus);
         post.append(icon("plus"));
         const gearW = el("div", "sd-fd-popwrap");
-        const gear = btn("sd-fd-ib", "", shop ? T.settings : T.gear.title, () => { if (pop && pop.id === "gear") popShut(); else openGear(""); });
+        const gear = btn("sd-fd-ib", "", T.gear.title, () => { if (pop && pop.id === "gear") popShut(); else openGear(""); });
         gear.setAttribute("aria-haspopup", "true");
         gear.append(icon("sliders"));
         gearW.append(gear);
@@ -1262,9 +1245,9 @@
         head.append(tt, tools);
 
         const bar = el("nav", "sd-fd-bar");
-        bar.setAttribute("aria-label", shop ? T.shopTitle : T.title);
+        bar.setAttribute("aria-label", T.title);
         const tabs = el("div", "sd-fd-tabs");
-        (shop ? SHOP_TABS : FEED_TABS).forEach((id) => {
+        FEED_TABS.forEach((id) => {
             const b = btn("sd-fd-tab", T.tabs[id], null, () => { setTab(id); render(); tell(); if (scroll) scroll.scrollTop = 0; });
             b.dataset.id = id;
             tabs.append(b);
@@ -1288,7 +1271,7 @@
         body.append(main, side);
         wrap.append(head, bar, gseg, body);
         scroll.append(wrap);
-        els = { shop, sub, mark, q, find, tabs, ovSpan, days: dayB, chip, picks, gseg, post, gearW, gear, main, side };
+        els = { sub, mark, q, find, tabs, ovSpan, days: dayB, chip, picks, gseg, post, gearW, gear, main, side };
     }
     function textSeg(ids, names, get, set) {
         const s = el("div", "sd-fd-tseg");
@@ -1439,7 +1422,6 @@
         const G = T.gear;
         m.classList.add("is-gear");
         m.classList.toggle("is-filters", gearView === "kinds");
-        if (isShop(st.tab) && FB()) { try { FB().gear(m, fbApi()); } catch (e) {} return; }
         const go = (label, note, fn, ext) => {
             const b = btn("sd-fd-mi", "", null, fn);
             b.append(el("span", "", label));
@@ -3668,45 +3650,13 @@
         if (HOST && HOST.busy()) { soonT = setTimeout(() => { soonT = 0; renderSoon(); }, 1500); return; }
         soonT = setTimeout(() => { soonT = 0; if (page && !away) render(); }, 60);
     }
-    function FB() { return window.__sdFeedBundles || null; }
-    function FE() { return window.__sdFeedEvents || null; }
-    function fbApi() {
-        return { el: el, btn: btn, icon: icon, imgEl: imgEl, ini: ini, appendTry: appendTry, openGame: openGame, web: web, mh: mh, sw: sw,
-            popShut: () => popShut(), popRedraw: popRedraw, render: renderSoon, TR: TR, NUM: NUM, q: st.q,
-            picks: els.picks,
-            pop: (id, wrap, b, draw) => { popToggle(id, wrap, b, draw); if (pop && pop.id === id) { pop.box.classList.add("is-days", "sd-fb-pop"); popPlace(); } },
-            openGear: () => openGear("") };
-    }
-    function renderShop() {
-        const id = st.tab, B = FB(), E = FE(), ev = id === "events";
-        page.classList.add("is-shop");
-        page.classList.toggle("is-events", ev);
-        els.mark.hidden = els.post.hidden = true;
-        els.ovSpan.hidden = els.gseg.hidden = els.chip.hidden = els.days.parentElement.hidden = true;
-        els.gearW.hidden = ev || !B || !B.hasKey();
-        els.find.parentElement.classList.toggle("is-off", !ev && (!B || !B.hasKey()));
-        hoverHide();
-        if (pop && pop.id !== "gear") popShut();
-        els.picks.textContent = "";
-        els.main.textContent = "";
-        els.side.textContent = "";
-        els.side.hidden = !ev;
-        let sub = "";
-        try {
-            if (ev && E) { const api = fbApi(); E.draw(els.main, api); E.side(els.side, api); sub = E.sub(); }
-            else if (!ev && B) { if (id === "free") B.drawFree(els.main, fbApi()); else B.draw(els.main, fbApi()); sub = B.sub(id); }
-            else els.main.append(el("p", "sd-fd-msg", ev ? T.eMissing : T.bMissing));
-        } catch (e) { els.main.textContent = ""; els.main.append(el("p", "sd-fd-msg", ev ? T.eMissing : T.bMissing)); }
-        els.sub.textContent = sub;
-        tell();
-    }
-    function syncHead(place) {
+    function syncHead() {
         els.tabs.childNodes.forEach((b) => {
             const on = b.dataset.id === st.tab;
             b.classList.toggle("is-on", on);
             if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
         });
-        if (els.q.placeholder !== place) { els.q.placeholder = place; els.q.setAttribute("aria-label", place); els.find.title = place; els.find.setAttribute("aria-label", place); }
+        if (els.q.placeholder !== T.search) { els.q.placeholder = T.search; els.q.setAttribute("aria-label", T.search); els.find.title = T.search; els.find.setAttribute("aria-label", T.search); }
     }
     function tabDots(parts) {
         const n = parts ? { games: parts.library + parts.following, steam: parts.steam, friends: parts.friends, groups: (parts.groups || 0) + (parts.curators || 0) } : {};
@@ -3719,15 +3669,7 @@
         if (rNow - rT > 1000) { rT = rNow; rN = 0; }
         if (++rN > 20) { renderSoon(); return; }
         tmh = null; appsC = null; gmemo.clear();
-        if (els.shop !== isShop(st.tab)) {
-            popShut();
-            scroll.textContent = "";
-            build();
-            page.setAttribute("aria-label", els.shop ? T.shopTitle : T.title);
-        }
-        syncHead(st.tab === "events" ? T.eSearch : els.shop ? T.bSearch : T.search);
-        if (els.shop) { renderShop(); return; }
-        page.classList.remove("is-shop", "is-events");
+        syncHead();
         if (HOST) page.classList.toggle("is-noshots", !cfg.disp.shots);
         const F = FD();
         const news = newsItems();
@@ -4745,6 +4687,41 @@
             (x) => game(x.id).name, T.allGames, T.folScopeNone, (x) => x.id === st.game);
         side.append(box, btn("sd-fd-link sd-fd-slink", T.folManageLink, null, pick(() => { st.folManage = true; st.game = null; })));
     }
+    let nowL = [];
+    /* Friends in a game, closed until asked for. */
+    function nowBox() {
+        const box = el("section", "sd-fd-sbox sd-fd-now"), tog = btn("sd-fd-nowt", "", null, () => { st.nowOpen = !st.nowOpen; draw(); });
+        const draw = () => {
+            box.hidden = !nowL.length;
+            tog.textContent = "";
+            tog.append(el("span", "", T.nowH), el("span", "sd-fd-sre", String(nowL.length)), icon("chevd", "sd-fd-dn"));
+            tog.setAttribute("aria-expanded", st.nowOpen ? "true" : "false");
+            box.replaceChildren(tog);
+            if (!st.nowOpen) return;
+            const rows = el("div", "sd-fd-srows");
+            nowL.map((x) => ({ x: x, np: nameParts(x.id) })).sort((a, b) => a.np.first.localeCompare(b.np.first, NUM)).forEach((o) => {
+                const r = sideRow(avatar(o.np.p.avatar, o.np.first), o.np.first, "", st.friend === o.x.id, pick(() => { st.friend = st.friend === o.x.id ? "" : o.x.id; }));
+                r.querySelector(".sd-fd-srl").append(el("span", "", clean(o.x.game)));
+                r.dataset.hoverUser = o.x.id;
+                r.dataset.hoverHint = "filter";
+                rows.append(r);
+            });
+            box.append(rows);
+        };
+        const ask = () => {
+            const F = FD();
+            if (!F || document.hidden) return;
+            F.playing().then((l) => {
+                if (!l || !box.isConnected || JSON.stringify(l) === JSON.stringify(nowL)) return;
+                nowL = l;
+                draw();
+            }, () => {});
+        };
+        draw();
+        ask();
+        setTimeout(function tick() { if (!box.isConnected) return; ask(); setTimeout(tick, 20000); }, 20000);
+        return box;
+    }
     function drawFriendsSide(side, d) {
         const count = (k) => d.raw.reduce((n, c) => n + (k === "review" || k === "status" ? (c.k === k ? 1 : 0)
             : c.k === "friend" && c.posts.some((p) => p.kind === k && !(k === "ach" && muted("fa:" + c.actor))) ? 1 : 0), 0);
@@ -4787,7 +4764,7 @@
         if (favs && !all.length) {
             const box2 = sideBox(head), p = el("p", "sd-fd-msg sd-fd-favno", T.favNone);
             box2.append(p, btn("sd-fd-link sd-fd-slink", T.openFriends, null, () => steamURL("steam://open/friends")));
-            side.append(box2);
+            side.append(box2, nowBox());
             return;
         }
         side.append(sideList(favs ? T.favs : T.tabs.friends, all, (x) => {
@@ -4795,7 +4772,7 @@
             r.dataset.hoverUser = String(x.id);
             r.dataset.hoverHint = "filter";
             return r;
-        }, (x) => x.name, favs ? (n) => T.favs + " (" + n + ")" : T.allFriends, T.frNone, (x) => x.id === st.friend, head));
+        }, (x) => x.name, favs ? (n) => T.favs + " (" + n + ")" : T.allFriends, T.frNone, (x) => x.id === st.friend, head), nowBox());
     }
     function drawGroupsSide(side, d) {
         const nK = (k) => d.rawDay.filter((c) => c.k === k).length;
@@ -4950,7 +4927,6 @@
         open: open, close: close,
         isOpen: () => !!page && !away,
         tab: () => st.tab,
-        shop: () => isShop(st.tab),
         badge: badge, prefs: prefs,
     };
     tell();

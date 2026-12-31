@@ -659,6 +659,20 @@
                 }
             }
         },
+        "Critic Scores": {
+            "tab": "Library",
+            "description": "OpenCritic, and Metacritic scores Steam lacks. Asks Wikidata and PCGamingWiki with the game's number or name.",
+            "default": "Show",
+            "values": {
+                "Show": {
+                    "TargetCss": {
+                        "affects": ["^Steam$", "^https://store\\.steampowered\\.com/.*", "^(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)"],
+                        "src": "config/CriticScores.css"
+                    }
+                },
+                "Hide": {}
+            }
+        },
         "Big Picture": {
             "tab": "Library",
             "description": "Big Picture in the theme: the game's art, facts, scores and screenshots, or Steam's own look.",
@@ -1360,16 +1374,6 @@
         },
         {
             "MatchRegexString": "^Steam$",
-            "TargetCss": "steam/FeedBundles.css",
-            "TargetJs": "steam/FeedBundles.js"
-        },
-        {
-            "MatchRegexString": "^Steam$",
-            "TargetCss": "steam/FeedEvents.css",
-            "TargetJs": "steam/FeedEvents.js"
-        },
-        {
-            "MatchRegexString": "^Steam$",
             "TargetJs": "steam/SpecialOffersBlock.js"
         },
         {
@@ -1447,7 +1451,20 @@
         },
         {
             "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/Welcome.css",
+            "TargetJs": "steam/Welcome.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
             "TargetJs": "steam/ThemeColorsInTheme.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetJs": "webkit/Critics.js"
+        },
+        {
+            "MatchRegexString": "^(?!https?://).*(?:Big.{1,2}Picture|Geniş Ekran Modu|televisiotila|Голям екран|Nagy Kép|الصورة الكبيرة|Gambar Besar|大屏幕模式)",
+            "TargetJs": "webkit/Critics.js"
         },
         {
             "MatchRegexString": "^Steam$",
@@ -1606,7 +1623,7 @@
         },
         {
             "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
-            "TargetJs": "webkit/ItadKey.js"
+            "TargetJs": "webkit/Critics.js"
         },
         {
             "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
@@ -1761,5 +1778,5 @@
     "name": "BAHADEX",
     "splash_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/library.webp",
     "tags": ["Dark", "Light", "OLED", "Redesign", "Customizable"],
-    "version": "0.7.2-beta"
+    "version": "0.7.3-beta"
 }

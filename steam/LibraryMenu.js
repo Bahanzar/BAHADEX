@@ -49,11 +49,6 @@
                 name: TR ? "Kaçırdıkların" : "Games You Missed",
                 steamURL: "https://store.steampowered.com/specials?sd=missed",
             },
-            "SdBundles": {
-                name: TR ? "Paketler ve Etkinlikler" : "Bundles & Events",
-                sdFeed: true,
-                onClick: function () { try { window.__sdFeed.open({ tab: "shop" }); } catch (e) {} },
-            },
             "SdCart": {
                 name: TR ? "Sepet" : "Cart",
                 steamURL: "https://store.steampowered.com/cart/",
@@ -91,7 +86,7 @@
 
     const GROUPS = {
         "Store Supernav": [
-            ["#Menu_Featured", "SdSpecials", "SdMissed", "SdBundles", "#Menu_DiscoveryQueue", "#Menu_Wishlist", "SdCart", "SdPersonalCalendar", "#Menu_PointsShop"],
+            ["#Menu_Featured", "SdSpecials", "SdMissed", "#Menu_DiscoveryQueue", "#Menu_Wishlist", "SdCart", "SdPersonalCalendar", "#Menu_PointsShop"],
             ["#Menu_News", "#Menu_Stats"],
         ],
         "Library Supernav": [

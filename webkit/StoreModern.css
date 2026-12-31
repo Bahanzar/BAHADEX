@@ -634,26 +634,6 @@ html.sd-sm .sd-sm-edmain h2.title {
 }
 html.sd-sm .sd-sm-edsub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 html.sd-sm .sd-sm-edsub:empty { display: none; }
-html.sd-sm .sd-sm-edline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-html.sd-sm .sd-sm-low { position: relative; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; line-height: 1.4; color: var(--sm-muted); text-align: left; }
-html.sd-sm .sd-sm-low b { font-weight: 600; color: var(--sm-text); }
-html.sd-sm .sd-sm-low .sd-low.is-at { font-weight: 600; color: var(--sm-sale); }
-html.sd-sm button.sd-sm-low { cursor: help; }
-html.sd-sm button.sd-sm-low > .sd-low { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 4px; }
-html.sd-sm button.sd-sm-low:focus-visible { outline: 2px solid var(--sd-focus, var(--sm-ac)); outline-offset: 3px; border-radius: 4px; }
-html.sd-sm .sd-sm-lowcard {
-    position: absolute; left: -18px; top: calc(100% + 8px); z-index: 30; width: 340px; max-width: 80vw; box-sizing: border-box; padding: 4px 18px;
-    display: flex; flex-direction: column; border-radius: 10px;
-    background: color-mix(in srgb, var(--sm-text) 5%, var(--sm-card)); border: 1px solid color-mix(in srgb, var(--sm-text) 16%, transparent); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-    color: var(--sm-text); visibility: hidden; opacity: 0; transition: opacity 0.12s ease; pointer-events: none;
-}
-html.sd-sm .sd-sm-low:is(:hover, :focus-visible) > .sd-sm-lowcard { visibility: visible; opacity: 1; }
-html.sd-sm .sd-sm-lowrow { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; }
-html.sd-sm .sd-sm-lowrow + .sd-sm-lowrow { border-top: 1px solid color-mix(in srgb, var(--sm-text) 14%, transparent); }
-html.sd-sm .sd-sm-lowrow > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-html.sd-sm .sd-sm-lowrow b { font-size: 15px; }
-html.sd-sm .sd-sm-lowrow i { font-style: normal; font-size: 13px; color: var(--sm-muted); }
-html.sd-sm .sd-sm-lowrow em { flex: none; font-style: normal; font-size: 18px; font-weight: 600; }
 html.sd-sm .sd-sm-edsub p { margin: 0 !important; padding: 0 !important; font-size: 13px !important; color: color-mix(in srgb, var(--sm-ac) 62%, var(--sm-text)) !important; background: none !important; }
 html.sd-sm .sd-sm-ed .game_area_purchase_platform { flex: none !important; order: 2 !important; float: none !important; margin: 0 !important; display: flex; gap: 6px; opacity: 0.75; }
 html.sd-sm .sd-sm-ed .game_purchase_action {

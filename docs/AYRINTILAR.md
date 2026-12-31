@@ -1,8 +1,8 @@
-# BAHADEX: ayrıntılı anlatım (0.7.2 beta)
+# BAHADEX: ayrıntılı anlatım (0.7.3 beta)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 
-**İçindekiler:** [Kurulum](#kurulum) · [Kütüphane](#kütüphane) · [Oyun sayfası](#oyun-sayfası) · [Mağaza](#mağaza) · [Akış](#akış) · [Paketler ve Etkinlikler](#paketler-ve-etkinlikler) · [Takvim](#takvim) · [Yıllık Özet](#yıllık-özet) · [Topluluk](#topluluk) · [Kayıtlar ve Ekran Görüntüleri](#kayıtlar-ve-ekran-görüntüleri) · [Bildirimler](#bildirimler) · [Oyun içinde](#oyun-içinde) · [Big Picture](#big-picture) · [Yan menü](#yan-menü) · [Arkadaşlar ve sohbet](#arkadaşlar-ve-sohbet) · [Genel](#genel) · [Ayarlar](#ayarlar) · [Neler değişti](#neler-değişti) · [Tanılama](#tanılama) · [Yedekleme ve bakım](#yedekleme-ve-bakım) · [Tema ve renkler](#tema-ve-renkler) · [Bilinmesi gerekenler](#bilinmesi-gerekenler) · [Teşekkürler](#teşekkürler) · [Lisans](#lisans)
+**İçindekiler:** [Kurulum](#kurulum) · [Kütüphane](#kütüphane) · [Oyun sayfası](#oyun-sayfası) · [Mağaza](#mağaza) · [Akış](#akış) · [Takvim](#takvim) · [Yıllık Özet](#yıllık-özet) · [Topluluk](#topluluk) · [Kayıtlar ve Ekran Görüntüleri](#kayıtlar-ve-ekran-görüntüleri) · [Bildirimler](#bildirimler) · [Oyun içinde](#oyun-içinde) · [Big Picture](#big-picture) · [Yan menü](#yan-menü) · [Arkadaşlar ve sohbet](#arkadaşlar-ve-sohbet) · [Genel](#genel) · [Ayarlar](#ayarlar) · [Neler değişti](#neler-değişti) · [Tanılama](#tanılama) · [Yedekleme ve bakım](#yedekleme-ve-bakım) · [Tema ve renkler](#tema-ve-renkler) · [Bilinmesi gerekenler](#bilinmesi-gerekenler) · [Teşekkürler](#teşekkürler) · [Lisans](#lisans)
 
 [Millennium](https://steambrew.app) için bir Steam teması: yan menülü Vertex düzeni, baştan
 düzenlenmiş kütüphane, oyun sayfası ve mağaza oyun sayfası, başarım dereceleri ve istatistikleri.
@@ -18,9 +18,9 @@ Tema ayarları Steam Türkçeyse Türkçe, değilse İngilizce görünür.
    istiyorsa izin ver (izin yoksa yalnız renkler ve düzen gelir).
 
 İsteğe bağlı: How Long To Beat süreleri (kütüphane, mağaza oyun sayfası ve mağaza kartları) için Millennium'un
-**HLTB for Steam** eklentisi gerekir. Eklenti yoksa süreler görünmez. OpenCritic notu, oyuncu sayıları ve Steam'de
-olmayan Metacritic notları için ücretsiz bir **IsThereAnyDeal** anahtarı gerekir. İkisinin durumu ve eksikken nelerin
-boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar da orada girilir.
+**HLTB for Steam** eklentisi gerekir. Eklenti yoksa süreler görünmez. Eklentinin durumu
+ve yokken nelerin boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar. OpenCritic ve Metacritic
+notları anahtar istemez.
 
 ## Neler var
 
@@ -33,7 +33,7 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
   süresi ve Steam puanı (oyun sayfasındakiyle aynı), resimsiz. Standart (varsayılan): görsel, ad, yıl, tür, Steam ve Metacritic
   puanı, oyunun diskte kapladığı yer ve İlerleme (süreler HLTB for Steam eklentisinden): üç parçalı ince çubuk (ana hikâye,
   ekstralar, tamamı) oynadığın süreye kadar dolar, üstünde süren ve sıradaki hedef yazar; süreler bilinmiyorsa yerine oynama süren
-  gelir. Ayrıntılı: bunlara OpenCritic puanı (IsThereAnyDeal anahtarınla) ve başarımlar eklenir. Bilinmeyen bilgi yer kaplamaz: kurulu olmayan oyunda disk, Steam dışı oyunda puan ve başarım yoktur;
+  gelir. Ayrıntılı: bunlara OpenCritic puanı ve başarımlar eklenir. Bilinmeyen bilgi yer kaplamaz: kurulu olmayan oyunda disk, Steam dışı oyunda puan ve başarım yoktur;
   kalanlar satırı eşit paylaşır, tek kalan puanın altında "Steam puanı" yazar, üç ya da daha az bilgi kalınca tek satıra iner. Kapalı seçilirse kart çıkmaz.
 - **Kapaktan oyna** (BAHADEX Ayarları → Kütüphane, varsayılan kapalı): fareyi bir kapağın üzerinde kısa bir an tutunca kapakta
   düğme çıkar; köşede küçük bir düğme ya da altta şerit. Kapakla birlikte büyür ve döner; fare düğmeye
@@ -261,7 +261,7 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
   kutusu yeni yazılmış notlarda çalışmıyordu (Steam'in kendi hatası); tema düzeltir, soruyu yine Steam sorar.
 - İncelemeler mağazadaki gibi üç kart: 10 üzerinden Steam, OpenCritic ve Metacritic, puanın renginde.
   Steam puanı mağazadakiyle aynı düzeltilmiş puandır; mağazadan kalkmış
-  oyunların inceleme sayısı bilinmediğinden puanları temkinli hesaplanır. OpenCritic için IsThereAnyDeal anahtarı gerekir.
+  oyunların inceleme sayısı bilinmediğinden puanları temkinli hesaplanır. Notun kaynağı kartın ipucunda yazar.
 - Başarımların üzerine gelince açılan Steam kartı temanın renklerinde: küçük simge, nadir başarımlarda
   altın halka ve oyuncu oranı etiketi.
 - Oynat çubuğunda bulut simgesi, oynama süresinin üzerine gelince son oynama ve satın alma
@@ -297,7 +297,7 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
   görüntüleri / videolar satırının sağında tek düğme: kütüphanedeysen üzerine gelince "Play Now"a
   dönüşen "In library ▾", değilse istek listesi düğmesi + "▾"; menüde istek listesindeyse Steam'in
   istek listesi seçenekleri (yönet, çıkar, kategorile), Topluluk Merkezi, takip, yoksay, demo varsa
-  indir / kütüphaneye ekle ve bağlantılar (varsa Steam başarımları, Puan Dükkanı ve üçüncü taraf sözleşmesi, IsThereAnyDeal, SteamDB);
+  indir / kütüphaneye ekle ve bağlantılar (varsa Steam başarımları, Puan Dükkanı ve üçüncü taraf sözleşmesi, SteamDB);
   büyük medya, ekran görüntüleri / videolar ayrı (video kategorisi etiketli, videoya geçince kendiliğinden
   başlamaz); sağda kapak ve 10 üzerinden üç not: Steam, OpenCritic ve Metacritic (10'dan az incelemeli not gri
   görünür). Notların rengi üç kaynakta ve bütün sayfalarda aynı ölçekten gelir: 9'dan itibaren parlak yeşil, aşağı
@@ -307,7 +307,7 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
   Kartın sağ kenarındaki çubuk notun renginde ve not kadar doludur, arka planda kaynağın logosu durur. Steam puanı, olumlu yüzdesinin inceleme
   sayısına göre düzeltilmiş hâlidir (SteamDB'nin yayımladığı formül): az incelemeli oyun yüksek yüzdeyle büyük oyunların
   önüne geçmez. Mağazadaki kartlar, listeler, puana göre sıralama, kütüphane, Akış ve Arkadaş Etkinliği de bu puanı kullanır; Metacritic ve OpenCritic ayrı yazılır. OpenCritic ve Metacritic
-  kartı oyunun kendi sayfasını açar; son 30 gün ve Metacritic kullanıcı puanı kartların ipucunda. Altında
+  kartı oyunun kendi sayfasını açar; son 30 gün ve notun kaynağı kartların ipucunda. Altında
   How Long To Beat (oynadığın süreyle); medyanın altında çıkış tarihi · tür · geliştirici ·
   yayıncı ve kısa tanıtım. Steam kartına tıklayınca çıkış tarihi satırının altında inceleme
   paneli açılır (Ctrl + tık Steam'in inceleme sayfasını açar): görünümün puanı, dillerine göre (EN, TR ayrı
@@ -395,6 +395,18 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
   Sıcak Fırsat, İlk İndirim, Yeni İndirim, Çok Beğenilen, Son Şans, %90+, Yeni Güncelleme), kart üzerine gelince
   yumuşak büyüme ve kapak içinde sessiz mikro-fragman oynatma, anında istek listesine ekleme/çıkarma, Fiyat
   Çevirisi (PriceTRY) uyumu ve tek tıkla "Steam Klasik" görünümüne dönüş düğmesi.
+  - **Ücretsiz sekmesi:** üstte **Kütüphanende Kalır**: normalde ücretli olup bugün %100 indirimli olan oyun ve DLC'ler; yalnız Steam'in
+    "alan saklar" diye işaretledikleri. Kartta son gün, normal fiyat, DLC'de ana oyunun adı. Ürün olmayan günde bölüm yok.
+    Altta **Oynaması Ücretsiz**: En Çok Oynanan (önce Steam'in Top 100 listesi, sonra Steam'in sırası) · En Yeni · En Beğenilen. Demo yok.
+    Filtre: çıkış tarihi (bu ay / geçen ay / son 3 ay), en az puan 8 / 8,5 / 9, en az inceleme 50 / 100 / 500 / 1.000; gizle: +18 (varsayılan
+    açık, yalnız Steam'in kendi yetişkin işareti; oyuncu etiketlerine bakılmaz), sahip olduklarım, Prologue'lar (varsayılan açık; adında
+    "Prologue" geçen oyun, yalnız aynı yapımcının aynı adlı tam oyunu Steam'de varsa gizlenir), oyun içi satın alma (varsayılan açık).
+    Tarih seçiliyken de sıra Steam'in kendi sırasıdır. Steam'e ulaşılamazsa liste yerine Yeniden dene çıkar. Gizleme varken toplam sayı yalnız liste burada sayılabildiğinde yazılır. Bütün veri Steam'den.
+  - **Etkinlikler sekmesi:** solda şu an canlı olan her şey, türüne göre: Steam'in Öne Çıkardığı (bunlar kendi türünde ikinci kez yazılmaz) ·
+    Yayıncı İndirimleri · Seri İndirimleri · Festivaller · Yayınlar. Satırda düzenleyen, kalan süre ve etkinlikteki oyunlardan kaçının istek
+    listende olduğu; sayıya tıklayınca o oyunlar İstek Listem sekmesinde açılır. Sıralama: istek listesi · bitişi yakın · yeni başlayan. Her türde
+    ilk 12 satır, sonra "daha fazla". Sağda Valve'ın Steamworks'te duyurduğu bütün tarihler (iptal edilen üstü çizili). Liste 3 saat saklanır.
+  - Tüm İndirimler ve Ücretsiz sekmesindeki arama mağazanın kendi aramasını kullanır.
 - Kaçırdıkların sayfası (`/specials?sd=missed`, Mağaza menüsünde **Özel Teklifler** altında; Özel Teklifler sayfasının kardeşi): en az
   100 incelemesi ve kartlardaki puanı en az 8 olan yeni oyunlar. Sekmeler: Yeni Girenler (çıkış ayına göre bölümlü) · Bu Ay ·
   önceki iki ay · Son 1 Yıl · Geç Keşfedilenler (son 4 hafta içinde, çıkıştan en az 4 hafta sonra 100 ya da en az 12 hafta sonra
@@ -404,13 +416,15 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
   geri alınabilir. Görmediğin oyun varsa sayfa bu sekmeyle, yoksa Bu Ay ile açılır. Hızlı süzgeçler: Gizli Cevherler (%90+ ve 500'den az
   inceleme) · Çok İncelenenler (1.000+) · İndirimdekiler · Erken Erişim · Ücretsiz. Filtre: en az puan 8 / 8,5 / 9, en az inceleme
   100 / 500 / 1.000, gizle: +18 (başta açık; yalnız Steam'in resmî içerik işareti, oyuncu etiketleri değil), Erken Erişim, Yalnızca VR
-  (İndirimler ile ortak), İstek listem, Kütüphanem. Steam hesabında kapattığın içerik türleri ve Steam'de yoksaydığın oyunlar hiç görünmez.
+  ve oyun içi satın alma (ikisi de öteki mağaza listeleriyle ortak), İstek listem, Kütüphanem. Steam hesabında kapattığın içerik türleri ve Steam'de yoksaydığın oyunlar hiç görünmez.
   Kartlar öteki mağaza sayfalarındakiyle aynı düzende. Üzerine gelince büyür, sessiz kısa
-  fragmanı (yoksa ekran görüntüleri) oynar; kiminle oynandığı, süresi, öteki puanlar, beş etiket, tanıtım yazısı ve en düşük fiyat
+  fragmanı (yoksa ekran görüntüleri) oynar; kiminle oynandığı, süresi, öteki puanlar, beş etiket ve tanıtım yazısı
   açılır; bu iki sekmede en altta oyunun neden listede olduğu yazar ("25 haftada 500 incelemeye ulaştı"). "+ Kütüphane" ücretsiz oyunu kütüphanene (Steam'in oyun sayfasındaki düğmesiyle aynı istek), "+ Sepet" ötekileri sepete
   ekler. Listede oyunun türü ve beş etiketi durur. ✕ oyunu yalnız bu sayfada gizler, Steam hesabını değiştirmez. Yeni Girenler ve Geç Keşfedilenler yalnız
   ilk açılışta yaklaşık 30 saniye hazırlanır (inceleme geçmişine bir kez bakılır), öteki sekmeler hemen açılır; geri kalan oyunlara
   arka planda bakılır ve ekrandaki liste sen gezerken değişmez.
+- **Oyun İçi Satın Alımı Gizle:** mağaza ana sayfası, Özel Teklifler, Kaçırdıkların ve İstek Listesi'nin filtresinde. Dördünde ortak ve
+  varsayılan kapalı; Ücretsiz sekmesinin ayrı seçimi var, varsayılan açık. Yapımcının Steam'deki beyanına bakar; beyan etmeyen birkaç oyun kalır.
 - Özel Teklifler, Kaçırdıkların ve İstek Listesi'nde Filtre'nin yanında **Görünüm** düğmesi: yerleşim (kartlar ya da liste) ve sayfa başına
   24, 48 ya da 96 oyun. "Daha Fazla Göster" aynı sayı kadar ekler. Her sayfa kendi seçimini hatırlar (İstek Listesi 96, ötekiler 24 ile
   başlar). Özel Teklifler'in Özet sekmesindeki raflar bu sayıya uymaz, menüde de yalnız yerleşim çıkar.
@@ -423,8 +437,7 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
   filtreleri ve anında aranabilir çoklu Etiket filtresi · Görünüm menüsü: kartlar / 68 px liste), ızgara kartlarında
   300 ms hover sessiz mikro-fragman / ekran görüntüsü slayt gösterisi, doğrudan Sepete Ekle (`Sepette ✓`, yalnız Steam oyunu sepette gösterince; eklenemezse adıyla bildirim),
   kendi listende 5 saniyelik **Geri Al** bildirimli hızlı kaldırma, arkadaş listesinde "Kütüphanede" rozeti,
-  Fiyat Çevirisi (PriceTRY) uyumu ve tek tıkla "Steam Klasik" dönüşü. Ayrıca üstteki ayar menüsünden kişisel
-  IsThereAnyDeal API anahtarı girildiğinde **en düşük fiyat** (aşağıda) ve "En düşük fiyat" filtresi; 48 saat içinde bitecek
+  Fiyat Çevirisi (PriceTRY) uyumu ve tek tıkla "Steam Klasik" dönüşü. Ayrıca 48 saat içinde bitecek
   indirimlerde geri sayım rozeti ve "Bitişi Yakın" sıralaması; araç çubuğunda **Plan** düğmesiyle açılan
   **Bütçe / Sepet Planlayıcı** (kart seçimi, canlı toplam + tasarruf + bütçe farkı ve "Hepsini Sepete Ekle");
   ve kart üzerindeki zil düğmesiyle **Yerel Hedef Fiyat** alarmı (hedefine düşen oyunlar için otomatik açılan
@@ -432,14 +445,9 @@ boş kaldığı BAHADEX Ayarları → Bağlantılar ve bakım'da yazar; anahtar 
 
 #### Fiyatlar ve sepet
 
-- **En düşük fiyat** (kendi IsThereAnyDeal anahtarınla): oyunun Steam'deki en düşük fiyatı ve ayı. Mağaza oyun sayfasında (Modern)
-  adın altında; üzerine gelince günü ve indirimi, Steam'in para birimini değiştirdiği ülkelerde (Türkiye, Arjantin) eski para
-  birimindeki en düşüğü de görünür. Mağaza ana sayfası, İndirimler ve İstek Listesi'nde kapağın üzerinde açılan kartta aynı satır,
-  liste görünümünde oyun en düşük fiyatındaysa etiket. Fiyatlar senin bölgenindir; IsThereAnyDeal bölgeni bilmiyorsa ya da oyun hiç
-  indirime girmediyse bir şey yazmaz. Dolar kayıtları çoğu oyunda Şubat 2024'te başlar.
 - Fiyat çevirisi (BAHADEX Ayarları → Mağaza → Fiyatlar kendi para biriminde; varsayılan kapalı, 39 para birimi): "Üzerine gelince"
   (fiyatın üzerinde bir kart) ya da "Fiyatın yerine" (çevrilmişi yazılır, asıl fiyat kartta).
-  Akış'taki ve Paketler ve Etkinlikler sayfasındaki fiyatlarda da ("Üzerine gelince" seçiliyken Akış'ın oyun kartında "≈" fiyatın yanında
+  Akış'taki fiyatlarda da ("Üzerine gelince" seçiliyken Akış'ın oyun kartında "≈" fiyatın yanında
   durur, çünkü kartın üzerine gelinemez). Sepette fiyat hiç değiştirilmez (yalnız "≈"), ödeme ve hesap sayfalarında
   çeviri yoktur: ödeyeceğin tutar Steam'in yazdığıdır.
 - Sepet: sepette bir şey varken mağaza sayfalarının sağ üstünde Sepet düğmesi (adet ve ara toplam), yan
@@ -484,7 +492,9 @@ Yan menüde, Profil'in altında.
   gösterir. Sende olan oyunun adı yeşil, istek listendekinin mavi. Satırda fiyat yazmaz; oyunun üstüne
   gelince fiyatının da olduğu oyun kartı açılır. Bir günde on ve daha çok oyun ilk
   kez oynandıysa yalnız sayısı yazar, "ayrıntılar" adlarını açar. Sağda tek süzgeç (Göster) ve iki sekme: o günün **Arkadaşlar**'ı ve
-  Steam'deki **Favoriler**'in. Birine tıklayınca bu haftaki etkinliği açılır.
+  Steam'deki **Favoriler**'in. Birine tıklayınca bu haftaki etkinliği açılır. En altta **Şu an oynayanlar**: o an oyunda olan
+  arkadaşların sayısı. Tıklayınca adları ve oyunları açılır, ada tıklayınca kartı gelir. Wallpaper Engine gibi programlar sayılmaz;
+  oynayan yoksa satır görünmez.
 - **Seçilen arkadaşın kartı** (Akış'ta bir ada ya da avatara tıklayınca da profil sayfası yerine bu açılır; arkadaşın olmayanlarda
   yalnız kart görünür, etkinlik satırı olmaz): üstte adı, seviyesi, şu an oynadığı oyun, "Geri" (tıkladığın yere döner), "Mesaj" (Steam'in sohbet
   penceresi) ve "Profili aç". Altında son 2 hafta: kaç oyun, kaç saat, kaç başarım, varsa bütün başarımlarını tamamladığı oyunlar, günlere göre
@@ -513,30 +523,6 @@ Yan menüde, Profil'in altında.
   sayfayı açar; tema takip listeni kendisi değiştirmez.
 - Kapatmak için Esc ya da yan menüden bir sayfa. Veriler Steam'in kendi servislerinden okunur; beğeni düğmesine tıklamadıkça hiçbir şey yazılmaz;
   haberlerin okundu bilgisi bu bilgisayarda tutulur.
-
-### Paketler ve Etkinlikler
-
-Mağaza menüsünde, Özel Teklifler'in altında.
-
-- **Paketler**: Humble, Fanatical, IndieGala, GMG, itch.io gibi mağazalardaki güncel oyun paketleri, IsThereAnyDeal'dan.
-  Sağ üstte mağaza ve sıralama (en yeni · bitişi yakın · istek eşleşmesi · fiyat; "Yalnız istek listemdekiler"). Solda paketler
-  (kaç oyunu sende yok, fiyatı, kalan süresi), sağda seçilen paket: sende olmayan oyunların bugün Steam'de toplam kaça
-  geldiği, anahtarların son tarihi, bağış yapılan kurum, kademeler ve oyunları (Steam puanı ve fiyatıyla; "Sende", "Ana oyun
-  sende" ya da ♥ istek listende). Fiyatlar paketin para biriminde, Fiyat Çevirisi açıksa seçtiğin para birimine çevrilir.
-  Seçmeli paketlerin oyun başı kademeleri ve anahtarın hangi platformda (Steam, Battle.net …) etkinleştiği mağaza sayfasında.
-- **Şu an bedava**: Steam'de ya da Steam anahtarıyla bugün bedava olan, normalde ücretli oyunlar ve ek içerikler. Ek
-  içeriklerde ana oyunun sende olup olmadığı yazar: Steam ek içeriği ana oyun olmadan etkinleştirmez. Almak her zaman
-  Steam'in ya da mağazanın kendi düğmesiyle olur. IsThereAnyDeal'ın giveaway sayfasındaki anahtar dağıtımları ve çekilişler
-  API'de olmadığı için burada yok.
-- Bu iki sekme için **kendi IsThereAnyDeal anahtarın gerekir** (ücretsiz, yaklaşık bir dakika): sayfa adımları ve bağlantıyı
-  gösterir; anahtar yalnız bu bilgisayarda saklanır, ayar menüsünden değiştirilir ya da silinir. Aynı menüde yetişkin içerikli
-  paketler, tüm oyunlarına sahip olduğun paketler, Steam'de bulunamayan oyunlar ve mağazalar tek tek açılıp kapatılır.
-- **İndirimler ve etkinlikler** (anahtarsız çalışır): Steam'in kendi indirimi (canlıyken ya da 7 gün içinde başlayacaksa) en üstte;
-  altında şu an canlı yayıncı, geliştirici ve seri indirimleri, festivaller, yayınlar ve 14 gün içinde başlayacaklar, Steam'in
-  kendi "Sales Events" listesinden. Sağ üstte sıralama (bitişi yakın · yeni başlayan) ve tür (Steam'de hazır bir tür alanı yok:
-  yayıncı / geliştirici sayfasından açılanlar ilk grupta, adında "Franchise" geçenler seri, öteki çok yapımcılı etkinlikler
-  festival). Tıklayınca Steam'deki sayfası açılır; düzenleyen ve tarihler üstüne gelince yazar. Sağda Valve'ın Steamworks'te
-  duyurduğu tarihlerle Steam takvimi (iptal edilenler üstü çizili). Liste 3 saat, düzenleyen bilgisi 7 gün saklanır.
 
 ### Takvim
 
@@ -673,6 +659,7 @@ BAHADEX Ayarları → Oyun sırasında → Big Picture: BAHADEX / Steam'inki.
 BAHADEX Ayarları → Yan menü → Yeri: Sol / Sağ.
 
 - Kütüphanenin oyun listesi menüyle aynı tarafta durur (menü sağdaysa liste de sağda).
+- Menünün simgelerinde ad kartı çıkmaz: Steam mağaza sayfasını üstüne çizdiği için kesiliyordu. Bölümlerin yanda açılan menüleri aynıdır.
 - Menünün gölgesi mağaza, topluluk ve destek sayfalarına da düşer. Steam bu sayfaları kendi penceresinin üstüne çizdiği
   için gölgeyi sayfa kendisi çizer; menünün yanını Steam penceresinden öğrenir (`steam/MenuShadow.js`, `themes/WebTheme.js`).
   Sayfanın yanında menü yoksa (ayrı pencere, oyun içi tarayıcı, arada arkadaş paneli) gölge de yok.
@@ -792,13 +779,21 @@ Kütüphane, Oyun sayfası, Mağaza, Arkadaşlar, Oyun sırasında, Bağlantıla
 - Değiştirdiğin ayarın önünde nokta durur, üzerine gelince varsayılana döndürür. Sol alttaki **Değiştirdiklerin** yalnız
   bunları gösterir.
 - Para birimi fiyat çevirisinin, fragman Big Picture'ın içinde. Arkadaş panelinin yeri ve tarafı tek seçim.
-- **Kütüphane verileri** (Bağlantılar ve bakım): temanın sakladığı on listenin son okunma zamanı ve yenile düğmesi: erken
+- **Kütüphane verileri** (Bağlantılar ve bakım): temanın sakladığı dokuz listenin son okunma zamanı ve yenile düğmesi: erken
   erişim, Steam puanları, yapımcı ve seriler, başarımlar, Mağazada Olmayanlar, diskteki boyut, arkadaşların oynadıkları,
-  döviz kurları, paketler ve bedava oyunlar, çıkış takvimi. "Hepsini yenile" uzun olanları sırayla okur. Yenisi gelene
+  döviz kurları, çıkış takvimi. "Hepsini yenile" uzun olanları sırayla okur. Yenisi gelene
   kadar eski veri kullanılır.
 
 Değişiklikler, açık mağaza ya da topluluk sayfası dahil, hemen uygulanır; Steam'i yeniden
 başlatmak gerekmez. Aynı ayarlar Millennium → Themes → BAHADEX → Configure'da da durur.
+
+### Karşılama penceresi
+
+Tema ilk kez çalıştığında, bir kütüphane sayfası açılınca kütüphanenin yanında bir kez çıkar (menü soldaysa sağda, sağdaysa solda);
+güncelleyenler görmez. Dört tema ve 13 vurgu rengi, başta kapalı gelen beş özellik (Devam et, Sıradakiler, Rengi kapaktan al,
+fiyat çevirme ve para birimi, Steam'in içinde arkadaşlar) ve birkaç ipucu vardır. Seçtiğin arkada hemen görünür.
+Pencere açıkken Steam kullanılabilir; Başla ya da Esc kapatır. BAHADEX Ayarları'nın sol altındaki Karşılama
+penceresi onu yeniden açar. "Her şeyi sıfırla"dan sonra da bir kez çıkar.
 
 ### Neler değişti
 
@@ -827,7 +822,7 @@ eklentiler yazar; Steam kimliği, e-posta, profil adresi ve bilgisayardaki kulla
   Tanınmayan ayar atlanır. Temizle bunlara dokunmaz, Her şeyi sıfırla varsayılana döndürür.
   **İçe aktar** yedeğin tarihini ve bölümlerini gösterir; seçtiğin bölümlerdeki kayıtların üzerine yazar
   (yedekte olmayanlar yerinde kalır; sayılmış oyun süresi eski bir yedekle azalmaz), sonra Steam'in arayüzünü yeniden yüklemeni ister.
-  Yedeğe girmeyenler: IsThereAnyDeal anahtarı (her kurulumda kendin girersin), temanın yeniden indirdiği
+  Yedeğe girmeyenler: temanın yeniden indirdiği
   veriler, Steam'in Custom Sort Name'i (Steam bulutunda saklar), mağaza ve topluluk sayfalarındaki seçimler (o sitelerin kendi deposunda).
   Akış'ın okundu ve takip bilgileri Steam hesabına göre tutulur; başka bir hesapta görünmez.
 - **Özel Görseller**: kapak ve arka plan görsellerini Steam kendi klasöründe tutar
@@ -838,7 +833,7 @@ eklentiler yazar; Steam kimliği, e-posta, profil adresi ve bilgisayardaki kulla
   (fiyatlar, haberler, başarımlar, istek listesi, ekran görüntüsü kopyaları; boyutu yanında yazar).
   Silmeden önce yedek almak isteyip istemediğin sorulur.
 - **Her şeyi sıfırla**: temanın bu bilgisayarda sakladığı her şeyi (verdiğin adlar ve tarihler, seçimler,
-  IsThereAnyDeal anahtarı, indirilen veriler) ve bütün ayarları siler, Steam'i yeniden başlatır; tema ilk kurulum
+  indirilen veriler) ve bütün ayarları siler, Steam'i yeniden başlatır; tema ilk kurulum
   hâline döner. Oyunlarına, koleksiyonlarına ve Steam hesabına dokunmaz. Temayı kaldırmadan önce de kullan.
 
 ### Tema ve renkler
@@ -881,36 +876,31 @@ eklentiler yazar; Steam kimliği, e-posta, profil adresi ve bilgisayardaki kulla
   eksik çıkış tarihleri, oyunların mağaza durumu, Steam puanı için inceleme sayıları (bir kez, sonra 30 günde bir) — yalnız oyun numaraları gönderilir). Oyun sayfasındaki başarım
   özeti için Steam kimliğin yalnız Steam'in kendi başarım servisine gider (Steam profilinde oyun
   ayrıntıları herkese açık olmalı); istek listesi ve takip edilen oyunlar Steam mağazasından, Steam
-  oturumunla okunur. Paketler ve Etkinlikler sayfasının İndirimler ve etkinlikler sekmesi Steam'in kendi mağaza adreslerinden okur
-  (store.steampowered.com: indirim etkinlikleri listesi, etkinlik özetleri, düzenleyenin sayfası; senden hiçbir
+  oturumunla okunur. İndirimler sayfasının Etkinlikler sekmesi Steam'in kendi mağaza adreslerinden okur
+  (store.steampowered.com: indirim etkinlikleri listesi, etkinlikler ve içindeki oyunlar, düzenleyenin sayfası; senden hiçbir
   bilgi gitmez, hesap bilgisi kullanılmaz). Mağaza sayfasının inceleme paneli yalnız açılınca, Steam'in kendi
   inceleme bölümünün kullandığı mağaza adreslerinden okur (store.steampowered.com: incelemeler, inceleme
   grafiği, takip ettiğin küratörler; Steam oturumunla, yalnız okunarak) ve hiçbir şey saklamaz.
   Kaçırdıkların sayfası oyun listesini, görselleri ve inceleme geçmişini yalnız Steam'den okur (api.steampowered.com,
   store.steampowered.com; oturum bilgisi gönderilmez, yalnız tarih aralığı, oyun numaraları, dil ve ülke). Yoksaydığın oyunlar
   Steam oturumunla mağazadan okunur. Oyunların listeye girdiği gün, gördüklerin ve gizlediklerin yalnız bilgisayarında durur.
-  Mağaza sayfalarındaki OpenCritic ve Metacritic
-  notları, Metacritic kullanıcı puanı ve oyuncu sayıları, yalnız sen IsThereAnyDeal anahtarını girdiysen onun
-  API'sinden gelir; fareyle üstüne geldiğin kartın, Kompakt Liste'de ekrana gelen satırların ve açtığın oyun
-  sayfasının oyun numarası gider (24 saat, oyun sayfasında 1 saat saklanır). Anahtar yoksa yalnız Steam'in
-  verdiği Metacritic notu görünür. How Long To Beat süreleri bu bilgisayardaki HLTB for Steam eklentisinden gelir; eklenti, sorulan
+  **OpenCritic ve Metacritic notları** (BAHADEX Ayarları → Bağlantılar ve bakım, varsayılan açık) anahtar istemez.
+  Metacritic notu Steam'in kendi verisinden gelir; Steam'de yoksa PCGamingWiki'den okunur. OpenCritic notu Wikidata'dan
+  gelir, orada yoksa PCGamingWiki'den. Oyun adıyla değil Steam numarasıyla eşleşir. İki siteyi de gönüllüler yazar: not eksik
+  ya da biraz eski olabilir; ipucunda kaynağı, Wikidata'da tarihi de yazar. 0-100 dışındaki ve iki notun arası 20 puandan
+  çok açılan notlar gösterilmez. Mağazada üstüne geldiğin kartın, listede ekrana gelen satırların ve açtığın oyunun; kütüphanede
+  sayfasını açtığın (Big Picture dahil), Oyun kartı Ayrıntılı iken de kapağının üzerinde durduğun oyunun numarası Wikidata'ya,
+  eksik notu varsa sayfa adı PCGamingWiki'ye gider (7 gün saklanır, notu olmayan oyun 2 gün). Ayar kapalıyken bu iki siteye
+  hiçbir istek gitmez, yalnız Steam'in verdiği Metacritic notu görünür. Mağaza oyun sayfasındaki oyuncu sayısı Steam'in kendi
+  sayacından gelir. How Long To Beat süreleri bu bilgisayardaki HLTB for Steam eklentisinden gelir; eklenti, sorulan
   oyunu howlongtobeat.com'da kendisi arar (süreler 14 gün saklanır, eklenti yoksa süre görünmez). Oyun kartı Standart ya da Ayrıntılı iken üzerinde durduğun kapağın oyunu, Oyun içindeyken Ayrıntılı iken oynadığın oyun, Big Picture'da da üzerinde durduğun oyun sorulur. Son güncelleme bilgisi
   api.steamcmd.net'ten (Steam'in herkese açık uygulama bilgisinin kopyası) ve Steam'in duyurularından okunur
   (yalnız oyunun numarası; 4 saat saklanır). Fiyat çevirisi açıkken döviz kurları herkese açık kur
   servislerinden (jsDelivr'deki currency-api; olmazsa frankfurter.dev) okunur; bu isteklerde senden
-  hiçbir bilgi gitmez, kur 4 saat saklanır. Paketler sekmesi, yalnız sen IsThereAnyDeal
-  anahtarını girdiysen, paket listesini ve paketteki oyunların Steam karşılıklarını IsThereAnyDeal'ın
-  API'sinden okur (api.isthereanydeal.com; giden yalnız senin anahtarın ve IsThereAnyDeal'ın oyun
-  numaraları, liste 6 saat saklanır); "Şu an bedava" için aynı yerden indirim listesi okunur (aynı
-  anahtar, 6 saat). Aynı anahtar girildiyse IsThereAnyDeal'a iki şey daha sorulur: en düşük fiyat için
-  açtığın oyun sayfasının, kapağının üzerinde durduğun ya da listede ekrana gelen oyunların ve **istek listendeki indirimli oyunların** numaraları, ülke koduyla (14 gün saklanır) ve kütüphanede sayfasını
-  açtığın (Big Picture dahil), Oyun kartı Ayrıntılı iken de kapağının üzerinde durduğun oyunun numarası (OpenCritic ve Metacritic notları için; 24 saat saklanır). Anahtar yoksa IsThereAnyDeal'a hiçbir istek gitmez. Anahtarı bir kez, BAHADEX Ayarları → Bağlantılar ve bakım'da,
-  Paketler ve Etkinlikler'de ya da İstek Listesi'nin ayar menüsünde girmek yeter; Bağlantılar açıkken anahtar en çok saatte bir
-  küçük bir istekle denenir; kütüphane ve mağaza aynı anahtarı kullanır, birinde
-  silince ötekinden de silinir (mağaza, bir sonraki mağaza sayfasında).
+  hiçbir bilgi gitmez, kur 4 saat saklanır.
   Haberlerdeki YouTube videolarının kapak resmi YouTube'dan (i.ytimg.com) yüklenir; video yalnız tıklayınca açılır.
   Adın, Steam kimliğin ve hesap bilgin Steam dışında hiçbir yere gönderilmez; dışarı giden yalnız yukarıda
-  yazılan oyun numaraları, IsThereAnyDeal için ülke kodun ve anahtarındır. Son okunanlar
+  yazılan oyun numaraları ve sayfa adlarıdır. Son okunanlar
   hız için bu bilgisayarda Steam'in tarayıcı deposunda saklanır. Yıllık Özet, yalnızca sayfa açıldığında
   Steam'in kendi istemci servislerinden (`SaleFeature.GetUserYearInReview` ve paylaşılan Bulut ekran görüntüleri için
   `PublishedFile.GetUserFiles`, en çok 5.000 kare yerel `sd-cache`'te artımlı saklanır) yıl verilerini okur;
@@ -920,7 +910,7 @@ eklentiler yazar; Steam kimliği, e-posta, profil adresi ve bilgisayardaki kulla
   çevirici seçilirse Fiyat Çevirisi'nin aynı herkese açık kur servislerinden güncel kur okunur.
   Büyük önbellekler (haberler, takvim, Yıllık Özet, Akış ve Akış'ın etkinlikleri, mağaza ve başarım özetleri)
   Steam'in tarayıcısının ayrı veritabanında (IndexedDB, "sd-cache"), koleksiyon yelpaze küçük kapakları ayrı
-  `sd-cf-thumbs` veritabanında (en çok 250 kapak), Steam dışı oyunların süreleri `sd-play` veritabanında durur; ayarlar ve senin girdiklerin (Customization, ITAD anahtarı,
+  `sd-cf-thumbs` veritabanında (en çok 250 kapak), Steam dışı oyunların süreleri `sd-play` veritabanında durur; ayarlar ve senin girdiklerin (Customization,
   seçimlerin) küçük kayıtta kalır ve BAHADEX Ayarları → Bağlantılar ve bakım'dan yönetilebilir.
 - Temanın verileri tema klasöründe değil, Steam'in tarayıcı deposunda durur: tema güncellenince ya da
   klasörü silip yeniden kurunca kaybolmaz. Steam'in web tarayıcısı verilerini silmek, Steam'i yeniden
@@ -940,5 +930,5 @@ eklentiler yazar; Steam kimliği, e-posta, profil adresi ve bilgisayardaki kulla
 
 Tema MIT lisanslıdır ([LICENSE](../LICENSE)): kullanabilir, değiştirebilir ve paylaşabilirsin; telif satırının ve lisans
 metninin kopyada kalması yeterli. Başkalarına ait parçalar [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) içinde: yazı tipleri ile
-OpenCritic, Metacritic ve Paketler sayfasındaki mağazaların işaretleri (sahiplerine aittir, MIT kapsamında değildir). Steam'in logosu tema dosyalarında
+OpenCritic ve Metacritic işaretleri (sahiplerine aittir, MIT kapsamında değildir). Steam'in logosu tema dosyalarında
 yoktur, Steam'in kendisinden gösterilir. BAHADEX, Valve ya da Steam'in resmî bir ürünü değildir.

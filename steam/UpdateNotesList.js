@@ -1,6 +1,35 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.7.3-beta",
+        top: [
+            { en: ["A tab for free games", "On Discounts & Deals: paid games that are free to keep today, and every free to play game."],
+              tr: ["Ücretsiz oyunlar sekmesi", "İndirimler sayfasında: bugün alıp saklayabileceğin ücretli oyunlar ve bütün ücretsiz oyunlar."] },
+            { en: ["Every live sale and festival in one list", "The Events tab on Discounts & Deals shows how many of its games are on your wishlist, with Valve's calendar beside it."],
+              tr: ["Bütün etkinlikler tek listede", "İndirimler sayfasının Etkinlikler sekmesi, istek listenden kaç oyun olduğunu da yazıyor. Yanında Valve'ın takvimi var."] },
+            { en: ["Scores without a key", "OpenCritic and Metacritic scores now come by themselves. Point at one to see where it is from."],
+              tr: ["Anahtarsız notlar", "OpenCritic ve Metacritic notları artık kendiliğinden geliyor. Üzerine gelince kaynağını görüyorsun."] },
+            { en: ["Goodbye to IsThereAnyDeal", "It gives no new keys. The Bundles & Events page and lowest prices are gone, with everything they had saved."],
+              tr: ["IsThereAnyDeal kalktı", "Yeni anahtar vermiyor. Paketler ve Etkinlikler sayfası ile en düşük fiyatlar, sakladıklarıyla birlikte silindi."] },
+        ],
+        fresh: [
+            ["A welcome window for new installs; open it any time from the bottom left of BAHADEX Settings", "İlk kurulumda karşılama penceresi; BAHADEX Ayarları'nın sol altından istediğin zaman açılır"],
+        ],
+        better: [
+            ["The number of players on the store game page comes from Steam and needs no key", "Mağaza oyun sayfasındaki oyuncu sayısı Steam'den geliyor, anahtar gerekmiyor"],
+            ["Store lists can hide games with in-app purchases", "Mağaza listelerinde oyun içi satın alma olan oyunlar gizlenebiliyor"],
+            ["The icons of the side menu no longer show a name card, which store pages cut off", "Yan menünün simgelerinde, mağaza sayfasının kestiği ad kartları artık çıkmıyor"],
+            ["Feed → Friends: Playing now, at the end of the right column. Click it to see who is in a game", "Akış → Arkadaşlar: sağ sütunun sonunda Şu an oynayanlar. Tıklayınca kimin ne oynadığı görünür"],
+            ["The titles of the theme's pages have one size", "Temanın sayfalarında başlıklar aynı boyda"],
+            ["Downloads: the box at the top no longer touches the menu", "İndirmeler: üstteki kutu artık menüye yapışık değil"],
+        ],
+        fixed: [
+            ["Store home: a popular game could show no players", "Mağaza ana sayfası: popüler bir oyunun oyuncu sayısı boş kalabiliyordu"],
+            ["Discounts & Deals: the search in Browse All missed most games", "İndirimler: Tüm İndirimler'deki arama oyunların çoğunu bulamıyordu"],
+            ["Light: some text on the Downloads page and the title of the seasonal sale in the store could not be read", "Light: İndirmeler sayfasındaki bazı yazılar ve mağazadaki sezon indiriminin başlığı okunmuyordu"],
+        ],
+    },
+    {
         v: "0.7.2-beta",
         better: [
             ["Games You Missed lists only games with a score of 8 or higher", "Kaçırdıkların'da yalnız 8 ve üstü puanlı oyunlar var"],

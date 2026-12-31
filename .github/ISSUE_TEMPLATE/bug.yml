@@ -29,7 +29,7 @@ body:
     attributes:
       label: Theme and Millennium versions
       description: Only if you could not copy the report.
-      placeholder: "BAHADEX 0.7.2 beta, Millennium 3.10"
+      placeholder: "BAHADEX 0.7.3 beta, Millennium 3.10"
   - type: checkboxes
     id: update
     attributes:

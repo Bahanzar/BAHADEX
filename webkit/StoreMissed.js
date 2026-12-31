@@ -7,8 +7,8 @@
 
     const API = "https://api.steampowered.com/";
     const ASSET_BASE = "https://shared.akamai.steamstatic.com/store_item_assets/";
-    const LS_BOOK = "sd-mi-book-v1", LS_PREF = "sd-mi-pref-v1", LS_HIDE_VR = "sd-store-hide-vr";
-    const SS_ROWS = "sd-mi-rows-v4", SS_AT = "sd-mi-at-v1", ROWS_TTL = 10 * 60e3;
+    const LS_BOOK = "sd-mi-book-v1", LS_PREF = "sd-mi-pref-v1", LS_HIDE_VR = "sd-store-hide-vr", LS_HIDE_IAP = "sd-store-hide-iap";
+    const SS_ROWS = "sd-mi-rows-v5", SS_AT = "sd-mi-at-v1", ROWS_TTL = 10 * 60e3;
     const DAY = 86400, NEW_KEEP = 60, SEEN_KEEP = 7, LATE_KEEP = 28;
     /* Days after the release that count as late, for 100, 500 and 1,000 reviews. */
     const LATE_AFTER = [28, 84, 84];
@@ -34,7 +34,7 @@
         sEntered: "En Yeni Giren", sGem: "Önce Gizli Cevherler", sScore: "Steam Puanı", sReviews: "İnceleme Sayısı", sRelease: "Çıkış Tarihi", sPrice: "Fiyat",
         dEntered: "100, 500 ya da 1.000 incelemeye en son ulaşan oyun üstte.", dGem: "Beğeni oranı en yüksek oyun üstte. Oran eşitse az incelenen, yani daha az bilinen öne geçer.", dScore: "Kartlarda gördüğün, 10 üzerinden puana göre. Beğeni oranı aynıysa çok incelenen oyunun puanı daha yüksektir.", dReviews: "En çok incelenen oyun üstte.", dRelease: "En yeni çıkan oyun üstte.", dPrice: "Şu anki fiyata göre, indirim dahil.",
         filter: "Filtre", fScore: "En az puan", fReviews: "En az inceleme", fHide: "Gizle", left: "oyun kalıyor", reset: "Sıfırla",
-        hAdult: "+18", hAdultTip: "Steam'in resmî yetişkin içerik işareti olan oyunlar", hEa: "Erken Erişim", hEaTip: "Geliştirmesi süren oyunlar", hVr: "Yalnızca VR", hVrTip: "VR gözlüğü olmadan oynanmayan oyunlar", hWish: "İstek listem", hWishTip: "İstek listende zaten olanlar", hOwn: "Kütüphanem", hOwnTip: "Kütüphanende zaten olanlar",
+        hAdult: "+18", hAdultTip: "Steam'in resmî yetişkin içerik işareti olan oyunlar", hEa: "Erken Erişim", hEaTip: "Geliştirmesi süren oyunlar", hVr: "Yalnızca VR", hVrTip: "VR gözlüğü olmadan oynanmayan oyunlar", hIap: "Oyun içi satın alma", hIapTip: "Yapımcısının Steam'de oyun içi satın alma var dediği oyunlar", hWish: "İstek listem", hWishTip: "İstek listende zaten olanlar", hOwn: "Kütüphanem", hOwnTip: "Kütüphanende zaten olanlar",
         pScore: (p) => "Puan " + ten(p) + "+", pReviews: (n) => fmt(n) + "+ inceleme", pAdult: "+18 görünüyor", pHidden: (n) => n + " gizli", pQuery: (q) => "Arama: " + q,
         hiddenN: (n) => fmt(n) + " oyunu bu sayfada gizledin", bringBack: "Geri getir",
        
@@ -64,7 +64,7 @@
         sEntered: "Recently Added", sGem: "Hidden Gems First", sScore: "Steam Score", sReviews: "Number of Reviews", sRelease: "Release Date", sPrice: "Price",
         dEntered: "The game that last reached 100, 500 or 1,000 reviews comes first.", dGem: "Highest share of positive reviews first. On a tie, the game with fewer reviews, so the lesser known one, wins.", dScore: "By the score out of 10 that you see on the cards. With the same share of positive reviews, more reviews give a higher score.", dReviews: "The most reviewed game comes first.", dRelease: "The newest game comes first.", dPrice: "By the price right now, discounts included.",
         filter: "Filter", fScore: "Minimum score", fReviews: "Minimum reviews", fHide: "Hide", left: "games left", reset: "Reset",
-        hAdult: "18+", hAdultTip: "Games that Steam itself marks as adult content", hEa: "Early Access", hEaTip: "Games still in development", hVr: "VR only", hVrTip: "Games that need a VR headset", hWish: "My wishlist", hWishTip: "Games already on your wishlist", hOwn: "My library", hOwnTip: "Games already in your library",
+        hAdult: "18+", hAdultTip: "Games that Steam itself marks as adult content", hEa: "Early Access", hEaTip: "Games still in development", hVr: "VR only", hVrTip: "Games that need a VR headset", hIap: "In-app purchases", hIapTip: "Games whose maker says on Steam that they have in-app purchases", hWish: "My wishlist", hWishTip: "Games already on your wishlist", hOwn: "My library", hOwnTip: "Games already in your library",
         pScore: (p) => "Score " + ten(p) + "+", pReviews: (n) => fmt(n) + "+ reviews", pAdult: "18+ shown", pHidden: (n) => n + " hidden", pQuery: (q) => "Search: " + q,
         hiddenN: (n) => "You hid " + fmt(n) + (n === 1 ? " game" : " games") + " on this page", bringBack: "Bring back",
        
@@ -136,16 +136,16 @@
     }
 
     const P0 = read(localStorage, LS_PREF) || {};
-    const vrSaved = () => { try { return localStorage.getItem(LS_HIDE_VR) === "1"; } catch (e) { return false; } };
+    const flagOn = (k) => { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } };
     const S = {
         tab: "", chip: "all", sort: "", dir: "desc", q: "", pop: "", shown: 0, view: P0.view === "list" ? "list" : "grid",
         pct: SCORES.includes(P0.pct) ? P0.pct : 80, rev: REVIEWS.includes(P0.rev) ? P0.rev : 100, per: PER.includes(P0.per) ? P0.per : PER[0],
-        hide: { adult: P0.adult !== false, ea: P0.ea === true, vr: vrSaved(), wish: P0.wish === true, own: P0.own === true },
+        hide: { adult: P0.adult !== false, ea: P0.ea === true, vr: flagOn(LS_HIDE_VR), iap: flagOn(LS_HIDE_IAP), wish: P0.wish === true, own: P0.own === true },
         loading: true, failed: false, hold: true, whole: false, part: 0, scan: null,
     };
     function savePref() {
         write(localStorage, LS_PREF, { view: S.view, per: S.per, pct: S.pct, rev: S.rev, adult: S.hide.adult, ea: S.hide.ea, wish: S.hide.wish, own: S.hide.own });
-        try { localStorage.setItem(LS_HIDE_VR, S.hide.vr ? "1" : "0"); } catch (e) {}
+        try { localStorage.setItem(LS_HIDE_VR, S.hide.vr ? "1" : "0"); localStorage.setItem(LS_HIDE_IAP, S.hide.iap ? "1" : "0"); } catch (e) {}
     }
 
     const now0 = new Date();
@@ -184,7 +184,7 @@
         rows.set(x.appid, {
             id: x.appid, n: x.name, u: x.store_url_path || "app/" + x.appid, t: rel.steam_release_date, c: rv.review_count, p: rv.percent_positive,
             ea: x.is_early_access || rel.is_early_access ? 1 : 0, f: x.is_free ? 1 : 0, s: o.formatted_final_price || "", $: Number(o.final_price_in_cents || 0), o: Number(o.discount_pct || 0), k: Number(o.packageid || 0), b: Number(o.bundleid || 0),
-            od: o.formatted_original_price || "", ds: x.content_descriptorids || [], vr: x.platforms && x.platforms.vr_support && x.platforms.vr_support.vrhmd_only ? 1 : 0, g: tagPick((x.tags || []).map((t) => t.tagid)), pl: (x.categories && x.categories.supported_player_categoryids) || [],
+            od: o.formatted_original_price || "", ds: x.content_descriptorids || [], vr: x.platforms && x.platforms.vr_support && x.platforms.vr_support.vrhmd_only ? 1 : 0, ia: x.categories && [].concat(x.categories.feature_categoryids || [], x.categories.supported_player_categoryids || []).includes(35) ? 1 : 0, g: tagPick((x.tags || []).map((t) => t.tagid)), pl: (x.categories && x.categories.supported_player_categoryids) || [],
         });
     }
     const countOut = (key, a, b) => storeQuery({ start: 0, count: 1, filters: span(a, b) }).then((j) => { out[key] = Number((j.metadata || {}).total_matching_records || 0); }).catch(() => {});
@@ -328,7 +328,7 @@
         if (scoreOf(r.p, r.c) < S.pct || (chip !== "gem" && r.c < S.rev)) return false;
         if (S.hide.adult && r.ds.some((d) => ADULT.includes(d))) return false;
         if (r.ds.some((d) => me.noDesc.has(d))) return false;
-        if ((S.hide.ea && r.ea) || (S.hide.vr && r.vr) || (S.hide.wish && me.wish.has(r.id)) || (S.hide.own && me.owned.has(r.id))) return false;
+        if ((S.hide.ea && r.ea) || (S.hide.vr && r.vr) || (S.hide.iap && r.ia) || (S.hide.wish && me.wish.has(r.id)) || (S.hide.own && me.owned.has(r.id))) return false;
         return CHIPS[chip](r);
     }
     const pick = (tab, chip) => { const i = limit(chip), l = []; rows.forEach((r) => { if (IN[tab](r, i) && passes(r, chip)) l.push(r); }); return l; };
@@ -406,7 +406,7 @@
             (me.owned.has(r.id) ? "" : '<button type="button" class="sd-sp-wishbtn' + (on ? " is-on" : "") + '" data-wish="' + r.id + '" aria-pressed="' + on + '" title="' + esc(on ? T.wishRem : T.wishAdd) + '">' + (on ? "★" : "☆") + "</button>") +
             "</div></div></div></div></a>";
     }
-    /* The large card also has: who it is played with, tags, description, other scores, play time, lowest price. */
+    /* The large card also has: who it is played with, tags, description, other scores, play time. */
     const hm = (m) => (m < 60 ? Math.round(m) + (TR ? " dk" : "m") : String(m < 600 ? Math.round(m / 30) / 2 : Math.round(m / 60)).replace(".", TR ? "," : ".") + (TR ? " sa" : "h"));
     function drawer(l, id) {
         const r = rows.get(id), box = l.card.querySelector(".sd-sp-info"), G = window.sdGameData, R = window.sdRating, x = info.get(id);
@@ -426,11 +426,6 @@
             if (s || t) facts.innerHTML = '<div class="sd-sp-drow-ext"><div class="sd-sp-dscores">' + s + "</div>" + (t ? '<div class="sd-sp-dhltb"><span class="sd-sp-dpill is-hltb" title="HowLongToBeat">' + CLOCK + "<span>" + esc(t) + "</span></span></div>" : "") + "</div>";
         };
         G.get(id, { late: show }).then(show);
-        if (r.$ > 0) G.low({ id, now: r.$, reg: r.o ? Math.round(r.$ / (1 - r.o / 100)) : r.$, pct: r.o, cc: me.cc }).then((v) => {
-            if (live !== l || !v) return;
-            const html = '<div class="sd-low-row" title="' + esc(G.say.tip(v)) + '">' + G.say.line(v) + "</div>", last = d.querySelector(".sd-mi-in");
-            if (last) last.insertAdjacentHTML("beforebegin", html); else d.insertAdjacentHTML("beforeend", html);
-        }).catch(() => {});
     }
     /* The same score out of 10 as on the cards, drawn as in the lists of the other store pages */
     function ringOf(r) {
@@ -457,7 +452,7 @@
     const cols = () => (S.view === "list" ? 4 : Number(getComputedStyle(document.documentElement).getPropertyValue("--sd-store-cols")) || 4);
 
     const TABS = () => [["new", T.tabNew], ["m0", T.tabMonth], ["m1", monthName(M[2].m)], ["m2", monthName(M[3].m)], ["year", T.tabYear], ["late", T.tabLate]];
-    const filtersOn = () => S.pct !== 80 || S.rev !== 100 || !S.hide.adult || S.hide.ea || S.hide.vr || S.hide.wish || S.hide.own;
+    const filtersOn = () => S.pct !== 80 || S.rev !== 100 || !S.hide.adult || S.hide.ea || S.hide.vr || S.hide.iap || S.hide.wish || S.hide.own;
     const put = (e, h) => { if (e && e.sdHtml !== h) e.innerHTML = e.sdHtml = h; };
     const $ = (s) => root.querySelector(s);
 
@@ -497,7 +492,7 @@
         if (S.pct !== 80) pills.push(["pct", T.pScore(S.pct)]);
         if (S.rev !== 100) pills.push(["rev", T.pReviews(S.rev)]);
         if (!H.adult) pills.push(["adult", T.pAdult]);
-        [["ea", T.hEa], ["vr", T.hVr], ["wish", T.hWish], ["own", T.hOwn]].forEach((h) => { if (H[h[0]]) pills.push([h[0], T.pHidden(h[1])]); });
+        [["ea", T.hEa], ["vr", T.hVr], ["iap", T.hIap], ["wish", T.hWish], ["own", T.hOwn]].forEach((h) => { if (H[h[0]]) pills.push([h[0], T.pHidden(h[1])]); });
         const pe = $("#sd-mi-pills");
         put(pe, pills.map((p) => '<button type="button" class="sd-sp-achip" data-rm="' + p[0] + '">' + esc(p[1]) + "<span>✕</span></button>").join(""));
         pe.classList.toggle("has-any", !!pills.length);
@@ -513,7 +508,7 @@
             Object.keys(SORTS).filter((k) => k !== "entered" || S.tab === "new" || S.tab === "late").map((k) => '<button type="button" class="sd-sp-sort-item' + ((S.sort || autoSort()) === k ? " is-on" : "") + '" data-sort="' + k + '"><span class="sd-sp-sort-l">' + esc(SORTS[k][0]()) + '</span><span class="sd-sp-sort-chk">✓</span></button>').join("") + '</div><p class="sd-mi-why">' + esc(SORTS[S.sort || autoSort()][2]) + "</p>");
         if (S.pop === "filter") {
             const seg = (key, vals, name) => '<div class="sd-mi-seg" role="group">' + vals.map((v) => '<button type="button" data-' + key + '="' + v + '" aria-pressed="' + (S[key] === v) + '"' + (S[key] === v ? ' class="is-on"' : "") + ">" + esc(name(v)) + "</button>").join("") + "</div>";
-            const hp = [["adult", T.hAdult, T.hAdultTip], ["ea", T.hEa, T.hEaTip], ["vr", T.hVr, T.hVrTip], ["wish", T.hWish, T.hWishTip], ["own", T.hOwn, T.hOwnTip]];
+            const hp = [["adult", T.hAdult, T.hAdultTip], ["ea", T.hEa, T.hEaTip], ["vr", T.hVr, T.hVrTip], ["iap", T.hIap, T.hIapTip], ["wish", T.hWish, T.hWishTip], ["own", T.hOwn, T.hOwnTip]];
             put(fp, '<div class="sd-mi-f"><span>' + esc(T.fScore) + "</span>" + seg("pct", SCORES, ten) + '</div><div class="sd-mi-f"><span>' + esc(T.fReviews) + "</span>" + seg("rev", REVIEWS, fmt) + '</div><div class="sd-mi-f"><span>' + esc(T.fHide) + '</span><div class="sd-sp-fpills">' +
                 hp.map((h) => '<button type="button" class="sd-sp-fpill is-excl' + (H[h[0]] ? " is-on" : "") + '" data-hid="' + h[0] + '" aria-pressed="' + H[h[0]] + '" title="' + esc(h[2]) + '">' + ic(H[h[0]] ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>', 2.6) + esc(h[1]) + "</button>").join("") + "</div></div>" +
                 (hidden.size ? '<div class="sd-mi-fend"><span>' + esc(T.hiddenN(hidden.size)) + '</span><button type="button" class="sd-sp-pop-reset" data-act="unhide">' + esc(T.bringBack) + "</button></div>" : "") +
@@ -773,7 +768,7 @@
         else if (d.act === "more") S.shown += S.per;
         else if (d.act === "retry") { S.failed = false; load(); }
         else if (d.act === "unhide") { hidden.clear(); saveBook(true); }
-        else if (d.act === "reset") { S.pct = 80; S.rev = 100; S.hide = { adult: true, ea: false, vr: false, wish: false, own: false }; if (!inPop) { S.chip = "all"; S.q = ""; $("#sd-mi-q").value = ""; } savePref(); }
+        else if (d.act === "reset") { S.pct = 80; S.rev = 100; S.hide = { adult: true, ea: false, vr: false, iap: false, wish: false, own: false }; if (!inPop) { S.chip = "all"; S.q = ""; $("#sd-mi-q").value = ""; } savePref(); }
         else if (d.act === "seenall") {
             undoSeen = book.seen.map((m) => Object.assign({}, m));
             pick("new", S.chip).forEach((r) => { setSeen(r, 0); fresh.delete(r.id); });

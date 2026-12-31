@@ -47,7 +47,6 @@
 .sd-fd .sd-fd-titles h1 { font-size: 32px; font-weight: 600; line-height: 1.15; color: var(--sd-f-text); text-transform: none; letter-spacing: -0.01em; }
 .sd-fd .sd-fd-sub { min-height: 20px; font-size: 14px; line-height: 20px; color: var(--sd-f-muted); font-variant-numeric: tabular-nums; }
 .sd-fd .sd-fd-tools { display: flex; align-items: center; gap: 6px; }
-.sd-fd .sd-fd-tools.is-off > .sd-fd-find, .sd-fd .sd-fd-tools.is-off > .sd-fd-search { display: none; }
 .sd-fd .sd-fd-ib {
     width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     background: transparent; color: var(--sd-f-muted); transition: background 0.15s ease, color 0.15s ease;
@@ -117,7 +116,6 @@
 .sd-fd .sd-fd-stab:hover, .sd-fd .sd-fd-stab.is-on { color: var(--sd-f-text); }
 .sd-fd .sd-fd-stab.is-on { box-shadow: 0 6px 0 -4px var(--sd-f-ac); }
 .sd-fd .sd-fd-gh .sd-fd-dday { margin-left: 8px; font-size: 13px; }
-.sd-fd .sd-fd-gc { font-size: 13px; color: var(--sd-f-muted); font-variant-numeric: tabular-nums; }
 .sd-fd .sd-fd-stack { display: flex; flex-direction: column; gap: 12px; }
 .sd-fd .sd-fd-lines { display: flex; flex-direction: column; }
 .sd-fd .sd-fd-moreb { align-self: flex-start; }
@@ -202,6 +200,18 @@
 .sd-fd .sd-fd-srow > .sd-fd-av.is-clan { border-radius: 50%; }
 .sd-fd .sd-fd-srl { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .sd-fd .sd-fd-sre { flex: none; font-size: 13px; font-weight: 400; color: var(--sd-f-muted); font-variant-numeric: tabular-nums; }
+.sd-fd .sd-fd-nowt {
+    display: flex; align-items: center; gap: 10px; width: calc(100% + 24px); min-height: 40px; margin: 0 -12px; padding: 4px 12px; box-sizing: border-box; border: 0; border-radius: 10px;
+    background: transparent; cursor: pointer; text-align: left; font-size: 17px; font-weight: 600; color: var(--sd-f-text); transition: background 0.15s ease;
+}
+.sd-fd .sd-fd-nowt:hover { background: color-mix(in srgb, var(--bx-text) 5%, transparent); }
+.sd-fd .sd-fd-nowt .sd-fd-sre { margin-left: auto; }
+.sd-fd .sd-fd-nowt .sd-fd-dn { color: var(--sd-f-muted); }
+.sd-fd .sd-fd-nowt .sd-fd-dn svg { width: 16px; height: 16px; transition: transform 0.15s ease; }
+.sd-fd .sd-fd-nowt[aria-expanded="true"] .sd-fd-dn svg { transform: rotate(180deg); }
+.sd-fd .sd-fd-now .sd-fd-srow { min-height: 48px; }
+.sd-fd .sd-fd-now .sd-fd-srow > .sd-fd-av { width: 32px; height: 32px; }
+.sd-fd .sd-fd-now .sd-fd-srl > span { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 400; color: var(--sd-f-muted); }
 .sd-fd .sd-fd-sbox .sd-fd-fsearch { width: 100%; height: 36px; margin-bottom: 6px; }
 .sd-fd .sd-fd-fsearch .sd-fd-ic svg { width: 14px; height: 14px; }
 .sd-fd p.sd-fd-snote { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--sd-f-muted); }

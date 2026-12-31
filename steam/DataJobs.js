@@ -6,10 +6,10 @@
     const TR = /^(turkish|tr)/i.test((() => { try { return new URLSearchParams(O.location.search).get("LANGUAGE") || (O.LocalizationManager.m_rgLocalesToUse || [])[0]; } catch (e) { return ""; } })() || document.documentElement.lang || navigator.language || "");
     const NUM = TR ? "tr-TR" : "en-US";
     const NAMES = TR
-        ? { early: "Erken erişim", scores: "Steam puanları", makers: "Yapımcı ve seriler", ach: "Başarımlar", delisted: "Mağazada olmayanlar", sizes: "Diskteki boyut", friends: "Arkadaşların oynadıkları", fx: "Döviz kurları", itad: "Paketler ve bedava oyunlar", cal: "Çıkış takvimi" }
-        : { early: "Early Access", scores: "Steam scores", makers: "Developers and series", ach: "Achievements", delisted: "Not in Store", sizes: "Size on disk", friends: "Friends' playtime", fx: "Exchange rates", itad: "Bundles and free games", cal: "Release calendar" };
+        ? { early: "Erken erişim", scores: "Steam puanları", makers: "Yapımcı ve seriler", ach: "Başarımlar", delisted: "Mağazada olmayanlar", sizes: "Diskteki boyut", friends: "Arkadaşların oynadıkları", fx: "Döviz kurları", cal: "Çıkış takvimi" }
+        : { early: "Early Access", scores: "Steam scores", makers: "Developers and series", ach: "Achievements", delisted: "Not in Store", sizes: "Size on disk", friends: "Friends' playtime", fx: "Exchange rates", cal: "Release calendar" };
     /* A moment's work, asked for in BAHADEX Settings only: never in the ring. */
-    const SHORT = { fx: 1, itad: 1, cal: 1 };
+    const SHORT = { fx: 1, cal: 1 };
     const T = TR ? {
         title: "Kütüphane verileri", ok: "Kütüphane verileri güncel", done: "Bitti", queue: "Sırada", wait: "Yeniden denenecek", again: "Yeniden dene",
         bad: (n) => n + " güncellenemedi", many: (n) => n + " liste güncellenemedi", why: "Steam yanıt vermedi.",
@@ -82,14 +82,14 @@
         return before.then(() => free);
     }
 
-    /* source(id, { when, all, locked }): when gives { day } or { at }, all reads everything again, locked = it cannot. */
+    /* source(id, { when, all }): when gives { day } or { at }, all reads everything again. */
     const sources = {}, waits = new Set();
     function info(id) {
         const s = sources[id], j = jobs.get(id);
         if (!s) return null;
-        let w = null, locked = false;
-        try { w = s.when(); locked = !!(s.locked && s.locked()); } catch (e) {}
-        return { name: NAMES[id], state: !j ? "ok" : j.state === "wait" ? "bad" : j.state, done: j ? j.done : 0, total: j ? j.total : 0, at: (w && w.at) || 0, day: (w && w.day) || 0, locked: locked };
+        let w = null;
+        try { w = s.when(); } catch (e) {}
+        return { name: NAMES[id], state: !j ? "ok" : j.state === "wait" ? "bad" : j.state, done: j ? j.done : 0, total: j ? j.total : 0, at: (w && w.at) || 0, day: (w && w.day) || 0 };
     }
     /* One after another. all() gives false when no answer came and nobody said so. */
     let asked = Promise.resolve();

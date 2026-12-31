@@ -6,7 +6,7 @@
 
 Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekranlarının baştan tasarımı — tek bir uygulama hissi için, [Millennium](https://steambrew.app) üzerinde.
 
-`0.7.2 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
+`0.7.3 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
 
 [English](https://github.com/Bahanzar/BAHADEX/blob/main/README.md) · **Türkçe** · [Kurulum](#kurulum) · [Gizlilik](#hesabın-ve-bilgilerin) · [Ayrıntılar](https://github.com/Bahanzar/BAHADEX/blob/main/docs/AYRINTILAR.md) · [Değişiklikler (EN)](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Hata bildir](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekr
 </div>
 
 > [!IMPORTANT]
-> **Bu bir beta sürümüdür (0.7.2), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
+> **Bu bir beta sürümüdür (0.7.3), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## Her şey için tek arama
 
@@ -80,9 +80,9 @@ Oyunun serisine ya da geliştiricisinin adına tıklayınca o serideki veya stü
 
 Steam, OpenCritic ve Metacritic puanları yan yana; sürümler, sahip olduğun DLC işaretleri, paketler ve hile koruması, DRM ile dilleri özetleyen "Satın almadan önce" kutusu bir arada. Sistem gereksinimlerinin altında tema, işlemcini, ekran kartını ve belleğini oyunun istediğiyle karşılaştırır — bu bir tahmindir ve donanım bilgin bilgisayarından çıkmaz. Yeniden tasarlanan her mağaza sayfasından tek tıkla Steam'in kendi görünümüne de dönebilirsin.
 
-![Crimson Desert Enhanced mağaza sayfasının tamamı: puanlar, How Long To Beat, sürümler, en düşük fiyat, Satın almadan önce, sistem gereksinimleri ve Bu bilgisayar donanım tahmini](https://github.com/Bahanzar/BAHADEX/blob/assets/store-crimson.webp?raw=true)
+![Crimson Desert Enhanced mağaza sayfasının tamamı: puanlar, How Long To Beat, sürümler, Satın almadan önce, sistem gereksinimleri ve Bu bilgisayar donanım tahmini](https://github.com/Bahanzar/BAHADEX/blob/assets/store-crimson.webp?raw=true)
 
-İlgini çeken indirimler önce gelir; her oyunun puanı, süresi ve fiyatı tek satırdadır. Ücretsiz bir [IsThereAnyDeal anahtarıyla](#i%CC%87ste%C4%9Fe-ba%C4%9Fl%C4%B1-ekler) oyunun Steam'de gördüğü en düşük fiyat ve tarihi de yazar.
+İlgini çeken indirimler önce gelir; her oyunun puanı, süresi ve fiyatı tek satırdadır.
 
 ![Özel teklifler sayfası](https://github.com/Bahanzar/BAHADEX/blob/assets/specials.webp?raw=true)
 
@@ -186,7 +186,8 @@ Light, Dark, OLED ve Deep Night; 13 vurgu rengi, istersen Windows'taki rengin ya
 
 **Mağaza ve fırsatlar**
 
-- **Paketler ve bedava oyunlar:** başka mağazalardaki güncel paketler ve sende olmayan oyunların bugün Steam'de kaça geldiği.
+- **Steam'deki ücretsiz oyunlar:** bugün alıp saklayabileceğin ücretli oyunlar (son günüyle) ve filtreleriyle bütün ücretsiz oyunlar.
+- **Steam'deki etkinlikler:** canlı bütün yayıncı indirimleri ve festivaller, istek listenden kaç oyun olduğu ve Valve'ın takvimi.
 - **Takvim:** istek listendeki oyunların çıkış tarihleri.
 - **Kaçırdıkların:** en az 100 incelemesi ve en az 8 puanı olan yeni oyunlar, ay ay; son bakışından beri girenler ayrı sekmede.
 - **Keşif kuyruğu klavyeyle:** sıradaki, önceki, istek listesi ve yoksay birer tuş.
@@ -216,6 +217,7 @@ Temanın kendi yazıları Steam Türkçeyse Türkçe, başka bir dildeyse İngil
    ```
 4. Steam'i yeniden başlat ve Millennium ayarlarından **BAHADEX**'i seç.
 5. Millennium temalarda JavaScript için izin isterse ver. İzin vermezsen yalnız renkler ve düzen gelir.
+6. Kütüphaneni aç. Karşılama penceresinde temanı, rengini ve istediğin özellikleri seç.
 
 GitHub'ın **Download ZIP** düğmesini kullanırsan, kopyalamadan önce `BAHADEX-main` klasörünün adını `BAHADEX` yap.
 
@@ -228,9 +230,8 @@ GitHub'ın **Download ZIP** düğmesini kullanırsan, kopyalamadan önce `BAHADE
 | Ne için | Gereken |
 |---|---|
 | How Long To Beat süreleri | Millennium'un [**HLTB for Steam**](https://steambrew.app/plugin?id=f685622bace6) eklentisi |
-| OpenCritic puanları, mağaza sayfalarındaki oyuncu sayıları, paketler, bedava oyunlar, oyunların şimdiye kadarki en düşük fiyatı | Kendi ücretsiz [IsThereAnyDeal](https://isthereanydeal.com) anahtarın |
 
-Neyin eksik olduğunu ve nereye ekleneceğini **BAHADEX Ayarları → Bağlantılar ve bakım** gösterir. Tema ikisi olmadan da çalışır.
+Kurulu olup olmadığını ve nasıl ekleneceğini **BAHADEX Ayarları → Bağlantılar ve bakım** gösterir. Tema onsuz da çalışır.
 
 <details>
 <summary><b>Gerek kalmayabilecek eklentiler</b></summary>
@@ -259,7 +260,7 @@ Temanın sunucusu, reklamı ya da takip sistemi yok. Bilgilerin çoğu Steam'den
 
 | Servis | Ne zaman | Ne gider |
 |---|---|---|
-| IsThereAnyDeal | Yalnız kendi anahtarını girersen | Anahtarın, oyun numaraları ve ülke kodun |
+| Wikidata ve PCGamingWiki | Açtığın ya da üzerine geldiğin oyunun OpenCritic notu ve Steam'de olmayan Metacritic notu için (başta açık; Bağlantılar ve bakım'dan kapatılır) | Oyunun numarası ya da adı |
 | api.steamcmd.net | Yalnız "Son güncelleme" ayarını açarsan (başta kapalı) | Oyunun numarası |
 | jsDelivr ya da frankfurter.dev | Yalnız fiyat çevirisini açarsan ya da Yıllık Özet'te para birimi seçersen | Seninle ilgili hiçbir şey |
 | YouTube | Bir haberde video varsa | Kapak resmini yüklemek için videonun numarası |

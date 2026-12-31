@@ -22,8 +22,8 @@
     })();
     const TR = /^(turkish|tr)/i.test(lang);
     const T = TR
-        ? { all: "Steam İncelemeleri", noRev: "Yeterli inceleme yok", noMc: "Puan yok", noKey: "Anahtar gerekli", head: "İncelemeler" }
-        : { all: "Steam Reviews", noRev: "Not enough reviews", noMc: "No Score", noKey: "Needs a key", head: "Reviews" };
+        ? { all: "Steam İncelemeleri", noRev: "Yeterli inceleme yok", noMc: "Puan yok", off: "Kapalı", head: "İncelemeler" }
+        : { all: "Steam Reviews", noRev: "Not enough reviews", noMc: "No Score", off: "Switched off", head: "Reviews" };
 
     const LABELS_EN = ["", "Overwhelmingly Negative", "Very Negative", "Negative", "Mostly Negative", "Mixed",
         "Mostly Positive", "Positive", "Very Positive", "Overwhelmingly Positive"];
@@ -89,95 +89,10 @@
         return v > 0 && v <= 100 ? Math.round(v) : 0;
     }
 
-    const ITAD_KEY_LS = "sd-itad-key";
-    const ITAD_MC_LS = "sd-rs-itad-mc-v1";
-    const ITAD_MC_TTL = 24 * 3600 * 1000;
-    const itadMcPending = new Map();
-
-    function itadKey() {
-        const wins = [window];
-        try { if (window.opener) wins.push(window.opener); } catch (e) {}
-        for (let i = 0; i < wins.length; i++) {
-            try {
-                const k = (wins[i].localStorage.getItem(ITAD_KEY_LS) || "").trim();
-                if (k) return k;
-            } catch (e) {}
-        }
-        return "";
-    }
-    function itadMcAll() {
-        try {
-            const p = JSON.parse(CS().getItem(ITAD_MC_LS) || "{}");
-            return (p && typeof p === "object" && !Array.isArray(p)) ? p : {};
-        } catch (e) { return {}; }
-    }
-    function itadMcCached(appid) {
-        const hit = itadMcAll()[String(appid)];
-        if (hit && hit.d && "oc" in hit.d && (Date.now() - (hit.t || 0)) < ITAD_MC_TTL) return hit.d;
-        return null;
-    }
-    function itadMcPut(appid, d) {
-        try {
-            const all = itadMcAll();
-            all[String(appid)] = { t: Date.now(), d: d };
-            const keys = Object.keys(all);
-            if (keys.length > 250) {
-                keys.sort(function (a, b) { return (all[a].t || 0) - (all[b].t || 0); })
-                    .slice(0, keys.length - 250).forEach(function (k) { delete all[k]; });
-            }
-            CS().setItem(ITAD_MC_LS, JSON.stringify(all));
-        } catch (e) {}
-    }
-    function loadItadMc(appid) {
-        const sid = String(appid);
-        const key = itadKey();
-        if (!key) return Promise.resolve(null);
-        if (itadMcPending.has(sid)) return itadMcPending.get(sid);
-        const p = Promise.resolve(CS().ready).then(function () {
-            const cached = itadMcCached(sid);
-            if (cached) return cached;
-            const ctl = typeof AbortController === "function" ? new AbortController() : null;
-            const to = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} }, 8000);
-            const fetchJson = function (url) {
-                return fetch(url, ctl ? { signal: ctl.signal, credentials: "omit" } : { credentials: "omit" })
-                    .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; });
-            };
-            return fetchJson("https://api.isthereanydeal.com/games/lookup/v1?appid=" + encodeURIComponent(sid) + "&key=" + encodeURIComponent(key))
-                .then(function (lk) {
-                    if (!lk || typeof lk !== "object") return null;
-                    const gid = lk.found && lk.game && lk.game.id;
-                    if (!gid) {
-                        const empty = { mc: 0, mcCnt: 0, mcUrl: "", oc: 0, ocCnt: 0, ocUrl: "" };
-                        itadMcPut(sid, empty);
-                        return empty;
-                    }
-                    return fetchJson("https://api.isthereanydeal.com/games/info/v2?id=" + encodeURIComponent(gid) + "&key=" + encodeURIComponent(key))
-                        .then(function (inf) {
-                            if (!inf || typeof inf !== "object") return null;
-                            const revs = Array.isArray(inf.reviews) ? inf.reviews : [];
-                            const from = function (re) {
-                                const r = revs.find(function (x) { return x && re.test(String(x.source || "")); });
-                                if (!r || !(Number(r.score) > 0)) return { v: 0, n: 0, u: "" };
-                                return {
-                                    v: Math.min(100, Math.round(Number(r.score))),
-                                    n: Math.max(0, Math.round(Number(r.count || 0))),
-                                    u: (typeof r.url === "string" && /^https?:\/\//i.test(r.url)) ? r.url : "",
-                                };
-                            };
-                            const ms = from(/^metascore$/i), oc = from(/^opencritic$/i);
-                            const d = { mc: ms.v, mcCnt: ms.n, mcUrl: ms.u, oc: oc.v, ocCnt: oc.n, ocUrl: oc.u };
-                            itadMcPut(sid, d);
-                            return d;
-                        });
-                })
-                .catch(function () { return null; })
-                .finally(function () { clearTimeout(to); });
-        }).finally(function () {
-            itadMcPending.delete(sid);
-        });
-        itadMcPending.set(sid, p);
-        return p;
-    }
+    /* OpenCritic, and Metacritic where Steam has none; null while critic scores are switched off. */
+    const criticsOn = function () { return !!window.sdCritics && window.sdCritics.on(); };
+    function criticsOf(appid) { return window.sdCritics ? window.sdCritics.cached(appid) : null; }
+    function loadCritics(appid) { return window.sdCritics ? window.sdCritics.get(appid, metascore(appid)) : Promise.resolve(null); }
 
     function localReviews(appid) {
         const S = window.sdSteamScore, r = S && S.of(appid);
@@ -278,9 +193,9 @@
         },
         hasTimes: hasTimes,
         metacritic: metascore,
-        critics: function (appid) { return itadMcCached(appid); },
-        canAskCritics: function () { return !!itadKey(); },
-        askCritics: loadItadMc,
+        critics: criticsOf,
+        canAskCritics: criticsOn,
+        askCritics: loadCritics,
         bar: progressBar,
     };
 
@@ -595,15 +510,15 @@
         return !n ? "" : TR ? NF(n) + " eleştirmen incelemesi" : NF(n) + (n === 1 ? " critic review" : " critic reviews");
     }
     function ocCell(oc) {
-        const has = oc && oc.v > 0, none = itadKey() ? T.noMc : T.noKey;
+        const has = oc && oc.v > 0, none = criticsOn() ? T.noMc : T.off;
         return card("opencritic", {
             name: "OpenCritic", v: has ? oc.v : 0, say: has ? (TR ? "Eleştirmen ortalaması" : "Critics' average") : none, n: has ? oc.n : 0, sub: has ? (oc.n ? NF(oc.n) + (TR ? " inceleme" : oc.n === 1 ? " review" : " reviews") : (TR ? "basın notu" : "critic score")) : none,
-            tip: has ? [critics(oc.n), TR ? "OpenCritic'te aç" : "Open on OpenCritic"]
-                : [itadKey() ? "" : (TR ? "IsThereAnyDeal anahtarınla görünür (BAHADEX Ayarları → Bağlantılar ve bakım)" : "Shown with your IsThereAnyDeal key (BAHADEX Settings → Connections & upkeep)")],
+            tip: has ? [critics(oc.n), oc.say, TR ? "OpenCritic'te aç" : "Open on OpenCritic"]
+                : [criticsOn() ? "" : (TR ? "BAHADEX Ayarları → Bağlantılar ve bakım bölümünden açılır" : "Turn it on in BAHADEX Settings → Connections & upkeep")],
         }, has ? function (e) { e.stopPropagation(); openExternal(oc.u || "https://opencritic.com/"); } : null);
     }
 
-    function mcCell(appid, score, mcUrl, cnt) {
+    function mcCell(appid, score, mcUrl, say) {
         if (!score) {
             return card("metacritic", { name: "Metacritic", v: 0, sub: T.noMc, tip: [TR ? "Metacritic'te ara" : "Search on Metacritic"] }, function (e) { e.stopPropagation(); openExternal("https://www.metacritic.com/search/" + encodeURIComponent(gameName(appid)) + "/?category=13"); });
         }
@@ -614,7 +529,7 @@
         const url = (typeof mcUrl === "string" && /^https?:\/\//i.test(mcUrl))
             ? mcUrl
             : ("https://www.metacritic.com/search/" + encodeURIComponent(name) + "/?category=13");
-        return card("metacritic", { name: "Metacritic", v: score, say: names, n: cnt, sub: cnt ? NF(cnt) + (TR ? " inceleme" : cnt === 1 ? " review" : " reviews") : (TR ? "basın notu" : "critic score"), tip: [names, critics(cnt), TR ? "Metacritic'te aç" : "Open on Metacritic"] }, function (e) {
+        return card("metacritic", { name: "Metacritic", v: score, say: names, sub: TR ? "basın notu" : "critic score", tip: [names, say, TR ? "Metacritic'te aç" : "Open on Metacritic"] }, function (e) {
             e.stopPropagation();
             openExternal(url);
         });
@@ -635,13 +550,13 @@
         if (!st.shortcut) {
             const R = window.sdRating, k = R ? ":" + R.kind() : "";
             if (isCat()) {
-                want.push(["cat", [appid, JSON.stringify(st.rev || 0), JSON.stringify(st.oc || 0), st.mc, st.mcUrl || "", st.mcCnt || 0].join(":"), function () {
-                    return boardCell([steamCard(appid, st.rev), ocCell(st.oc), mcCell(appid, st.mc, st.mcUrl, st.mcCnt)]);
+                want.push(["cat", [appid, JSON.stringify(st.rev || 0), JSON.stringify(st.oc || 0), st.mc, st.mcUrl || "", st.mcSay || ""].join(":"), function () {
+                    return boardCell([steamCard(appid, st.rev), ocCell(st.oc), mcCell(appid, st.mc, st.mcUrl, st.mcSay)]);
                 }]);
             } else if (R) {
                 want.push(["rev", appid + ":" + (st.rev ? st.rev.score + ":" + st.rev.pct + ":" + st.rev.n : "none") + k, function () { return steamCard(appid, st.rev); }]);
-                want.push(["oc", appid + ":" + (st.oc ? st.oc.v + ":" + st.oc.n : itadKey() ? "none" : "nokey") + k, function () { return ocCell(st.oc); }]);
-                want.push(["mc", appid + ":" + st.mc + ":" + (st.mcUrl || "") + ":" + (st.mcCnt || 0) + k, function () { return mcCell(appid, st.mc, st.mcUrl, st.mcCnt); }]);
+                want.push(["oc", appid + ":" + (st.oc ? st.oc.v + ":" + st.oc.n + ":" + st.oc.say : criticsOn() ? "none" : "off") + k, function () { return ocCell(st.oc); }]);
+                want.push(["mc", appid + ":" + st.mc + ":" + (st.mcUrl || "") + ":" + (st.mcSay || "") + k, function () { return mcCell(appid, st.mc, st.mcUrl, st.mcSay); }]);
             }
         }
         if (!document.documentElement.classList.contains("sd-gpm") && hasTimes(st.hltb)) {
@@ -723,26 +638,27 @@
 
         box.setAttribute("data-appid", appid);
         const steamMc = shortcut ? 0 : metascore(appid);
-        const cachedItad = !shortcut ? itadMcCached(appid) : null;
+        const known = shortcut ? null : criticsOf(appid);
         const st = (box.__sd = {
             rev: shortcut ? null : localReviews(appid),
-            mc: steamMc || (cachedItad && cachedItad.mc > 0 ? cachedItad.mc : 0),
-            mcUrl: (cachedItad && cachedItad.mcUrl) ? cachedItad.mcUrl : "",
-            mcCnt: cachedItad ? cachedItad.mcCnt : 0,
-            oc: cachedItad ? { v: cachedItad.oc, n: cachedItad.ocCnt, u: cachedItad.ocUrl } : null,
+            mc: steamMc,
             hltb: hltbLastKnown(appid),
             shortcut: shortcut,
         });
+        const applyCritics = function (d) {
+            const say = window.sdCritics.say;
+            if (!steamMc && d.mc) { st.mc = d.mc; st.mcSay = say.mc(d); }
+            st.mcUrl = d.mcUrl || "";
+            st.oc = { v: d.oc, n: d.ocCnt || 0, u: d.ocUrl, say: say.oc(d) };
+        };
+        if (known) applyCritics(known);
         paint(box, appid);
 
         const current = function () { return box.getAttribute("data-appid") === appid && box.__sd === st; };
-        if (!shortcut && !cachedItad) {
-            loadItadMc(appid).then(function (d) {
+        if (!shortcut && !known) {
+            loadCritics(appid).then(function (d) {
                 if (!current() || !d) return;
-                if (!steamMc && d.mc > 0) st.mc = d.mc;
-                st.mcUrl = d.mcUrl || "";
-                st.mcCnt = d.mcCnt;
-                st.oc = { v: d.oc, n: d.ocCnt, u: d.ocUrl };
+                applyCritics(d);
                 paint(box, appid);
             }, function () {});
         }
@@ -766,6 +682,11 @@
         }, function () {});
     }
 
+    document.addEventListener("sd-setting", function (e) {
+        if (!e.detail || e.detail.name !== "Critic Scores") return;
+        const again = function () { document.querySelectorAll("." + BOX_CLASS + "[data-appid]").forEach(function (b) { b.removeAttribute("data-appid"); }); schedule(); };
+        if (e.detail.value === "Show") window.sdCritics.allowed().then(again); else setTimeout(again, 300);
+    });
     ["sd-rating", "sd-rating-face", "sd-steam-score"].forEach(function (n) {
         document.addEventListener(n, function () {
             document.querySelectorAll("." + BOX_CLASS + "[data-appid]").forEach(function (box) {

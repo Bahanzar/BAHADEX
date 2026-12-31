@@ -1,8 +1,8 @@
-# BAHADEX guide (0.7.2 beta)
+# BAHADEX guide (0.7.3 beta)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 
-**Contents:** [Settings](#settings) · [Side menu and search](#side-menu-and-search) · [Library](#library) · [Game page](#game-page) · [Achievements](#achievements) · [Store](#store) · [Bundles & Events](#bundles--events) · [Feed](#feed) · [Friends and chat](#friends-and-chat) · [Year in Review](#year-in-review) · [Screenshots](#screenshots) · [While you play](#while-you-play) · [Big Picture](#big-picture) · [Themes and colors](#themes-and-colors) · [Backup and reset](#backup-and-reset) · [Your account and your data](#your-account-and-your-data) · [When something looks wrong](#when-something-looks-wrong)
+**Contents:** [Settings](#settings) · [Side menu and search](#side-menu-and-search) · [Library](#library) · [Game page](#game-page) · [Achievements](#achievements) · [Store](#store) · [Feed](#feed) · [Friends and chat](#friends-and-chat) · [Year in Review](#year-in-review) · [Screenshots](#screenshots) · [While you play](#while-you-play) · [Big Picture](#big-picture) · [Themes and colors](#themes-and-colors) · [Backup and reset](#backup-and-reset) · [Your account and your data](#your-account-and-your-data) · [When something looks wrong](#when-something-looks-wrong)
 
 ## Settings
 
@@ -12,12 +12,13 @@ Each setting is one line. A switch turns on or off right there; any other line s
 
 **Library data**, under Connections & upkeep, shows when each list the theme keeps was last read (Early Access, scores, achievements, prices and more). Refresh one, or all of them one after another. The theme also refreshes them by itself.
 
+The first time the theme runs, a **welcome window** opens beside the library: theme, accent color, five features that are off at first, and a few tips. What you pick shows behind it right away. It comes only once, on a new install; **Welcome window** at the bottom left of the settings window opens it again.
+
 After an update, a small card in the library shows what changed. The version number in the settings window opens the same list at any time.
 
-Two extras are optional, and **Connections & upkeep** shows whether they are set up:
+One extra is optional: **HLTB for Steam**, a Millennium plugin, gives the How Long To Beat times. **Connections & upkeep** shows whether it is set up.
 
-- **HLTB for Steam**, a Millennium plugin, gives the How Long To Beat times.
-- A free **IsThereAnyDeal** key of your own gives OpenCritic scores, Metacritic scores that Steam doesn't have, player counts on store pages, lowest prices, bundles and free games.
+OpenCritic scores, and Metacritic scores that Steam doesn't have, need no key. They come from Wikidata and PCGamingWiki, which volunteers keep, so a score can be missing or a little old. Point at a score to see where it comes from. A switch in **Connections & upkeep** turns them off.
 
 ## Side menu and search
 
@@ -136,35 +137,32 @@ Every new store page is one click away from Steam's own version. **Page width** 
 
 - The **home page** has a spotlight, one grid with tabs (for you, new, top sellers, upcoming, on sale) and a browser for genres.
 - **Specials** has all discounts in one place, with filters for price, discount, genre, theme and tags.
+  - The **Free** tab starts with **Keep Forever**: paid games and DLC that are free today and stay in your library if you add them in time. The card shows the last day and the usual price. On days without any, the section is not there.
+  - Below are the **Free to Play** games, by most played, newest or top rated. Demos are not on the list.
+  - Its filter has the release date (this month, last month, last 3 months), the minimum score and number of reviews, and what to hide. Games that Steam itself marks as adult content, and games with in-app purchases, are hidden at first.
+  - **Hide Prologues** is on at first: free openings of a paid game. A game is hidden only when Steam also has the full game with the same name by the same maker.
+  - The **Events** tab lists everything live on Steam now: events Steam features, publisher sales, franchise sales, festivals and broadcasts. Each line has the publisher, the time left and how many of its games are on your wishlist; click that number to see them in the Wishlist tab. Sort by wishlist, ending soon or newest. The calendar beside it has all the dates Valve has announced.
 - **Games You Missed** lists new games with at least 100 reviews and a score of 8 or higher. It is the score out of 10 that you see on the cards.
   - Tabs for this month, the two months before it, the past year and **Discovered Late**: games from the past year that found their players late, in the last four weeks. They passed 100 reviews at least 4 weeks after their release, or 500 or 1,000 reviews at least 12 weeks after it.
   - **New Additions** has the games that recently reached 100, 500 or 1,000 reviews. What you have not seen stays for up to two months; the rest leaves seven days after you saw it. *Seen them all* clears it at once.
-  - The filter raises the minimum score (up to 9) and the number of reviews (up to 1,000), and hides Early Access, VR-only games, your wishlist or the games in your library. Adult games are hidden at first; this uses Steam's own marking, not player tags.
-  - The cards look the same as on the other store pages. Point at one to see the trailer, five tags, the description, other scores, play time and the lowest price. In New Additions and Discovered Late the last line says why the game is there, such as "Reached 500 reviews after 25 weeks". **+ Library** adds a free game to your library, **+ Cart** any other game to your cart.
+  - The filter raises the minimum score (up to 9) and the number of reviews (up to 1,000), and hides Early Access, VR-only games, games with in-app purchases, your wishlist or the games in your library. Adult games are hidden at first; this uses Steam's own marking, not player tags.
+  - The cards look the same as on the other store pages. Point at one to see the trailer, five tags, the description, other scores and play time. In New Additions and Discovered Late the last line says why the game is there, such as "Reached 500 reviews after 25 weeks". **+ Library** adds a free game to your library, **+ Cart** any other game to your cart.
   - ✕ hides a game on this page only; nothing changes in your Steam account. On the first visit New Additions and Discovered Late take about 30 seconds, because the review history of the games is read once. The other tabs are ready at once.
 - The **wishlist** can be shown as covers or as a compact list, with Steam's wishlist categories and filters. It also has:
   - a planner that adds up the games you pick against your budget;
   - a bell on each game for a target price. Games that reach it get their own tab.
+- **Hide In-App Purchases** is in the filter of all four pages. Turn it on in one and it is on in the others too; the Free tab has its own. It goes by what the maker of a game says on Steam, and a few do not say it.
 - **View**, next to Filter on Specials, Games You Missed and the wishlist: cards or a list, and 24, 48 or 96 games at a time. *Show More* adds the same number again. Each page remembers its own choice.
 - Point at a cover to see its trailer or screenshots, without sound. The large card also says who you can play with: **Online Co-op**, **Online PvP** and **Local Co-op** in color, **Single-player** in gray. Where a game has none of the three, it shows the nearest kind, such as MMO or LAN Co-op. This comes from Steam's own categories, not from player tags.
 
 ### Prices
 
-- **Lowest price** (with your IsThereAnyDeal key): the lowest price a game has had on Steam in your region, and when. Point at it on the game page to see the day. Where Steam changed the currency, as in Turkey, the lowest price in the old one is there too.
 - **Price conversion** (off by default) shows prices in one of 39 currencies, on hover or in place of the price. The cart always keeps Steam's price, and payment pages are never converted. What you pay is what Steam says.
 
 ### Cart and calendar
 
 - The **cart** groups the DLC of a game and shows the total and what you save.
 - **Personal Calendar** in the Store menu shows when the games on your wishlist and your pre-orders come out. It also marks the day an Early Access game, yours or on your wishlist, plans its full release ("1.0 planned"), if the developer has given one. Such a date can change.
-
-## Bundles & Events
-
-This page is in the Store menu.
-
-- **Bundles** (needs your IsThereAnyDeal key) lists current bundles from other stores, with the games you don't own yet and what those would cost on Steam today.
-- **Free now** (needs your key) lists paid games and DLC that are free at the moment, on Steam or as a Steam key. You claim them in the store itself.
-- **Sales & events** works without a key: Steam's sales, publisher sales, festivals, and the dates Valve has announced.
 
 ## Feed
 
@@ -173,6 +171,7 @@ News for your games, friends, groups, curators and Steam on one page, below Prof
 - The tabs are Overview, Games, Friends, Groups & Curators and Steam News. A dot marks a tab with something new.
 - Friends: one row per friend and day, one line for each thing they did. Point at a game's name for its card and price; click "and 12 more" or "(7 items)" for the rest of a list or what is in a package.
 - The list on the right has two tabs: **Friends**, who did something that day, and **Favorites**, your favorites on Steam. Click someone there, or a name or picture anywhere in the feed, to see their week. The card at the top shows their last two weeks: games, hours, a chart of achievements by day and the games they played. The list beside the chart starts with the rarest ones; click a day to see what they unlocked then. Everything under **Last 2 weeks** covers those two weeks; point at a game's hours for the time and achievements they have in it in total. **Message** opens Steam's chat; **Back** returns to where you were, and **Open profile** opens their profile page. Point at an achievement anywhere in Friends for its card: what it is for, how many players have it and when it was unlocked. Friends who hide their playtime show what the feed knows of their week instead.
+- **Playing now**, at the end of the right column, has the number of friends in a game. Click it for who plays what; click a name for their card. Programs such as Wallpaper Engine don't count, and the line is not there when nobody plays.
 - **+** at the top of Friends opens the box for a status post on Steam's Friend Activity page. Nothing is posted until you press Steam's own button.
 - Click a screenshot or artwork to see it in a small window. The other pictures stand below it; use them, the arrows or the arrow keys. **Like** sends your like to Steam. A like can't be taken back there.
 - The ⋯ menu of a post hides a game, a friend, a group or a curator from the feed. It doesn't change what you follow on Steam.
@@ -246,7 +245,7 @@ Open **BAHADEX Settings → Connections & upkeep**.
 
 - **Back up** saves the parts you pick to one file: your theme settings, your own names and dates, playtime of non-Steam games, notes with their pictures, and your choices in the library, the feed and the menu. **The file is not encrypted.** Anyone who opens it can see your notes, game lists and Steam ID.
 - **Import** shows what is in the file and restores the parts you pick. Settings apply right away. It never overwrites your notes: missing ones are added, and if two differ, both are kept.
-- Not in the backup: your IsThereAnyDeal key and your choices on store and community pages.
+- Not in the backup: your choices on store and community pages.
 - **Custom artwork** opens the folder where Steam keeps your covers and backgrounds, so you can copy it. For your own covers choose JPG over PNG: large PNG covers slow fast scrolling down, and in this theme they can appear a moment later.
 - **Clean up** deletes the parts you pick. "Downloaded data" is everything the theme can download again.
 - **Reset everything** deletes all the theme has saved on this computer, puts every setting back and restarts Steam. Your games, collections, notes and Steam account are not touched. Use it before you remove the theme, too.
@@ -264,11 +263,7 @@ The theme changes nothing on your account on its own. These happen only when you
 
 Removing a license is done in Steam's own window, and you unfollow a game with Steam's own button. Payment always takes place on Steam's own pages.
 
-Most information comes from Steam. The other services the theme can contact, and what each one receives, are listed in the [README](../README.md#your-account-and-your-data). Without an IsThereAnyDeal key, nothing is sent to IsThereAnyDeal. With a key, these are looked up there:
-
-- the games you open, point at or see in a store list, for their scores and lowest price;
-- the discounted games on your wishlist, for their lowest price;
-- the lists of current bundles and free games, when you open those tabs.
+Most information comes from Steam. The other services the theme can contact, and what each one receives, are listed in the [README](../README.md#your-account-and-your-data).
 
 ## When something looks wrong
 

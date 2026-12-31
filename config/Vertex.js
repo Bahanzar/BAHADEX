@@ -110,7 +110,6 @@
         featured: '<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
         specials: '<circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.2" cy="9.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="14.8" r="1" fill="currentColor" stroke="none"/>',
         missed: '<path d="M4.4 12a7.8 7.8 0 1 0 2.5-5.7"/><path d="M4.2 4.2v3.9h3.9"/><path d="M12.2 7.8v4.5l3 1.8"/>',
-        bundles: '<path d="M20 8.2l-8-4.5-8 4.5v7.6l8 4.5 8-4.5z"/><path d="M4 8.2l8 4.5 8-4.5"/><path d="M12 12.7v7.6"/>',
         queue: '<circle cx="12" cy="12" r="8.5"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/>',
         wishlist: '<path d="M12 20s-7.5-4.8-7.5-10.2a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8C19.5 15.2 12 20 12 20z"/>',
         cart: '<circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17.5" cy="19.5" r="1.4"/><path d="M3 4.5h2.5l2 10.5h10.5l2-7.5H6.5"/>',
@@ -185,7 +184,6 @@
     };
     function subIconKey(i) {
         if (!i) return "dot";
-        if (i.sdFeed) return "bundles";
         const n = String(i.name || "");
         const r = String(i.route || "");
         const u = String(i.steamURL || "");
@@ -642,19 +640,19 @@
         if (!parts.acc) return;
         const hasNew = mini && parts.bell && parts.bell.classList.contains("is-new");
         const tip = !mini ? "" : hasNew ? (bellTip + " · " + T.accMenuHint) : (parts.name.textContent || "");
-        if (parts.acc.title !== tip) parts.acc.title = tip;
+        setLabel(parts.acc, tip);
         if (parts.bell) {
             const bTip = hasNew ? (bellTip + " · " + T.accMenuHint) : bellTip;
-            if (parts.bell.title !== bTip) parts.bell.title = bTip;
+            setLabel(parts.bell, bTip);
         }
     }
-    function setTip(el, v) {
-        if (!el) return;
-        const cur = el.hasAttribute("data-sd-title") ? el.getAttribute("data-sd-title") : el.getAttribute("title") || "";
-        if (cur !== v) el.title = v;
+    /* No hover cards on the menu: store pages are drawn over them. Screen readers still get the text. */
+    function setLabel(el, v) {
+        if (!el || (el.getAttribute("aria-label") || "") === v) return;
+        if (v) el.setAttribute("aria-label", v); else el.removeAttribute("aria-label");
     }
     function miniTitles() {
-        if (parts.steamBtn) setTip(parts.steamBtn, mini ? T.steam : "");
+        if (parts.steamBtn) setLabel(parts.steamBtn, mini ? T.steam : "");
         updateAccTitle();
         updateChat();
     }
@@ -1110,7 +1108,7 @@
         p.head.classList.toggle("is-unread", n > 0);
         if (n > 0 && p.n.textContent !== txt) p.n.textContent = txt;
         const tip = n > 0 ? T.feedUnread(txt) : "";
-        if (p.n.title !== tip) p.n.title = tip;
+        setLabel(p.n, tip);
     }
 
     const W_KEY = "sd-vx-width", W_MIN = 200, W_MAX = 440;
@@ -1216,7 +1214,7 @@
         const strong = el("strong"), small = el("small");
         nm.append(strong, small);
         const bell = el("div", "sd-vx-bell");
-        bell.title = T.bell;
+        setLabel(bell, T.bell);
         bell.setAttribute("role", "button");
         const bellN = el("b", "sd-vx-bell-n");
         bell.append(icon("bell"), bellN);
@@ -1280,7 +1278,6 @@
             tog.setAttribute("role", "button");
             tog.setAttribute("tabindex", "0");
             tog.setAttribute("aria-label", T.open);
-            tog.title = T.open;
             tog.append(icon("chevron"));
             let feedN = null;
             if (S.feed) {
@@ -1382,11 +1379,11 @@
         parts.dl = { sec: dq, box: dl, name: dlName, pct: dlPct, info: dlInfo, queue: dlQueue, ringN: ringN, ringQ: ringQ, wait: wait, waitN: waitN };
 
         const grip = el("div", "sd-vx-resize");
-        grip.title = T.resize;
+        setLabel(grip, T.resize);
         bindResize(grip);
         const gl = el("div", "sd-vx-item sd-vx-listtoggle");
         gl.setAttribute("role", "button");
-        gl.title = T.listTip;
+        setLabel(gl, T.listTip);
         const glArrow = el("div", "sd-vx-toggle");
         glArrow.setAttribute("role", "button");
         glArrow.setAttribute("tabindex", "0");
@@ -1405,7 +1402,7 @@
 
         const top = el("div", "sd-vx-item sd-vx-top");
         top.setAttribute("role", "button");
-        top.title = T.topTip;
+        setLabel(top, T.topTip);
         top.hidden = true;
         top.append(icon("up"), el("span", "", T.top));
         top.addEventListener("click", function () {
@@ -1459,7 +1456,6 @@
                 const a = el("div", "sd-vx-link");
                 const ik = subIconKey(i);
                 a.dataset.sdIcon = ik;
-                if (i.sdFeed) a.dataset.sdFeed = "1";
                 const ico = el("span", "sd-vx-lico");
                 ico.setAttribute("aria-hidden", "true");
                 ico.innerHTML = subSvg(ik);
@@ -1467,7 +1463,7 @@
                 a.setAttribute("role", "button");
                 a.setAttribute("tabindex", "0");
                 a.addEventListener("click", function () {
-                    if (i.sdFeed && parts.feed) chosen = parts.feed.g; else choose(g);
+                    choose(g);
                     openItem(i);
                 });
                 p.inner.append(a);
@@ -1687,7 +1683,7 @@
         fr.classList.toggle("is-voice", !!v);
         fr.classList.toggle("is-muted", v === "muted");
         const tip = [v ? (v === "muted" ? T.inVoiceMuted : T.inVoice) : "", n > 0 ? T.unreadMsgs(n) : ""].filter(Boolean).join(" · ");
-        setTip(fr, tip || (mini ? T.friends : ""));
+        setLabel(fr, tip || (mini ? T.friends : ""));
     }
     const NOTES_GAP = 8;
     let notesW = 300;
@@ -1782,7 +1778,6 @@
                     row.setAttribute("role", "button");
                     row.setAttribute("tabindex", "0");
                     row.dataset.appid = a.appid;
-                    row.title = a.display_name;
                     row.append(img(capsule(a), iconOf(a)), el("span", "", a.display_name));
                     row.addEventListener("click", function () { navigate("/library/app/" + a.appid); later(refresh, 120); });
                     row.addEventListener("contextmenu", function (e) { gameMenu(e, a.appid); });
@@ -1821,7 +1816,7 @@
         if (d.wait.hidden === waitN > 0) d.wait.hidden = !(waitN > 0);
         if (waitN) {
             putText(d.waitN, waitN + " " + T.waiting);
-            setTip(d.wait, T.downloads + " — " + waitN + " " + T.waiting + ": " + w.names.join(", "));
+            setLabel(d.wait, T.downloads + " — " + waitN + " " + T.waiting + ": " + w.names.join(", "));
         }
         if (!s) return;
         if (d.box.classList.contains("is-paused") !== !!s.paused) d.box.classList.toggle("is-paused", !!s.paused);
@@ -1838,7 +1833,7 @@
             d.box.style.setProperty("--sd-vx-pct", v);
             d.box.style.setProperty("--sd-vx-turn", (s.pct / 100).toFixed(3) + "turn");
         }
-        setTip(d.box, s.name + " — " + (TR ? "%" + pctN : pctN + "%") + " · " + d.info.textContent + (s.queued > 0 ? " · " + d.queue.textContent : "") + (s.total ? "  ·  " + fmtBytes(s.done) + " / " + fmtBytes(s.total) : ""));
+        setLabel(d.box, s.name + " — " + (TR ? "%" + pctN : pctN + "%") + " · " + d.info.textContent + (s.queued > 0 ? " · " + d.queue.textContent : "") + (s.total ? "  ·  " + fmtBytes(s.done) + " / " + fmtBytes(s.total) : ""));
     }
 
     function dlStore() { try { return O().downloadsStore || null; } catch (e) { return null; } }
@@ -2300,9 +2295,6 @@
         let active = -1, best = 0, bestG = -1;
         const bestLinks = new Set();
         const fTab = feedOpenTab();
-        let shopOn = false;
-        try { shopOn = !!fTab && feedApi().shop(); } catch (e) { shopOn = false; }
-        const shopG = shopOn ? SECTIONS.findIndex(function (S) { return S.tab === 0; }) : -1;
         for (let g = 0; g < SECTIONS.length; g++) {
             const S = SECTIONS[g];
             if (S.feed) { fillFeed(g); continue; }
@@ -2315,10 +2307,9 @@
             });
         }
         if (fTab && parts.feed) bestLinks.clear();
-        if (shopG >= 0) (parts.groups[shopG].links || []).forEach(function (l) { if (l.item.sdFeed) bestLinks.add(l.a); });
         if (fTab) { pageG = -1; nextG = -1; }
         else followPage(bestG >= 0 ? bestG : sectionOf(w, ids));
-        const shownG = shopG >= 0 ? shopG : fTab && parts.feed ? parts.feed.g : parts.feed && chosen === parts.feed.g ? active : chosen;
+        const shownG = fTab && parts.feed ? parts.feed.g : parts.feed && chosen === parts.feed.g ? active : chosen;
         if (chosen < 0 && active >= 0) choose(active, true);
         parts.groups.forEach(function (p, g) {
             p.head.classList.toggle("is-active", g === shownG);

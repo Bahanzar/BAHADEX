@@ -6,7 +6,7 @@
 
 A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
-`0.7.2 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
+`0.7.3 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 </div>
 
 > [!IMPORTANT]
-> **This is a beta (0.7.2), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
+> **This is a beta (0.7.3), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## One search for everything
 
@@ -80,9 +80,9 @@ Click a game's series or its developer's name to see every game from that franch
 
 Steam, OpenCritic and Metacritic scores side by side, with editions, owned DLC ticks, bundles and a "Before you buy" summary of anti-cheat, DRM and languages. Under the system requirements, the theme compares your processor, graphics card and memory with what the game asks for — it is an estimate, and your hardware details stay on your computer. Every redesigned store page also has a one-click button back to Steam's own layout.
 
-![Full store page of Crimson Desert Enhanced: scores, How Long To Beat, editions, lowest price, Before you buy, system requirements and This PC hardware estimate](https://github.com/Bahanzar/BAHADEX/blob/assets/store-crimson.webp?raw=true)
+![Full store page of Crimson Desert Enhanced: scores, How Long To Beat, editions, Before you buy, system requirements and This PC hardware estimate](https://github.com/Bahanzar/BAHADEX/blob/assets/store-crimson.webp?raw=true)
 
-Discounts you care about come first, and each game shows its scores, length and price in one row. With a free [IsThereAnyDeal key](#optional-extras) you also see the lowest price a game has had on Steam, and when.
+Discounts you care about come first, and each game shows its scores, length and price in one row.
 
 ![The specials page](https://github.com/Bahanzar/BAHADEX/blob/assets/specials.webp?raw=true)
 
@@ -186,7 +186,8 @@ Light, Dark, OLED and Deep Night, with 13 accent colors, the color you use in Wi
 
 **Store and deals**
 
-- **Bundles and free games** from other stores, with what the games you don't own would cost on Steam today.
+- **Free games on Steam:** paid games that are free to keep today, with the last day, and every free to play game, with filters.
+- **Events on Steam:** every live publisher sale and festival, with the number of its games on your wishlist, and Valve's calendar.
 - **A calendar** of upcoming games on your wishlist.
 - **Games You Missed:** new games with at least 100 reviews and a score of 8 or higher, month by month, with a tab for what is new since your last visit.
 - **The Discovery Queue with the keyboard:** next, back, wishlist and ignore, one key each.
@@ -216,6 +217,7 @@ The theme's own text is in Turkish when Steam is in Turkish, and in English for 
    ```
 4. Restart Steam and pick **BAHADEX** in Millennium's settings.
 5. Allow JavaScript for themes if Millennium asks. Without it you only get the colors and layout.
+6. Open your library. A welcome window helps you pick a theme, a color and the features you want.
 
 If you use GitHub's **Download ZIP** button instead, rename the `BAHADEX-main` folder to `BAHADEX` before copying it.
 
@@ -228,9 +230,8 @@ If you use GitHub's **Download ZIP** button instead, rename the `BAHADEX-main` f
 | For | You need |
 |---|---|
 | How Long To Beat times | The [**HLTB for Steam**](https://steambrew.app/plugin?id=f685622bace6) plugin for Millennium |
-| OpenCritic scores, player counts on store pages, bundles, free games, the lowest price each game has had | A free [IsThereAnyDeal](https://isthereanydeal.com) key of your own |
 
-**BAHADEX Settings → Connections & upkeep** shows what is missing and where to add it. The theme works without either one.
+**BAHADEX Settings → Connections & upkeep** shows whether it is installed and how to add it. The theme works without it.
 
 <details>
 <summary><b>Plugins you may not need</b></summary>
@@ -259,7 +260,7 @@ It has no server, no ads and no tracking. Most information comes from Steam. The
 
 | Service | When | What is sent |
 |---|---|---|
-| IsThereAnyDeal | Only after you add your own key | Your key, game numbers and your country code |
+| Wikidata and PCGamingWiki | For OpenCritic scores, and Metacritic scores Steam lacks, of the games you open or point at (on by default; switch it off in Connections & upkeep) | The game's number or name |
 | api.steamcmd.net | Only if you turn on "Last update" (off by default) | The game's number |
 | jsDelivr or frankfurter.dev | Only if you turn on price conversion, or pick a currency in Year in Review | Nothing about you |
 | YouTube | When a news post contains a video | The video's number, to load its picture |

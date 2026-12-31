@@ -383,20 +383,19 @@
             return Array.from(friendStore().m_FavoritesStore.favorites || []).map((x) => x && x.friend && x.friend.persona && x.friend.persona.m_steamid.ConvertTo64BitString()).filter(Boolean).map(String);
         } catch (e) { return []; }
     }
-    function playing() {
+    /* Software (6) and tools (13) of the store are not games */
+    async function playing() {
         const fs = friendStore();
         let on = [];
         try { on = Array.from(fs.online_friends || []); } catch (e) { on = []; }
-        return on.filter((f) => f.persona && f.persona.m_gameid && f.persona.m_gameid !== "0").map((f) => {
+        const list = on.filter((f) => f.persona && f.persona.m_gameid && f.persona.m_gameid !== "0").map((f) => {
             const per = f.persona;
-            let game = "";
-            try { game = per.GetCurrentGameName() || ""; } catch (e) { game = per.m_strGameExtraInfo || ""; }
-            return {
-                acc: f.accountid, name: per.m_strPlayerName || "", nick: f.nickname || f.m_strNickname || "",
-                avatar: per.avatar_url_medium || per.avatar_url || "", app: per.m_unGamePlayedAppID || 0, game: game,
-                fav: isFav(f.accountid), since: f.m_dtLastSeenPlaying ? +f.m_dtLastSeenPlaying : 0,
-            };
+            let name = "";
+            try { name = per.GetCurrentGameName() || ""; } catch (e) { name = per.m_strGameExtraInfo || ""; }
+            return { id: String(per.m_steamid.ConvertTo64BitString()), app: per.m_unGamePlayedAppID || 0, game: name };
         });
+        await games(list.map((x) => x.app));
+        return list.filter((x) => { const it = items.get(Number(x.app)); return !(it && (it.type === 6 || it.type === 13)); });
     }
     let curators = null, curatorsAt = 0;
     async function userdata() {

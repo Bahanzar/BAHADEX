@@ -46,7 +46,7 @@
   const clean = (s) => (tmHide() ? String(s || "").replace(/[™®©]/g, "").replace(/[ \t]{2,}/g, " ").trim() : String(s || ""));
 
   const T = TR ? {
-    title: "YILLIK ÖZET", close: "Kapat", refresh: "Yenile", refreshing: "Okunuyor…",
+    title: "Yıllık Özet", close: "Kapat", refresh: "Yenile", refreshing: "Okunuyor…",
     readYr: (y, p) => "Okunuyor " + y + " (%" + p + ")",
     readRec: (d, t, p) => "Faturalar " + d + "/" + t + " (%" + p + ")",
     readErrBtn: "⚠ Okunamadı · Tekrar dene",
@@ -129,7 +129,7 @@
     replayPreNote: (yr) => yr + " yıl içi görünüm · Aylık süre Steam Replay ile açılır",
     replayArchNote: (yr) => yr + " Arşiv · Yalnız yerel veriler (Steam Replay 2022'de başladı)",
   } : {
-    title: "YEAR IN REVIEW", close: "Close", refresh: "Refresh", refreshing: "Reading…",
+    title: "Year in Review", close: "Close", refresh: "Refresh", refreshing: "Reading…",
     readYr: (y, p) => "Reading " + y + " (" + p + "%)",
     readRec: (d, t, p) => "Receipts " + d + "/" + t + " (" + p + "%)",
     readErrBtn: "⚠ Read failed · Retry",
@@ -4227,7 +4227,7 @@
     const pad = 56;
     ctx.fillStyle = muted;
     ctx.font = "600 18px sans-serif";
-    ctx.fillText("BAHADEX · STEAM " + T.title, pad, pad + 18);
+    ctx.fillText("BAHADEX · STEAM " + T.title.toLocaleUpperCase(NUM), pad, pad + 18);
 
     ctx.fillStyle = fg;
     ctx.font = "800 56px sans-serif";

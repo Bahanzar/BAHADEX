@@ -6,9 +6,11 @@
     background: var(--bx-page) !important;
 }
 
-._1VNuYHM6BPBOJspC6zPf5r:is(:hover, ._3-SbBb63lDnu6LzKV-q3Cg),
-.IbePLaw-vSvhG1GTenYFg .OINnOU8K5HzPe2nzczpZi {
+._1VNuYHM6BPBOJspC6zPf5r:is(:hover, ._3-SbBb63lDnu6LzKV-q3Cg) {
     background: var(--bx-control) !important;
+}
+.IbePLaw-vSvhG1GTenYFg .OINnOU8K5HzPe2nzczpZi {
+    background: var(--bx-panel) !important;
 }
 ._1VNuYHM6BPBOJspC6zPf5r.IbePLaw-vSvhG1GTenYFg {
     background: var(--bx-panel) !important;
@@ -23,4 +25,52 @@
 
 .DownloadsPage .HeroAndLogo.Empty {
     background: linear-gradient(to right, color-mix(in srgb, var(--accent, #785589) 55%, #000), var(--accent, #785589)) !important;
+}
+
+/* The box at the top: apart from the menu, in line with the lists below. */
+.DownloadsPage.Panel {
+    background: var(--bx-page);
+}
+.DownloadsPage > :has(> .Section.Active) {
+    box-sizing: border-box;
+    height: 216px;
+    padding: 16px 56px 0 24px;
+}
+.DownloadsPage > * > .Section.Active {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.DownloadsPage > * > .Section.Active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bx-text) 12%, transparent);
+    pointer-events: none;
+}
+.DownloadsPage > :has(> .Section.Active) > .Focusable {
+    top: 32px;
+    right: 72px;
+}
+.DownloadsPage .ItemLists > .Section:first-child {
+    margin-top: 20px;
+}
+
+/* Steam draws these white in every theme: text and icons at the progress bars, names and marks in the lists. */
+.DownloadsPage :has(> [role="progressbar"]) > :where(:first-child) > div:where(:first-child, [aria-hidden]),
+.DownloadsPage :has(> [role="progressbar"]) svg,
+.DownloadsPage .Rgy-7t7i1Yv97qhWQae7K._29JXxENWoFygO9oYASrRHe,
+.DownloadsPage ._1VNuYHM6BPBOJspC6zPf5r [id]:has(> span) {
+    color: var(--bx-text);
+}
+.DownloadsPage ._1VNuYHM6BPBOJspC6zPf5r ._2LWo2qq9d-zuglW2VlM_Xu {
+    color: var(--bx-text-3);
+}
+.DownloadsPage ._1VNuYHM6BPBOJspC6zPf5r ._2LWo2qq9d-zuglW2VlM_Xu > span {
+    color: var(--bx-text-2);
+}
+.DownloadsPage ._1VNuYHM6BPBOJspC6zPf5r ._1r3ouwFT2-tsTAcnXYZ6NU ._3nx-k9xXUVgejG1BIAc84r {
+    font-weight: 400;
 }

@@ -211,24 +211,6 @@
             return Array.isArray(l) && l.length ? [l.filter((x) => x.bAchieved).length, l.length] : null;
         } catch (e) { return null; }
     }
-    /* Metacritic and OpenCritic come from IsThereAnyDeal, only with the user's own key. */
-    const critics = new Map();
-    function criticsOf(id) {
-        let key = "";
-        try { key = (localStorage.getItem("sd-itad-key") || "").trim(); } catch (e) {}
-        if (!key || !isSteam(id)) return Promise.resolve(null);
-        if (!critics.has(id)) {
-            const get = (u) => fetch("https://api.isthereanydeal.com/games/" + u + "&key=" + encodeURIComponent(key), { credentials: "omit", signal: AbortSignal.timeout(8000) })
-                .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-            const p = get("lookup/v1?appid=" + id).then((l) => (l && l.found && l.game ? get("info/v2?id=" + encodeURIComponent(l.game.id)) : null)).then((g) => {
-                const of = (re) => { const x = ((g && g.reviews) || []).find((v) => re.test(String(v.source || ""))); return x && x.score > 0 ? Math.min(100, Math.round(x.score)) : 0; };
-                return { mc: of(/^metascore$/i), oc: of(/^opencritic$/i) };
-            });
-            critics.set(id, p);
-            p.catch(() => critics.delete(id));
-        }
-        return critics.get(id).catch(() => null);
-    }
     /* The same score as everywhere in the theme: the share of good reviews, weighed by their number. */
     function steamScore(ov, item) {
         const r = item && item.reviews && item.reviews.summary_filtered, p = Number(ov.review_percentage_without_bombs) || Number(ov.review_percentage_with_bombs) || (r && r.percent_positive) || 0;
@@ -575,7 +557,7 @@
             scores.replaceChildren(...[s && fact(m || o ? "Steam" : T.steam, String(s)), m && fact("Metacritic", String(Math.round(m))), o && fact("OpenCritic", String(o))].filter(Boolean));
         };
         paint(null);
-        const c = await criticsOf(id);
+        const c = window.sdCritics ? await window.sdCritics.get(id, mc) : null;
         if (c && still()) paint(c);
     }
 

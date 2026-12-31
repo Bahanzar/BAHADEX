@@ -98,7 +98,6 @@ const M_ICO = {
   plus: "M12 5v14|M5 12h14",
   trophy: "M7.7 4.2h8.6v4.7a4.3 4.3 0 0 1-8.6 0z|M7.7 6H5.1a2.8 2.8 0 0 0 3.2 4.3M16.3 6h2.6a2.8 2.8 0 0 1-3.2 4.3M12 13.2v3.3M8.6 19.8a3.4 3.4 0 0 1 6.8 0z",
   shop: "M6 8h12l-1 12H7z|M9 8V6a3 3 0 0 1 6 0v2",
-  tag: "M4 11V5a1 1 0 0 1 1-1h6l9 9-7 7-9-9z|M8.5 8.5h.01",
   db: "M5 7c0 1.7 3.1 3 7 3s7-1.3 7-3-3.1-3-7-3-7 1.3-7 3z|M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7|M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3",
 };
 const mSvg = (d) => '<span class="sd-sm-mico"><svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -194,7 +193,7 @@ function moreMenu(actions, queue) {
       lk.appendChild(hb);
     }
     storeLinks().forEach(([t, href, ext, kind, badge, bCls, orig]) => {
-      const ic = kind === "ach" ? M_ICO.trophy : kind === "shop" ? M_ICO.shop : kind === "itad" ? M_ICO.tag : kind === "eula" ? M_ICO.doc : M_ICO.db;
+      const ic = kind === "ach" ? M_ICO.trophy : kind === "shop" ? M_ICO.shop : kind === "eula" ? M_ICO.doc : M_ICO.db;
       const tail = badge ? '<span class="sd-sm-mcnt' + (bCls || "") + '">' + esc(badge) + "</span>" : ext ? icon(ARROW_OUT, "sd-sm-mext") : "";
       const sub = kind === "eula" ? "<small>" + esc(L("Third-party EULA · accepted at first launch", "Üçüncü taraf sözleşmesi · ilk açılışta onaylanır")) + "</small>" : "";
       const a = el("a", "sd-sm-mitem sd-sm-mlink" + (ext ? " ext" : ""), mSvg(ic) + '<span class="sd-sm-mtx"><b>' + esc(t) + "</b>" + sub + "</span>" + tail);
@@ -548,7 +547,7 @@ async function media() {
   setKind("shot", shotIdx[0], true);
 }
 
-const SC = { pct: 0, cnt: 0, rpct: 0, rcnt: 0, mc: 0, mcCnt: 0, mcUrl: "", mu: 0, oc: 0, ocCnt: 0, ocUrl: "", noKey: false };
+const SC = { pct: 0, cnt: 0, rpct: 0, rcnt: 0, mc: 0, mcSay: "", mcUrl: "", oc: 0, ocCnt: 0, ocUrl: "", ocSay: "", off: false };
 
 function reviews() {
   const glance = $(".glance_ctn");
@@ -613,20 +612,20 @@ function paintScores(box) {
     }
     return;
   }
-  const low = { steam: R.few(SC.cnt), oc: R.few(SC.ocCnt), mc: R.few(SC.mcCnt) };
+  const low = { steam: R.few(SC.cnt), oc: R.few(SC.ocCnt) };
   const n = (c) => (c ? L(fmtShortCnt(c) + (c === 1 ? " review" : " reviews"), fmtShortCnt(c) + " inceleme") : "");
   const crit = (c) => (c ? L(nf(c) + (c === 1 ? " critic review" : " critic reviews"), nf(c) + " eleştirmen incelemesi") : "");
-  const none = L("no score", "not yok"), key = L("needs a key", "anahtar gerekli"), few = L("fewer than 10 reviews", "10'dan az inceleme");
+  const none = L("no score", "not yok"), off = L("switched off", "kapalı"), few = L("fewer than 10 reviews", "10'dan az inceleme");
   const count = (t) => t.replace(/^(\d.*) (\S+)$|^(.+)$/, (m, a, b, c) => (a ? "<span>" + esc(a) + "</span><span>" + esc(b) + "</span>" : "<span>" + esc(c) + "</span>"));
   const cat = R.kind() === "cat", rows = [];
-  const tile = (name, x, off, cnt, url, tips, say) => {
+  const tile = (name, x, weak, cnt, url, tips, say) => {
     const l = x ? R.level(x) : 1, val = x ? R.num(x) : "–", tag = url ? "a" : "span";
-    const tip = tips.filter(Boolean).join("\n"), blank = name === "OpenCritic" && SC.noKey ? key : none;
+    const tip = tips.filter(Boolean).join("\n"), blank = name === "OpenCritic" && SC.off ? off : none;
     if (cat) {
-      rows.push({ kind: name.toLowerCase(), name: name, v: x || 0, off: off, sub: x ? n(cnt) || L("critic score", "basın notu") : blank, say: x && off ? few : say, tip: tip, url: url, logo: SRC_ICO[name] });
+      rows.push({ kind: name.toLowerCase(), name: name, v: x || 0, off: weak, sub: x ? n(cnt) || L("critic score", "basın notu") : blank, say: x && weak ? few : say, tip: tip, url: url, logo: SRC_ICO[name] });
       return "";
     }
-    return "<" + tag + ' class="sd-sm-rt is-' + name.toLowerCase() + " is-plain" + (off || !x ? " is-off" : "") + '" style="--fc:' + R.tint(l, off || !x) + ";--fi:" + R.ink(off || !x ? 0 : l) + ";--fv:" + (off || !x ? 0 : x) + '%"' +
+    return "<" + tag + ' class="sd-sm-rt is-' + name.toLowerCase() + " is-plain" + (weak || !x ? " is-off" : "") + '" style="--fc:' + R.tint(l, weak || !x) + ";--fi:" + R.ink(weak || !x ? 0 : l) + ";--fv:" + (weak || !x ? 0 : x) + '%"' +
       (tip ? ' title="' + esc(tip) + '"' : "") +
       (url ? ' href="' + esc(url) + '"' + (name === "Steam" ? ' aria-expanded="' + box.classList.contains("sd-rv-shown") + '"' : ' target="_blank" rel="noopener noreferrer"') : "") + ">" +
       '<span class="sd-sm-rt-logo" aria-hidden="true">' + SRC_ICO[name] + "</span>" +
@@ -648,10 +647,10 @@ function paintScores(box) {
       L("Click to read the reviews here · Ctrl+click opens Steam's page", "Tıkla: incelemeler burada açılır · Ctrl+tık: Steam sayfası"),
     ], steamWord(SC.pct, SC.cnt)) +
     tile("OpenCritic", SC.oc, low.oc, SC.ocCnt, ocUrl, SC.oc
-      ? [crit(SC.ocCnt), low.oc ? few : "", L("Opens the game's OpenCritic page", "Oyunun OpenCritic sayfasını açar")]
-      : [SC.noKey ? L("Shown with your IsThereAnyDeal key (BAHADEX Settings → Connections & upkeep)", "IsThereAnyDeal anahtarınla görünür (BAHADEX Ayarları → Bağlantılar ve bakım)") : ""], SC.oc ? L("Critics' average", "Eleştirmen ortalaması") : "") +
-    tile("Metacritic", SC.mc, low.mc, SC.mcCnt, mcUrl, SC.mc
-      ? [crit(SC.mcCnt), SC.mu ? L("User score: ", "Kullanıcı puanı: ") + R.num(SC.mu) : "", low.mc ? few : "", L("Opens the game's Metacritic page", "Oyunun Metacritic sayfasını açar")]
+      ? [crit(SC.ocCnt), low.oc ? few : "", SC.ocSay, L("Opens the game's OpenCritic page", "Oyunun OpenCritic sayfasını açar")]
+      : [SC.off ? L("Turn it on in BAHADEX Settings → Connections & upkeep", "BAHADEX Ayarları → Bağlantılar ve bakım bölümünden açılır") : ""], SC.oc ? L("Critics' average", "Eleştirmen ortalaması") : "") +
+    tile("Metacritic", SC.mc, false, 0, mcUrl, SC.mc
+      ? [SC.mcSay, L("Opens the game's Metacritic page", "Oyunun Metacritic sayfasını açar")]
       : [], SC.mc ? metaWord(SC.mc) : "");
   grid.classList.toggle("is-cat", cat);
   if (!cat) { grid.innerHTML = html; return; }
@@ -1168,8 +1167,6 @@ function purchase() {
     g.appendChild(box);
     g.classList.add("sd-sm-has-inc");
   });
-
-  if (baseEd && basePrice) lowLine(baseEd, basePrice);
 
   if (needPrices.length) {
     const missIds = Array.from(new Set(needPrices.flatMap((e) => e.rows.filter((r) => r.appid && !r.p).map((r) => +r.appid)).filter(Boolean)));
@@ -3239,46 +3236,22 @@ function gameData() {
   if (!APPID) return Promise.resolve(null);
   return dataReady().then((g) => (g ? g.get(APPID, { times: false, maxAge: 3600e3 }) : null));
 }
-/* The lowest price under the name; pointing at it shows the day and, where the currency changed, the old low. */
-async function lowLine(g, price) {
-  const d = await dataReady();
-  const pct = price.was > price.now ? Math.round((1 - price.now / price.was) * 100) : 0;
-  const v = d && APPID ? await d.low({ id: +APPID, now: price.now, reg: price.was, pct }) : null;
-  const main = $(".sd-sm-edmain", g);
-  if (!v || !main || $(".sd-sm-low", main)) return;
-  const line = el("div", "sd-sm-edline"), sub = $(".sd-sm-edsub", main), rows = d.say.rows(v);
-  const more = !v.at || !!v.old;
-  const low = el(more ? "button" : "span", "sd-sm-low", d.say.line(v));
-  if (more) {
-    low.type = "button";
-    low.insertAdjacentHTML("beforeend", '<span class="sd-sm-lowcard">' + rows.map((r) => '<span class="sd-sm-lowrow' + (r.old ? " sd-low-old" : "") + '"><span><b>' + esc(r.name) + "</b><i>" + esc(r.when) +
-      "</i></span><em>" + esc(r.price) + "</em></span>").join("") + "</span>");
-  }
-  main.appendChild(line);
-  if (sub) line.appendChild(sub);
-  line.appendChild(low);
-}
 const nf = (n) => Number(n).toLocaleString(TR ? "tr-TR" : "en-US");
 function applyGameData(d) {
   if (!d) return;
-  SC.noKey = !d.key;
-  if (d.mc > 0) {
-    if (!SC.mc) SC.mc = d.mc;
-    if (d.mcCnt > 0) SC.mcCnt = d.mcCnt;
-    SC.mcUrl = safeHref(d.mcUrl) || SC.mcUrl;
-  }
-  if (d.mu > 0) SC.mu = d.mu;
-  if (d.oc > 0) { SC.oc = d.oc; SC.ocCnt = d.ocCnt || 0; SC.ocUrl = safeHref(d.ocUrl) || ""; }
+  SC.off = !d.on;
+  if (d.mc > 0 && !SC.mc) Object.assign(SC, { mc: d.mc, mcSay: d.mcSay || "", mcUrl: safeHref(d.mcUrl) || "" });
+  if (d.oc > 0) Object.assign(SC, { oc: d.oc, ocCnt: d.ocCnt || 0, ocUrl: safeHref(d.ocUrl) || "", ocSay: d.ocSay || "" });
   paintScores($(".sd-sm-reviews"));
-  if ((d.now || d.peak) && !$(".sd-sm-players")) {
-    const line = el("div", "sd-sm-curline sd-sm-players");
-    line.innerHTML = SVG(I.people) + "<span><b>" + nf(d.now || 0) + "</b> " + esc(L("playing now", "şu an oynuyor")) +
-      (d.peak ? ' <span class="sd-sm-k">· ' + esc(L("all-time peak ", "tüm zamanların zirvesi ")) + nf(d.peak) + "</span>" : "") + "</span>";
-    const fr = $(".sd-sm-friends");
-    const card = $(".sd-sm-rail .sd-sm-rsec .sd-sm-card .sd-sm-notes");
-    if (fr) fr.appendChild(line);
-    else if (card) card.before(line);
-  }
+}
+async function playersLine() {
+  const d = APPID ? await dataReady() : null, n = d ? await d.players(APPID) : 0;
+  if (!n || $(".sd-sm-players")) return;
+  const line = el("div", "sd-sm-curline sd-sm-players");
+  line.innerHTML = SVG(I.people) + "<span><b>" + nf(n) + "</b> " + esc(L("playing now", "şu an oynuyor")) + "</span>";
+  const fr = $(".sd-sm-friends"), notes = $(".sd-sm-rail .sd-sm-rsec .sd-sm-card .sd-sm-notes");
+  if (fr) fr.appendChild(line);
+  else if (notes) notes.before(line);
 }
 
 const UPD_KEY = "sd-sm-upd-v1";
@@ -3731,7 +3704,6 @@ function storeLinks() {
   $$("#category_block .DRM_notice").filter(isEulaNotice).forEach((d) => {
     $$("a[href]", d).forEach((a) => out.push([(a.textContent || "").trim() || L("Third-party EULA", "Üçüncü taraf sözleşmesi"), a.href, false, "eula", "", "", a]));
   });
-  out.push([L("View on IsThereAnyDeal", "IsThereAnyDeal'da gör"), "https://isthereanydeal.com/steam/app/" + APPID + "/", true, "itad"]);
   out.push([L("View on SteamDB", "SteamDB'de gör"), "https://steamdb.info/app/" + APPID + "/", true, "db"]);
   return out;
 }
@@ -3885,6 +3857,7 @@ async function build() {
     try { rail(); } catch (e) { console.warn("[BAHADEX] store page (Modern): right column left as Steam's", e); }
     try { addonGlance(); } catch (e) { console.warn("[BAHADEX] store page (Modern): base game card left as Steam's", e); }
     gameData().then(applyGameData).catch(() => {});
+    playersLine().catch(() => {});
     lastUpdate().catch(() => {});
     const updAgain = () => { syncUpdSetting(true).then((on) => { if (on && !$(".sd-sm-fact-upd")) lastUpdate().catch(() => {}); }); };
     window.addEventListener("focus", updAgain);

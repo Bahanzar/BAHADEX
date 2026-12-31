@@ -289,7 +289,7 @@
 
     function isLeafPriceEl(el) {
         if (!el || el.nodeType !== 1 || SKIP_TAGS.has(el.tagName)) return false;
-        if (el.closest(".sd-try-tip, .sd-try-ghbar, #global_hover, .sd-low-old")) return false;
+        if (el.closest(".sd-try-tip, .sd-try-ghbar, #global_hover")) return false;
         if (el.childElementCount > 0) {
             for (let i = 0; i < el.children.length; i++) {
                 if (parsePrice(el.children[i].textContent) != null) return false;

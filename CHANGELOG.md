@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.3 beta
+
+- New: a welcome window on the first start of the theme. Pick a theme and a color while the library behind it changes, turn on the features that come off (Continue playing, Next Up, colors from the cover, price conversion, friends inside Steam), and read a few tips. It appears once, only for a new install; open it again from the bottom left of BAHADEX Settings.
+- New: a Free tab on Discounts & Deals. Keep Forever has the paid games and DLC that are free to keep today, with the last day and the usual price. Below it are all free to play games, the most played first. Demos are not on it. Filters: release date, minimum score, minimum reviews, 18+ (hidden at first, by Steam's own marking), games you own, games with in-app purchases (hidden at first), and prologues of paid games (hidden at first).
+- New: the Events tab on Discounts & Deals. On the left, everything live now by kind: what Steam features, publisher and franchise sales, festivals and broadcasts, with the publisher, the time left and how many of its games are on your wishlist. Click that number to see those games. On the right, all the sale and festival dates Valve has announced. The Featured Sale Events shelf at the end of Overview, nearly always empty, is gone; those events are the first group of this tab.
+- New filter: Hide In-App Purchases, on the store home, Discounts & Deals, Games You Missed and the wishlist. Off by default, except in the Free tab.
+- The icons of the side menu no longer show a card with their name; next to a store page it was cut off. The menus that open beside them are the same.
+- OpenCritic scores, and Metacritic scores Steam lacks, no longer need an IsThereAnyDeal key. They come from Wikidata and PCGamingWiki, matched by the game's Steam number; point at a score to see where it is from. On by default, with a switch in BAHADEX Settings, Connections & upkeep.
+- Removed: everything that needed an IsThereAnyDeal key, because it gives no new keys at the moment. The Bundles & Events page, the lowest price on store pages and the key itself are gone; what the theme had saved for them is deleted from your computer. Free games and events have their own tabs on Discounts & Deals. On the wishlist, Steam Classic is a button at the top.
+- The number of players on the store game page comes from Steam and needs no key either. The all-time peak and the Metacritic user score are gone.
+- Feed, Friends tab: Playing now at the end of the right column, with the number of friends in a game. Click it for their names and games; click a name for the card on that friend. Programs such as Wallpaper Engine don't count, and nobody playing means no line. Steam's Friend Activity page has it too.
+- The titles of the calendar, Achievement Statistics, Year in Review, Discounts & Deals, Games You Missed and the wishlist have the size and weight of the Feed's title. There were five sizes, two of them in capitals.
+- Downloads: the box at the top has round corners and lines up with the lists below, instead of touching the menu and the edges.
+- Fixed: on the store home, a popular game could show no players.
+- Fixed: in BAHADEX Settings, before any setting was changed, the version and What's new stood under the menu instead of at the bottom.
+- Fixed: the search in Browse All on Discounts & Deals looked only at the games already loaded.
+- Fixed, Light: on the Downloads page, the labels of a running download and the names of games were white on white. In all themes the speed limit and the time left are easier to read.
+- Fixed, Light: on the store home, the title of the seasonal sale was dark on a dark picture.
+
 ## 0.7.2 beta
 
 - Games You Missed goes by the score out of 10 that you see everywhere: only games with 8 or higher are on it. The filter offers 8, 8.5 and 9. The first visit reads the review history of some games once more.

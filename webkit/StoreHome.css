@@ -197,7 +197,7 @@ html.sd-sh .sd-sh-sale-hero-title.sd-sh-sale-hero-title {
     font-weight: 750;
     letter-spacing: -0.02em;
     line-height: 1.15;
-    color: #fff;
+    color: #fff !important;
 }
 .sd-sh-sale-hero-sub {
     margin: 0;

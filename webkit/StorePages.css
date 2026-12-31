@@ -532,17 +532,6 @@ body:not(.app) .game_page_background .DRM_notice { color: color-mix(in srgb, #d9
     body:not(.app) .game_page_background .game_area_details_specs_ctn .icon img, body:not(.app) .game_page_background .platform_img { filter: invert(0.8); }
 }
 
-/* The lowest price: a line in the card that opens on a cover, a tag in the list rows (GameData.js). */
-:root { --sd-low: #a3cf06; }
-@container style(--sd-light: 1) { body { --sd-low: #2c5808; } }
-.sd-low-row { font-size: 12.5px; line-height: 1.35; color: var(--bx-text-2); }
-.sd-low-row b { font-weight: 600; color: var(--bx-text); }
-.sd-low-row .is-at { font-weight: 600; color: var(--sd-low); }
-.sd-low-tag {
-    display: inline-flex; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 650; line-height: 1.3; white-space: nowrap;
-    color: var(--sd-low); background: color-mix(in srgb, var(--sd-low) 12%, transparent); border: 1px solid color-mix(in srgb, var(--sd-low) 34%, transparent);
-}
-
 /* Who a game can be played with, on the cards that grow under the pointer. */
 .sd-play { --pl-a: var(--sp-ac-t, var(--sh-ac-t, var(--wl-ac-t, #fff))); --pl-m: var(--sp-muted, var(--sh-muted, var(--wl-muted, #aaa))); display: flex; flex-wrap: wrap; gap: 5px; }
 .sd-play span { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 6px; background: color-mix(in srgb, var(--pl-m) 9%, transparent); color: var(--pl-m); font-size: 11.5px; font-weight: 500; line-height: 1; white-space: nowrap; }

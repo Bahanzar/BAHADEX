@@ -17,7 +17,7 @@
     const TR = /^(turkish|tr)/i.test(lang);
     const NUM = TR ? "tr-TR" : "en-US";
     const T = TR ? {
-        title1: "YAKLAŞAN", title2: "OYUNLAR", releases: (n) => n + " çıkış", today: "Bu ay", todayTag: "Bugün", jumpToday: "Bugüne git", schedule: "Liste", scheduleTip: "Ayın çıkışları, liste halinde",
+        title: "Yaklaşan Oyunlar", releases: (n) => n + " çıkış", today: "Bu ay", todayTag: "Bugün", jumpToday: "Bugüne git", schedule: "Liste", scheduleTip: "Ayın çıkışları, liste halinde",
         prev: "Önceki ay", next: "Sonraki ay", close: "Kapat", refresh: "Yenile", pickMonth: "Ay ve yıl seç",
         dlc: "DLC", ea: "Erken Erişim", more: (n) => "+" + n, nodate: "Günü belli değil", undated: (n) => n + " günü belirsiz",
         monthOnly: "Bu ay içinde", quarter: (q, y) => q + ". çeyrek " + y,
@@ -29,7 +29,7 @@
         full: "1.0 planlandı", fullTip: "Erken erişimden çıkıyor. Geliştiricinin planladığı tarih, değişebilir.",
         free: "Ücretsiz",
     } : {
-        title1: "UPCOMING", title2: "GAMES", releases: (n) => n + (n === 1 ? " release" : " releases"), today: "This month", todayTag: "Today", jumpToday: "Jump to today", schedule: "Schedule", scheduleTip: "The month's releases as a list",
+        title: "Upcoming Games", releases: (n) => n + (n === 1 ? " release" : " releases"), today: "This month", todayTag: "Today", jumpToday: "Jump to today", schedule: "Schedule", scheduleTip: "The month's releases as a list",
         prev: "Previous month", next: "Next month", close: "Close", refresh: "Refresh", pickMonth: "Pick month & year",
         dlc: "DLC", ea: "Early Access", more: (n) => "+" + n, nodate: "No day yet", undated: (n) => n + " undated",
         monthOnly: "This month", quarter: (q, y) => "Q" + q + " " + y,
@@ -565,8 +565,7 @@
             body.append(bg);
         }
         const tt = el("div", "sd-cal-titles");
-        const h1 = el("h1");
-        h1.append(el("b", "", T.title1), document.createTextNode(" " + T.title2));
+        const h1 = el("h1", "", T.title);
         const sub = el("div", "sd-cal-sub");
         const mbtn = el("button", "sd-cal-mpick-btn");
         mbtn.type = "button";

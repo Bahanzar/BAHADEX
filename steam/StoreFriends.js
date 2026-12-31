@@ -1,4 +1,4 @@
-/* Answers the store and community pages: friends of a game, the card on a person, the ITAD key. */
+/* Answers the store and community pages: friends of a game, the card on a person, this PC. */
 (function () {
     "use strict";
     if (window.__sdStoreFriends) return;
@@ -173,19 +173,12 @@
         return { W: innerWidth, H: innerHeight, x: r.left, y: r.top, dpr: devicePixelRatio || 1 };
     }
 
-    /* Answered only on store.steampowered.com, so no other site gets the key */
-    const ITAD_LS = "sd-itad-key";
-    const ITAD_OK = /^[\w-]{8,128}$/;
     const onStore = () => {
         try {
             const m = O.MainWindowBrowserManager, at = (u) => /^https:\/\/store\.steampowered\.com\//.test(String(u || ""));
             return at(m.m_URL) && at(m.m_URLRequested || m.m_URL);
         } catch (e) { return false; }
     };
-    const itadGet = () => { try { return (localStorage.getItem(ITAD_LS) || "").trim(); } catch (e) { return ""; } };
-    function itadPut(k) {
-        try { if (k) localStorage.setItem(ITAD_LS, k); else localStorage.removeItem(ITAD_LS); } catch (e) {}
-    }
     async function arrived() {
         for (let i = 0; i < 16; i++) {
             let busy = true;
@@ -195,17 +188,6 @@
         }
         return onStore();
     }
-    async function itad(p) {
-        if (!(await arrived())) return { ok: false };
-        if (typeof p.set === "string") {
-            if (p.set && !ITAD_OK.test(p.set)) return { ok: false };
-            itadPut(p.set);
-        } else if (!itadGet() && typeof p.first === "string" && ITAD_OK.test(p.first)) {
-            itadPut(p.first);
-        }
-        return { ok: true, key: itadGet() };
-    }
-
     /* Processor, graphics card and memory for the card under the requirements. The PC's name stays here. */
     let pcP = null;
     async function pc() {
@@ -238,11 +220,10 @@
         const appid = Number(p.appid);
         const reply = (v) => { try { br.PostMessage("sd-sf-res", JSON.stringify(Object.assign({ reqId: p.reqId }, v))); } catch (e) {} };
         if (p.op === "geo") { const g = geo(); reply(g ? { ok: true, geo: g } : { ok: false }); return; }
-        if (p.op === "itad") { itad(p).then(reply, () => reply({ ok: false })); return; }
         if (p.op === "pc") { pc().then(reply, () => reply({ ok: false })); return; }
         if (p.op === "user") { userCard(p).then(reply, () => reply({ ok: false })); return; }
         if (!(appid > 0)) { reply({ ok: false }); return; }
-        /* Friends' names and playtime are answered only on the store, like the key. */
+        /* Friends' names and playtime are answered only on the store. */
         const ask = () => p.op === "reviews" ? reviews(appid, p.accs).then((r) => ({ ok: true, reviews: r })) : friends(appid).then((f) => ({ ok: true, friends: f }));
         (onStore() ? Promise.resolve(true) : arrived()).then((ok) => (ok ? ask() : { ok: false })).then(reply, () => reply({ ok: false }));
     }

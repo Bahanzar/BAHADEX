@@ -194,15 +194,15 @@
 
 .sd-yr .sd-yr-titles h1 {
     margin: 0;
-    font-size: 40px;
-    line-height: 1.05;
-    font-weight: 300;
-    letter-spacing: 0.01em;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--bx-text);
     text-shadow: 0 2px 16px color-mix(in srgb, var(--sd-paper) 55%, transparent);
 }
 .sd-yr .sd-yr-titles h1 b {
-    font-weight: 800;
+    font-weight: 600;
     color: var(--sd-yr-accent);
     margin-left: 8px;
 }

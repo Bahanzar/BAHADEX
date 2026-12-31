@@ -137,6 +137,7 @@
         recentStatsSync: (id) => recent.get(String(id)) || null,
         packages: (ids) => ask("packages", { ids: ids }, 25000).then(take), pack: (id) => get("k", id, null),
         bundles: (ids) => ask("bundles", { ids: ids }, 25000).then(take), bundle: (id) => get("b", id, null),
+        playing: () => call("playing", []),
         fxRatesSync: () => fx, fxRates: () => call("fxRates", []).then((v) => (fx = v || fx)),
         tryRateSync: () => (fx && fx.TRY) || 0, tryRate: () => DATA.fxRates().then((m) => (m && m.TRY) || 0),
     };
