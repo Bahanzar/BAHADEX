@@ -2336,7 +2336,7 @@
 
         el.innerHTML =
             '<div class="sd-sh-spot-main" data-spot-url="' + esc(s.url) + '">' +
-              '<img class="sd-sh-spot-bg" src="' + esc(s.hero) + '" onerror="this.onerror=null;this.src=\'' + esc(s.img) + '\'" alt="" />' +
+              '<img class="sd-sh-spot-bg" src="' + esc(s.hero) + '" data-fb-src="' + esc(s.img) + '" alt="" />' +
               '<div class="sd-sh-spot-scrim"></div>' +
               '<div class="sd-sh-spot-body">' +
                 '<div class="sd-sh-spot-left">' +
@@ -2479,11 +2479,10 @@
                 priceBadge = '<span class="sd-sh-pprice"><b>' + esc(it.finalStr) + "</b></span>";
             }
         }
-        const fallbackImg = esc(it.img).replace(/'/g, "&#39;");
         return (
             '<a class="sd-sh-pcard" href="' + esc(it.url) + '" data-ds-appid="' + it.id + '">' +
               '<div class="sd-sh-pmedia">' +
-                '<img src="' + esc(it.portrait || it.img) + '" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + fallbackImg + '\'}" alt="" loading="lazy" decoding="async" />' +
+                '<img src="' + esc(it.portrait || it.img) + '" data-fb-src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async" />' +
                 (info.pill ? '<span class="sd-sh-pcd ' + info.tone + '">' + esc(info.pill) + "</span>" : "") +
                 priceBadge +
               "</div>" +
@@ -3771,6 +3770,15 @@
             "</section>";
 
         document.body.prepend(rootEl);
+
+        rootEl.addEventListener("error", (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== "IMG") return;
+            const fb = img.dataset.fbSrc;
+            if (!fb || img.dataset.fbDone) return;
+            img.dataset.fbDone = "1";
+            img.src = fb;
+        }, true);
 
         rootEl.addEventListener("click", (e) => {
             const insidePop = e.target.closest(".sd-sh-pop");

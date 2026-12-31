@@ -6,7 +6,7 @@
 
 A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
-`0.7.5 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
+`0.7.6 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 </div>
 
 > [!IMPORTANT]
-> **This is a beta (0.7.5), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
+> **This is a beta (0.7.6), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## One search for everything
 
@@ -257,7 +257,11 @@ Keep **HLTB for Steam**: the theme gets its times from it.
 
 ## Your account and your data
 
-The theme changes nothing on your account on its own. Things like adding a game to your cart or wishlist, marking it as not interested or removing a library shelf happen only when you click, and the request goes only to Steam. Payment always takes place on Steam's own pages. Removing a shelf never deletes a game.
+The theme changes nothing on your account on its own. Things like adding a game to your cart or wishlist, claiming a free license, marking a game as not interested, deleting screenshots or removing a library shelf happen only when you click, and the request goes only to Steam using your active Steam session (`sessionid` / `webapi_token`). Removing a shelf never deletes a game.
+
+Payment always takes place on Steam's own pages. By design in `skin.json`, no BAHADEX JavaScript is injected into Steam's login window or into `/checkout`, `/login`, `/join`, `/account`, `/steamaccount` or `/digitalgiftcards` pages.
+
+The optional **Spending** section in **Year in Review** is off by default. Only if you turn it on does a dedicated script read your Steam purchase history (`store.steampowered.com/account/history`) and multi-item receipts (`help.steampowered.com/.../HelpWithTransaction`) locally in your browser; payment methods are never read or stored.
 
 It has no server, no ads and no tracking. Most information comes from Steam. These are the other services it can contact:
 
@@ -271,7 +275,7 @@ It has no server, no ads and no tracking. Most information comes from Steam. The
 
 As with any website, these services can see your IP address. Your name, Steam ID and account details are not sent to any of them.
 
-What the theme saves stays on your computer. **BAHADEX Settings → Connections & upkeep** can back it up, clear it or reset everything.
+What the theme saves stays on your computer. **BAHADEX Settings → Connections & upkeep** can back it up, clear it or reset everything. For a technical overview, self-audit steps and vulnerability reporting, see [SECURITY.md](https://github.com/Bahanzar/BAHADEX/blob/main/SECURITY.md).
 
 ## Good to know
 

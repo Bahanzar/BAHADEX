@@ -139,10 +139,13 @@
         return n === 0 ? T.noPlayers : T.players(n.toLocaleString(NUM));
     }
     function askPlayers(id) {
+        const appId = String(id || "");
+        if (!/^\d+$/.test(appId)) return Promise.resolve(-1);
         const c = players.get(id);
         if (c && Date.now() - c.t < PLAYERS_TTL) return Promise.resolve(c.n);
         if (playersAsking.has(id)) return playersAsking.get(id);
-        const q = jsonp("https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=" + id)
+        /* Valve's GetNumberOfCurrentPlayers endpoint sends no CORS headers, so JSONP to api.steampowered.com is required. */
+        const q = jsonp("https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=" + appId)
             .then((j) => {
                 const r = j && j.response;
                 const n = r && r.result === 1 && typeof r.player_count === "number" ? r.player_count : (c ? c.n : -1);

@@ -1,0 +1,82 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify skin.json and package hygiene
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION=$(jq -r '.version' skin.json)
+          echo "Git tag: $TAG | skin.json version: $VERSION"
+
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Tag ($TAG) does not match skin.json version (v$VERSION)."
+            exit 1
+          fi
+
+          BAD=$(find . -maxdepth 4 -not -path './.git/*' -not -path './.github/*' \
+            \( -iname '*.exe' -o -iname '*.dll' -o -iname '*.ps1' -o -iname '*.bat' -o -iname '*.cmd' -o -iname '*.sh' -o -iname '*.py' \))
+          if [ -n "$BAD" ]; then
+            echo "::error::Unexpected executable/script files found:"
+            echo "$BAD"
+            exit 1
+          fi
+
+      - name: Package BAHADEX.zip and SHA-256 checksum
+        shell: bash
+        run: |
+          mkdir -p dist/BAHADEX
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='dist' \
+            --exclude='.DS_Store' \
+            --exclude='Thumbs.db' \
+            ./ dist/BAHADEX/
+
+          (cd dist && zip -r -9 ../BAHADEX.zip BAHADEX)
+          sha256sum BAHADEX.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Attach assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          TITLE="BAHADEX ${TAG#v}"
+          TITLE="${TITLE//-beta/ beta}"
+          TITLE="${TITLE//-alpha/ alpha}"
+          TITLE="${TITLE//-rc/ RC}"
+
+          PRERELEASE_FLAG=""
+          if [[ "$TAG" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists — uploading deterministic assets..."
+            gh release upload "$TAG" BAHADEX.zip SHA256SUMS.txt --clobber
+            if [ -n "$PRERELEASE_FLAG" ]; then
+              gh release edit "$TAG" --prerelease
+            fi
+          else
+            echo "Creating new release $TAG..."
+            gh release create "$TAG" BAHADEX.zip SHA256SUMS.txt \
+              --title "$TITLE" \
+              $PRERELEASE_FLAG \
+              --generate-notes
+          fi

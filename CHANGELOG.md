@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.6 beta
+
+- Security & privacy: narrowed `skin.json` script rules so no BAHADEX JavaScript is injected into Steam's login window or into `/checkout`, `/login`, `/join`, `/account`, `/steamaccount` and `/digitalgiftcards` pages.
+- Security & privacy: the optional Year in Review purchase-history script (`webkit/YearRevHistory.js`) now injects only when the explicit `sd_yr=1` query flag is present.
+- Code hygiene: removed the only `eval()` call (`steam/AchievementToast.js`), replaced inline HTML `onerror` handlers on the store home with a delegated listener, validated the numeric `appid` before calling Valve's player-count JSONP endpoint, and standardized HTML escaping across scripts.
+- Documentation & releases: expanded the privacy section in the README, added `SECURITY.md` with self-audit commands, and added a GitHub Actions release workflow (`.github/workflows/release.yml`) that builds `BAHADEX.zip` and `SHA256SUMS.txt` automatically from each git tag.
+
 ## 0.7.5 beta
 
 - Fixed: moving the mouse from cover to cover made the library stutter, most of all in All Games.

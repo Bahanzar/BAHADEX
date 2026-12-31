@@ -1321,9 +1321,13 @@
             "TargetJs": "steam/DataJobs.js"
         },
         {
-            "MatchRegexString": "^Steam$|Steam.*Login|Anmeldung bei Steam|Connexion à Steam|Вход в аккаунт Steam|تسجيل الدخول إلى Steam|登录蒸汽平台|Log på Steam|Přihlášení do služby Steam|Kirjaudu Steamiin|Вписване в Steam|Se connecter à Steam|Bejelentkezés a Steambe|Σύνδεση στο Steam|Logg inn på Steam|Войти в Steam|登录 Steam|Aanmelden bij Steam|Bei Steam anmelden|Iniciar sesión en Steam|Conectează-te la Steam|Logga in på Steam|Steam'e Giriş Yap|เข้าสู่ระบบ Steam|Вхід до Steam|Đăng nhập vào Steam|Login ke Steam|Iniciar sessão no Steam|Iniciar a sessão no Steam|Steam 로그인|Steamにサインイン|Sign in to Steam|登入 Steam|Accedi a Steam|Zaloguj się do Steam|Daftar masuk ke Steam",
+            "MatchRegexString": "^Steam$",
             "TargetCss": "steam/Login.css",
             "TargetJs": "steam/AccentSpinner.js"
+        },
+        {
+            "MatchRegexString": "Steam.*Login|Anmeldung bei Steam|Connexion à Steam|Вход в аккаунт Steam|تسجيل الدخول إلى Steam|登录蒸汽平台|Log på Steam|Přihlášení do služby Steam|Kirjaudu Steamiin|Вписване в Steam|Se connecter à Steam|Bejelentkezés a Steambe|Σύνδεση στο Steam|Logg inn på Steam|Войти в Steam|登录 Steam|Aanmelden bij Steam|Bei Steam anmelden|Iniciar sesión en Steam|Conectează-te la Steam|Logga in på Steam|Steam'e Giriş Yap|เข้าสู่ระบบ Steam|Вхід до Steam|Đăng nhập vào Steam|Login ke Steam|Iniciar sessão no Steam|Iniciar a sessão no Steam|Steam 로그인|Steamにサインイン|Sign in to Steam|登入 Steam|Accedi a Steam|Zaloguj się do Steam|Daftar masuk ke Steam",
+            "TargetCss": "steam/Login.css"
         },
         {
             "MatchRegexString": "^Steam$",
@@ -1617,7 +1621,7 @@
             "TargetCss": "webkit/StorePages.css"
         },
         {
-            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "MatchRegexString": "^https://store\\.steampowered\\.com/(?!(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetCss": "webkit/PriceTRY.css",
             "TargetJs": "webkit/PriceTRY.js"
         },
@@ -1652,23 +1656,23 @@
             "TargetJs": "webkit/StoreWishlist.js"
         },
         {
-            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/.*",
+            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/(?!(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetJs": "webkit/SiteColors.js"
         },
         {
-            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/.*",
+            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/(?!(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetJs": "themes/WebTheme.js"
         },
         {
-            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/.*",
+            "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/(?!(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetJs": "webkit/DeepNightSky.js"
         },
         {
-            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "MatchRegexString": "^https://store\\.steampowered\\.com/(?!(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetJs": "webkit/Critics.js"
         },
         {
-            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "MatchRegexString": "^https://store\\.steampowered\\.com/(?!(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetJs": "webkit/GameData.js"
         },
         {
@@ -1676,15 +1680,15 @@
             "TargetJs": "webkit/Hardware.js"
         },
         {
-            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "MatchRegexString": "^https://store\\.steampowered\\.com/(?!(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetJs": "webkit/RatingFaces.js"
         },
         {
-            "MatchRegexString": "^https://store\\.steampowered\\.com/.*",
+            "MatchRegexString": "^https://store\\.steampowered\\.com/(?!(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetJs": "webkit/StoreCart.js"
         },
         {
-            "MatchRegexString": "^https://(store\\.steampowered\\.com/account/history|help\\.steampowered\\.com/en/wizard/HelpWithTransaction).*",
+            "MatchRegexString": "^https://(store\\.steampowered\\.com/account/history|help\\.steampowered\\.com/en/wizard/HelpWithTransaction).*[?&]sd_yr=1\\b.*",
             "TargetJs": "webkit/YearRevHistory.js"
         },
         {
@@ -1820,5 +1824,5 @@
     "name": "BAHADEX",
     "splash_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/library.webp",
     "tags": ["Dark", "Light", "OLED", "Redesign", "Customizable"],
-    "version": "0.7.5-beta"
+    "version": "0.7.6-beta"
 }

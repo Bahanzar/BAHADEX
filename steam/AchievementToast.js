@@ -149,7 +149,6 @@ function gamepadOverlay() {
     }
     return "";
   };
-  let code = null;
   function install(vdoc) {
     const b = base();
     if (!b || !vdoc.head) return;
@@ -170,9 +169,10 @@ function gamepadOverlay() {
     vdoc.documentElement.setAttribute("data-sd-notes", notesCorner ? "on" : "off");
     if (notesCorner) vdoc.documentElement.setAttribute("data-sd-nt-corner", notesCorner);
     css.forEach((h) => { const l = vdoc.createElement("link"); l.rel = "stylesheet"; l.href = h; vdoc.head.append(l); });
-    const run = (t) => { try { vdoc.defaultView.eval(t); } catch (e) {} };
-    if (code) run(code);
-    else fetch(b + "steam/AchievementToast.js", { signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then((t) => { code = t; run(t); }).catch(() => { vdoc.__sdAtInstalled = false; });
+    const s = vdoc.createElement("script");
+    s.src = b + "steam/AchievementToast.js";
+    s.onerror = () => { vdoc.__sdAtInstalled = false; };
+    vdoc.head.append(s);
   }
   const CORNERS = { "Bottom Right": "br", "Bottom Left": "bl", "Top Right": "tr", "Top Left": "tl" };
   let ready = Promise.resolve();

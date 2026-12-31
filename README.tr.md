@@ -6,7 +6,7 @@
 
 Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekranlarının baştan tasarımı — tek bir uygulama hissi için, [Millennium](https://steambrew.app) üzerinde.
 
-`0.7.5 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
+`0.7.6 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
 
 [English](https://github.com/Bahanzar/BAHADEX/blob/main/README.md) · **Türkçe** · [Kurulum](#kurulum) · [Gizlilik](#hesabın-ve-bilgilerin) · [Ayrıntılar](https://github.com/Bahanzar/BAHADEX/blob/main/docs/AYRINTILAR.md) · [Değişiklikler (EN)](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Hata bildir](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekr
 </div>
 
 > [!IMPORTANT]
-> **Bu bir beta sürümüdür (0.7.5), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
+> **Bu bir beta sürümüdür (0.7.6), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## Her şey için tek arama
 
@@ -257,7 +257,11 @@ Bu Millennium eklentilerinin yaptığını tema zaten yapıyor. Temayla birlikte
 
 ## Hesabın ve bilgilerin
 
-Tema kendiliğinden hesabında hiçbir şey değiştirmez. Oyunu sepete ya da istek listesine eklemek, "ilgilenmiyorum" demek, kütüphanedeki bir rafı kaldırmak gibi işlemler yalnız sen tıklayınca olur ve istek yalnız Steam'e gider. Ödeme her zaman Steam'in kendi sayfasında yapılır. Raf kaldırınca oyun silinmez.
+Tema kendiliğinden hesabında hiçbir şey değiştirmez. Oyunu sepete ya da istek listesine eklemek, ücretsiz lisans almak, "ilgilenmiyorum" demek, ekran görüntüsü silmek ya da kütüphanedeki bir rafı kaldırmak gibi işlemler yalnız sen tıklayınca olur; istek mevcut Steam oturumun (`sessionid` / `webapi_token`) üzerinden yalnızca Steam'e gider. Raf kaldırınca oyun silinmez.
+
+Ödeme her zaman Steam'in kendi sayfasında yapılır. `skin.json` kuralları gereği Steam'in giriş penceresine ve `/checkout`, `/login`, `/join`, `/account`, `/steamaccount` ile `/digitalgiftcards` sayfalarına hiçbir BAHADEX JavaScript dosyası enjekte edilmez.
+
+**Yıllık Özet** içindeki isteğe bağlı **Harcamalar** bölümü varsayılan olarak kapalıdır. Yalnızca sen açarsan ilgili yardımcı betik Steam satın alma geçmişini (`store.steampowered.com/account/history`) ve çoklu sepet fişlerini (`help.steampowered.com/.../HelpWithTransaction`) kendi bilgisayarında yerel olarak okur; ödeme yöntemleri hiçbir zaman okunmaz veya saklanmaz.
 
 Temanın sunucusu, reklamı ya da takip sistemi yok. Bilgilerin çoğu Steam'den gelir. Bağlanabildiği öteki servisler şunlar:
 
@@ -271,7 +275,7 @@ Temanın sunucusu, reklamı ya da takip sistemi yok. Bilgilerin çoğu Steam'den
 
 Her web sitesinde olduğu gibi bu servisler de IP adresini görebilir. Adın, Steam kimliğin ve hesap bilgilerin hiçbirine gönderilmez.
 
-Temanın kaydettikleri bilgisayarında kalır. Bunları **BAHADEX Ayarları → Bağlantılar ve bakım** bölümünden yedekleyebilir, temizleyebilir ya da tamamen sıfırlayabilirsin.
+Temanın kaydettikleri bilgisayarında kalır. Bunları **BAHADEX Ayarları → Bağlantılar ve bakım** bölümünden yedekleyebilir, temizleyebilir ya da tamamen sıfırlayabilirsin. Teknik güvenlik özeti, kodu kendi başına hızlıca denetleme adımları ve açık bildirimi için [SECURITY.md](https://github.com/Bahanzar/BAHADEX/blob/main/SECURITY.md) dosyasına bakabilirsin.
 
 ## Bilmen gerekenler
 

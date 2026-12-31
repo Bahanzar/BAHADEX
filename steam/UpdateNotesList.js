@@ -1,6 +1,15 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.7.6-beta",
+        better: [
+            ["No theme JavaScript runs on Steam's login window or on checkout, login, account, wallet and gift card pages", "Steam giriş penceresinde ve ödeme, giriş, hesap, cüzdan ile hediye kartı sayfalarında artık hiç tema JavaScript'i çalışmıyor"],
+            ["The optional Year in Review purchase-history script loads only when requested", "Yıllık Özet'teki isteğe bağlı satın alma geçmişi betiği artık yalnızca istendiğinde yükleniyor"],
+            ["Removed the theme's only eval() call and inline image error handlers for cleaner static security audits", "Daha temiz güvenlik denetimi için temadaki tek eval() çağrısı ve satır içi görsel hata işleyicileri kaldırıldı"],
+            ["Added SECURITY.md and automated GitHub release packaging with SHA-256 checksums", "SECURITY.md ve SHA-256 doğrulamalı otomatik GitHub paketleme sistemi eklendi"],
+        ],
+    },
+    {
         v: "0.7.5-beta",
         fixed: [
             ["Moving the mouse over covers no longer makes the library stutter", "Fare kapakların üstünde gezerken kütüphane artık takılmıyor"],

@@ -1081,7 +1081,7 @@
                 box.className = "sd-ci-chips sd-own";
                 name.after(box);
             }
-            const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+            const esc = (t) => String(t).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
             const headLbl = L2("Includes", "İçerik") + " (" + all.length + " " + L2(all.length === 1 ? "item" : "items", "öğe") + ")" +
                 (mine.length ? " · " + (TRC ? mine.length + " sende · " + buy.length + " alınıyor" : mine.length + " owned · buying " + buy.length) : "");
             const toggleBtn = all.length >= 10
