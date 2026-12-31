@@ -228,7 +228,8 @@
                 handle.releasePointerCapture(e.pointerId);
             } catch (err) {}
             const w = parseFloat(
-                getComputedStyle(document.documentElement).getPropertyValue("--sd-lib-sidebar-w")
+                document.documentElement.style.getPropertyValue("--sd-lib-sidebar-w") ||
+                (window.sdCssVar ? window.sdCssVar("--sd-lib-sidebar-w") : getComputedStyle(document.documentElement).getPropertyValue("--sd-lib-sidebar-w"))
             );
             if (w) safeSet(WIDTH_KEY, String(Math.round(w)));
             try {

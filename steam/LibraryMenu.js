@@ -207,7 +207,7 @@
         const now = Date.now();
         if (now - minAt > 5000) {
             minAt = now;
-            try { minVal = getComputedStyle(document.documentElement).getPropertyValue("--sd-gp-layout").trim() === "minimal"; } catch (e) { minVal = false; }
+            try { minVal = (window.sdCssVar ? window.sdCssVar("--sd-gp-layout") : getComputedStyle(document.documentElement).getPropertyValue("--sd-gp-layout")).trim() === "minimal"; } catch (e) { minVal = false; }
         }
         return minVal;
     }

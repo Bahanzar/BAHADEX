@@ -191,7 +191,7 @@
         const now = Date.now();
         if (now - vxCheckAt > 5000) {
             vxCheckAt = now;
-            try { vxActive = document.documentElement.classList.contains("sd-vx") || getComputedStyle(document.documentElement).getPropertyValue("--sd-vx").trim() === "on"; } catch (e) {}
+            try { vxActive = document.documentElement.classList.contains("sd-vx") || (window.sdCssVar ? window.sdCssVar("--sd-vx") : getComputedStyle(document.documentElement).getPropertyValue("--sd-vx")).trim() === "on"; } catch (e) {}
         }
         return vxActive;
     }

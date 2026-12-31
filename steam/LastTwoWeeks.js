@@ -57,7 +57,7 @@
     }
 
     const path = () => { try { return O.SteamUIStore.WindowStore.MainWindowInstance.m_history.location.pathname; } catch (e) { return ""; } };
-    const mode = () => getComputedStyle(root).getPropertyValue("--sd-two-weeks").trim();
+    const mode = () => (window.sdCssVar ? window.sdCssVar("--sd-two-weeks") : getComputedStyle(root).getPropertyValue("--sd-two-weeks")).trim();
     const go = (to) => { try { O.SteamUIStore.Navigate(to); } catch (e) {} };
     const url = (u) => { try { O.SteamClient.URL.ExecuteSteamURL(u); } catch (e) {} };
     const within = (p, ms) => Promise.race([p, new Promise((ok, no) => setTimeout(() => no(new Error("timeout")), ms))]);

@@ -21,7 +21,7 @@
     /* Hidden by itself and shown by the stylesheet, so nothing is ever seen without its look. */
     function bare(e) { e.style.display = "none"; return e; }
     const path = () => { try { return O.SteamUIStore.WindowStore.MainWindowInstance.m_history.location.pathname; } catch (e) { return ""; } };
-    const mode = () => getComputedStyle(root).getPropertyValue("--sd-continue").trim();
+    const mode = () => (window.sdCssVar ? window.sdCssVar("--sd-continue") : getComputedStyle(root).getPropertyValue("--sd-continue")).trim();
     const go = (id) => { try { O.SteamUIStore.Navigate("/library/app/" + id); } catch (e) {} };
 
     function latest(n) {

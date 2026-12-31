@@ -159,10 +159,13 @@
 }
 
 .PopupFullWindow[class*="OverlayBrowser_"] > div:has(> .Focusable + .Focusable) {
+    --sd-ov-bar: 1;
     background: var(--bx-panel, #222) !important;
 }
-.PopupFullWindow[class*="OverlayBrowser_"] > div:has(> .Focusable + .Focusable) > :last-child div {
-    color: var(--bx-text-3, #999) !important;
+@container style(--sd-ov-bar: 1) {
+    .PopupFullWindow[class*="OverlayBrowser_"] > div > :last-child div {
+        color: var(--bx-text-3, #999) !important;
+    }
 }
 
 /* What lies on the darkened game itself: the same in every theme. */

@@ -1,6 +1,14 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.7.8-beta",
+        better: [
+            ["Faster page switches and interactions: twelve desktop and overlay modules now read theme settings from the cached reader instead of forcing full-window style recalculations", "Daha akıcı sayfa geçişleri ve etkileşimler: on iki masaüstü ve oyun içi modül artık tema ayarlarını tam pencere stil yeniden hesaplaması tetiklemeden önbellekten okuyor"],
+            ["Replaced remaining bare selectors after :has() in Media Manager, In-Game Overlay, Friend Activity and community pages with lightweight container style rules", "Kayıtlar ve Ekran Görüntüleri, Oyun İçi Arayüz, Arkadaş Etkinliği ve topluluk sayfalarındaki son :has() sonrası çıplak seçiciler hafif kapsayıcı stil kurallarıyla değiştirildi"],
+            ["Updated the English and Turkish guides to match the current release", "İngilizce ve Türkçe kılavuzlar güncel sürümle eşitlendi"],
+        ],
+    },
+    {
         v: "0.7.7-beta",
         fixed: [
             ["Feed & Friend Activity: private, unlisted or deleted friend screenshots no longer show up as empty placeholder tiles", "Akış ve Arkadaş Etkinliği: gizli, liste dışı ya da silinmiş arkadaş ekran görüntüleri artık boş kutu veya hayalet satır olarak görünmüyor"],

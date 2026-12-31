@@ -418,11 +418,14 @@
     margin: 0 -4px;
     background: color-mix(in srgb, var(--bx-text, #fff) 14%, transparent);
 }
-.ComboboxSelectorContextMenu .contextMenuItem:has(.sd-mm-gsep) > * { flex: 1; }
 .ComboboxSelectorContextMenu .contextMenuItem:has(.sd-mm-gsep) {
+    --sd-mm-sep: 1;
     pointer-events: none;
     background: none !important;
     cursor: default;
+}
+@container style(--sd-mm-sep: 1) {
+    .ComboboxSelectorContextMenu .contextMenuItem > * { flex: 1; }
 }
 
 .sd-mm-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }

@@ -86,7 +86,7 @@
         const now = Date.now();
         if (now - onAt > 5000) {
             onAt = now;
-            try { onVal = getComputedStyle(root).getPropertyValue("--sd-cf").trim() !== "off"; } catch (e) {}
+            try { onVal = (window.sdCssVar ? window.sdCssVar("--sd-cf") : getComputedStyle(root).getPropertyValue("--sd-cf")).trim() !== "off"; } catch (e) {}
         }
         return onVal;
     };

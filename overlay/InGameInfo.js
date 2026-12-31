@@ -25,7 +25,7 @@
         return e;
     }
     /* Setting "In-Game Info": off, simple (no value) or detailed. */
-    const mode = () => getComputedStyle(document.documentElement).getPropertyValue("--sd-ig").trim() || "simple";
+    const mode = () => (window.sdCssVar ? window.sdCssVar("--sd-ig") : getComputedStyle(document.documentElement).getPropertyValue("--sd-ig")).trim() || "simple";
 
     function instance() {
         try {

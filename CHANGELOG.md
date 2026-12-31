@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.8 beta
+
+- Performance: desktop and overlay scripts (`ContinuePlaying`, `LastTwoWeeks`, `GameOverrides`, `AchievementTiers`, `CollectionFan`, `DownloadBar`, `LibraryMenu`, `LibrarySidebarToggle`, `ReleaseCalendar`, `AchievementToast`, `Notifications`, `InGameInfo`) now read theme settings through the cached `window.sdCssVar()` helper instead of forcing synchronous `getComputedStyle()` style recalculations during navigation and interactions.
+- Performance: replaced remaining `:has()` selectors followed by bare tag/universal selectors (`MediaManager.css`, `InGameOverlay.css`, `ActivityPage.css`, `SitePages.css`) with `@container style(...)` rules to avoid full-window style invalidations.
+- Maintenance: updated guide and issue template version strings to match the current release and removed leftover unused local files (`FeedBundles`, `FeedEvents`, `ItadKey`).
+
 ## 0.7.7 beta
 
 - Fixed, Feed & Friend Activity: private, unlisted or deleted friend screenshots no longer appear as empty placeholder cards or ghost rows when Steam's raw activity feed still lists their event.

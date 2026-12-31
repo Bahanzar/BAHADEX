@@ -12,7 +12,7 @@ const ACH = 5;
 const KINDS = { 1: "dl", 5: "ach", 6: "warn", 8: "msg", 9: "msg", 17: "call", 62: "warn" };
 
 function corner() {
-  const v = getComputedStyle(root).getPropertyValue("--sd-note-pos").trim();
+  const v = (window.sdCssVar ? window.sdCssVar("--sd-note-pos") : getComputedStyle(root).getPropertyValue("--sd-note-pos")).trim();
   return /^(br|bl|tr|tl)$/.test(v) ? v : "br";
 }
 

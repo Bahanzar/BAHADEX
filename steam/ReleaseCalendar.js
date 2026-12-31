@@ -51,7 +51,7 @@
         return e;
     }
     let tmh = null;
-    const tmHide = () => (tmh === null ? (tmh = getComputedStyle(root).getPropertyValue("--sd-tm").trim() === "hide") : tmh);
+    const tmHide = () => (tmh === null ? (tmh = (window.sdCssVar ? window.sdCssVar("--sd-tm") : getComputedStyle(root).getPropertyValue("--sd-tm")).trim() === "hide") : tmh);
     const clean = (s) => (tmHide() ? String(s).replace(/[™®©]/g, "").replace(/[ \t]{2,}/g, " ").trim() : String(s));
     function countryCode() {
         try {

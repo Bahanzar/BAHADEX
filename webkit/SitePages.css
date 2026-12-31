@@ -761,9 +761,14 @@ button.btnv6_blue_hoverfade.btn_small {
     background-color: rgba(0, 0, 0, 0.4) !important;
 }
 
-.game_area_play_stats #review_create,
-.game_area_play_stats:has(#review_create) hr {
+.game_area_play_stats:has(#review_create) { --sd-has-revcreate: 1; }
+.game_area_play_stats #review_create {
     display: none !important;
+}
+@container style(--sd-has-revcreate: 1) {
+    .game_area_play_stats hr {
+        display: none !important;
+    }
 }
 
 .apphub_CardRow > .apphub_Card {

@@ -60,7 +60,7 @@
         const d = new Date(t * 1000);
         return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
     }
-    function tmHidden() { return getComputedStyle(root).getPropertyValue("--sd-tm").trim() === "hide"; }
+    function tmHidden() { return (window.sdCssVar ? window.sdCssVar("--sd-tm") : getComputedStyle(root).getPropertyValue("--sd-tm")).trim() === "hide"; }
     function stripTm(s) {
         return String(s).replace(/[™®©]/g, "").replace(/[ \t]{2,}/g, " ").replace(/\s+([:,.!?)])/g, "$1").trim();
     }

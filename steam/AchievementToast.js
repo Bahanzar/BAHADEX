@@ -214,7 +214,7 @@ function gamepadOverlay() {
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 function pos() {
-  const v = getComputedStyle(root).getPropertyValue("--sd-toast-pos").trim();
+  const v = (window.sdCssVar ? window.sdCssVar("--sd-toast-pos") : getComputedStyle(root).getPropertyValue("--sd-toast-pos")).trim();
   return v === "top" ? "top" : "bottom";
 }
 

@@ -9,8 +9,11 @@
     const isAll = (sub) => ALL.some((c) => sub.classList.contains(c));
 
     let cachedLimits = null, limitsAt = 0, dimOn = false;
+    function cssVar(name) {
+        return (window.sdCssVar ? window.sdCssVar(name) : getComputedStyle(document.documentElement).getPropertyValue(name)).trim();
+    }
     function num(name, def) {
-        const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue(name), 10);
+        const v = parseInt(cssVar(name), 10);
         return isFinite(v) ? v : def;
     }
     function limits() {
@@ -20,7 +23,7 @@
         let bronze = num("--sd-ach-bronze", 40);
         if (bronze >= silver) bronze = silver - 5;
         cachedLimits = { silver: silver, bronze: Math.max(0, bronze) };
-        dimOn = getComputedStyle(document.documentElement).getPropertyValue("--sd-dim").trim() === "on";
+        dimOn = cssVar("--sd-dim") === "on";
         limitsAt = now;
         return cachedLimits;
     }
