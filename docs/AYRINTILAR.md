@@ -1,4 +1,4 @@
-# BAHADEX: ayrıntılı anlatım (0.7.8 beta)
+# BAHADEX: ayrıntılı anlatım (0.7.9 beta)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 
@@ -228,9 +228,9 @@ notları anahtar istemez.
 - Minimal düzen (tek düzen; eski Varsayılan düzen 10 Kas 2026'da kaldırıldı): üst görsel
   kesintisiz sayfanın arka planına karışır; üzerinde oyunun adı, geliştirici ve yıl, Play ve ⋯ düğmesi;
   altında kısa açıklama ve durum satırı (Steam'in kendi simgeleriyle): bulut durumu, oynama süresi, disk
-  boyutu, oyunu Steam'de şu an oynayan kişi sayısı (BAHADEX Ayarları → Oyun sayfası → Şu an oynayanlar ile gizlenir), mağazadan kaldırılmışsa / satışa kapalıysa / bölge kilitliyse o, kumanda desteği (kumanda
-  bağlıysa "Kumandanı Destekliyor"), oyunun son güncellemesi (üzerine gelince tarih, yama notu ve build
-  numarası; tıklayınca yama notu; varsayılan kapalı: BAHADEX Ayarları → Oyun sayfası → Son güncelleme ve yama notları), oyunun serisi (Steam'in "Franchise" bilgisi ya da senin verdiğin seri: ör. "Assassin's Creed 17";
+  boyutu, oyunu Steam'de şu an oynayan kişi sayısı, mağazadan kaldırılmışsa / satışa kapalıysa / bölge kilitliyse o, kumanda desteği (kumanda
+  bağlıysa "Kumandanı Destekliyor"), Steam Deck uyumluluğu (Onaylı, Oynanır ya da Desteklenmiyor; Steam'in kendi verisinden, ağ isteği yok; varsayılan kapalı), oyunun son güncellemesi (üzerine gelince tarih, yama notu ve build
+  numarası; tıklayınca yama notu; varsayılan kapalı — bu üçü **BAHADEX Ayarları → Oyun sayfası → Bilgi satırı** altında toplanır), oyunun serisi (Steam'in "Franchise" bilgisi ya da senin verdiğin seri: ör. "Assassin's Creed 17";
   tıklayınca serinin kütüphanendeki oyunları kapak, oynama süresi ve çıkış yılıyla açılır (bir satırda en çok 8 kapak,
   25 oyundan sonra 10; dar pencerede daha az), ada göre (varsayılan),
   çıkış sırasına, en çok oynanana ya da son oynanana göre sıralanır, oyuna tıklayınca o oyunun sayfası, sağ tıkta Steam'in oyun

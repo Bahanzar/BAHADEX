@@ -27,28 +27,38 @@
             [/\/config\/GamePageMinimal\.css(\?|$)/, "config/GamePageMinimalHas.css"]
         ];
         const TOGGLE_ONLY = [
-            /\/config\/GamePageScrollbarHidden\.css(\?|$)/
+            [/\/config\/GamePageScrollbarHidden\.css(\?|$)/i, "game"],
+            [/\/steam\/GamePageLayout\.css(\?|$)/i, "game"],
+            [/\/steam\/Downloads\.css(\?|$)/i, "dl"]
         ];
-        const onGame = (p) => /^\/library\/app\//.test(p || "");
+        const matchRoute = {
+            game: (p) => /^\/library\/app\//.test(p || ""),
+            dl: (p) => /^\/(?:library\/)?downloads(\/|$)/.test(p || "")
+        };
         const getHistory = () => {
             try { return (window.opener || window).SteamUIStore.WindowStore.MainWindowInstance.m_history; }
             catch (e) { return null; }
         };
         const links = [];
         const extraLinks = [];
-        let want = false;
-        let offT = 0;
+        const want = { game: false, dl: false };
+        const offT = { game: 0, dl: 0 };
         const initH = getHistory();
-        if (initH && initH.location) want = onGame(initH.location.pathname);
+        if (initH && initH.location) {
+            want.game = matchRoute.game(initH.location.pathname);
+            want.dl = matchRoute.dl(initH.location.pathname);
+        }
 
         const apply = () => {
-            const disable = !want;
+            const disableGame = !want.game;
             links.forEach((l) => {
                 const sh = l && l.sheet;
-                if (sh && sh.disabled !== disable) sh.disabled = disable;
+                if (sh && sh.disabled !== disableGame) sh.disabled = disableGame;
             });
-            extraLinks.forEach((l) => {
-                const sh = l && l.sheet;
+            extraLinks.forEach((entry) => {
+                if (!entry) return;
+                const sh = entry.link && entry.link.sheet;
+                const disable = !want[entry.group];
                 if (sh && sh.disabled !== disable) sh.disabled = disable;
             });
         };
@@ -68,12 +78,12 @@
                 anchor.after(l);
                 links[i] = l;
             });
-            TOGGLE_ONLY.forEach((re, i) => {
-                if (extraLinks[i] && extraLinks[i].isConnected) return;
+            TOGGLE_ONLY.forEach(([re, group], i) => {
+                if (extraLinks[i] && extraLinks[i].link && extraLinks[i].link.isConnected) return;
                 const found = allLinks.find((l) => re.test(l.href));
                 if (!found) return;
                 found.addEventListener("load", apply);
-                extraLinks[i] = found;
+                extraLinks[i] = { link: found, group };
             });
             apply();
             return links.filter(Boolean).length === HAS.length && extraLinks.filter(Boolean).length === TOGGLE_ONLY.length;
@@ -84,17 +94,18 @@
             setTimeout(() => mo.disconnect(), 30000);
         }
         function syncPath(p, immediate) {
-            clearTimeout(offT);
-            offT = 0;
-            if (onGame(p)) {
-                want = true;
-                apply();
-            } else if (immediate) {
-                want = false;
-                apply();
-            } else {
-                offT = setTimeout(() => { offT = 0; want = false; apply(); }, 1500);
-            }
+            ["game", "dl"].forEach((g) => {
+                clearTimeout(offT[g]);
+                offT[g] = 0;
+                if (matchRoute[g](p)) {
+                    want[g] = true;
+                } else if (immediate) {
+                    want[g] = false;
+                } else if (want[g]) {
+                    offT[g] = setTimeout(() => { offT[g] = 0; want[g] = false; apply(); }, 1500);
+                }
+            });
+            apply();
         }
         (function hook(n) {
             const h = getHistory();
@@ -104,10 +115,11 @@
             setInterval(() => {
                 const curH = getHistory();
                 if (!curH || !curH.location) return;
-                const should = onGame(curH.location.pathname);
-                if (should !== want && !offT) {
-                    want = should;
-                }
+                const p = curH.location.pathname;
+                ["game", "dl"].forEach((g) => {
+                    const should = matchRoute[g](p);
+                    if (should !== want[g] && !offT[g]) want[g] = should;
+                });
                 apply();
             }, 2000);
         })(0);

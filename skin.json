@@ -697,6 +697,20 @@
                 }
             }
         },
+        "Steam Deck Badge": {
+            "tab": "Library",
+            "description": "Verified, playable or unsupported on Steam Deck, on the game page.",
+            "default": "Hide",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/SteamDeckHidden.css"
+                    }
+                }
+            }
+        },
         "Critic Scores": {
             "tab": "Library",
             "description": "OpenCritic, and Metacritic scores Steam lacks. Asks Wikidata and PCGamingWiki with the game's number or name.",
@@ -1656,6 +1670,10 @@
             "TargetJs": "webkit/StoreWishlist.js"
         },
         {
+            "MatchRegexString": "^https://store\\.steampowered\\.com/search.*",
+            "TargetCss": "webkit/StoreSearch.css"
+        },
+        {
             "MatchRegexString": "^https://(store\\.steampowered\\.com|steamcommunity\\.com|help\\.steampowered\\.com)/(?!(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:checkout|login|join|account|steamaccount|digitalgiftcards)(?:/|\\?|#|$)).*",
             "TargetJs": "webkit/SiteColors.js"
         },
@@ -1744,6 +1762,14 @@
         },
         {
             "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/Downloads.css"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "steam/GamePageLayout.css"
+        },
+        {
+            "MatchRegexString": "^Steam$",
             "TargetCss": "Steam.css"
         },
         {
@@ -1824,5 +1850,5 @@
     "name": "BAHADEX",
     "splash_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/library.webp",
     "tags": ["Dark", "Light", "OLED", "Redesign", "Customizable"],
-    "version": "0.7.8-beta"
+    "version": "0.7.9-beta"
 }

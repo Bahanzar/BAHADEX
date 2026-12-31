@@ -285,6 +285,14 @@
     -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 50%, #000 50%);
     mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 50%, #000 50%);
 }
+.sd-gpm-stat[data-k="deck"] .sd-gpm-ico { width: 21px; height: 21px; }
+.sd-gpm-stat[data-k="deck"][data-deck="3"] .sd-deck-mark { color: #4ade80; }
+.sd-gpm-stat[data-k="deck"][data-deck="2"] .sd-deck-mark { color: #f59e0b; }
+.sd-gpm-stat[data-k="deck"][data-deck="1"] .sd-deck-mark { color: var(--bx-text-3); }
+@container style(--sd-light: 1) {
+    .sd-gpm-stat[data-k="deck"][data-deck="3"] .sd-deck-mark { color: #15803d; }
+    .sd-gpm-stat[data-k="deck"][data-deck="2"] .sd-deck-mark { color: #b45309; }
+}
 
 .sd-gpm-cover-cell {
     position: absolute;

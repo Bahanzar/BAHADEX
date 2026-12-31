@@ -54,8 +54,12 @@
               { c: "Game Colors", on: "On", off: "Off", name: t("Colors from the cover", "Rengi kapaktan al"), desc: t("In the Light and Dark themes.", "Açık ve Koyu temada."), w: "accent dynamic renk" },
               { c: "Friends Who Play", on: yes, off: no, name: t("Friends who play", "Oynayan arkadaşlar"), w: "friends arkadaş" },
               { c: "Game Notes", on: yes, off: no, name: t("Notes", "Notlar"), desc: t("Your Steam notes, right on the page.", "Steam notların, sayfanın içinde."), w: "note write not yaz" },
-              { c: "Player Count", on: yes, off: no, name: t("Players now", "Şu an oynayanlar"), w: "player count online oyuncu sayısı" },
-              { c: "Last Update", on: yes, off: no, name: t("Last update and patch notes", "Son güncelleme ve yama notları"), desc: t("Asks api.steamcmd.net with the game's number.", "api.steamcmd.net'e yalnız oyunun numarası gider."), w: "patch version sürüm yama" },
+              { kind: "switches", id: "info-row", name: t("Info line", "Bilgi satırı"), desc: t("Players now, last update and Steam Deck, below the description.", "Açıklamanın altında şu an oynayanlar, son güncelleme ve Steam Deck."), w: "player count online update patch deck steam deck oyuncu sayısı güncelleme yama",
+                parts: [
+                    { c: "Player Count", on: yes, off: no, name: t("Players now", "Şu an oynayanlar"), w: "player count online oyuncu sayısı" },
+                    { c: "Last Update", on: yes, off: no, name: t("Last update and patch notes", "Son güncelleme ve yama notları"), desc: t("Asks api.steamcmd.net with the game's number.", "api.steamcmd.net'e yalnız oyunun numarası gider."), w: "patch version sürüm yama" },
+                    { c: "Steam Deck Badge", on: yes, off: no, name: t("Steam Deck compatibility", "Steam Deck uyumluluğu"), desc: t("Verified, playable or unsupported on Steam Deck.", "Oyun sayfasında Steam Deck onaylı, oynanır ya da desteklenmiyor durumu."), w: "steam deck verified playable unsupported onaylı oynanır desteklenmiyor" },
+                ] },
               { c: "Hidden Achievements", on: yes, off: no, name: t("Show hidden achievements", "Gizli başarımları göster"), desc: t("May spoil the story.", "Hikâyeyi ele verebilir."), w: "secret spoiler reveal sır" },
           ] },
         { id: "store", name: t("Store", "Mağaza"), icon: "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",
@@ -328,8 +332,8 @@
         try { w.SteamClient.Window.Close(); } catch (e) { try { w.close(); } catch (x) {} }
     }
     const every = () => PAGES.flatMap((p) => p.rows.map((r) => ({ p: p, r: r })));
-    const idOf = (r) => r.c || r.kind;
-    const keysOf = (r) => [r.also, r.c].concat((r.more || []).map((m) => m.c)).filter(Boolean);
+    const idOf = (r) => r.c || r.id || r.kind;
+    const keysOf = (r) => [...new Set([r.also, r.c].concat((r.more || []).map((m) => m.c), (r.parts || []).map((m) => m.c)).filter(Boolean))];
     const isMine = (c, r) => (r.kind === "clock" ? !!(window.__sdClock && window.__sdClock.get().on) : keysOf(r).some((k) => c.defs[k] && valueOf(c, k) !== c.defs[k].default));
     function toDefault(r) {
         const c = conf();
@@ -530,6 +534,10 @@
         if (r.kind === "tiers") return ["Bronze Tier From", "Silver Tier From"].map((k) => { const n = parseInt(valueOf(c, k), 10); return TR ? "%" + n : n + "%"; }).join(" · ");
         if (r.kind === "corner") { const x = CORNERS.find((y) => y[0] === v); return x ? x[1] : STEAM_OWN; }
         if (r.kind === "hltb") return plugin === "on" ? T.hlOn : plugin === "none" ? T.hlNone : plugin === "off" ? T.hlOff : plugin ? T.hlDunno : T.hlAsk;
+        if (r.kind === "switches") {
+            const list = r.parts || [], n = list.filter((m) => valueOf(c, m.c) === m.on).length;
+            return !n ? t("Off", "Kapalı") : n === list.length ? t("All", "Hepsi") : n + " / " + list.length;
+        }
         return o ? o[1] : "";
     }
     const warnOf = (r) => r.kind === "hltb" && (plugin === "off" || plugin === "none");
@@ -553,6 +561,19 @@
         if (r.kind === "corner") return [corner(c, r).lastChild];
         if (r.kind === "hltb") return inner(hltbCard());
         if (r.kind === "clock") return clock(r);
+        if (r.kind === "switches") {
+            return (r.parts || []).map((m) => {
+                const on = valueOf(c, m.c) === m.on;
+                const b = key(button("r-main is-sub", null, () => set(m.c, on ? m.off : m.on)), m.c);
+                b.append(words(m.name, m.desc));
+                const s = mk("i", "sw" + (on ? " is-on" : ""));
+                s.append(mk("i"));
+                b.append(s);
+                b.setAttribute("role", "switch");
+                b.setAttribute("aria-checked", String(on));
+                return b;
+            });
+        }
         if (r.kind === "data") {
             const f = mk("div", "acts");
             ui.reset = key(button("btn is-low", T.all, refreshAll), "data-all");

@@ -6,7 +6,7 @@
 
 A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
-`0.7.8 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
+`0.7.9 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 </div>
 
 > [!IMPORTANT]
-> **This is a beta (0.7.8), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
+> **This is a beta (0.7.9), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## One search for everything
 
@@ -67,7 +67,7 @@ Achievements, playtime, review scores, screenshots, DLC and news on one page. Yo
 
 ![The game page of Red Dead Redemption 2](https://github.com/Bahanzar/BAHADEX/blob/assets/game-page.webp?raw=true)
 
-The reds here come from the game's cover. **Colors from the cover** is off at first; you can turn it on in **BAHADEX Settings → Game page**.
+The reds here come from the game's cover. **Colors from the cover** is off at first; you can turn it on in **BAHADEX Settings → Game page**, along with optional info-line items like **Last update** and **Steam Deck compatibility**.
 
 Click a game's series or its developer's name to see every game from that franchise or studio right on the page — how many you own, your combined playtime, and optionally the missing ones with their current Steam prices and total cost.
 

@@ -24,6 +24,7 @@
         cloud: { 3: "Eşitlendi", 4: "Denetleniyor", 5: "Eşitlenmedi", 6: "Yükleniyor", 7: "İndiriliyor", 8: "Eşitleme başarısız", 9: "Çakışma", 10: "Başka yerde bekliyor" },
         store: { 1: "Mağazadan Kaldırıldı", 2: "Satışa Kapalı", 3: "Bölge Kilitli" },
         pad: { full: "Tam Kumanda Desteği", partial: "Kısmi Kumanda Desteği", yours: "Kumandanı Destekliyor", yoursPartial: "Kumandanı Kısmen Destekliyor", settings: "Kumanda ayarları" },
+        deck: { 3: "Deck Onaylı", 2: "Deck'te Oynanır", 1: "Deck Desteklemiyor" },
         players: (n) => "Şu an " + n + " oyuncu", noPlayers: "Şu an oynayan yok", playersTip: "Steam'de şu an bu oyunu oynayanlar",
         updated: (rel) => "Güncelleme: " + rel, updKey: "Son Güncelleme", updPatch: "Yama", updBuild: "Build ID",
         updSilent: "Sessiz build güncellemesi", updDays: (n) => n + " gün önce", updMo: (n) => n + " ay önce", updYr: (n) => n + " yıl önce",
@@ -34,6 +35,7 @@
         cloud: { 3: "Synced", 4: "Checking", 5: "Out of sync", 6: "Uploading", 7: "Downloading", 8: "Sync failed", 9: "Conflict", 10: "Pending elsewhere" },
         store: { 1: "Removed from Store", 2: "Not for Sale", 3: "Region Locked" },
         pad: { full: "Full Controller Support", partial: "Partial Controller Support", yours: "Supports Your Controller", yoursPartial: "Partly Supports Your Controller", settings: "Controller settings" },
+        deck: { 3: "Deck Verified", 2: "Deck Playable", 1: "Deck Unsupported" },
         players: (n) => n + (n === "1" ? " player" : " players") + " now", noPlayers: "No one playing now", playersTip: "Playing this game on Steam right now",
         updated: (rel) => "Updated " + rel, updKey: "Last Updated", updPatch: "Patch", updBuild: "Build ID",
         updSilent: "Silent build update", updDays: (n) => n + "d ago", updMo: (n) => n + "mo ago", updYr: (n) => n + "y ago",
@@ -198,7 +200,14 @@
     const UPD_TTL = 4 * 3600 * 1000;
     const updates = new Map();
     const updatesAsking = new Map();
-    const updOn = () => sdVar("--sd-last-update") !== "off";
+    let updPick = null;
+    const updOn = () => (updPick != null ? updPick : sdVar("--sd-last-update") !== "off");
+    let deckPick = null;
+    const deckOn = () => (deckPick != null ? deckPick : sdVar("--sd-deck") !== "off");
+    function deckCategory(o) {
+        const c = Number(o && o.steam_deck_compat_category) || ((Number(o && o.steam_hw_compat_category_packed) || 0) & 0xf);
+        return c === 1 || c === 2 || c === 3 ? c : 0;
+    }
     function readUpdLs() {
         try {
             const p = JSON.parse(CS().getItem(UPD_LS) || "{}");
@@ -391,7 +400,10 @@
         xboxPartial: '<path fill="currentColor" fill-rule="evenodd" opacity=".45" d="M18 9.6C16.47 9.6 14.93 9.6 13.4 9.6C12.4 8.2 11 7.5 9.4 7.7C6.2 8.1 4.8 10.4 3.8 13.4C2.5 17.3 1.4 21.6 1.4 25.2C1.4 28.4 2.8 30.3 5.1 30.3C7.4 30.3 8.6 28.7 9.9 26.9C11 25.3 12 24.5 13.7 24.5C15.13 24.5 16.57 24.5 18 24.5ZM8.25 14.2a2.35 2.35 0 1 1 4.7 0a2.35 2.35 0 1 1 -4.7 0ZM13.35 18.15a0.95 0.95 0 0 1 1.9 0v0.8h0.8a0.95 0.95 0 0 1 0 1.9h-0.8v0.8a0.95 0.95 0 0 1 -1.9 0v-0.8h-0.8a0.95 0.95 0 0 1 0 -1.9h0.8Z"/><path fill="currentColor" fill-rule="evenodd" d="M18 9.6C19.53 9.6 21.07 9.6 22.6 9.6C23.6 8.2 25 7.5 26.6 7.7C29.8 8.1 31.2 10.4 32.2 13.4C33.5 17.3 34.6 21.6 34.6 25.2C34.6 28.4 33.2 30.3 30.9 30.3C28.6 30.3 27.4 28.7 26.1 26.9C25 25.3 24 24.5 22.3 24.5C20.87 24.5 19.43 24.5 18 24.5ZM19.45 19.9a2.35 2.35 0 1 1 4.7 0a2.35 2.35 0 1 1 -4.7 0ZM24.8 11.8a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1 -2.4 0ZM27.4 14.4a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1 -2.4 0ZM24.8 17a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1 -2.4 0ZM22.2 14.4a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1 -2.4 0Z"/>',
         ps4: '<path fill="currentColor" fill-rule="evenodd" d="M18 9C20.27 9 22.53 9 24.8 9C28.6 9 30.5 10.4 31.5 13.6C32.9 18 34.4 22.8 34.4 26.4C34.4 29.2 33.2 30.8 31.2 30.8C29.2 30.8 28.3 29.2 27.4 26.9C26.6 24.8 25.6 23.7 23.6 23.7C21.73 23.7 19.87 23.7 18 23.7C16.13 23.7 14.27 23.7 12.4 23.7C10.4 23.7 9.4 24.8 8.6 26.9C7.7 29.2 6.8 30.8 4.8 30.8C2.8 30.8 1.6 29.2 1.6 26.4C1.6 22.8 3.1 18 4.5 13.6C5.5 10.4 7.4 9 11.2 9C13.47 9 15.73 9 18 9ZM14.9 11.4h6.2a1.3 1.3 0 0 1 1.3 1.3v2a1.3 1.3 0 0 1 -1.3 1.3h-6.2a1.3 1.3 0 0 1 -1.3 -1.3v-2a1.3 1.3 0 0 1 1.3 -1.3ZM8.5 13.3a0.9 0.9 0 0 1 1.8 0v0.8h0.8a0.9 0.9 0 0 1 0 1.8h-0.8v0.8a0.9 0.9 0 0 1 -1.8 0v-0.8h-0.8a0.9 0.9 0 0 1 0 -1.8h0.8ZM25.5 12.5a1.1 1.1 0 1 1 2.2 0a1.1 1.1 0 1 1 -2.2 0ZM28 15a1.1 1.1 0 1 1 2.2 0a1.1 1.1 0 1 1 -2.2 0ZM25.5 17.5a1.1 1.1 0 1 1 2.2 0a1.1 1.1 0 1 1 -2.2 0ZM23 15a1.1 1.1 0 1 1 2.2 0a1.1 1.1 0 1 1 -2.2 0ZM11.2 20.4a2.2 2.2 0 1 1 4.4 0a2.2 2.2 0 1 1 -4.4 0ZM20.4 20.4a2.2 2.2 0 1 1 4.4 0a2.2 2.2 0 1 1 -4.4 0Z"/>',
         ps5: '<path fill="currentColor" fill-rule="evenodd" d="M25.6 9C28.9 9.1 30.6 10.7 31.5 13.7C32.9 18.2 34.4 22.8 34.4 26.4C34.4 29.2 33.2 30.8 31.2 30.8C29.3 30.8 28.3 29.3 27.5 27.1C26.5 24.3 25 21.6 24.5 18.6C24 15.4 24.8 12 25.6 9ZM26.95 12.6a1.05 1.05 0 1 1 2.1 0a1.05 1.05 0 1 1 -2.1 0ZM29.25 14.9a1.05 1.05 0 1 1 2.1 0a1.05 1.05 0 1 1 -2.1 0ZM26.95 17.2a1.05 1.05 0 1 1 2.1 0a1.05 1.05 0 1 1 -2.1 0ZM24.65 14.9a1.05 1.05 0 1 1 2.1 0a1.05 1.05 0 1 1 -2.1 0Z"/><path fill="currentColor" fill-rule="evenodd" d="M10.4 9C7.1 9.1 5.4 10.7 4.5 13.7C3.1 18.2 1.6 22.8 1.6 26.4C1.6 29.2 2.8 30.8 4.8 30.8C6.7 30.8 7.7 29.3 8.5 27.1C9.5 24.3 11 21.6 11.5 18.6C12 15.4 11.2 12 10.4 9ZM7.1 13.3a0.9 0.9 0 0 1 1.8 0v0.7h0.7a0.9 0.9 0 0 1 0 1.8h-0.7v0.7a0.9 0.9 0 0 1 -1.8 0v-0.7h-0.7a0.9 0.9 0 0 1 0 -1.8h0.7Z"/><path fill="currentColor" fill-rule="evenodd" d="M12.1 9H23.9C23.3 11.2 22.9 13 22.9 14.2C22.9 15.6 22.1 16.3 20.8 16.3H15.2C13.9 16.3 13.1 15.6 13.1 14.2C13.1 13 12.7 11.2 12.1 9Z"/><path fill="currentColor" fill-rule="evenodd" opacity=".7" d="M18 17.5C19.73 17.5 21.47 17.5 23.2 17.5C23.3 20.2 24.2 22.4 25.2 24.6C22.8 24.6 20.4 24.6 18 24.6C15.6 24.6 13.2 24.6 10.8 24.6C11.8 22.4 12.7 20.2 12.8 17.5C14.53 17.5 16.27 17.5 18 17.5ZM12.95 21a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1 -3.5 0ZM19.55 21a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1 -3.5 0Z"/>',
-        generic: '<path fill="currentColor" fill-rule="evenodd" d="M11.8 9h12.4a9.3 9.3 0 0 1 9.3 9.3v0a9.3 9.3 0 0 1 -9.3 9.3h-12.4a9.3 9.3 0 0 1 -9.3 -9.3v-0a9.3 9.3 0 0 1 9.3 -9.3ZM9.85 15.95a1.35 1.35 0 0 1 2.7 0v1h1a1.35 1.35 0 0 1 0 2.7h-1v1a1.35 1.35 0 0 1 -2.7 0v-1h-1a1.35 1.35 0 0 1 0 -2.7h1ZM20.45 20.6a1.95 1.95 0 1 1 3.9 0a1.95 1.95 0 1 1 -3.9 0ZM24.85 16.2a1.95 1.95 0 1 1 3.9 0a1.95 1.95 0 1 1 -3.9 0Z"/>'
+        generic: '<path fill="currentColor" fill-rule="evenodd" d="M11.8 9h12.4a9.3 9.3 0 0 1 9.3 9.3v0a9.3 9.3 0 0 1 -9.3 9.3h-12.4a9.3 9.3 0 0 1 -9.3 -9.3v-0a9.3 9.3 0 0 1 9.3 -9.3ZM9.85 15.95a1.35 1.35 0 0 1 2.7 0v1h1a1.35 1.35 0 0 1 0 2.7h-1v1a1.35 1.35 0 0 1 -2.7 0v-1h-1a1.35 1.35 0 0 1 0 -2.7h1ZM20.45 20.6a1.95 1.95 0 1 1 3.9 0a1.95 1.95 0 1 1 -3.9 0ZM24.85 16.2a1.95 1.95 0 1 1 3.9 0a1.95 1.95 0 1 1 -3.9 0Z"/>',
+        deck3: '<path fill="currentColor" fill-rule="evenodd" d="M6.8 8.5H29.2A5.8 5.8 0 0 1 35 14.3V21.7A5.8 5.8 0 0 1 29.2 27.5H6.8A5.8 5.8 0 0 1 1 21.7V14.3A5.8 5.8 0 0 1 6.8 8.5ZM10.4 11.4A1.5 1.5 0 0 0 8.9 12.9V23.1A1.5 1.5 0 0 0 10.4 24.6H25.6A1.5 1.5 0 0 0 27.1 23.1V12.9A1.5 1.5 0 0 0 25.6 11.4ZM5 14.2a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5ZM31 14.2a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5ZM4.1 20.4h1.8v2.2h-1.8ZM30.1 20.4h1.8v2.2h-1.8Z"/><path class="sd-deck-mark" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" d="M13.2 18.2L16.5 21.4L23 14.7"/>',
+        deck2: '<path fill="currentColor" fill-rule="evenodd" d="M6.8 8.5H29.2A5.8 5.8 0 0 1 35 14.3V21.7A5.8 5.8 0 0 1 29.2 27.5H6.8A5.8 5.8 0 0 1 1 21.7V14.3A5.8 5.8 0 0 1 6.8 8.5ZM10.4 11.4A1.5 1.5 0 0 0 8.9 12.9V23.1A1.5 1.5 0 0 0 10.4 24.6H25.6A1.5 1.5 0 0 0 27.1 23.1V12.9A1.5 1.5 0 0 0 25.6 11.4ZM5 14.2a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5ZM31 14.2a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5ZM4.1 20.4h1.8v2.2h-1.8ZM30.1 20.4h1.8v2.2h-1.8Z"/><g class="sd-deck-mark" fill="currentColor"><circle cx="18" cy="14.5" r="1.45"/><rect x="16.75" y="17.3" width="2.5" height="5.4" rx="1.1"/></g>',
+        deck1: '<path fill="currentColor" fill-rule="evenodd" d="M6.8 8.5H29.2A5.8 5.8 0 0 1 35 14.3V21.7A5.8 5.8 0 0 1 29.2 27.5H6.8A5.8 5.8 0 0 1 1 21.7V14.3A5.8 5.8 0 0 1 6.8 8.5ZM10.4 11.4A1.5 1.5 0 0 0 8.9 12.9V23.1A1.5 1.5 0 0 0 10.4 24.6H25.6A1.5 1.5 0 0 0 27.1 23.1V12.9A1.5 1.5 0 0 0 25.6 11.4ZM5 14.2a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5ZM31 14.2a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5ZM4.1 20.4h1.8v2.2h-1.8ZM30.1 20.4h1.8v2.2h-1.8Z"/><path class="sd-deck-mark" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" d="M14.3 14.3L21.7 21.7M21.7 14.3L14.3 21.7"/>'
     };
     function icon(name) {
         const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -460,16 +472,19 @@
         const pc = askP ? players.get(id) : null;
         const askU = !isShortcut(id) && updOn();
         const uc = askU ? cachedUpdate(id) : null;
+        const dk = !isShortcut(id) && deckOn() ? deckCategory(o) : 0;
         [["cloud", cloudText(d), CLOUD_ICON[d && d.eCloudStatus] || "cloudSync"],
             ["clock", hoursText(o), "clock"],
             ["drive", sizeText(o, d), "drive"],
             ["store", st ? T.store[st] : "", st === 3 ? "globe" : "store"],
             ["pad", pad ? pad.text : "", pad ? pad.ic : ""],
+            ["deck", dk ? T.deck[dk] : "", dk ? "deck" + dk : ""],
             ["updated", askU ? (uc ? updLabel(uc) : "") || " " : "", "update"],
             ["players", askP ? (pc ? playersText(pc.n) : "") || " " : "", "people"]].forEach(([k, v, ic]) => {
             if (!v) return;
             const s = el("span", "sd-gpm-stat");
             s.setAttribute("data-k", k);
+            if (k === "deck") s.setAttribute("data-deck", String(dk));
             if (k === "players") { s.title = T.playersTip; if (!v.trim()) s.hidden = true; }
             if (k === "updated") {
                 if (!v.trim()) s.hidden = true;
@@ -716,6 +731,7 @@
             storeState(id),
             playersOn() ? 1 : 0,
             updOn() ? 1 : 0,
+            deckOn() ? deckCategory(o) : 0,
             pad ? pad.text + pad.ic : "",
             (() => { try { const v = O.__sdOverride && O.__sdOverride(id); return v ? JSON.stringify(v) : ""; } catch (e) { return ""; } })(),
             o && o.rt_custom_image_mtime,
@@ -1126,8 +1142,10 @@
     window.addEventListener("sd-overrides", () => { if (sdOnGame()) queue(); });
     document.addEventListener("sd-early", () => { if (sdOnGame()) queue(); });
     document.addEventListener("sd-setting", (e) => {
-        if (!e.detail || !/^(Game Colors|Cover Position|Theme|Player Count)$/.test(e.detail.name)) return;
+        if (!e.detail || !/^(Game Colors|Cover Position|Theme|Player Count|Last Update|Steam Deck Badge)$/.test(e.detail.name)) return;
         if (e.detail.name === "Player Count") playersPick = e.detail.value !== "Hide";
+        if (e.detail.name === "Last Update") updPick = e.detail.value !== "Hide";
+        if (e.detail.name === "Steam Deck Badge") deckPick = e.detail.value !== "Hide";
         [60, 400, 1200].forEach((ms) => setTimeout(() => { if (sdOnGame()) { try { place(); } catch (x) {} } }, ms));
     });
     queue();

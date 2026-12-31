@@ -9,10 +9,10 @@
     const T = TR
         ? { news: "Neler değişti", updated: "BAHADEX güncellendi", see: "Neler değişti?", close: "Kapat", ok: "Tamam", less: "Öne çıkanlar", list: "Bütün değişiklikler",
             all: (n) => n + " değişikliğin hepsi", fresh: "Yeni", better: "Daha iyi", fixed: "Düzelen",
-            count: (f, x) => [f && f + " yenilik", x && x + " düzeltme"].filter(Boolean).join(", ") }
+            count: (f, b, x) => [f && f + " yenilik", b && b + " iyileştirme", x && x + " düzeltme"].filter(Boolean).join(", ") }
         : { news: "What's new", updated: "BAHADEX was updated", see: "See what's new", close: "Close", ok: "Got it", less: "Show the highlights", list: "All changes",
             all: (n) => "Show all " + n + " changes", fresh: "New", better: "Better", fixed: "Fixed",
-            count: (f, x) => [f && f + (f === 1 ? " new thing" : " new things"), x && x + (x === 1 ? " fix" : " fixes")].filter(Boolean).join(", ") };
+            count: (f, b, x) => [f && f + (f === 1 ? " new thing" : " new things"), b && b + (b === 1 ? " improvement" : " improvements"), x && x + (x === 1 ? " fix" : " fixes")].filter(Boolean).join(", ") };
     const PARTS = ["fresh", "better", "fixed"];
 
     const version = () => { try { return String(O.PLUGIN_LIST.core.activeTheme.data.version || ""); } catch (e) { return ""; } };
@@ -127,7 +127,7 @@
         const x = button("sd-upd-x", "", closeCard), words = el("div");
         x.setAttribute("aria-label", T.close);
         x.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
-        const count = T.count(size(list, "top") + size(list, "fresh"), size(list, "fixed"));
+        const count = T.count(size(list, "top") + size(list, "fresh"), size(list, "better"), size(list, "fixed"));
         words.append(el("b", "", T.updated), el("span", "", pretty(now) + (count ? ": " + count : "")));
         card.append(words, x, button("sd-upd-ok", T.see, () => { closeCard(); open(list); }));
         document.body.append(card);

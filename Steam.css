@@ -1,8 +1,6 @@
 /* The main window: imports the files below, in this order. */
-@import url(steam/Downloads.css);
 @import url(steam/DialogControls.css);
 @import url(headers/UpdateBanner.css);
-@import url(steam/GamePageLayout.css);
 @import url(steam/LibraryCapsuleTilt.css);
 @import url(steam/LibrarySidebarToggle.css);
 @import url(steam/ActivityFilter.css);

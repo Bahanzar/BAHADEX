@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.9 beta
+
+- New, off by default: **Steam Deck compatibility** on the library game page (`BAHADEX Settings → Game page → Info line`). Shows Verified, Playable or Unsupported with a handheld icon from Steam's own local data — zero network requests, updates live without restart.
+- New: **Store Search (`/search/`) visual unity** (`webkit/StoreSearch.css`). Pure-CSS redesign matching Specials and Wishlist with rounded result cards, readable owned-game capsules in Light mode, a cleaner search & sort bar, rounded filter cards with crisp SVG checkboxes, and full Dark, OLED, Deep Night and Light support.
+- Improved: **Library scrolling performance** — `steam/Downloads.css` and `steam/GamePageLayout.css` are now disabled off-page via `sheet.disabled`, cutting `All Games` fast-scroll `RecalcStyle` time in half (~50% lower) while keeping instant activation on Downloads and game pages.
+- Improved: **BAHADEX Settings → Game page** groups `Players now`, `Last update and patch notes`, and `Steam Deck compatibility` into one expandable **Info line** row (with live updates for all three).
+- Fixed: the update notification card now counts improvements (`better` entries) as well as new features and fixes.
+
 ## 0.7.8 beta
 
 - Performance: desktop and overlay scripts (`ContinuePlaying`, `LastTwoWeeks`, `GameOverrides`, `AchievementTiers`, `CollectionFan`, `DownloadBar`, `LibraryMenu`, `LibrarySidebarToggle`, `ReleaseCalendar`, `AchievementToast`, `Notifications`, `InGameInfo`) now read theme settings through the cached `window.sdCssVar()` helper instead of forcing synchronous `getComputedStyle()` style recalculations during navigation and interactions.

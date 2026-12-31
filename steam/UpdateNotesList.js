@@ -1,6 +1,20 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.7.9-beta",
+        fresh: [
+            ["Game page: optional Steam Deck compatibility badge (Verified, Playable or Unsupported) from Steam's own data, off by default under BAHADEX Settings → Game page → Info line", "Oyun sayfası: Steam'in kendi verisinden isteğe bağlı Steam Deck uyumluluğu rozeti (Onaylı, Oynanır ya da Desteklenmiyor); varsayılan kapalı, BAHADEX Ayarları → Oyun sayfası → Bilgi satırı altında"],
+            ["Store Search (/search/): refreshed with rounded cards, cleaner search and sort controls, crisp filter cards and full Light, Dark, OLED and Deep Night support", "Mağaza Arama (/search/): yuvarlatılmış sonuç kartları, sade arama/sıralama çubuğu, modern filtre kartları ve tam Light, Dark, OLED, Deep Night uyumuyla yenilendi"],
+        ],
+        better: [
+            ["Library scrolling: Downloads and Game Page stylesheets now turn off automatically when you are on other pages, cutting All Games fast-scroll style work in half", "Kütüphane kaydırma performansı: İndirmeler ve Oyun Sayfası stil dosyaları diğer sayfalarda otomatik kapatılıyor; Tüm Oyunlar hızlı kaydırmada stil hesaplama yükü yarıya indi"],
+            ["BAHADEX Settings → Game page: Players now, Last update and Steam Deck compatibility are grouped under one expandable Info line row and update live", "BAHADEX Ayarları → Oyun sayfası: Şu an oynayanlar, Son güncelleme ve Steam Deck uyumluluğu tek açılır Bilgi satırı altında toplandı ve anında güncelleniyor"],
+        ],
+        fixed: [
+            ["The update card in the corner now includes improvements in its summary count", "Köşedeki güncelleme kartı özet sayısında iyileştirmeleri de gösteriyor"],
+        ],
+    },
+    {
         v: "0.7.8-beta",
         better: [
             ["Faster page switches and interactions: twelve desktop and overlay modules now read theme settings from the cached reader instead of forcing full-window style recalculations", "Daha akıcı sayfa geçişleri ve etkileşimler: on iki masaüstü ve oyun içi modül artık tema ayarlarını tam pencere stil yeniden hesaplaması tetiklemeden önbellekten okuyor"],

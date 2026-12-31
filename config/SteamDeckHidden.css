@@ -1,0 +1,8 @@
+/* Setting "Steam Deck Badge" = Hide. */
+:root {
+    --sd-deck: off;
+}
+
+.sd-gpm-stat[data-k="deck"] {
+    display: none !important;
+}

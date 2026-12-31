@@ -1,4 +1,4 @@
-# BAHADEX guide (0.7.8 beta)
+# BAHADEX guide (0.7.9 beta)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 
@@ -101,7 +101,7 @@ Right-click a demo → **Manage** to remove it from your account, where Steam al
 - The left column has achievements, your progress against the How Long To Beat times, the Steam, OpenCritic and Metacritic scores, screenshots and DLC. The right column has your notes and the news.
 - **Cover on the game page** puts the cover on the right or the left, for every game. A single game can have its own place in its Properties.
 - **Colors from the cover** (off by default, Light and Dark themes only) gives the page the main color of the cover.
-- **Last update** (off by default) shows the date of the last update and its patch notes.
+- **Info line** groups three optional items below the description: **Players now** (on by default), **Last update** (off by default, shows the date of the last update and its patch notes), and **Steam Deck compatibility** (off by default, shows Verified, Playable or Unsupported from Steam's own data).
 
 ### Notes
 
