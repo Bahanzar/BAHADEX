@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.5 beta
+
+- Fixed: moving the mouse from cover to cover made the library stutter, most of all in All Games.
+- Fixed: game pages stuttered for more than a second while they opened.
+- Fixed, 3D Box: the edge between the front and the side of a cover could look broken into pieces.
+- Fixed: after the mouse left a cover, its shadow came back a moment too late. It now fades in while the cover settles, with 3D Box and with Zoom.
+
 ## 0.7.4 beta
 
 - New, off by default: Last 2 weeks (BAHADEX Settings, Library). A card on the library home with your hours, achievements, screenshots, new games and the disk space your games take. One Line has the numbers, Band adds how your time was split between games, each in its own color, and Detailed fills the top of the library with your most played games, your achievements day by day and the rarest ones, over the picture of the game you played most. Click a day in the chart to list its achievements. With Continue playing it comes first, and a Stage below it becomes a card. Hidden games are left out. Everything comes from Steam; how rare an achievement is comes from Steam's public list.

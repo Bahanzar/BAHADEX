@@ -1,5 +1,5 @@
-/* Links in chats as a quiet card, in every layout. FriendsRows.js marks a message that is only a link. */
-.chatWindow .chatHistory .msg:not(.timeDivision) .msgText:is([data-sd-link], :has(> :is(.ChatMessageOpenGraph, .SteamPublishedFile, .NonInlinedEmbed)), :has(> .Panel > div:first-child > img + img)) {
+/* Links in chats as a quiet card, in every layout. FriendsRows.js marks these messages; :has() here slowed the whole window. */
+.chatWindow .chatHistory .msg:not(.timeDivision) .msgText[data-sd-link][data-sd-link] {
     box-sizing: border-box;
     margin-block: 2px !important;
     padding: 10px 12px !important;

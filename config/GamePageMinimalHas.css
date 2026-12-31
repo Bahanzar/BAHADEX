@@ -1,4 +1,5 @@
 /* The :has() rules of GamePageMinimal.css, loaded on the game page only because they are slow. */
+/* After :has() only classes: a tag, * or :not() there makes the browser style the whole window at every change. */
 :root.sd-gpm ._2gZXhRmKUk68pA28-5ZmGQ:has(.ExitEditModeButton) .A14yd24JRjhFI-Q1ae6tN { display: flex !important; }
 
 :root.sd-gpm ._2gZXhRmKUk68pA28-5ZmGQ:has(.ExitEditModeButton) ._30acA_E0q_GuOxBqxgDJj4 {
@@ -9,7 +10,7 @@
     pointer-events: none;
 }
 
-:root.sd-gpm ._2gZXhRmKUk68pA28-5ZmGQ:has(.ExitEditModeButton) ._30acA_E0q_GuOxBqxgDJj4 > :not(.fqwOycZBL_zQfcUiVVWyz) { display: none !important; }
+:root.sd-gpm.sd-gpm-logoedit ._2gZXhRmKUk68pA28-5ZmGQ ._30acA_E0q_GuOxBqxgDJj4 > :not(.fqwOycZBL_zQfcUiVVWyz) { display: none !important; }
 :root.sd-gpm ._2gZXhRmKUk68pA28-5ZmGQ:has(.ExitEditModeButton) .ExitEditModeButton { pointer-events: auto; }
 
 :root.sd-gpm .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:has(svg.SVGIcon_Settings) {
@@ -54,7 +55,11 @@
     background: rgba(0, 0, 0, 0.24);
 }
 
-:root.sd-gpm ._31ptFGGMZrSQc5BCX1e5lm:has(> .sd-ach.is-open) > ._5uvIN6jXDXzzck59F-nhv > * { flex: 0 0 100%; min-width: 0; }
+/* Set while closed too: a variable that comes with display is missed by children already read while hidden. */
+:root.sd-gpm ._31ptFGGMZrSQc5BCX1e5lm:has(> .sd-ach:is([data-state="ok"], [data-state="placeholder"], .is-open)) > ._5uvIN6jXDXzzck59F-nhv { --sd-ach-row: 1; }
+@container style(--sd-ach-row: 1) {
+    :root.sd-gpm ._31ptFGGMZrSQc5BCX1e5lm._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv._5uvIN6jXDXzzck59F-nhv > * { flex: 0 0 100%; min-width: 0; }
+}
 
 :root.sd-gpm ._31ptFGGMZrSQc5BCX1e5lm:has(> .sd-ach.is-open) > ._5uvIN6jXDXzzck59F-nhv > ._1j_gja8bHXjiS-BeSQk8hb._14U8eM1W6Z4uJhCc5zvbKC { flex: 0 0 auto; }
 

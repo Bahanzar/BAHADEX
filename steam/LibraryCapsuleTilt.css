@@ -99,22 +99,48 @@ html body .WYgDg9NyCcMIVuMyZ_NBC.sd-box-on {
     opacity: 0;
 }
 
+/* The cover's shadow at rest comes in while the cover settles; Steam's own takes over unseen. */
+.sd-box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% / var(--sd-box-k, 1));
+    height: calc(100% / var(--sd-box-k, 1));
+    pointer-events: none;
+    transform-origin: 0 0;
+    transform: scale(var(--sd-box-k, 1));
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+}
+
+.WYgDg9NyCcMIVuMyZ_NBC[data-sd-tier="gold"] > .sd-box::after,
+.WYgDg9NyCcMIVuMyZ_NBC[data-sd-tier="silver"] > .sd-box::after {
+    box-shadow: 0 0 18px 4px var(--sd-frame-halo);
+}
+
+.WYgDg9NyCcMIVuMyZ_NBC.sd-lib-tilt-exiting > .sd-box::after {
+    opacity: 1;
+    transition: opacity 0.2s ease-out;
+}
+
 .WYgDg9NyCcMIVuMyZ_NBC[data-sd-tier="gold"] > .sd-box > .sd-box-front,
 .WYgDg9NyCcMIVuMyZ_NBC[data-sd-tier="silver"] > .sd-box > .sd-box-front {
     box-shadow: 0 0 0 calc(2px * var(--sd-box-k, 1)) var(--sd-frame), 0 0 calc(8px * var(--sd-box-k, 1)) calc(2px * var(--sd-box-k, 1)) var(--sd-frame-glow);
 }
 
+/* The sides start 1px behind the front: their clear outline must not cross it, or the edge breaks into pieces. */
 .sd-box > .sd-box-left,
 .sd-box > .sd-box-right {
     top: 0;
-    width: var(--sd-box-d, 18px);
+    width: calc(var(--sd-box-d, 18px) - 1px);
     height: 100%;
 }
 
 .sd-box > .sd-box-left {
     left: 0.5px;
     transform-origin: 0 50%;
-    transform: translateZ(0.5px) rotateY(90deg);
+    transform: translateZ(-1px) rotateY(90deg);
     background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 14%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.34) 100%),
         var(--sd-box-c, linear-gradient(#1c1c20, #1c1c20));
@@ -123,7 +149,7 @@ html body .WYgDg9NyCcMIVuMyZ_NBC.sd-box-on {
 .sd-box > .sd-box-right {
     right: 0.5px;
     transform-origin: 100% 50%;
-    transform: translateZ(0.5px) rotateY(-90deg);
+    transform: translateZ(-1px) rotateY(-90deg);
     background-image:
         linear-gradient(to left, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 14%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.34) 100%),
         var(--sd-box-c, linear-gradient(#1c1c20, #1c1c20));
@@ -133,13 +159,13 @@ html body .WYgDg9NyCcMIVuMyZ_NBC.sd-box-on {
 .sd-box > .sd-box-bottom {
     left: 0;
     width: 100%;
-    height: var(--sd-box-d, 18px);
+    height: calc(var(--sd-box-d, 18px) - 1px);
 }
 
 .sd-box > .sd-box-top {
     top: 0.5px;
     transform-origin: 50% 0;
-    transform: translateZ(0.5px) rotateX(-90deg);
+    transform: translateZ(-1px) rotateX(-90deg);
     background-image:
         linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.04) 40%, rgba(0, 0, 0, 0.3) 100%),
         var(--sd-box-c, linear-gradient(#222227, #222227));
@@ -148,7 +174,7 @@ html body .WYgDg9NyCcMIVuMyZ_NBC.sd-box-on {
 .sd-box > .sd-box-bottom {
     bottom: 0.5px;
     transform-origin: 50% 100%;
-    transform: translateZ(0.5px) rotateX(90deg);
+    transform: translateZ(-1px) rotateX(90deg);
     background-image:
         linear-gradient(to top, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.42) 100%),
         var(--sd-box-c, linear-gradient(#141416, #141416));

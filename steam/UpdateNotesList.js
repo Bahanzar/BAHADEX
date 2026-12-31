@@ -1,6 +1,15 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.7.5-beta",
+        fixed: [
+            ["Moving the mouse over covers no longer makes the library stutter", "Fare kapakların üstünde gezerken kütüphane artık takılmıyor"],
+            ["Game pages open smoothly again", "Oyun sayfaları yeniden yumuşak açılıyor"],
+            ["3D Box: the edges of a cover no longer look broken", "3D Box: kapağın kenarları artık kırık görünmüyor"],
+            ["A cover's shadow comes back while the cover settles, not after it", "Kapağın gölgesi, kapak yerine otururken geliyor; sonradan belirmiyor"],
+        ],
+    },
+    {
         v: "0.7.4-beta",
         top: [
             { en: ["Your last two weeks", "At the top of the library: your games, achievements by day and the rarest ones. Turn it on in BAHADEX Settings, Library: Last 2 weeks."],

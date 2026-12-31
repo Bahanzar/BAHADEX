@@ -25,20 +25,19 @@
     transition: background-color 0.25s ease-out, border-color 0.25s ease-out;
 }
 :root.sd-gpm-page:not(.sd-gpm-away) #sd-vx-search:not(.is-open) .sd-vx-field > input::placeholder {
-    color: transparent !important;
+    color: var(--sd-vx-ph, transparent) !important;
     transition: color 0.25s ease-out;
 }
 :root.sd-gpm-page:not(.sd-gpm-away) #sd-vx-search:not(.is-open) .sd-vx-hist-btn {
     color: #fff;
     filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
 }
+/* After :has() only a class: a bare tag or ::placeholder makes the browser style the whole window at every change. */
 :root.sd-gpm-page:not(.sd-gpm-away) #sd-vx-search:not(.is-open):is(:hover, :has(:focus-visible)) .sd-vx-field {
+    --sd-vx-ph: var(--bx-text);
     border-color: color-mix(in srgb, var(--bx-text) 30%, transparent);
     background: color-mix(in srgb, var(--bx-panel) 82%, transparent) !important;
     box-shadow: none;
-}
-:root.sd-gpm-page:not(.sd-gpm-away) #sd-vx-search:not(.is-open):is(:hover, :has(:focus-visible)) .sd-vx-field > input::placeholder {
-    color: var(--bx-text) !important;
 }
 :root.sd-gpm-page:not(.sd-gpm-away) #sd-vx-search:is(.is-open, :hover, :has(:focus-visible)) .sd-vx-hist-btn {
     background: color-mix(in srgb, var(--bx-panel) 82%, transparent);

@@ -1,14 +1,18 @@
 /* The :has() rules of GamePageLayout.css, loaded on the game page only because they are slow. */
+/* After :has() only classes: a tag, * or :not() there makes the browser style the whole window at every change. */
 @media (min-width: 1159px) {
     ._11kuVRYZvWXn-3rBJ_6yL8._3wbndu1paxHkciYr4rFJH5:has(._1OMmVJHDgNwOt0Wqn0hrf9) {
+        --sd-gp-full: 1;
         display: block !important;
         width: 100% !important;
         padding: 0 10px !important;
         box-sizing: border-box !important;
     }
 
-    ._11kuVRYZvWXn-3rBJ_6yL8._3wbndu1paxHkciYr4rFJH5:has(._1OMmVJHDgNwOt0Wqn0hrf9) > div {
-        width: 100% !important;
+    @container style(--sd-gp-full: 1) {
+        ._11kuVRYZvWXn-3rBJ_6yL8._3wbndu1paxHkciYr4rFJH5._3wbndu1paxHkciYr4rFJH5 > div {
+            width: 100% !important;
+        }
     }
 
     ._27RcNu8aXKBpYkHcNNrt-X ._11kuVRYZvWXn-3rBJ_6yL8._3wbndu1paxHkciYr4rFJH5:not(:has(._1OMmVJHDgNwOt0Wqn0hrf9)) {
@@ -80,9 +84,14 @@
     visibility: hidden !important;
 }
 
-.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:is(:has(svg.SVGIcon_Settings), :has(svg.SVGIcon_BigPicture), :has(svg.SVGIcon_Information)) > svg,
-.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:is(:has(svg.SVGIcon_Settings), :has(svg.SVGIcon_BigPicture), :has(svg.SVGIcon_Information)) svg:is(.SVGIcon_Settings, .SVGIcon_BigPicture, .SVGIcon_Information) {
-    display: none !important;
+.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:is(:has(svg.SVGIcon_Settings), :has(svg.SVGIcon_BigPicture), :has(svg.SVGIcon_Information)) {
+    --sd-pb-own: 1;
+}
+@container style(--sd-pb-own: 1) {
+    .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-._3qDWQGB0rtwM3qpXTb11Q- > svg,
+    .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-._3qDWQGB0rtwM3qpXTb11Q- svg:is(.SVGIcon_Settings, .SVGIcon_BigPicture, .SVGIcon_Information) {
+        display: none !important;
+    }
 }
 
 .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:is(:has(svg.SVGIcon_Settings), :has(svg.SVGIcon_BigPicture), :has(svg.SVGIcon_Information))::before {
@@ -109,14 +118,17 @@
 }
 
 ._5uvIN6jXDXzzck59F-nhv:has(> ._14U8eM1W6Z4uJhCc5zvbKC) {
+    --sd-ach-wrap: 1;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-start;
 }
 
-._5uvIN6jXDXzzck59F-nhv:has(> ._14U8eM1W6Z4uJhCc5zvbKC) > * {
-    flex: 0 0 100%;
-    min-width: 0;
+@container style(--sd-ach-wrap: 1) {
+    ._5uvIN6jXDXzzck59F-nhv._5uvIN6jXDXzzck59F-nhv > * {
+        flex: 0 0 100%;
+        min-width: 0;
+    }
 }
 
 ._5uvIN6jXDXzzck59F-nhv:has(> ._14U8eM1W6Z4uJhCc5zvbKC) > ._16FZUyKiH6Z7trthKypJwf {

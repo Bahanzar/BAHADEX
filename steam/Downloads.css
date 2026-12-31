@@ -59,11 +59,20 @@
 }
 
 /* Steam draws these white in every theme: text and icons at the progress bars, names and marks in the lists. */
-.DownloadsPage :has(> [role="progressbar"]) > :where(:first-child) > div:where(:first-child, [aria-hidden]),
-.DownloadsPage :has(> [role="progressbar"]) svg,
 .DownloadsPage .Rgy-7t7i1Yv97qhWQae7K._29JXxENWoFygO9oYASrRHe,
 .DownloadsPage ._1VNuYHM6BPBOJspC6zPf5r [id]:has(> span) {
     color: var(--bx-text);
+}
+/* No tags after :has(): they make the browser style the whole window at every change, on every page. */
+.DownloadsPage :has(> [role="progressbar"]) {
+    --sd-dl-bar: 1;
+}
+@container style(--sd-dl-bar: 1) {
+    .DownloadsPage div[id]:first-child,
+    .DownloadsPage [id]:first-child > div:where(:first-child, [aria-hidden]),
+    .DownloadsPage.DownloadsPage svg {
+        color: var(--bx-text);
+    }
 }
 .DownloadsPage ._1VNuYHM6BPBOJspC6zPf5r ._2LWo2qq9d-zuglW2VlM_Xu {
     color: var(--bx-text-3);

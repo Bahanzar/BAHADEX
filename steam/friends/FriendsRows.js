@@ -166,23 +166,27 @@
     }
     const all = () => host.querySelectorAll(ROW).forEach(queue);
 
-    /* A message that is only a link gets the quiet look of ChatLinks.css. */
-    function links(n) {
-        n.querySelectorAll(".chatHistory .msgText > a:only-child").forEach((a) => {
-            if (a.parentElement.childNodes.length === 1) a.parentElement.setAttribute("data-sd-link", "");
-        });
+    /* A message that is only a link, or has a card, gets the quiet look of ChatLinks.css. */
+    const CARD = ":scope > :is(.ChatMessageOpenGraph, .SteamPublishedFile, .NonInlinedEmbed), :scope > .Panel > div:first-child > img + img";
+    function link(text) {
+        const a = text.firstElementChild;
+        flag(text, "data-sd-link", !!a && ((a.localName === "a" && text.childNodes.length === 1) || !!text.querySelector(CARD)));
     }
+    const links = (n) => n.querySelectorAll(".chatHistory .msgText").forEach(link);
 
     new MutationObserver((list) => {
         for (const m of list) {
             const at = m.target.nodeType === 1 ? m.target : m.target.parentElement;
             const row = at && at.closest(ROW);
             if (row) { queue(row); continue; }
+            const text = at && at.closest(".msgText");
+            if (text) link(text);
             m.addedNodes.forEach((n) => {
                 if (n.nodeType !== 1) return;
                 if (n.matches(".chatWindow, .chatHeader, .chatTabList *") || (n.firstElementChild && n.querySelector(".chatHeader"))) { newChat = true; queue(null); }
                 if (n.matches(ROW)) queue(n);
                 else if (n.firstElementChild) {
+                    if (n.matches(".msgText")) link(n);
                     links(n);
                     n.querySelectorAll(".friend").forEach((r) => { if (r.matches(ROW)) queue(r); });
                 }
