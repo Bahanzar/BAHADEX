@@ -1,6 +1,13 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.7.7-beta",
+        fixed: [
+            ["Feed & Friend Activity: private, unlisted or deleted friend screenshots no longer show up as empty placeholder tiles", "Akış ve Arkadaş Etkinliği: gizli, liste dışı ya da silinmiş arkadaş ekran görüntüleri artık boş kutu veya hayalet satır olarak görünmüyor"],
+            ["Friends window Activity tab: inaccessible friend screenshots are now hidden there too", "Arkadaşlar penceresi Aktivite sekmesi: erişilemeyen arkadaş ekran görüntüleri artık oradan da gizleniyor"],
+        ],
+    },
+    {
         v: "0.7.6-beta",
         better: [
             ["No theme JavaScript runs on Steam's login window or on checkout, login, account, wallet and gift card pages", "Steam giriş penceresinde ve ödeme, giriş, hesap, cüzdan ile hediye kartı sayfalarında artık hiç tema JavaScript'i çalışmıyor"],

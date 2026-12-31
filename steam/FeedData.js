@@ -728,16 +728,20 @@
                     });
                 }
             }
-            list.forEach((f) => done(String(f.publishedfileid), f.result === 1 ? {
-                url: (f.file_type === 5 && f.file_url) || f.preview_url || f.file_url || "", w: f.image_width || 0, h: f.image_height || 0,
-                spoiler: !!f.spoiler_tag, app: f.consumer_appid || 0, appName: f.app_name || "",
-                title: f.title || "", desc: f.short_description || f.file_description || "",
-                fileType: typeof f.file_type === "number" ? f.file_type : -1,
-                creator: f.creator ? String(f.creator) : "",
-                video: f.file_type === 4 || f.file_type === 14,
-                up: (f.vote_data && f.vote_data.votes_up) || 0, cm: f.num_comments_public || 0,
-                fav: f.favorited || 0, subs: f.subscriptions || 0, views: f.views || 0,
-            } : null));
+            list.forEach((f) => {
+                const url = (f.file_type === 5 && f.file_url) || f.preview_url || f.file_url || "";
+                const blocked = f.result !== 1 || f.visibility === 2 || f.visibility === 3 || (f.file_type === 5 && !url);
+                done(String(f.publishedfileid), blocked ? { denied: true } : {
+                    url: url, w: f.image_width || 0, h: f.image_height || 0,
+                    spoiler: !!f.spoiler_tag, app: f.consumer_appid || 0, appName: f.app_name || "",
+                    title: f.title || "", desc: f.short_description || f.file_description || "",
+                    fileType: typeof f.file_type === "number" ? f.file_type : -1,
+                    creator: f.creator ? String(f.creator) : "",
+                    video: f.file_type === 4 || f.file_type === 14,
+                    up: (f.vote_data && f.vote_data.votes_up) || 0, cm: f.num_comments_public || 0,
+                    fav: f.favorited || 0, subs: f.subscriptions || 0, views: f.views || 0,
+                });
+            });
         } catch (e) {}
         batch.forEach((b) => b[1](null));
     }

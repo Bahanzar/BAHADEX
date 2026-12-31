@@ -789,6 +789,20 @@
         return app > 0 && followed.indexOf(app) >= 0;
     }
     const shortAnnAsked = new Set();
+    const shotAsked = new Set();
+    /* Steam's raw UserNews feed can still list private, unlisted or deleted screenshots; wait until GetDetails confirms access. */
+    function fileAllowed(p, F) {
+        if (!p || !p.file || (p.kind !== "shot" && p.kind !== "workshop")) return true;
+        const x = F && F.shotSync ? F.shotSync(p.file) : null;
+        if (!x) {
+            if (F && F.shot && !shotAsked.has(p.file)) {
+                shotAsked.add(p.file);
+                F.shot(p.file).then((v) => { if (v && (p.kind === "shot" ? !v.denied : v.denied)) renderSoon(); }, () => {});
+            }
+            return p.kind !== "shot";
+        }
+        return !x.denied;
+    }
     function socialCards(days) {
         const F = FD();
         if (!F) return [];
@@ -796,6 +810,7 @@
         const me = currentUid(), anns = new Set();
         F.posts(0, days).forEach((p) => {
             if (me && p.actor === me) return;
+            if (!fileAllowed(p, F)) return;
             /* Steam can send the same announcement twice */
             if (p.kind === "group" && p.ann) {
                 if (anns.has(p.ann)) return;
@@ -2883,7 +2898,7 @@
                 const nm = realName(p.app);
                 if (nm) return nm;
                 const sx = F && F.shotSync && p.file ? F.shotSync(p.file) : null;
-                return (sx && sx.appName) || "";
+                return (sx && !sx.denied && sx.appName) || "";
             };
             if (l.length === 1) {
                 const p = l[0], g = appNm(p);
@@ -2969,7 +2984,9 @@
             if (rest > 1) t.append(el("span", "sd-fd-shotn", "+" + rest));
             else if (blur(p)) { const sh = el("span", "sd-fd-show"); sh.append(icon("eye"), el("span", "", T.showPic)); t.append(sh); }
             if (F) F.shot(p.file).then((x) => {
-                if (!x || !t.isConnected) return;
+                if (!t.isConnected) return;
+                if (x && x.denied) { t.remove(); renderSoon(); return; }
+                if (!x) return;
                 const nm = clean(x.title || x.desc || ""), g = realName(p.app) || clean(x.appName || "");
                 cap.textContent = kind === "shot" ? g : nm || g;
                 t.title = [nm, g].filter(Boolean).join(" — ").slice(0, 200);
@@ -3007,7 +3024,7 @@
         const mini = files.length < 2 ? [] : files.map((p, k) => {
             const m = btn("sd-fd-viewm", "", null, () => { i = k; draw(); });
             m.setAttribute("aria-label", (k + 1) + " / " + files.length);
-            if (F) F.shot(p.file).then((x) => { if (x && x.url) m.append(imgEl([small(x.url, 320, 180)])); if (x && x.spoiler) m.classList.add("is-spoiler"); });
+            if (F) F.shot(p.file).then((x) => { if (x && !x.denied && x.url) m.append(imgEl([small(x.url, 320, 180)])); if (x && !x.denied && x.spoiler) m.classList.add("is-spoiler"); });
             return m;
         });
         bar.append(...mini);
@@ -3035,7 +3052,7 @@
             link.append(el("span", "", T.openCommunity), icon("ext"));
             ft.append(link);
             if (F) F.shot(p.file).then((x) => {
-                if (!x || n !== i || !sh.isConnected) return;
+                if (!x || x.denied || n !== i || !sh.isConnected) return;
                 if (!g.textContent) g.textContent = clean(x.appName || "");
                 if (x.url) {
                     const im = imgEl([x.url]);

@@ -86,6 +86,14 @@
         const hide = muted(), map = new Map();
         F.posts(0, days).forEach((p) => {
             if (off.has(p.kind) || !KINDS.some((k) => k[0] === p.kind) || hide["f:" + p.actor] || (p.kind === "ach" && hide["fa:" + p.actor])) return;
+            if (p.kind === "shot" && p.file) {
+                const sx = F.shotSync(p.file);
+                if (!sx) {
+                    if (once("s" + p.file)) F.shot(p.file).then((v) => { if (v && !v.denied) draw(); }, () => {});
+                    return;
+                }
+                if (sx.denied) return;
+            }
             const who = friend(p.actor);
             if (!who) return;
             const day = F.dayIndex(p.t), key = day + "|" + p.actor;
@@ -172,7 +180,7 @@
         draw();
     }
     function shotGrid(F, r, wide, all) {
-        const files = r.files.filter((f) => { const s = F.shotSync(f); return s && s.url && !s.spoiler; });
+        const files = r.files.filter((f) => { const s = F.shotSync(f); return s && !s.denied && s.url && !s.spoiler; });
         if (!files.length) return null;
         const some = all ? files.slice(0, 40) : files.slice(0, FEW), g = el("div", "sd-fact-shots" + (some.length > 1 ? " is-many" : ""));
         some.forEach((f, i) => {
@@ -255,7 +263,7 @@
         let day = -1;
         all.forEach((r) => {
             if (r.day !== day) { day = r.day; out.push(el("div", "sd-fact-day", dayName(r))); }
-            const wide = open.has(r.key), files = shots || wide ? r.files.slice(0, wide ? 40 : FEW).map((f) => (F.shotSync(f) ? 1 : 0)).join("") : "";
+            const wide = open.has(r.key), files = shots || wide ? r.files.slice(0, wide ? 40 : FEW).map((f) => { const s = F.shotSync(f); return s && !s.denied ? 1 : 0; }).join("") : "";
             const sig = [shots, wide, r.who.primary_display_name, r.files.length, files].concat(kindsOf(r).map((k) => k[0] + r.parts[k[0]].n + open.has(r.key + "|" + k[0]) +
                 gamesOf(r.parts[k[0]]).map((g) => nameOf(F, g) + markOf(F, g)).join())).join("|");
             const old = made.get(r.key), it = old && old.sig === sig ? old : { sig: sig, node: row(F, r, shots) };

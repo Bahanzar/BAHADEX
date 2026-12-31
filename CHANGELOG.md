@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.7 beta
+
+- Fixed, Feed & Friend Activity: private, unlisted or deleted friend screenshots no longer appear as empty placeholder cards or ghost rows when Steam's raw activity feed still lists their event.
+- Fixed, Friends window (Activity tab): inaccessible friend screenshots are now filtered out there as well.
+
 ## 0.7.6 beta
 
 - Security & privacy: narrowed `skin.json` script rules so no BAHADEX JavaScript is injected into Steam's login window or into `/checkout`, `/login`, `/join`, `/account`, `/steamaccount` and `/digitalgiftcards` pages.
