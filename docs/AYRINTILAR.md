@@ -1,4 +1,4 @@
-# BAHADEX: ayrıntılı anlatım (0.7.3 beta)
+# BAHADEX: ayrıntılı anlatım (0.7.4 beta)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 
@@ -46,7 +46,7 @@ notları anahtar istemez.
 - Kendi koyduğun kapaklar: büyük kütüphanede hızlı gezinirken Steam bazılarını yükleyemeyip kendi resmine dönebiliyor;
   tema bu kapakları kısa süre sonra yeniden dener ve yerine koyar.
 
-#### Devam et ve Sıradakiler
+#### Devam et, Sıradakiler ve Son 2 hafta
 
 - **Devam et** (BAHADEX Ayarları → Kütüphane, varsayılan kapalı): kütüphane ana sayfasının en üstünde son oynadığın oyun.
   Üç görünümü var. Tek satır: ince bir satırda oyunun simgesi ve önceki üç oyun. Şerit: oyunun geniş resmi ve sağda önceki
@@ -59,6 +59,20 @@ notları anahtar istemez.
   tıklayınca liste sağda açılır; satırları sürükleyerek (klavyede tutamaçta yukarı ve aşağı oklarıyla) sırala, oradan oyun
   ekle ya da çıkar. Eklendikten sonra 30 dakika oynadığın oyun listeden kendiliğinden çıkar. Liste yalnız bu bilgisayarda
   saklanır ve yedeğe girer; ayarın altındaki "Listeyi boşalt" düğmesi hepsini çıkarır, pencere kapanana kadar geri alınabilir.
+- **Son 2 hafta** (BAHADEX Ayarları → Kütüphane, varsayılan kapalı): ana sayfanın en üstünde son iki haftanın özeti. Tek
+  satır: oynama süresi ve oyun sayısı, başarımlar, ekran görüntüleri, kütüphaneye yeni giren oyunlar ve oyunların diskte
+  kapladığı yer. Şerit: ayrıca sürenin oyunlara dağılımı, her oyun ayrı renkte (renkler vurgu renginden türetilir).
+  Ayrıntılı: pencerenin en üstüne, arama çubuğunun arkasına uzanır; en çok oynanan beş oyun, günlere göre başarım grafiği,
+  yanında en nadir başarımlar, arkada en çok oynadığın oyunun resmi (açık renkli resimler daha çok karartılır). Grafikte bir güne tıklayınca liste o
+  günün başarımlarını saatleriyle gösterir; "En nadirleri göster" ya da aynı güne ikinci tıklama geri döndürür. Sarı nokta o
+  gün %10'dan nadir bir başarım açtığın anlamına gelir. Oyuna, başarıma, ekran görüntülerine ve disk alanına tıklayınca kendi
+  sayfası açılır, oyuna sağ tıklayınca Steam'in menüsü. Sürenin ve yeni oyunların üstünde durunca adları görünür. Herkese
+  açık paylaşılan ekran görüntüsü varsa sayısı ipucunda yazar. Gizli oyunlar sayılmaz. Veriler Steam'in kendi kayıtlarından
+  okunur, son hâli bu bilgisayarda saklanır; yalnız başarımların ne kadar nadir olduğu Steam'in herkese açık listesinden
+  (api.steampowered.com, oyunun numarasıyla) sorulur.
+- Ana sayfada kaydırma çubuğu görünmez; tekerlek, dokunmatik yüzey ve klavyeyle kaydırma aynıdır.
+- İkisi birlikte açıksa Son 2 hafta üstte, Devam et altındadır; Sıradakiler'in rafı en altta durur. Ayrıntılı ile Sahne
+  birlikteyse Sahne kart olur. Tek satır ya da Şerit ile Sahne birlikteyse Sahne üstte tam genişlikte kalır.
 
 #### Kendi bilgilerin ve Steam dışı oyunlar
 
@@ -441,7 +455,9 @@ notları anahtar istemez.
   indirimlerde geri sayım rozeti ve "Bitişi Yakın" sıralaması; araç çubuğunda **Plan** düğmesiyle açılan
   **Bütçe / Sepet Planlayıcı** (kart seçimi, canlı toplam + tasarruf + bütçe farkı ve "Hepsini Sepete Ekle");
   ve kart üzerindeki zil düğmesiyle **Yerel Hedef Fiyat** alarmı (hedefine düşen oyunlar için otomatik açılan
-  "Hedefe Ulaşanlar" sekmesi).
+  "Hedefe Ulaşanlar" sekmesi). Oyunların üstündeki satırın sağında, o an listelenen oyunların bugünkü toplamı, indirimsiz
+  fiyatı ve tasarrufu yazar; kategori, sekme, arama ve filtreyle birlikte değişir. Fiyatı belli olmayan oyunlar toplama
+  girmez, kaç oyunun fiyatı olduğu yanında yazar. "Deck'te Oynanır" filtresi onaylı oyunları da kapsar.
 
 #### Fiyatlar ve sepet
 
@@ -679,7 +695,8 @@ BAHADEX Ayarları → Yan menü → Yeri: Sol / Sağ.
   Enter oyun sayfasını, Ctrl + Enter oyunu (kurulu değilse yükleme penceresini), Shift + Enter mağaza sayfasını açar; önizlemede ikisinin de
   düğmesi var. Komutlar: Steam'i yeniden başlat (ikinci Enter ister), arayüzü yenile, Big Picture, Steam dışı oyun ekle, Millennium,
   rastgele oyun, durum (çevrimiçi, uzakta, görünmez, çevrimdışı). Steam ayarlarının bölümleri de adıyla açılır ("depolama"); Remote Play
-  bölümünün Steam'de doğrudan adresi olmadığı için yok. Komutlar ve bölümler üç harften sonra, iki dilde aranır. Sağdaki önizlemede oyunda Oyna / Yükle, arkadaşta mesaj ve profil, ayarda ayarın kendisi (oradan
+  bölümünün Steam'de doğrudan adresi olmadığı için yok. Elli kadar ayar tek tek de bulunur ("indirme sınırı", "dil", "FPS sayacı");
+  Enter Steam'in ayarlarını o bölümde açar. Komutlar ve bölümler üç harften sonra, iki dilde aranır. Sağdaki önizlemede oyunda Oyna / Yükle, arkadaşta mesaj ve profil, ayarda ayarın kendisi (oradan
   değişir), koleksiyonda kapaklar, mağaza oyununda fiyat, yapımcı ve kısa açıklama. Listenin sonundaki Mağaza
   bölümünde sende olmayan oyunlar fiyatıyla durur; son satır Steam'in arama sayfasını açar. Oyun
   sayfasında kutu ve oklar pencere düğmeleri kadar soluktur, üzerine gelince belirir; aşağı kaydırıp oyunun adı üst satıra gelince saklanır, Ctrl + Boşluk yine açar. Dar pencerede yalnız liste kalır. Adlar aksansız

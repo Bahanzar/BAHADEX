@@ -6,7 +6,7 @@
 
     const O = (() => { try { return window.opener || window; } catch (e) { return window; } })();
     const root = document.documentElement;
-    const HOME = "._3Sb2o_mQ30IDRh0C72QUUu", BAR = "._39oUCO1OuizVPwcnnv88no", ROUTE = /^\/library\/home\/?$/;
+    const HOME = "._3Sb2o_mQ30IDRh0C72QUUu", ROUTE = /^\/library\/home\/?$/;
     const TR = /^tr/i.test(root.lang || navigator.language || ""), LANG = TR ? "tr-TR" : "en-US";
     const T = TR
         ? { label: "Devam et", play: "Oyna", running: "Çalışıyor", install: "Yükle", today: "Bugün", yesterday: "Dün", last: "Son oynama", total: "Oynama süresi", h: (n) => n + " sa", m: (n) => n + " dk" }
@@ -158,7 +158,7 @@
         const name = button("sd-cp-name", a, (x) => go(x.appid));
         name.textContent = a.display_name;
         if (kind === "line") card.append(picture(icon(a), "sd-cp-icon"));
-        else { const art = el("span", "sd-cp-art"); art.append(picture(wide(a))); card.append(art); }
+        else { const art = el("span", kind === "stage" ? "sd-ht-art" : "sd-cp-art"); art.append(picture(wide(a))); card.append(art); }
         text.append(name);
         if (kind === "stage") {
             const acts = el("div", "sd-cp-acts");
@@ -192,56 +192,11 @@
         return b;
     }
 
-    /* Stage: the same picture is drawn behind the search bar, and a scroll timeline moves both as one. */
-    let sky = null;
-    /* Position without the page transition's own movement. */
-    function placeOf(e) {
-        let x = 0, y = 0;
-        for (; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
-        return { x, y };
-    }
-    /* The page fades and slides in; the part behind the search bar does the same, at the same moment. */
-    function follow() {
-        for (let e = box.parentElement; e; e = e.parentElement) e.getAnimations().forEach((a) => {
-            const m = sky.animate(a.effect.getKeyframes(), a.effect.getTiming());
-            if (a.startTime != null) m.startTime = a.startTime;
-        });
-    }
-    function lift() {
-        const bar = document.querySelector(BAR), on = !!box && box.isConnected && box.clientHeight > 0 && box.classList.contains("is-stage");
-        if (!on || !bar) {
-            if (sky) { sky.remove(); sky = null; }
-            document.querySelectorAll("[data-sd-cp]").forEach((x) => x.removeAttribute("data-sd-cp"));
-            if (box) box.style.removeProperty("--sd-cp-rise");
-            return;
-        }
-        if (!sky || sky.parentElement !== bar || sky.__of !== box) {
-            if (sky) sky.remove();
-            sky = bare(el("div", "sd-cp-sky"));
-            sky.__of = box;
-            sky.setAttribute("aria-hidden", "true");
-            const art = el("span", "sd-cp-art"), own = box.querySelector(".sd-cp-art img"), i = own.cloneNode();
-            own.addEventListener("load", () => { if (i.src !== own.src) i.src = own.src; });
-            art.append(i);
-            sky.append(art);
-            bar.append(sky);
-            bar.setAttribute("data-sd-cp", "");
-            box.parentElement.style.setProperty("scroll-timeline", "--sd-cp block");
-            follow();
-        }
-        const b = placeOf(bar), s = placeOf(box.parentElement), rise = s.y - b.y + "px";
-        const put = (e, k, v) => { if (e.style.getPropertyValue(k) !== v) e.style.setProperty(k, v); };
-        put(box, "--sd-cp-rise", rise);
-        put(sky, "--sd-cp-rise", rise);
-        put(sky, "--sd-cp-tall", box.clientHeight + "px");
-        put(sky, "left", s.x - b.x + "px");
-        put(sky, "width", box.clientWidth + "px");
-    }
-    const sizes = new ResizeObserver(lift);
-
-    function drop() { if (box) { sizes.disconnect(); box.remove(); box = null; first = null; made = ""; lift(); } }
-    /* First in the scrolling area, above Steam's own home, so its shelves and sticky headers stay as they are. */
+    const H = () => window.__sdHomeTop;
+    function drop() { if (box) { box.remove(); box = null; first = null; made = ""; H().place(); } }
+    /* Above Steam's own home, so its shelves and sticky headers stay as they are. */
     function draw() {
+        if (!H()) return;
         const kind = mode(), home = ROUTE.test(path()) && kind ? document.querySelector(HOME) : null;
         if (!home || !home.parentElement) { drop(); return; }
         const list = latest(kind === "stage" ? 5 : 4);
@@ -252,17 +207,11 @@
             const n = build(kind, list, next);
             if (box) box.replaceWith(n);
             box = n;
-            sizes.disconnect();
-            sizes.observe(box);
             made = sig;
             first = a;
         }
-        if (box.parentElement !== home.parentElement || box.previousElementSibling) {
-            home.parentElement.prepend(box);
-            sizes.disconnect();
-            sizes.observe(box);
-            home.parentElement.dispatchEvent(new Event("scroll"));
-        }
+        if (box.parentElement !== home.parentElement) home.before(box);
+        H().place();
     }
     const later = (ms) => setTimeout(() => { if (!document.hidden) draw(); }, ms);
 
@@ -285,9 +234,9 @@
     document.addEventListener("sd-next", () => { if (ROUTE.test(path())) draw(); });
     let at = 0;
     setInterval(() => {
-        if (document.hidden || !ROUTE.test(path())) return;
+        if (document.hidden || !H() || !ROUTE.test(path())) return;
         const kind = mode();
-        if (!kind || !box || !box.isConnected || !box.classList.contains("is-" + kind) || box.previousElementSibling || Date.now() - at > 60000) { at = Date.now(); draw(); }
+        if (!kind || !box || !box.isConnected || !box.classList.contains("is-" + kind) || !H().right() || Date.now() - at > 60000) { at = Date.now(); draw(); }
         const b = box && first && box.querySelector(".sd-cp-go");
         if (b) paintGo(b, first);
     }, 2000);

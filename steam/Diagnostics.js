@@ -417,6 +417,8 @@
         ["CoverPlay", "__sdCoverPlay"],
         ["BlurPrivate", "__sdBlur"],
         ["ContinuePlaying", "__sdContinue"],
+        ["LastTwoWeeks", "__sdTwoWeeks"],
+        ["HomeTop", "__sdHomeTop"],
         ["Diagnostics", "__sdDiagnostics"],
     ];
 

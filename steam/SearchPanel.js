@@ -192,7 +192,67 @@
         try { const n = O.LocalizationManager.LocalizeIfToken(token); if (n && n !== token) return n; } catch (e) {}
         return TR ? p[2] : p[3] && p[1] === p[3].replace(" ", "") ? p[3] : p[1];
     }
-    const steamParts = () => STEAM_PARTS.map((p) => ({ kind: "page", key: "t" + p[0], name: partName(p), names: p.slice(2).concat(p[1]), sub: T.steam, by: T.steam, path: ICON.tune, run: () => url("steam://settings/" + p[0]) }));
+    /* Single settings of Steam: [section, Steam's own text, English, Turkish, other words]. A click opens the section. */
+    const STEAM_SETS = [
+        ["downloads", "DownloadSettings_BandwidthLimit", "Limit download speed", "İndirme hızını sınırla", "Bandwidth", "İndirme sınırı", "Hız sınırı"],
+        ["downloads", "DownloadSettings_SelectRegion", "Download region", "İndirme bölgesi", "Server", "Sunucu"],
+        ["downloads", "DownloadSettings_ScheduleAutoUpdates", "Schedule auto-updates", "Otomatik güncelleme saatleri", "Update time"],
+        ["downloads", "DownloadSettings_GameUpdateTiming", "Game update timing", "Oyunların güncellenme zamanı"],
+        ["downloads", "DownloadSettings_AllowDownloadDuringGameplay", "Allow downloads during gameplay", "Oyun sırasında indirme"],
+        ["downloads", "DownloadSettings_DisplayInBitsPerSecond", "Display download rates in bits per second", "İndirme hızını bit olarak göster", "Mbps"],
+        ["downloads", "DownloadSettings_ClearDownloadCache", "Clear Download Cache", "İndirme önbelleğini temizle"],
+        ["downloads", "DownloadSettings_PeerContent", "Game File Transfer over Local Network", "Yerel ağda oyun dosyası aktarımı", "LAN"],
+        ["downloads", "DownloadSettings_PreShaderHeader", "Shader Pre-Caching", "Gölgelendirici ön yüklemesi", "Vulkan"],
+        ["interface", "Settings_Language_Select_Desktop", "Steam Client Language", "Steam'in dili", "Change language", "Dil değiştir"],
+        ["interface", "Settings_Interface_RunAtStartup", "Run Steam when my computer starts", "Bilgisayar açılınca Steam'i başlat", "Autostart", "Windows ile başlat"],
+        ["interface", "Settings_Interface_StartPage", "Start Up Location", "Açılış sayfası", "Start page"],
+        ["interface", "Settings_Account_ClientBeta", "Client Beta Participation", "Steam beta sürümüne katıl"],
+        ["interface", "Settings_Interface_ScaleText", "Scale text and icons to match monitor settings", "Yazı ve simgeleri monitöre göre ölçekle", "DPI"],
+        ["interface", "Settings_Interface_EnableGPURendering", "Enable GPU accelerated rendering in web views", "Web sayfalarında ekran kartı hızlandırması", "Hardware acceleration", "Donanım hızlandırma"],
+        ["interface", "Settings_Interface_EnableSmoothScrolling", "Enable smooth scrolling in web views", "Web sayfalarında yumuşak kaydırma"],
+        ["interface", "Settings_Interface_StartInBigPicture", "Start Steam in Big Picture Mode", "Steam'i Big Picture ile başlat"],
+        ["interface", "Settings_Interface_TaskbarPreferences", "Taskbar Preferences", "Görev çubuğu tercihleri", "Tray", "Sistem tepsisi"],
+        ["interface", "Settings_TimeAndDate_24HourClock", "24-hour clock", "24 saat biçimi"],
+        ["ingame", "Settings_InGame_EnableOverlay", "Enable the Steam Overlay while in-game", "Oyunda Steam arayüzü", "Oyun içi arayüz"],
+        ["ingame", "Settings_InGame_OverlayShortcut", "Overlay shortcut key(s)", "Oyun içi arayüzün kısayolu", "Shift Tab"],
+        ["ingame", "Settings_InGame_PerformanceMonitor", "Show performance monitor", "Performans göstergesi", "FPS counter", "FPS sayacı"],
+        ["ingame", "Settings_InGame_ScreenshotShortcut", "Take a screenshot", "Ekran görüntüsü tuşu", "Screenshot key", "F12"],
+        ["ingame", "Settings_InGame_ScreenshotUncompressed", "Save an external copy of my screenshots", "Ekran görüntülerinin bir kopyasını sakla", "Screenshot folder", "Ekran görüntüsü klasörü"],
+        ["library", "Settings_Library_LowBandwidthMode", "Low Bandwidth Mode", "Düşük bant genişliği modu"],
+        ["library", "Settings_Library_LowPerfMode", "Low Performance Mode", "Düşük performans modu"],
+        ["library", "Settings_Library_DisableCommunityContent", "Disable Community Content", "Topluluk içeriğini kapat"],
+        ["library", "Settings_Library_Activate", "Activate a Product", "Ürün etkinleştir", "Product key", "Redeem", "Ürün anahtarı", "Kod"],
+        ["store", "StoreSettings_MatureContent_Label", "Mature Content", "Yetişkinlere yönelik içerik", "Adult", "18+"],
+        ["store", "StoreSettings_Exclusions_Label", "Exclude from My Store", "Mağazamdan çıkar", "Tags", "Etiketler"],
+        ["store", "StoreSettings_Platforms_Label", "Platform Preference", "Platform tercihi", "Linux", "Mac", "VR"],
+        ["friends", "FriendSettings_SignInToFriends", "Sign in to friends when Steam starts", "Steam açılınca arkadaşlarda oturum aç"],
+        ["friends", "FriendSettings_DockChats", "Dock chats to the friends list", "Sohbetleri arkadaş listesine yerleştir"],
+        ["friends", "FriendSettings_ChatFontSize", "Chat Font Size", "Sohbet yazı boyutu"],
+        ["friends", "Settings_InGame_ChatFiltering", "Chat Filtering", "Sohbet filtresi", "Profanity", "Küfür"],
+        ["notifications", "NotificationsSettings_ShowNotifications", "Show Notification Toasts", "Bildirimleri göster"],
+        ["notifications", "NotificationsSettings_PlaySoundOnToast", "Play a sound when a notification toast is displayed", "Bildirim sesi", "Notification sound"],
+        ["security", "Settings_Account_ChangePassword", "Change Password", "Şifre değiştir", "Parola"],
+        ["security", "Settings_Account_ManageSteamGuard", "Manage Steam Guard", "Steam Guard'ı yönet", "2FA", "Two factor", "İki aşamalı"],
+        ["security", "Settings_Account_Deauthorize", "Deauthorize All Devices", "Bütün cihazlarda oturumu kapat", "Sign out everywhere"],
+        ["family", "FamilySettings_FamilyView_Header", "Family View", "Aile görünümü", "Parental", "Ebeveyn"],
+        ["cloud", "CloudSettings_CloudEnabled", "Enable Steam Cloud", "Steam Cloud'u aç", "Cloud saves", "Bulut kayıtları"],
+        ["accessibility", "Settings_ReduceMotion", "Reduce Motion", "Hareketi azalt", "Animations", "Animasyonlar"],
+        ["accessibility", "Settings_HighContrastMode", "High Contrast Mode", "Yüksek karşıtlık modu", "Kontrast"],
+        ["accessibility", "", "UI Scale", "Arayüz boyutu", "Text size", "Zoom", "Yazı boyutu"],
+        ["controller", "Settings_Controller_AddANewController", "Add a new controller", "Yeni kumanda ekle", "Pair", "Eşleştir"],
+        ["voice", "", "Voice Input Device", "Mikrofon seçimi", "Microphone"],
+        ["voice", "", "Voice Transmission Type", "Bas konuş", "Push-to-Talk", "Mute"],
+        ["broadcast", "Settings_Broadcast_Privacy", "Privacy setting", "Yayın gizliliği", "Broadcast privacy"],
+        ["music", "Settings_Music_PauseMusic_StartApp", "Pause music when starting an application", "Oyun açılınca müziği duraklat"],
+    ];
+    function setName(p) {
+        const token = "#" + p[1];
+        try { const n = p[1] && O.LocalizationManager.LocalizeIfToken(token); if (n && n !== token) return n.replace(/\s*\([^()]*\)\s*$|\s*(\.{3}|…|:)\s*$/, "").trim(); } catch (e) {}
+        return TR ? p[3] : p[2];
+    }
+    let partList = null;
+    const steamParts = () => partList || (partList = STEAM_PARTS.map((p) => ({ kind: "page", key: "t" + p[0], name: partName(p), names: p.slice(2).concat(p[1]), sub: T.steam, by: T.steam, path: ICON.tune, run: () => url("steam://settings/" + p[0]) }))
+        .concat(STEAM_SETS.map((p, i) => ({ kind: "page", key: "u" + i, name: setName(p), names: p.slice(2), sub: T.steam + " · " + partName(STEAM_PARTS.find((x) => x[0] === p[0])), by: "Steam · " + partName(STEAM_PARTS.find((x) => x[0] === p[0])), path: ICON.tune, run: () => url("steam://settings/" + p[0]) }))));
     function randomGame() {
         const all = nav() ? nav().games() : [];
         if (all.length) go("/library/app/" + all[Math.floor(Math.random() * all.length)].appid);

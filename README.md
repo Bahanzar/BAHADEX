@@ -6,7 +6,7 @@
 
 A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
-`0.7.3 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
+`0.7.4 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 </div>
 
 > [!IMPORTANT]
-> **This is a beta (0.7.3), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
+> **This is a beta (0.7.4), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## One search for everything
 
@@ -49,10 +49,13 @@ Covers turn like a game box when you point at them, and can carry a Play button 
 
 Rest on a cover for a second and a card opens beside it, with scores, size on disk and how far you are against How Long To Beat. The one in this picture is the detailed version, which adds OpenCritic and achievements.
 
-Two optional features for the top of the library home are off at first (shown above as a band and its own shelf). Turn them on in **BAHADEX Settings → Library**:
+Three optional features for the top of the library home are off at first (the first two are shown above as a band and a shelf). Turn them on in **BAHADEX Settings → Library**:
 
 - **Continue playing** keeps your last played game at the top of the library home, with Play, your playtime and the games before it. It can be a thin line, a band (as shown above) or a big stage.
 - **Next Up** is a list of the games you mean to play, in your own order. Right-click a game to add it, and drag to sort. The list sits inside Continue playing or on a shelf of its own, and a game leaves it once you have played it for 30 minutes.
+- **Last 2 weeks** sums up your last two weeks: hours, achievements, screenshots, new games and disk space. It can be one line, a band that shows how your time was split, or a full width view with your achievements by day and the rarest ones, over the picture of the game you played most.
+
+![Last 2 weeks at the top of the library: most played games, achievements by day and the rarest ones, over the picture of Valheim](https://github.com/Bahanzar/BAHADEX/blob/assets/last-two-weeks.webp?raw=true)
 
 Collections open like a fan of five covers when you point at them, with a pin button to keep favorites first and a dice button to pick a random game (shown here in the **Deep Night** theme).
 

@@ -541,6 +541,44 @@
                 }
             }
         },
+        "Last 2 Weeks": {
+            "tab": "Library",
+            "description": "Top of the library home: your games, achievements and disk space over the last two weeks.",
+            "default": "Off",
+            "values": {
+                "Off": {},
+                "One Line": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/TwoWeeksLine.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/LastTwoWeeks.js"
+                    }
+                },
+                "Band": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/TwoWeeksBand.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/LastTwoWeeks.js"
+                    }
+                },
+                "Detailed": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/TwoWeeksFull.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"],
+                        "src": "steam/LastTwoWeeks.js"
+                    }
+                }
+            }
+        },
         "Cover Position": {
             "tab": "Library",
             "description": "On a game's page: the cover right or left, with the texts beside it or aligned right.",
@@ -1311,6 +1349,10 @@
         },
         {
             "MatchRegexString": "^Steam$",
+            "TargetJs": "steam/HomeTop.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
             "TargetCss": "steam/SearchPanel.css",
             "TargetJs": "steam/SearchPanel.js"
         },
@@ -1778,5 +1820,5 @@
     "name": "BAHADEX",
     "splash_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/library.webp",
     "tags": ["Dark", "Light", "OLED", "Redesign", "Customizable"],
-    "version": "0.7.3-beta"
+    "version": "0.7.4-beta"
 }

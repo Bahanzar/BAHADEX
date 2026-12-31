@@ -637,6 +637,21 @@ html.sd-wl.sd-sky .sd-wl-bar {
     color: var(--wl-muted);
     margin-top: -6px;
 }
+.sd-wl-meta-bar .sd-wl-sum {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+.sd-wl-meta-bar .sd-wl-sum b {
+    color: var(--wl-text) !important;
+    font-size: 16px;
+    font-weight: 600;
+}
+.sd-wl-meta-bar .sd-wl-sum em {
+    color: var(--wl-sale);
+    font-style: normal;
+    font-weight: 600;
+}
 
 .sd-wl-grid {
     display: grid;

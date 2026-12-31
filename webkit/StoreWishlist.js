@@ -105,6 +105,7 @@
         featAch: "Başarımlar",
         featCloud: "Steam Cloud",
         featDeck: "Deck Onaylı",
+        featDeckOk: "Deck'te Oynanır",
         featWorkshop: "Atölye",
         featRemote: "Remote Play",
         featCards: "Kartlar",
@@ -141,6 +142,8 @@
         tgtClear: "Sil",
         view: "Görünüm",
         showing: (a, b) => Number(b).toLocaleString("tr-TR") + " ögeden " + Number(a).toLocaleString("tr-TR") + " tanesi gösteriliyor",
+        priced: (n) => Number(n).toLocaleString("tr-TR") + " tanesinin fiyatı belli",
+        saveSum: (s) => s + " tasarruf",
         hydrating: (done, total) => "İstek listesi yükleniyor (" + done + "/" + total + ")…",
         badgeDemo: "Demo",
         badgeOwn: "Kütüphanede",
@@ -255,6 +258,7 @@
         featAch: "Achievements",
         featCloud: "Steam Cloud",
         featDeck: "Deck Verified",
+        featDeckOk: "Deck Playable",
         featWorkshop: "Workshop",
         featRemote: "Remote Play",
         featCards: "Trading Cards",
@@ -291,6 +295,8 @@
         tgtClear: "Clear",
         view: "View",
         showing: (a, b) => "Showing " + Number(a).toLocaleString("en-US") + " of " + Number(b).toLocaleString("en-US"),
+        priced: (n) => Number(n).toLocaleString("en-US") + " with a price",
+        saveSum: (s) => "Save " + s,
         hydrating: (done, total) => "Loading wishlist (" + done + "/" + total + ")…",
         badgeDemo: "Demo",
         badgeOwn: "In Library",
@@ -464,7 +470,7 @@
     const data = {
         country: "US",
         language: TR ? "turkish" : "english",
-        currencySym: "$",
+        priceLike: "$0.00",
         ownerSteamId: "",
         viewerSteamId: "",
         isOwnWishlist: false,
@@ -757,10 +763,12 @@
             missHtml;
     }
 
-    function detectCurrencySymbol(formatted) {
-        if (!formatted || typeof formatted !== "string") return;
-        const m = formatted.match(/^([^\d\s.,]+)/) || formatted.match(/([^\d\s.,]+)$/);
-        if (m && m[1] && m[1].length <= 4) data.currencySym = m[1];
+    /* Sums are written the way Steam writes the longest price on the list: its symbol, separators and decimals. */
+    const PRICE_NUM = /\d[\d.,\s]*(?:\d|--)|\d/;
+    let priceRank = 0;
+    function learnPrice(text) {
+        const n = (PRICE_NUM.exec(text) || [""])[0], rank = n ? n.length + (/[.,](?:\d\d|--)$/.test(n) ? 100 : 0) : 0;
+        if (rank && rank >= priceRank) { priceRank = rank; data.priceLike = text; }
     }
 
     function cleanStopLabel(fmt) {
@@ -816,7 +824,6 @@
         next.push(-1);
         priceStops = next;
         priceStopsLoaded = true;
-        if (norm[0] && norm[0].label) detectCurrencySymbol(norm[0].label);
         if (wasAny) {
             state.priceIdx = priceStops.length - 1;
         } else if (prevCents === 0) {
@@ -867,15 +874,30 @@
         if (cents < 0) return T.priceAny;
         if (cents === 0) return T.priceFree;
         if (priceStopLabels.has(cents)) return priceStopLabels.get(cents);
-        const sym = data.currencySym || "$";
-        const val = Math.round(cents / 100);
-        return (sym === "₺" || sym === "€" && TR) ? (val + sym) : (sym + val);
+        return cleanStopLabel(fmtMoney(cents));
     }
 
     function fmtMoney(cents) {
-        const sym = data.currencySym || "$";
-        const val = (Math.max(0, Number(cents) || 0) / 100).toFixed(2);
-        return (sym === "₺" || (sym === "€" && TR)) ? (val + sym) : (sym + val);
+        const n = PRICE_NUM.exec(data.priceLike)[0], dec = (/([.,])(?:\d\d|--)$/.exec(n) || [])[1] || "";
+        const gap = (/^\d{1,3}([.,\s])\d{3}(?!\d)/.exec(n) || [])[1] || (dec === "," ? "." : /^\d{4}/.test(n) ? "" : ",");
+        const c = Math.max(0, Math.round(Number(cents) || 0)), whole = dec ? Math.floor(c / 100) : Math.round(c / 100);
+        const text = String(whole).replace(/\B(?=(\d{3})+$)/g, gap) + (dec ? dec + String(c % 100).padStart(2, "0") : "");
+        return data.priceLike.replace(PRICE_NUM, () => text);
+    }
+
+    /* What everything on this list costs today: categories and filters change it. */
+    function totalHtml(list) {
+        let n = 0, now = 0, full = 0;
+        list.forEach((x) => {
+            const it = x.item;
+            if (!it || !(it.finalCents > 0)) return;
+            n++;
+            now += it.finalCents;
+            full += Math.max(it.origCents || 0, it.finalCents);
+        });
+        if (n < 2) return "";
+        return '<span>' + esc(T.priced(n)) + '</span><b class="discount_final_price">' + esc(fmtMoney(now)) + '</b>' +
+            (full > now ? '<s>' + esc(fmtMoney(full)) + '</s><em>' + esc(T.saveSum(fmtMoney(full - now))) + '</em>' : '');
     }
 
     function saveTargets() {
@@ -914,7 +936,7 @@
         const formattedOrig = (bpo && bpo.formatted_original_price) || (prev.formattedOrig || "");
         const ad = bpo && Array.isArray(bpo.active_discounts) ? bpo.active_discounts[0] : null;
         const endTs = Number((ad && ad.discount_end_date) || prev.endTs || 0);
-        if (formattedFinal && finalCents > 0) detectCurrencySymbol(formattedFinal);
+        if (formattedFinal && finalCents > 0) learnPrice(formattedFinal);
 
         const rel = raw.release || null;
         const isComingSoon = rel ? Boolean(rel.is_coming_soon) : Boolean(prev.isComingSoon);
@@ -957,6 +979,7 @@
         const deckVerified = Boolean(
             (raw.platforms && Number(raw.platforms.steam_deck_compat_category || 0) === 3) || prev.deckVerified
         );
+        const deckPlayable = deckVerified || Boolean(raw.platforms ? Number(raw.platforms.steam_deck_compat_category || 0) === 2 : prev.deckPlayable);
         const isVrOnly = Boolean(
             (raw.platforms && raw.platforms.vr_support && raw.platforms.vr_support.vrhmd_only) ||
             (featIds && featIds.indexOf(54) >= 0) || prev.isVrOnly
@@ -1022,6 +1045,7 @@
             hasRemotePlay: hasRemotePlay,
             hasCards: hasCards,
             deckVerified: deckVerified,
+            deckPlayable: deckPlayable,
             isVrOnly: isVrOnly,
             hasIap: Boolean((featIds && featIds.indexOf(35) >= 0) || (playerIds && playerIds.indexOf(35) >= 0) || prev.hasIap),
             isVr: isVr,
@@ -1297,7 +1321,7 @@
 
     function computeFacets() {
         const typeCounts = {};
-        const featCounts = { demo: 0, ea: 0, sp: 0, mp: 0, coop: 0, ctrl: 0, ach: 0, cloud: 0, deck: 0, workshop: 0, remote: 0, cards: 0 };
+        const featCounts = { demo: 0, ea: 0, sp: 0, mp: 0, coop: 0, ctrl: 0, ach: 0, cloud: 0, deck: 0, deckOk: 0, workshop: 0, remote: 0, cards: 0 };
         const tagCounts = new Map();
         let onSale = 0, deep75 = 0, upcoming = 0, withDemo = 0, targetHit = 0, vrOnlyCount = 0, iapCount = 0;
 
@@ -1319,6 +1343,7 @@
             if (it.hasAch) featCounts.ach++;
             if (it.hasCloud) featCounts.cloud++;
             if (it.deckVerified) featCounts.deck++;
+            if (it.deckPlayable) featCounts.deckOk++;
             if (it.hasWorkshop) featCounts.workshop++;
             if (it.hasRemotePlay) featCounts.remote++;
             if (it.hasCards) featCounts.cards++;
@@ -1349,6 +1374,7 @@
             { key: "ach",      label: T.featAch,      count: featCounts.ach },
             { key: "cloud",    label: T.featCloud,    count: featCounts.cloud },
             { key: "deck",     label: T.featDeck,     count: featCounts.deck },
+            { key: "deckOk",   label: T.featDeckOk,   count: featCounts.deckOk },
             { key: "workshop", label: T.featWorkshop, count: featCounts.workshop },
             { key: "remote",   label: T.featRemote,   count: featCounts.remote },
             { key: "cards",    label: T.featCards,    count: featCounts.cards },
@@ -1432,6 +1458,7 @@
                 if (state.fFeats.has("ach") && !it.hasAch) continue;
                 if (state.fFeats.has("cloud") && !it.hasCloud) continue;
                 if (state.fFeats.has("deck") && !it.deckVerified) continue;
+                if (state.fFeats.has("deckOk") && !it.deckPlayable) continue;
                 if (state.fFeats.has("workshop") && !it.hasWorkshop) continue;
                 if (state.fFeats.has("remote") && !it.hasRemotePlay) continue;
                 if (state.fFeats.has("cards") && !it.hasCards) continue;
@@ -2810,7 +2837,7 @@
             if (state.fHideIap) chips.push({ k: "hideiap", lbl: "− " + T.fHideIap, excl: true });
             if (state.fLang >= 0) chips.push({ k: "lang", lbl: LANG_BY_ID.get(state.fLang) || String(state.fLang) });
             if (state.fType !== "all") chips.push({ k: "type", lbl: T.types[state.fType] || state.fType });
-            const featLbl = { demo: T.featDemo, ea: T.featEa, sp: T.featSp, mp: T.featMp, coop: T.featCoop, ctrl: T.featCtrl, ach: T.featAch, cloud: T.featCloud, deck: T.featDeck, workshop: T.featWorkshop, remote: T.featRemote, cards: T.featCards };
+            const featLbl = { demo: T.featDemo, ea: T.featEa, sp: T.featSp, mp: T.featMp, coop: T.featCoop, ctrl: T.featCtrl, ach: T.featAch, cloud: T.featCloud, deck: T.featDeck, deckOk: T.featDeckOk, workshop: T.featWorkshop, remote: T.featRemote, cards: T.featCards };
             state.fFeats.forEach((fk) => chips.push({ k: "feat:" + fk, lbl: featLbl[fk] || fk }));
             state.fTags.forEach((tid) => chips.push({ k: "tag:" + tid, lbl: data.tagNames[tid] || ("#" + tid) }));
             if (state.query.trim()) chips.push({ k: "query", lbl: '“' + state.query.trim() + '”' });
@@ -2833,10 +2860,10 @@
 
         if (meta) {
             const leftTxt = list.length ? T.showing(slice.length, list.length) : T.itemsCount(0);
-            const rightTxt = (!data.allHydrated && data.entries.length > data.hydratedCount)
-                ? T.hydrating(Math.min(data.hydratedCount, data.entries.length), data.entries.length)
-                : "";
-            meta.innerHTML = '<span>' + esc(leftTxt) + '</span><span>' + esc(rightTxt) + '</span>';
+            const right = !data.allHydrated && data.entries.length > data.hydratedCount
+                ? esc(T.hydrating(Math.min(data.hydratedCount, data.entries.length), data.entries.length))
+                : totalHtml(list);
+            meta.innerHTML = '<span>' + esc(leftTxt) + '</span><span class="sd-wl-sum discount_prices">' + right + '</span>';
         }
 
         if (!body) return;
@@ -3152,7 +3179,7 @@
                     '</div>'
                 ) : '') +
                 '<div class="sd-wl-pb-bwrap">' +
-                '<span>' + esc(T.planBudget) + ' (' + esc(data.currencySym || "$") + ')</span>' +
+                '<span>' + esc(T.planBudget) + ' (' + esc(data.priceLike.replace(PRICE_NUM, "").trim()) + ')</span>' +
                 '<input type="number" min="1" step="5" class="sd-wl-pb-binp" id="sd-wl-pb-binp" value="' + esc(bVal) + '" placeholder="30">' +
                 '<span id="sd-wl-pb-rem-slot">' + remHtml + '</span>' +
                 '</div>' +

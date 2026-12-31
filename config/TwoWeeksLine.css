@@ -1,0 +1,3 @@
+/* Setting "Last 2 Weeks" = One Line. */
+@import url(../steam/LastTwoWeeks.css);
+:root { --sd-two-weeks: line; }

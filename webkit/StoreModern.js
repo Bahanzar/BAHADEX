@@ -728,18 +728,18 @@ function facts() {
   const date = $(".glance_ctn .release_date .date");
   if (date) add(L("Release date", "Çıkış tarihi"), document.createTextNode(date.textContent.trim()));
   const gm = $("#genresAndManufacturer");
-  const genre = gm && $$("b", gm).find((b) => /genre|tür/i.test(b.textContent));
+  const genre = gm && $$("b", gm).find((b) => b.nextElementSibling && $('a[href*="/genre/"]', b.nextElementSibling));
   if (genre && genre.nextElementSibling) add(L("Genre", "Tür"), genre.nextElementSibling.cloneNode(true));
   $$(".glance_ctn .dev_row").forEach((d) => {
     const sub = $(".subtitle", d);
     const list = $(".summary", d);
     if (!sub || !list) return;
-    const pub = /publisher|yayıncı/i.test(sub.textContent);
+    const pub = list.id !== "developers_list";
     const v = document.createDocumentFragment();
     $$("a", list).forEach((a, i) => { if (i) v.append(", "); v.append(a.cloneNode(true)); });
     add(pub ? L("Publisher", "Yayıncı") : L("Developer", "Geliştirici"), v);
   });
-  const fr = gm && $$("b", gm).find((b) => /franchise|seri/i.test(b.textContent));
+  const fr = gm && $$("b", gm).find((b) => b.nextElementSibling && b.nextElementSibling.matches('a[href*="/franchise/"], a[href*="franchise="]'));
   if (fr) {
     const v = document.createDocumentFragment();
     let n = fr.nextElementSibling, i = 0;
@@ -2173,7 +2173,9 @@ function languages() {
   if (!rows.length) return null;
   const keys = Array.isArray(window.g_Languages) && window.g_Languages.length ? window.g_Languages : ["english"];
   const find = (k) => { const n = LANG_NAMES[k] || [k]; return rows.find((r) => n.some((x) => x.toLowerCase() === r.name.toLowerCase())); };
-  const mine = keys.map((k) => ({ k, row: find(k), label: (LANG_NAMES[k] || [k])[TR ? 1 : 0] })).slice(0, 3);
+  /* In every other language Steam's names are its own; the table starts with yours, in this order. */
+  const own = !/^(en|tr)/i.test(document.documentElement.lang || "en");
+  const mine = keys.map((k, i) => { const row = own ? rows[i] : find(k); return { k, row, label: own && row ? row.name : (LANG_NAMES[k] || [k])[TR ? 1 : 0] }; }).slice(0, 3);
   const card = el("div", "sd-sm-langblk");
   const COLS = [L("Interface", "Arayüz"), L("Full audio", "Seslendirme"), L("Subtitles", "Altyazı")];
   mine.forEach((m) => {

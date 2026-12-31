@@ -1,6 +1,26 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.7.4-beta",
+        top: [
+            { en: ["Your last two weeks", "At the top of the library: your games, achievements by day and the rarest ones. Turn it on in BAHADEX Settings, Library: Last 2 weeks."],
+              tr: ["Son iki haftan", "Kütüphanenin en üstünde: oyunların, günlere göre başarımların ve en nadirleri. BAHADEX Ayarları → Kütüphane → Son 2 hafta ile açılır."] },
+            { en: ["What your wishlist costs", "The total of the games on the page and how much you save today. Pick a category to see only its total."],
+              tr: ["İstek listen kaç para", "Sayfadaki oyunların toplamı ve bugünkü tasarrufun. Bir kategori seçersen yalnız onun toplamı."] },
+            { en: ["Steam's settings from the search", "Ctrl + Space finds single settings of Steam, such as \"download limit\", and opens the right section."],
+              tr: ["Steam'in ayarları aramada", "Ctrl + Boşluk Steam'in ayarlarını tek tek bulur (\"indirme sınırı\" gibi) ve doğru bölümü açar."] },
+        ],
+        better: [
+            ["The library home scrolls without a scrollbar", "Kütüphane ana sayfası kaydırma çubuğu olmadan kayıyor"],
+            ["Wishlist: a Deck Playable filter beside Deck Verified", "İstek listesi: Deck Onaylı'nın yanında Deck'te Oynanır filtresi"],
+        ],
+        fixed: [
+            ["Store pages in other languages: a game's language support, genre and series are shown correctly", "Başka dillerdeki mağaza sayfaları: oyunun dil desteği, türü ve serisi doğru görünüyor"],
+            ["Totals are written like Steam's own prices in every currency", "Toplamlar her para biriminde Steam'in fiyatları gibi yazılıyor"],
+            ["The card after an update left out the main news from its number of new things", "Güncelleme kartı yeniliklerin sayısına öne çıkanları katmıyordu"],
+        ],
+    },
+    {
         v: "0.7.3-beta",
         top: [
             { en: ["A tab for free games", "On Discounts & Deals: paid games that are free to keep today, and every free to play game."],

@@ -127,7 +127,7 @@
         const x = button("sd-upd-x", "", closeCard), words = el("div");
         x.setAttribute("aria-label", T.close);
         x.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
-        const count = T.count(size(list, "fresh"), size(list, "fixed"));
+        const count = T.count(size(list, "top") + size(list, "fresh"), size(list, "fixed"));
         words.append(el("b", "", T.updated), el("span", "", pretty(now) + (count ? ": " + count : "")));
         card.append(words, x, button("sd-upd-ok", T.see, () => { closeCard(); open(list); }));
         document.body.append(card);

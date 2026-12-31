@@ -226,3 +226,6 @@ html.responsive:not(#sd-none) .apphub_background {
 @container style(--sd-continue: stage) {
     #sd-vx-search .sd-vx-field { background: color-mix(in srgb, var(--bx-window) 88%, transparent) !important; }
 }
+@container style(--sd-two-weeks: full) {
+    #sd-vx-search .sd-vx-field { background: color-mix(in srgb, var(--bx-window) 88%, transparent) !important; }
+}

@@ -1,0 +1,72 @@
+/* Library home: the picture of a full width section, from the top of the window down (steam/HomeTop.js). */
+.sd-ht-art {
+    --wash:
+        linear-gradient(0deg, transparent, #000 38%),
+        linear-gradient(90deg, rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.26) max(30%, 480px), rgb(0 0 0 / 0.76) max(56%, 720px), #000 max(76%, 960px));
+    position: absolute;
+    inset: calc(-1 * var(--sd-ht-rise, 0px)) 0 0;
+    width: 100%;
+    -webkit-mask-image: var(--wash);
+    mask-image: var(--wash);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    pointer-events: none;
+}
+.sd-ht-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+.sd-ht-art img[hidden] {
+    display: none;
+}
+/* Text all over it: 4.5:1 even on a white picture. A bright picture (--sd-ht-bright, 0 to 1) is held back more. Light has its own values. */
+.sd-ht-art.is-veiled {
+    --veil: #000;
+    --most: calc(66% + 18% * var(--sd-ht-bright, 0.3));
+    --least: calc(12% + 84% * var(--sd-ht-bright, 0.3));
+    --wash: linear-gradient(0deg, transparent, #000 90px);
+}
+.sd-ht-art.is-veiled::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--veil) var(--least), transparent), color-mix(in srgb, var(--veil) var(--most), transparent) calc(var(--sd-ht-rise, 0px) + 12px));
+}
+.sd-ht-sky {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    z-index: -1;
+    height: var(--sd-ht-rise);
+    overflow: hidden;
+    pointer-events: none;
+}
+.sd-ht-sky.sd-ht-sky .sd-ht-art {
+    inset: 0 0 auto;
+    height: calc(var(--sd-ht-rise) + var(--sd-ht-tall));
+    animation: sd-ht-rise linear both;
+    animation-timeline: --sd-ht;
+    animation-range: 0px calc(var(--sd-ht-rise) + var(--sd-ht-tall));
+}
+@keyframes sd-ht-rise { to { transform: translateY(-100%); } }
+._39oUCO1OuizVPwcnnv88no[data-sd-ht][data-sd-ht] {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    border-bottom-color: transparent !important;
+}
+.sd-ht-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 260px 56px at 100% 0, color-mix(in srgb, var(--bx-window) 90%, transparent), color-mix(in srgb, var(--bx-window) 66%, transparent) 55%, transparent);
+}
+._39oUCO1OuizVPwcnnv88no[data-sd-ht][data-sd-ht] .qP17eBPXkfezFfexZ4hC3:not(:hover) {
+    opacity: 0.75;
+}
+:root:is(.sd-yr-open, .sd-cal-open, .sd-ap-open, .sd-fd-open:not(.sd-fd-away)) .sd-ht-sky {
+    display: none !important;
+}

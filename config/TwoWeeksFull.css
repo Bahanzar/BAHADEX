@@ -1,0 +1,3 @@
+/* Setting "Last 2 Weeks" = Detailed. */
+@import url(../steam/LastTwoWeeks.css);
+:root { --sd-two-weeks: full; timeline-scope: --sd-ht; }

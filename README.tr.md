@@ -6,7 +6,7 @@
 
 Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekranlarının baştan tasarımı — tek bir uygulama hissi için, [Millennium](https://steambrew.app) üzerinde.
 
-`0.7.3 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
+`0.7.4 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
 
 [English](https://github.com/Bahanzar/BAHADEX/blob/main/README.md) · **Türkçe** · [Kurulum](#kurulum) · [Gizlilik](#hesabın-ve-bilgilerin) · [Ayrıntılar](https://github.com/Bahanzar/BAHADEX/blob/main/docs/AYRINTILAR.md) · [Değişiklikler (EN)](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Hata bildir](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekr
 </div>
 
 > [!IMPORTANT]
-> **Bu bir beta sürümüdür (0.7.3), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
+> **Bu bir beta sürümüdür (0.7.4), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## Her şey için tek arama
 
@@ -49,10 +49,13 @@ Kapaklar, üzerine gelince oyun kutusu gibi döner; istersen üzerlerinde bir Oy
 
 Bir kapağın üzerinde bir saniye durunca yanında bir kart açılır: puanları, diskteki yeri ve How Long To Beat sürelerine göre ilerlemen. Resimdeki kart ayrıntılı olanı; OpenCritic puanını ve başarımları da gösterir.
 
-Kütüphane ana sayfasının üst kısmı için isteğe bağlı iki özellik başta kapalıdır (yukarıda şerit ve ayrı raf hâliyle görünüyor). **BAHADEX Ayarları → Kütüphane** bölümünden açabilirsin:
+Kütüphane ana sayfasının üst kısmı için isteğe bağlı üç özellik başta kapalıdır (ilk ikisi yukarıda şerit ve ayrı raf hâliyle görünüyor). **BAHADEX Ayarları → Kütüphane** bölümünden açabilirsin:
 
 - **Devam et** (Continue playing), son oynadığın oyunu ana sayfanın en üstünde tutar; Oyna düğmesi, oynama süren ve daha önce oynadıkların da yanındadır. İnce bir satır, bir şerit (yukarıdaki gibi) ya da büyük bir sahne olabilir.
 - **Sıradakiler** (Next Up), oynamayı düşündüğün oyunların kendi sıranla tuttuğun listesidir. Oyuna sağ tıklayıp ekler, sürükleyip sıralarsın. Liste Devam et'in içinde ya da kendi rafında durur; eklediğin oyunu 30 dakika oynayınca listeden kendiliğinden çıkar.
+- **Son 2 hafta** (Last 2 weeks), son iki haftanın özetidir: oynama süresi, başarımlar, ekran görüntüleri, yeni oyunlar ve disk alanı. Tek satır, sürenin oyunlara dağılımını gösteren bir şerit ya da günlere göre başarımlarını ve en nadirlerini, en çok oynadığın oyunun resmi üstünde gösteren tam genişlikte bir görünüm olabilir.
+
+![Kütüphanenin en üstünde Son 2 hafta: en çok oynananlar, günlere göre başarımlar ve en nadirleri, arkada Valheim'in resmi](https://github.com/Bahanzar/BAHADEX/blob/assets/last-two-weeks.webp?raw=true)
 
 Koleksiyonlar, üzerine gelince beş kapaklık bir yelpaze gibi açılır; favorilerini en başa sabitleyebilir ya da zar düğmesiyle içinden rastgele bir oyun seçtirebilirsin (burada **Deep Night** temasıyla).
 

@@ -52,7 +52,7 @@
     const CACHE_LS = ["sd-fr-wish-v1", "sd-fx-rates-v1",
         "sd-cg-stats-v4", "sd-vx-counts-v1", "sd-feed-items-v3", "sd-feed-pkgs-v1", "sd-cal-v5", "sd-news-v2",
         "sd-achpage-v1", "sd-vx-apptypes-v1", "sd-franchise-v1", "sd-ach-cache-v1", "sd-nw-v1", "sd-hltb-v1",
-        "sd-reldates-v1", "sd-rvcount-v1", "sd-early-v1", "sd-friends-play", "sd-makers-v1", "sd-critics-v1", "sd-fnews-news-v1", "sd-fnews-apps-v1", "sd-ghc-genres-v1", "sd-gpm-upd-v1", "sd-yearrev-v1", "sd-cf-snap-v1", "sd-game-color-v1", "BAHADEX.delisted.v1"];
+        "sd-reldates-v1", "sd-rvcount-v1", "sd-early-v1", "sd-friends-play", "sd-makers-v1", "sd-critics-v1", "sd-fnews-news-v1", "sd-fnews-apps-v1", "sd-ghc-genres-v1", "sd-gpm-upd-v1", "sd-yearrev-v1", "sd-cf-snap-v1", "sd-game-color-v1", "sd-lw-v2", "BAHADEX.delisted.v1"];
 
     const T = TR ? {
         backup: "Yedekle", backupP: "BAHADEX verini bir dosyaya kaydet; Steam'i yeniden kurunca ya da başka bir bilgisayarda geri yükle.",

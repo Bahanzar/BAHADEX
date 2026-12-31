@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.4 beta
+
+- New, off by default: Last 2 weeks (BAHADEX Settings, Library). A card on the library home with your hours, achievements, screenshots, new games and the disk space your games take. One Line has the numbers, Band adds how your time was split between games, each in its own color, and Detailed fills the top of the library with your most played games, your achievements day by day and the rarest ones, over the picture of the game you played most. Click a day in the chart to list its achievements. With Continue playing it comes first, and a Stage below it becomes a card. Hidden games are left out. Everything comes from Steam; how rare an achievement is comes from Steam's public list.
+- The library home scrolls without a scrollbar, and the picture of Continue playing (Stage) reaches the right edge of the window.
+- Wishlist: what the games on the page cost today, their usual price and how much you save, at the right of the line above them. It follows the category, tab, search and filters, so you can see the total of a single category. Games without a price yet are not in it.
+- Wishlist: a Deck Playable filter beside Deck Verified. It lists the games that are playable or verified.
+- Search (Ctrl + Space): fifty of Steam's own settings by name, such as the download limit, the language or the performance monitor. Enter opens Steam's settings at the right section. English and Turkish words work in both languages.
+- Fixed, for Steam in a language other than English and Turkish: the store game page said a game did not support your language when it did, and left out its genre and series.
+- Fixed: the totals the theme adds up (the wishlist plan, the missing games of a series) are written like Steam's own prices in every currency.
+- Fixed: the card after an update left out the main news from its number of new things.
+
 ## 0.7.3 beta
 
 - New: a welcome window on the first start of the theme. Pick a theme and a color while the library behind it changes, turn on the features that come off (Continue playing, Next Up, colors from the cover, price conversion, friends inside Steam), and read a few tips. It appears once, only for a new install; open it again from the bottom left of BAHADEX Settings.

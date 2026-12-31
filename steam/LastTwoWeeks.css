@@ -1,0 +1,470 @@
+/* Library home: "Last 2 Weeks", in its three sizes. */
+@import url(HomeTop.css);
+.sd-lw {
+    container-type: inline-size;
+    position: relative;
+    display: block !important;
+    box-sizing: border-box;
+    margin: 8px 14px 6px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--bx-panel);
+    color: var(--bx-text);
+    font-family: inherit;
+    font-size: 14px;
+    -webkit-app-region: no-drag;
+}
+.sd-lw :is(h3, p) {
+    margin: 0;
+    font: inherit;
+}
+.sd-lw button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.sd-lw button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 60%, var(--bx-text));
+    outline-offset: -2px;
+}
+.sd-lw svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.sd-lw img[hidden] {
+    display: none;
+}
+.sd-lw .sd-lw-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 30px;
+}
+.sd-lw .sd-lw-title {
+    flex: none;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.sd-lw .sd-lw-figs {
+    display: flex;
+    gap: 6px 28px;
+    min-width: 0;
+}
+.sd-lw .sd-lw-fig {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+.sd-lw .sd-lw-fig svg,
+.sd-lw .sd-lw-fig span,
+.sd-lw .sd-lw-q,
+.sd-lw .sd-lw-none,
+.sd-lw small,
+.sd-lw h3 {
+    color: var(--bx-text-2);
+}
+.sd-lw .sd-lw-fig b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.sd-lw button.sd-lw-fig:hover :is(b, span),
+.sd-lw button:hover .sd-lw-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+/* A color of its own for each game, turned around the wheel from the accent color; neighbors stay far apart. */
+.sd-lw :is(.sd-lw-bar i, .sd-lw-dot) {
+    background: oklch(from var(--accent) calc(var(--lw-l, 0.72) + var(--up, 0)) clamp(0.12, c, 0.16) calc(h + var(--turn, 0)));
+}
+.sd-lw i.is-2 { --turn: 180; --up: 0.06; }
+.sd-lw i.is-3 { --turn: 60; }
+.sd-lw i.is-4 { --turn: 240; --up: 0.04; }
+.sd-lw i.is-5 { --turn: 120; }
+.sd-lw i.is-6 { --turn: 300; --up: 0.04; }
+.sd-lw :is(.sd-lw-bar i, .sd-lw-dot).is-rest {
+    background: color-mix(in srgb, var(--bx-text) 50%, var(--bx-panel));
+}
+.sd-lw .sd-lw-bar {
+    display: flex;
+    gap: 2px;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+.sd-lw .sd-lw-bar i {
+    flex: 1 1 0;
+    min-width: 3px;
+}
+.sd-lw .sd-lw-dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+}
+.sd-lw .sd-lw-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sd-lw .sd-lw-q {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sd-lw.is-line {
+    border-radius: 10px;
+}
+.sd-lw.is-line .sd-lw-top {
+    justify-content: flex-start;
+    gap: 26px;
+    height: 52px;
+    padding: 0 10px 0 18px;
+}
+.sd-lw.is-line .sd-lw-title {
+    font-size: 15px;
+}
+.sd-lw.is-line .sd-lw-figs {
+    flex: 1 1 0;
+    gap: 24px;
+    overflow: hidden;
+}
+.sd-lw.is-line .sd-lw-fig {
+    font-size: 14px;
+}
+.sd-lw .sd-lw-icons {
+    display: flex;
+    flex: none;
+}
+.sd-lw .sd-lw-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+}
+.sd-lw .sd-lw-icon:hover {
+    background: color-mix(in srgb, var(--bx-text) 9%, transparent);
+}
+.sd-lw .sd-lw-icon img {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.sd-lw.is-band {
+    padding: 18px 22px;
+}
+.sd-lw.is-band .sd-lw-bar {
+    margin: 18px 0 13px;
+}
+.sd-lw .sd-lw-keys {
+    display: flex;
+    gap: 26px;
+    overflow: hidden;
+}
+.sd-lw .sd-lw-key {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Full width, its picture up to the top of the window (steam/HomeTop.css). */
+.sd-lw.is-full {
+    margin: 0 0 6px;
+    padding: 18px 28px 30px 32px;
+    border-radius: 0;
+    background: none;
+}
+.sd-lw .sd-lw-cols {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.75fr) minmax(0, 0.8fr);
+    gap: 28px 44px;
+    margin-top: 22px;
+}
+.sd-lw .sd-lw-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.sd-lw h3 {
+    margin-bottom: 12px;
+}
+.sd-lw .sd-lw-col .sd-lw-bar {
+    margin-bottom: 12px;
+}
+.sd-lw .sd-lw-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    height: 36px;
+}
+.sd-lw .sd-lw-row .sd-lw-name {
+    flex: 1 1 0;
+}
+.sd-lw .sd-lw-row .sd-lw-q {
+    min-width: 52px;
+    text-align: end;
+}
+.sd-lw .sd-lw-row .sd-lw-q svg {
+    width: 14px;
+    height: 14px;
+    margin-inline-end: 5px;
+    vertical-align: -2px;
+}
+.sd-lw .sd-lw-row img {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+.sd-lw .sd-lw-two {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    line-height: 1.35;
+}
+.sd-lw .sd-lw-two.is-end {
+    flex: none;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+.sd-lw small {
+    overflow: hidden;
+    font-size: 12.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The list keeps the height of its neighbors and scrolls. */
+.sd-lw .is-side {
+    position: relative;
+    min-height: 262px;
+}
+.sd-lw .sd-lw-in {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+}
+.sd-lw .sd-lw-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+.sd-lw .sd-lw-back {
+    margin-inline-start: auto;
+    color: var(--bx-text);
+    font-size: 13px;
+}
+.sd-lw .sd-lw-back:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.sd-lw .sd-lw-list {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-inline: -8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+.sd-lw .sd-lw-none {
+    padding: 5px 8px;
+}
+.sd-lw .sd-lw-row.is-ach {
+    height: 48px;
+    padding: 0 8px;
+    border-radius: 8px;
+}
+.sd-lw .sd-lw-row.is-ach:hover {
+    background: color-mix(in srgb, var(--bx-text) 9%, transparent);
+}
+.sd-lw .sd-lw-row.is-ach img {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+}
+.sd-lw .is-end b {
+    color: var(--band, var(--bx-text-2));
+    font-weight: 600;
+}
+.sd-lw .is-b0 { --band: var(--sd-gold-glow, #f2bd3a); }
+.sd-lw .is-b1 { --band: #c3cad4; }
+.sd-lw .is-b2 { --band: var(--sd-bronze-hi, #e6a874); }
+
+/* The curve, as on a friend's card in the Feed. */
+.sd-lw .sd-lw-chart {
+    --line: color-mix(in srgb, var(--accent) 58%, var(--bx-text));
+    display: grid;
+    flex: 1 1 auto;
+    grid-template: minmax(150px, 1fr) auto / auto minmax(0, 1fr);
+    gap: 0 12px;
+    padding-top: 6px;
+}
+.sd-lw .sd-lw-ys {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin: -8px 0;
+    color: var(--bx-text-2);
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+}
+.sd-lw .sd-lw-xs {
+    position: relative;
+    grid-column: 2;
+    height: 16px;
+    margin-top: 10px;
+    color: var(--bx-text-2);
+    font-size: 12px;
+    line-height: 16px;
+}
+.sd-lw .sd-lw-xs span {
+    position: absolute;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+.sd-lw .sd-lw-xs span:first-child { transform: none; }
+.sd-lw .sd-lw-xs span:last-child { transform: translateX(-100%); }
+.sd-lw .sd-lw-plot {
+    position: relative;
+    min-height: 0;
+    cursor: pointer;
+}
+.sd-lw .sd-lw-plot svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.sd-lw .sd-lw-plot path {
+    stroke: none;
+    vector-effect: non-scaling-stroke;
+}
+.sd-lw .sd-lw-plot .is-grid {
+    stroke: color-mix(in srgb, var(--bx-text) 14%, transparent);
+    stroke-width: 1;
+}
+.sd-lw .sd-lw-plot .is-line {
+    stroke: var(--line);
+    stroke-width: 2.4;
+}
+.sd-lw .sd-lw-plot .is-fill {
+    fill: url(#sd-lw-fill);
+}
+.sd-lw .sd-lw-plot stop {
+    stop-color: var(--line);
+    stop-opacity: 0.34;
+}
+.sd-lw .sd-lw-plot stop + stop {
+    stop-opacity: 0.02;
+}
+.sd-lw .sd-lw-day {
+    --dot: var(--line);
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border: 2px solid var(--dot);
+    border-radius: 50%;
+    background: var(--bx-window);
+    transition: transform 0.12s ease;
+}
+.sd-lw .sd-lw-day.is-rare {
+    --dot: var(--lw-gold, var(--sd-gold-glow, #f2bd3a));
+}
+.sd-lw .sd-lw-day:is(.is-hot, .is-sel) {
+    background: var(--dot);
+    transform: scale(1.3);
+}
+.sd-lw .sd-lw-day.is-sel {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 30%, transparent);
+}
+.sd-lw .sd-lw-guide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: color-mix(in srgb, var(--bx-text) 28%, transparent);
+    opacity: 0;
+    pointer-events: none;
+}
+.sd-lw .sd-lw-tip {
+    position: absolute;
+    z-index: 2;
+    top: -4px;
+    left: 0;
+    display: flex;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    outline: 1px solid color-mix(in srgb, var(--bx-text) 14%, transparent);
+    background: var(--bx-control);
+    font-size: 12.5px;
+    line-height: 16px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    transition: opacity 0.12s ease;
+}
+.sd-lw .sd-lw-tip b {
+    font-weight: 600;
+}
+.sd-lw :is(.sd-lw-tip, .sd-lw-guide).is-on {
+    opacity: 1;
+}
+.sd-lw .sd-lw-busy {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+@container (max-width: 1150px) {
+    .sd-lw:is(.is-full, .is-band) .sd-lw-top { flex-wrap: wrap; }
+    .sd-lw .sd-lw-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sd-lw .is-chart { grid-column: 1 / -1; order: 1; }
+    .sd-lw .sd-lw-chart { height: 200px; }
+}
+@container (max-width: 900px) {
+    .sd-lw:is(.is-full, .is-band) .sd-lw-figs { flex-wrap: wrap; }
+    .sd-lw.is-line .sd-lw-fig span { display: none; }
+}
+@container (max-width: 640px) {
+    .sd-lw .sd-lw-cols { grid-template-columns: minmax(0, 1fr); }
+    .sd-lw .sd-lw-keys { flex-wrap: wrap; gap: 8px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sd-lw * { transition: none !important; }
+}

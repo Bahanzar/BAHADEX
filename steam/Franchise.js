@@ -594,9 +594,13 @@
         else a.sort((x, y) => (x.rel || 9e9) - (y.rel || 9e9) || String(x.sort).localeCompare(String(y.sort), NUM));
         return a;
     }
+    /* The way Steam writes the sample: its symbol, separators and decimals. */
+    const PRICE_NUM = /\d[\d.,\s]*(?:\d|--)|\d/;
     function fmtMoney(cents, sample) {
-        const formatted = (cents / 100).toLocaleString(NUM, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        return /\d/.test(sample) ? sample.replace(/\d[\d.,\s]*\d|\d+/, formatted) : formatted;
+        const like = PRICE_NUM.test(sample) ? sample : "0.00", n = PRICE_NUM.exec(like)[0], dec = (/([.,])(?:\d\d|--)$/.exec(n) || [])[1] || "";
+        const gap = (/^\d{1,3}([.,\s])\d{3}(?!\d)/.exec(n) || [])[1] || (dec === "," ? "." : /^\d{4}/.test(n) ? "" : ",");
+        const whole = dec ? Math.floor(cents / 100) : Math.round(cents / 100);
+        return like.replace(PRICE_NUM, () => String(whole).replace(/\B(?=(\d{3})+$)/g, gap) + (dec ? dec + String(cents % 100).padStart(2, "0") : ""));
     }
     function go(path) {
         try { O.SteamUIStore.WindowStore.MainWindowInstance.m_history.push(path); } catch (e) {}
@@ -942,7 +946,7 @@
             });
             missAside.append(mlist);
             if (priced > 1) {
-                const cur = (shown.find((x) => x.price) || s.miss.find((x) => x.price) || {}).price || "";
+                const cur = shown.reduce((m, x) => (x.cents && x.price.length > m.length ? x.price : m), "");
                 const sum = el("div", "sd-fr-sum");
                 const left = el("span", "sd-fr-suml", T.total);
                 if (priced < shown.length) left.append(el("span", "sd-fr-sumn", " (" + T.priced(priced) + ")"));

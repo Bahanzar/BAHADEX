@@ -1,4 +1,4 @@
-# BAHADEX guide (0.7.3 beta)
+# BAHADEX guide (0.7.4 beta)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 
@@ -28,7 +28,7 @@ The same icons mean the same thing everywhere in Steam: **two sliders** open set
 - Drag its inner edge to make it wider. Push it in, or double-click the edge, to leave only the icons. Point at an icon to open its pages beside it.
 - Downloads appear in the menu while something is downloading, with the speed and the time left.
 - The Steam menu also has product activation, adding a non-Steam game, restart, and the colors of the theme.
-- **Search** opens from the box at the top, or with **Ctrl + Space** on any page. It looks through your library, friends, collections, Steam pages, settings and the store in one list, with a preview beside it. Settings are found by their English or Turkish name. On game pages the box is faint until you point at it.
+- **Search** opens from the box at the top, or with **Ctrl + Space** on any page. It looks through your library, friends, collections, Steam pages, settings and the store in one list, with a preview beside it. Settings are found by their English or Turkish name. Steam's own settings are in it too: "download limit" or "performance monitor" opens Steam's settings at the right section. On game pages the box is faint until you point at it.
   - Use the arrow keys to move, Enter to open and Esc to close.
   - On a game of yours, Enter opens its page, **Ctrl + Enter** plays or installs it and **Shift + Enter** opens its store page. The preview has buttons for both.
   - It runs commands too: restart Steam (asks for a second Enter), reload the interface, Big Picture, add a non-Steam game, Millennium, a random game, and "online", "away", "invisible" or "offline" for your status.
@@ -55,6 +55,8 @@ The same icons mean the same thing everywhere in Steam: **two sliders** open set
 
 - **Continue playing** (off by default) puts your last played game at the top, as a thin line, a band or a large stage, with a Play button and the games before it. Hidden games never appear there.
 - **Next Up** (off by default) is a list of the games you mean to play, in your own order. Right-click a game to add it, and drag the rows to sort them. A game leaves the list by itself once you have played it for 30 minutes after adding it.
+- **Last 2 weeks** (off by default) sums up your last two weeks: hours, achievements, screenshots, new games and the disk space your games take. *One line* has only the numbers, *Band* adds how your time was split between games, each game in its own color. *Detailed* fills the top of the library with your most played games, a chart of your achievements by day and a list of the rarest ones, over the picture of the game you played most. Click a day in the chart to list its achievements, and *Show rarest* or the same day again to go back. Click a game, an achievement, the screenshots or the disk space to open it. Hidden games are left out.
+- **Both together:** Last 2 weeks comes first and Continue playing below it. When both would fill the top, Continue playing becomes a card; a one line or band Last 2 weeks goes below a *Stage*.
 - Point at a shelf's title to move the shelf up or down, or to remove it. Removing a shelf never deletes a game or a collection.
 
 ### All games and collections
@@ -149,6 +151,7 @@ Every new store page is one click away from Steam's own version. **Page width** 
   - The cards look the same as on the other store pages. Point at one to see the trailer, five tags, the description, other scores and play time. In New Additions and Discovered Late the last line says why the game is there, such as "Reached 500 reviews after 25 weeks". **+ Library** adds a free game to your library, **+ Cart** any other game to your cart.
   - ✕ hides a game on this page only; nothing changes in your Steam account. On the first visit New Additions and Discovered Late take about 30 seconds, because the review history of the games is read once. The other tabs are ready at once.
 - The **wishlist** can be shown as covers or as a compact list, with Steam's wishlist categories and filters. It also has:
+  - the total of the games on the page, their usual price and what you save today, above the games. Pick a category or a filter and the total follows; games without a price yet are not in it;
   - a planner that adds up the games you pick against your budget;
   - a bell on each game for a target price. Games that reach it get their own tab.
 - **Hide In-App Purchases** is in the filter of all four pages. Turn it on in one and it is on in the others too; the Free tab has its own. It goes by what the maker of a game says on Steam, and a few do not say it.

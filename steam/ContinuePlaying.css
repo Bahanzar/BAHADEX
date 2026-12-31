@@ -1,4 +1,5 @@
 /* Library home: "Continue Playing", in its three looks. */
+@import url(HomeTop.css);
 .sd-cp {
     container-type: inline-size;
     display: flex !important;
@@ -234,60 +235,19 @@
     border-radius: 0;
     background: none;
 }
-:is(.sd-cp.is-stage, .sd-cp-sky) .sd-cp-art {
-    --wash:
-        linear-gradient(0deg, transparent, #000 38%),
-        linear-gradient(270deg, transparent, #000 8%),
-        linear-gradient(90deg, rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.26) max(30%, 480px), rgb(0 0 0 / 0.76) max(56%, 720px), #000 max(76%, 960px));
-    position: absolute;
-    inset: calc(-1 * var(--sd-cp-rise, 0px)) 0 0;
-    width: 100%;
-    -webkit-mask-image: var(--wash);
-    mask-image: var(--wash);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-}
-.sd-cp-sky {
-    display: block !important;
-    position: absolute;
-    top: 0;
-    z-index: -1;
-    height: var(--sd-cp-rise);
+/* Below a full width "Last 2 Weeks" it is a card (steam/HomeTop.js). */
+.sd-cp.is-stage.is-card {
+    height: 236px;
+    margin: 8px 14px 6px;
     overflow: hidden;
-    pointer-events: none;
+    border-radius: 12px;
+    background: var(--bx-panel);
 }
-.sd-cp-sky.sd-cp-sky .sd-cp-art {
-    inset: 0 0 auto;
-    height: calc(var(--sd-cp-rise) + var(--sd-cp-tall));
-    animation: sd-cp-rise linear both;
-    animation-timeline: --sd-cp;
-    animation-range: 0px calc(var(--sd-cp-rise) + var(--sd-cp-tall));
+.sd-cp.is-stage.is-card .sd-cp-main {
+    padding: 0 22px 22px 24px;
 }
-.sd-cp-sky img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-}
-@keyframes sd-cp-rise { to { transform: translateY(-100%); } }
-._39oUCO1OuizVPwcnnv88no[data-sd-cp][data-sd-cp] {
-    position: relative;
-    z-index: 1;
-    isolation: isolate;
-    border-bottom-color: transparent !important;
-}
-.sd-cp-sky::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 260px 56px at 100% 0, color-mix(in srgb, var(--bx-window) 90%, transparent), color-mix(in srgb, var(--bx-window) 66%, transparent) 55%, transparent);
-}
-._39oUCO1OuizVPwcnnv88no[data-sd-cp][data-sd-cp] .qP17eBPXkfezFfexZ4hC3:not(:hover) {
-    opacity: 0.75;
-}
-:root:is(.sd-yr-open, .sd-cal-open, .sd-ap-open, .sd-fd-open:not(.sd-fd-away)) .sd-cp-sky {
-    display: none !important;
+.sd-cp.is-stage.is-card .sd-ht-art {
+    --wash: linear-gradient(90deg, rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.26) max(30%, 480px), rgb(0 0 0 / 0.76) max(56%, 720px), #000 max(76%, 960px));
 }
 .sd-cp.is-stage .sd-cp-text {
     flex-direction: column;
@@ -300,6 +260,9 @@
     font-weight: 700;
     line-height: 1.12;
     text-shadow: 0 0 22px color-mix(in srgb, var(--bx-window) 80%, transparent);
+}
+.sd-cp.is-stage.is-card .sd-cp-name {
+    font-size: 32px;
 }
 .sd-cp.is-stage .sd-cp-fact {
     color: var(--bx-text);

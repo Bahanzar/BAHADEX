@@ -363,6 +363,10 @@ div.LowPerfMode ._39RheXihcN6H2k2muQTjkI ._3DeO92O5aVkcdwEBCJDjWm {
 ::-webkit-scrollbar-thumb:hover {
     background-color: var(--bx-control) !important;
 }
+/* Library home: it scrolls without a bar. */
+._2AUVZlzQq67qe3yhLZsPPB:has(> ._3Sb2o_mQ30IDRh0C72QUUu) {
+    scrollbar-width: none !important;
+}
 
 ._2TKEazUUS3TlniZfpc8OOe,
 ._3wJnTtcTLEp0R7eQj_mK8Y,

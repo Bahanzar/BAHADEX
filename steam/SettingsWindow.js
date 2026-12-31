@@ -38,6 +38,7 @@
           rows: [
               { c: "Continue Playing", kind: "pics", name: t("Continue playing", "Devam et"), desc: t("Your last game, at the top of the home page.", "Son oynadığın oyun, ana sayfanın en üstünde."), w: "home top last game resume ana sayfa üst son oyun" },
               { c: "Next Up", kind: "pics", name: t("Next Up", "Sıradakiler"), desc: t("Your list of games to play next. Right-click a game to add it.", "Oynayacağın oyunların listesi. Eklemek için oyuna sağ tıkla."), w: "queue backlog wish list sıra liste kuyruk" },
+              { c: "Last 2 Weeks", kind: "pics", name: t("Last 2 weeks", "Son 2 hafta"), desc: t("Your games and achievements, at the top of the home page.", "Oyunların ve başarımların, ana sayfanın en üstünde."), w: "recap summary stats playtime recent özet istatistik süre iki hafta disk" },
               { c: "What's New Band", on: yes, off: no, name: t("Steam's news shelf", "Steam'in haber rafı"), desc: t("What's New, on the home page.", "Yenilikler, ana sayfada."), w: "whats new updates news yenilikler haberler güncelleme" },
               { c: "Game Card", kind: "pics", name: t("Info card beside covers", "Kapağın yanındaki bilgi kartı"), desc: t("Opens when you rest on a cover.", "Kapağın üzerinde durunca açılır."), w: "game card hover oyun kartı üzerine gelince" },
               { c: "Play from Cover", kind: "pics", name: t("Play button on covers", "Kapakta Oyna düğmesi"), desc: t("Starts the game without opening its page.", "Oyunu sayfasını açmadan başlatır."), w: "play start launch oyna başlat" },
@@ -115,6 +116,7 @@
     const COVERS = [["Right", t("Cover right", "Kapak sağda")], ["End", t("Cover right, text right", "Kapak sağda, yazılar sağda")], ["Left", t("Cover left", "Kapak solda")],
         ["Split", t("Cover left, text right", "Kapak solda, yazılar sağda")]];
     const CONTS = [["Off", t("Off", "Kapalı")], ["One Line", t("One line", "Tek satır")], ["Band", t("Band", "Şerit")], ["Stage", t("Stage", "Sahne")]];
+    const WEEKS = [["Off", t("Off", "Kapalı")], ["One Line", t("One line", "Tek satır")], ["Band", t("Band", "Şerit")], ["Detailed", t("Detailed", "Ayrıntılı")]];
     const GCARDS = [["Off", t("Off", "Kapalı")], ["Compact", t("Compact", "Kısa")], ["Standard", t("Standard", "Standart")], ["Detailed", t("Detailed", "Ayrıntılı")]];
     const CPLAYS = [["Off", t("Off", "Kapalı")], ["Corner", t("In the corner", "Köşede")], ["Strip", t("Strip at the bottom", "Altta şerit")]];
     const NEXTS = [["Off", t("Off", "Kapalı")], ["In Continue Playing", t("With Continue playing", "Devam et ile")], ["Own Shelf", t("Own shelf", "Ayrı raf")]];
@@ -860,7 +862,40 @@
         for (; y < 90; y += 28) for (let i = 0; i < 7; i++) add(8 + i * 18.5, y, 16, 24, ink, 0.12, 2);
         return s;
     }
-    /* The same drawing with the list in it. */
+    /* The library home with the card of the last two weeks on it. */
+    function weeksPic(doc, mode) {
+        const { s, add } = sheet(doc);
+        const ink = "var(--bx-text)", hot = "var(--accent)";
+        const parts = (x, y, w, h) => [[0.55, 1], [0.24, 0.65], [0.13, 0.4]].forEach((p, i, l) => add(x + w * l.slice(0, i).reduce((n, q) => n + q[0] + 0.02, 0), y, w * p[0], h, hot, p[1], 1));
+        add(0, 0, 144, 90, "var(--bx-window)", 1, 0);
+        let y = 8;
+        if (mode === "One Line") {
+            add(8, 8, 128, 13, ink, 0.12, 3);
+            add(12, 12.5, 18, 4, ink, 0.9);
+            [38, 56, 74].forEach((x) => add(x, 12.5, 13, 4, ink, 0.45));
+            [107, 116, 125].forEach((x) => add(x, 11.5, 6, 6, hot, 1));
+            y = 27;
+        } else if (mode === "Band") {
+            add(8, 8, 128, 27, ink, 0.12, 3);
+            add(13, 13, 22, 4, ink, 0.9);
+            [76, 96, 116].forEach((x) => add(x, 13, 14, 4, ink, 0.45));
+            parts(13, 21, 118, 4);
+            [13, 38, 63].forEach((x) => add(x, 28.5, 18, 3, ink, 0.45));
+            y = 41;
+        } else if (mode === "Detailed") {
+            add(0, 0, 144, 56, ink, 0.2, 0);
+            add(8, 9, 24, 4, ink, 0.95);
+            [80, 100, 120].forEach((x) => add(x, 9, 14, 4, ink, 0.5));
+            parts(8, 19, 36, 4);
+            [27, 34, 41, 48].forEach((v) => { add(8, v, 24, 3, ink, 0.6); add(38, v, 6, 3, ink, 0.4); });
+            [6, 14, 9, 22, 28, 12].forEach((h, i) => add(53 + i * 7, 51 - h, 4.5, h, hot, 0.9, 1));
+            [19, 28, 37, 46].forEach((v) => { add(102, v, 6, 6, ink, 0.6); add(111, v + 1.5, 25, 3, ink, 0.6); });
+            y = 62;
+        }
+        for (; y < 90; y += 28) for (let i = 0; i < 7; i++) add(8 + i * 18.5, y, 16, 24, ink, 0.12, 2);
+        return s;
+    }
+    /* The drawing of "Continue Playing" with the list in it. */
     function nextPic(doc, mode) {
         const s = contPic(doc, mode === "Off" ? "Off" : "Stage"), NS = "http://www.w3.org/2000/svg";
         const add = (x, y, w, h, fill, op) => {
@@ -958,7 +993,7 @@
     }
     const PICS = { "Main Menu Position": [SIDES, menuPic], "Avatar Shape": [AVATARS, avatarPic], "Profile Stats": [STATS, statsPic], "Navigation Bar": [NAVS, navPic],
         "Friends Window": [FWINS, (doc, v) => (v === "Separate Window" ? fwinPic(doc, v) : fsidePic(doc, v))], "Store Game Page": [LAYOUTS, layoutPic], "Store Width": [WIDTHS, widthPic], "Achievement Notification": [ACARDS, toastPic],
-        "Blur Personal Details": [BLURS, blurPic], "Next Up": [NEXTS, nextPic], "Game Card": [GCARDS, cardPic], "Play from Cover": [CPLAYS, playPic], "Continue Playing": [CONTS, contPic], "Cover Position": [COVERS, coverPic], "Friends and Chat": [FLISTS, listPic] };
+        "Blur Personal Details": [BLURS, blurPic], "Next Up": [NEXTS, nextPic], "Game Card": [GCARDS, cardPic], "Play from Cover": [CPLAYS, playPic], "Continue Playing": [CONTS, contPic], "Last 2 Weeks": [WEEKS, weeksPic], "Cover Position": [COVERS, coverPic], "Friends and Chat": [FLISTS, listPic] };
     /* Empties the "Next Up" list, also while the setting is off. One click brings it back until the window closes. */
     const NEXT_KEY = "sd-next-v1";
     let nextGone = null;

@@ -448,3 +448,10 @@ html:root.sd-gpm .sd-gpm-head[data-sd-dark] :is(.sd-gpm-title, .sd-gpm-dev, .sd-
 :root .groupName .groupCount, :root .nfWSB1OoQTQ- { color: var(--bx-text-3) !important; }
 :root .Shared_Radio_Group .RadioButton._3-_jME_xsuvgT3Dvq4bw_q { background: var(--accent, #785589) !important; }
 :root .-rLUGeiOB5k- { filter: brightness(0.78); }
+
+/* Last 2 Weeks: the picture behind it, the colors of the games and how rare an achievement is. */
+:root .sd-ht-art.is-veiled { --veil: var(--bx-window); --most: 76%; --least: 76%; }
+:root .sd-lw { --lw-l: 0.52; --lw-gold: #6b4500; }
+:root .sd-lw .is-b0 { --band: #573800; }
+:root .sd-lw .is-b1 { --band: #3d4550; }
+:root .sd-lw .is-b2 { --band: #633208; }

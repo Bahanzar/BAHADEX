@@ -151,8 +151,9 @@
     }
     function drop() { if (shelf) { shelf.remove(); shelf = null; made = ""; } }
     function draw() {
-        const home = ROUTE.test(path()) && asShelf() ? document.querySelector(HOME) : null, area = home && home.parentElement;
+        const home = ROUTE.test(path()) && asShelf() ? document.querySelector(HOME) : null, area = home && home.parentElement, H = window.__sdHomeTop;
         if (!area) { drop(); return; }
+        if (!H) return;
         const games = list(), sig = games.map((a) => [a.appid, a.display_name, a.rt_custom_image_mtime].join()).join("|") || "-";
         if (sig !== made || !shelf) {
             const n = build(games);
@@ -160,11 +161,8 @@
             shelf = n;
             made = sig;
         }
-        const after = area.querySelector(":scope > .sd-cp");
-        if (shelf.parentElement !== area || shelf.previousElementSibling !== after) {
-            if (after) after.after(shelf); else area.prepend(shelf);
-            area.dispatchEvent(new Event("scroll"));
-        }
+        if (shelf.parentElement !== area) home.before(shelf);
+        H.place();
     }
 
     /* The list itself, at the right of the window: order, remove, add, play. */
@@ -328,7 +326,7 @@
         if (data.length && Date.now() - at > 60000) { at = Date.now(); sweep(); }
         if (!ROUTE.test(path())) return;
         const want = asShelf();
-        if (want !== !!shelf || (want && (!shelf.isConnected || shelf.previousElementSibling !== shelf.parentElement.querySelector(":scope > .sd-cp")))) draw();
+        if (want !== !!shelf || (want && (!shelf.isConnected || !window.__sdHomeTop.right()))) draw();
     }, 2000);
 
     window.__sdNextUp = {
