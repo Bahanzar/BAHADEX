@@ -82,6 +82,45 @@
         return before.then(() => free);
     }
 
+    /* The store's entries of these games. The lists ask about the same games one after another: each game is asked once,
+       with what all of them need. Asked too much, Steam says 429 for a few minutes: wait, then ask the same games again. */
+    const PAUSES = [5000, 10000, 20000, 40000, 60000, 60000, 60000, 60000], KEEP = 10 * 60000;
+    const WANT = { include_release: true, include_reviews: true, include_basic_info: true };
+    const kept = new Map();
+    let calm = 0, keeping = 0;
+    async function ask(ids) {
+        const url = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=" + encodeURIComponent(JSON.stringify({
+            ids: ids.map((id) => ({ appid: id })), context: { language: "english", country_code: "US" }, data_request: WANT,
+        }));
+        for (let n = 0; ; n++) {
+            while (Date.now() < calm) await new Promise((r) => setTimeout(r, calm - Date.now()));
+            const r = await fetch(url, { credentials: "omit", signal: AbortSignal.timeout(20000) });
+            if (r.status === 429 && n < PAUSES.length) { calm = Math.max(calm, Date.now() + PAUSES[n]); continue; }
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            const j = await r.json(), list = j && j.response && j.response.store_items;
+            if (!Array.isArray(list)) throw new Error("no items");
+            return list;
+        }
+    }
+    async function items(ids) {
+        const need = ids.filter((id) => !kept.has(id)), got = new Map();
+        ids.forEach((id) => { if (kept.has(id)) got.set(id, kept.get(id)); });
+        if (need.length) {
+            const list = await ask(need);
+            need.forEach((id) => kept.set(id, null));
+            list.forEach((x) => {
+                const id = x && Number(x.appid || x.id);
+                if (!id) return;
+                if (x.basic_info) delete x.basic_info.short_description;
+                kept.set(id, x);
+                got.set(id, x);
+            });
+            clearTimeout(keeping);
+            keeping = setTimeout(() => kept.clear(), KEEP);
+        }
+        return ids.map((id) => got.get(id)).filter(Boolean);
+    }
+
     /* source(id, { when, all }): when gives { day } or { at }, all reads everything again. */
     const sources = {}, waits = new Set();
     function info(id) {
@@ -238,7 +277,7 @@
     document.addEventListener("keydown", (e) => { if (open && e.key === "Escape") { open = false; closed(); draw(); } }, true);
     window.addEventListener("online", () => { jobs.forEach((j) => { if (j.state === "wait") retry(j, 5000); }); });
 
-    window.sdJobs = { set: set, turn: turn, retry: (id, fn) => { retries[id] = fn; }, source: (id, s) => { sources[id] = s; }, info: info, refresh: refresh };
+    window.sdJobs = { set: set, turn: turn, items: items, retry: (id, fn) => { retries[id] = fn; }, source: (id, s) => { sources[id] = s; }, info: info, refresh: refresh };
     /* The readings are written in other files, and Steam loads those in any order. */
     const early = window.sdJobsWith || [];
     window.sdJobsWith = { push: (fn) => { try { fn(window.sdJobs); } catch (e) {} } };

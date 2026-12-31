@@ -1319,13 +1319,23 @@
             } catch (e) { end(false); }
         });
     }
+    /* TimerGuard wipes again at the next start, but scripts that load before it would read what is left here. */
+    function wipeHere() {
+        const mine = /^(sd-|BAHADEX\.)/, P = Storage.prototype, set = P.setItem;
+        try {
+            P.setItem = function (k, v) { if (this !== localStorage || !mine.test(k)) return set.call(this, k, v); };
+            Object.keys(localStorage).forEach((k) => { if (mine.test(k)) localStorage.removeItem(k); });
+            set.call(localStorage, "sd-reset-pending", "1");
+            ["sd-cache", "sd-achpage", "sd-media", "sd-cf-thumbs", "sd-play"].forEach((n) => { indexedDB.deleteDatabase(n); });
+        } catch (e) {}
+    }
     async function resetAll() {
         const c = conf();
         const sites = await Promise.all(["store.steampowered.com/legal", "steamcommunity.com/workshop"].map(wipeSite));
         if (sites.indexOf(false) >= 0) console.warn("[BAHADEX] reset: a site's storage was not reached", sites);
         if (c) for (const k of Object.keys(c.defs)) { if (valueOf(c, k) !== c.defs[k].default || c.vals[k] !== c.defs[k].default) { c.vals[k] = c.defs[k].default; await save(c, k, c.defs[k].default); } }
         try { if (window.__sdSw) window.__sdSw.save(window.__sdSw.def); } catch (e) {}
-        try { localStorage.setItem("sd-reset-pending", "1"); } catch (e) {}
+        wipeHere();
         setTimeout(restart, 900);
     }
 

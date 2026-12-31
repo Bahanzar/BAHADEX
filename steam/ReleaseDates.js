@@ -6,7 +6,7 @@
 
     const KEY = "sd-reldates-v1";
     const RETRY = 30 * 86400 * 1000;
-    const BATCH = 100;
+    const BATCH = 250;
 
     function O() { try { return window.opener || window; } catch (e) { return window; } }
     const CS = () => window.sdCache || { ready: Promise.resolve(), getItem: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, setItem: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, removeItem: (k) => { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -53,18 +53,8 @@
     }
 
     async function ask(ids) {
-        const u = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=" + encodeURIComponent(JSON.stringify({
-            ids: ids.map(function (id) { return { appid: id }; }),
-            context: { language: "english", country_code: "US" },
-            data_request: { include_release: true },
-        }));
-        const opts = { credentials: "omit" };
-        if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) opts.signal = AbortSignal.timeout(20000);
-        const r = await fetch(u, opts);
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const j = await r.json();
         const out = {};
-        ((j && j.response && j.response.store_items) || []).forEach(function (s) {
+        (await window.sdJobs.items(ids)).forEach(function (s) {
             const rel = s.release || {};
             out[s.appid] = Number(rel.original_release_date) || Number(rel.steam_release_date) || 0;
         });
@@ -82,14 +72,15 @@
                 if (!(a.appid in store.d)) return true;
                 return !(store.d[a.appid] > 0) && now - (store.at[a.appid] || 0) > RETRY;
             }).map(function (a) { return a.appid; });
+            const free = todo.length && window.sdJobs ? await window.sdJobs.turn("dates") : function () {};
             for (let i = 0; i < todo.length; i += BATCH) {
                 const ids = todo.slice(i, i + BATCH);
                 let got = null;
-                try { got = await ask(ids); } catch (e) { got = null; }
-                if (!got) continue;
+                try { got = await ask(ids); } catch (e) { break; }
                 ids.forEach(function (id) { store.d[id] = got[id] || 0; store.at[id] = now; });
                 lsSet(store);
             }
+            free();
         } finally { busy = false; }
         apply();
     }

@@ -28,14 +28,7 @@
     }
 
     async function ask(ids) {
-        const r = await fetch("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=" + encodeURIComponent(JSON.stringify({
-            ids: ids.map((id) => ({ appid: id })),
-            context: { language: "english", country_code: "US" },
-            data_request: { include_reviews: true },
-        })), { credentials: "omit", signal: AbortSignal.timeout(20000) });
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const j = await r.json(), list = j && j.response && j.response.store_items;
-        if (!Array.isArray(list)) throw new Error("no items");
+        const list = await window.sdJobs.items(ids);
         const got = new Map(), day = today();
         list.forEach((x) => { const v = x.reviews && x.reviews.summary_filtered; got.set(x.appid, v ? Number(v.review_count) || -1 : -1); });
         ids.forEach((id) => {

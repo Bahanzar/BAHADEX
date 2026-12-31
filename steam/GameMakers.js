@@ -22,14 +22,7 @@
     const ids = (list) => (Array.isArray(list) ? list : []).map((x) => nameId(x && x.name)).filter((i, n, l) => i >= 0 && l.indexOf(i) === n);
 
     async function ask(todo) {
-        const r = await fetch("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=" + encodeURIComponent(JSON.stringify({
-            ids: todo.map((id) => ({ appid: id })),
-            context: { language: "english", country_code: "US" },
-            data_request: { include_basic_info: true },
-        })), { credentials: "omit", signal: AbortSignal.timeout(20000) });
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const j = await r.json(), items = j && j.response && j.response.store_items;
-        if (!Array.isArray(items)) throw new Error("no items");
+        const items = await window.sdJobs.items(todo);
         const got = new Map(), day = today();
         items.forEach((x) => { if (x && x.basic_info) got.set(x.appid, x.basic_info); });
         todo.forEach((id) => {

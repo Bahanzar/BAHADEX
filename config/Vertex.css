@@ -393,6 +393,29 @@ html[data-sd-vx-side="right"] #sd-vx {
     white-space: nowrap;
 }
 
+#sd-vx .sd-vx-stat b.is-wait {
+    display: grid;
+    place-items: center;
+    height: 1lh;
+}
+
+#sd-vx .sd-vx-stat b.is-wait::before {
+    content: "";
+    box-sizing: border-box;
+    width: 11px;
+    height: 11px;
+    border: 2px solid color-mix(in srgb, var(--sd-vx-text) 18%, transparent);
+    border-top-color: color-mix(in srgb, var(--accent, #785589) 78%, var(--sd-vx-text));
+    border-radius: 50%;
+    animation: sd-vx-wait 0.9s linear infinite;
+}
+
+@keyframes sd-vx-wait { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+    #sd-vx .sd-vx-stat b.is-wait::before { animation: none; }
+}
+
 #sd-vx .sd-vx-stat span {
     max-width: 100%;
     font-size: 10px;

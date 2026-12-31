@@ -12,11 +12,13 @@ window.__sdUpdateList = [
         ],
         better: [
             ["The library home scrolls without a scrollbar", "Kütüphane ana sayfası kaydırma çubuğu olmadan kayıyor"],
+            ["Side menu: a small ring turns while the numbers under your name are read", "Yan menü: adının altındaki sayılar yüklenirken küçük bir halka dönüyor"],
             ["Wishlist: a Deck Playable filter beside Deck Verified", "İstek listesi: Deck Onaylı'nın yanında Deck'te Oynanır filtresi"],
         ],
         fixed: [
             ["Store pages in other languages: a game's language support, genre and series are shown correctly", "Başka dillerdeki mağaza sayfaları: oyunun dil desteği, türü ve serisi doğru görünüyor"],
             ["Totals are written like Steam's own prices in every currency", "Toplamlar her para biriminde Steam'in fiyatları gibi yazılıyor"],
+            ["First start with a large library: no more \"could not be updated\" warnings, and the DLC number is right", "Büyük kütüphanede ilk açılış: \"güncellenemedi\" uyarısı çıkmıyor, DLC sayısı doğru"],
             ["The card after an update left out the main news from its number of new things", "Güncelleme kartı yeniliklerin sayısına öne çıkanları katmıyordu"],
         ],
     },

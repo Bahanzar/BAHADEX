@@ -1240,7 +1240,7 @@
         const stats = el("div", "sd-vx-stats");
         const stat = function (key, label, fn) {
             const c = el("div", "sd-vx-stat");
-            const n = el("b", "", "–");
+            const n = el("b", "is-wait");
             c.append(n, el("span", "", label));
             if (fn) {
                 c.setAttribute("role", "button");
@@ -1256,7 +1256,7 @@
         const stats2 = el("div", "sd-vx-stats sd-vx-stats-2");
         const stat2 = function (key, label) {
             const c = el("div", "sd-vx-stat");
-            const n = el("b", "", "–");
+            const n = el("b", "is-wait");
             c.append(n, el("span", "", label));
             stats2.append(c);
             parts["n" + key] = n;
@@ -2105,13 +2105,20 @@
         return m;
     }
     function fmtN(n) { return n === null || n === undefined ? "–" : Number(n).toLocaleString(TR ? "tr-TR" : "en-US"); }
+    /* A ring stands for a number still being read; a dash for one that could not be read. */
+    const LIB_WAIT = 60000, countsFrom = Date.now();
+    let storeFailed = false;
     function showCounts() {
-        [["Games", counts.games], ["Dlc", counts.dlc], ["Wish", counts.wish], ["Hours", counts.hours], ["Ach", counts.ach]].forEach(function (x) {
+        const lib = Date.now() - countsFrom < LIB_WAIT, store = !storeFailed;
+        [["Games", counts.games, lib], ["Dlc", counts.dlc, store], ["Wish", counts.wish, store], ["Hours", counts.hours, lib], ["Ach", counts.ach, lib]].forEach(function (x) {
             const n = parts["n" + x[0]];
-            const t = fmtN(x[1]);
-            if (n && n.textContent !== t) n.textContent = t;
+            if (!n) return;
+            const wait = (x[1] === null || x[1] === undefined) && x[2], t = wait ? "" : fmtN(x[1]);
+            if (n.classList.contains("is-wait") !== wait) n.classList.toggle("is-wait", wait);
+            if (n.textContent !== t) n.textContent = t;
         });
     }
+    setTimeout(showCounts, LIB_WAIT + 500);
     let gamesAt = 0;
     function countGames() {
         checkCountAccount();
@@ -2161,15 +2168,11 @@
         const types = lsGet(TYPE_KEY) || {};
         const need = ids.filter(function (id) { return !(id in types); });
         let complete = true;
-        for (let i = 0; i < need.length; i += 100) {
-            const chunk = need.slice(i, i + 100);
-            const input = { ids: chunk.map(function (id) { return { appid: id }; }), context: { language: "english", country_code: "US" }, data_request: {} };
+        const free = need.length ? await window.sdJobs.turn("types") : function () {};
+        for (let i = 0; i < need.length; i += 250) {
+            const chunk = need.slice(i, i + 250);
             try {
-                const r = await fetch("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=" + encodeURIComponent(JSON.stringify(input)),
-                    { credentials: "omit", signal: timeout(15000) });
-                if (!r.ok) throw new Error("HTTP " + r.status);
-                const j = await r.json();
-                const items = (j && j.response && j.response.store_items) || [];
+                const items = await window.sdJobs.items(chunk);
                 const seen = {};
                 items.forEach(function (it) {
                     const id = Number(it.appid || it.id);
@@ -2178,27 +2181,37 @@
                     types[id] = typeof it.type === "number" ? it.type : (it.success === 1 ? 0 : -1);
                 });
                 chunk.forEach(function (id) { if (!seen[id]) types[id] = -1; });
+                await new Promise(function (r) { setTimeout(r, 250); });
             } catch (e) { complete = false; break; }
         }
+        free();
         lsSet(TYPE_KEY, types);
         return { types: types, complete: complete };
     }
     let countBusy = false;
     async function countStore() {
-        if (countBusy || Date.now() - counts.t < COUNT_TTL) return;
+        if (countBusy || !window.sdJobs || Date.now() - counts.t < COUNT_TTL || !allGameApps().length) return;
         countBusy = true;
+        storeFailed = false;
+        showCounts();
         try {
             const j = await userdata();
             counts.wish = Array.isArray(j.rgWishlist) ? j.rgWishlist.length : counts.wish;
-            const owned = j.rgOwnedApps.map(Number).filter(Boolean);
+            showCounts();
+            /* What the library lists itself (games, tools, soundtracks) is no DLC: only the rest is asked about. */
+            const inLib = O().appStore.m_mapApps;
+            const owned = j.rgOwnedApps.map(Number).filter(function (id) { return id && !inLib.has(id); });
             const res = await appTypes(owned);
             const dlc = owned.filter(function (id) { return res.types[id] === 4; }).length;
-            if (res.complete || counts.dlc === null) counts.dlc = dlc;
+            if (res.complete) counts.dlc = dlc;
+            storeFailed = !res.complete;
             counts.t = res.complete ? Date.now() : Date.now() - COUNT_TTL + 5 * 60 * 1000;
             lsSet(COUNT_KEY, counts);
             showCounts();
         } catch (e) {
             counts.t = Date.now() - COUNT_TTL + 5 * 60 * 1000;
+            storeFailed = true;
+            showCounts();
         } finally { countBusy = false; }
     }
 
