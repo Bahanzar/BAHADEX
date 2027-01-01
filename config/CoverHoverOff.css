@@ -1,0 +1,4 @@
+/* Setting "Cover Hover" = Off: disables cover zoom and 3D turn. */
+:root {
+    --sd-cover-hover: off;
+}

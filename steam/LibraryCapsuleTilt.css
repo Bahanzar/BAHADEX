@@ -1,5 +1,5 @@
 /* 3D covers: the look of LibraryCapsuleTilt.js. */
-.WYgDg9NyCcMIVuMyZ_NBC {
+.WYgDg9NyCcMIVuMyZ_NBC:not(._3VOR2AeYATx3qSE0I-Pm-5) {
     overflow: visible !important;
     transform-origin: center center;
     transition:
@@ -11,7 +11,7 @@
     transform: none;
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC:hover,
+.WYgDg9NyCcMIVuMyZ_NBC:not(._3VOR2AeYATx3qSE0I-Pm-5):hover,
 .WYgDg9NyCcMIVuMyZ_NBC.sd-lib-tilt-active {
     transform-style: preserve-3d;
 }

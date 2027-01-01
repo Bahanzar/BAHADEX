@@ -70,7 +70,7 @@
         "Recently Played": "Yan menüde, bölümlerin hemen altında en son oynadığın beş oyun listelenir.",
         "Profile Stats": "Hesabının altındaki sayaçlar. Tam: oyun, DLC, istek listesi, oyun saati, başarım.",
         "What's New Band": "Kütüphane ana sayfasında, kütüphanendeki oyunların son haberleri ve güncellemeleri bir arada gösterilir.",
-        "Cover Hover": "Üzerine gelinen kapak 3D oyun kutusu gibi döner ya da yalnız büyür ve sabit durur.",
+        "Cover Hover": "Üzerine gelinen kapak 3D oyun kutusu gibi döner, yalnız büyür ya da sabit kalır.",
         "Game Card": "Üzerine gelinen kapağın yanındaki kart: kısa, puanlı ve ilerlemeli ya da başarımlarla ayrıntılı.",
         "Play from Cover": "Üzerine geldiğin kapaktaki düğme oyunu başlatır; kurulu değilse Steam'in kurulum penceresini açar.",
         "Dim Uninstalled Games": "Kütüphanede kurulu olmayan oyunların kapakları, üzerine gelene kadar gri ve soluk görünür.",

@@ -9,7 +9,7 @@
     const T = TR ? { play: "Oyna", install: "Yükle", start: "Başlatılıyor", running: "Çalışıyor", load: "İndiriliyor" } : { play: "Play", install: "Install", start: "Starting", running: "Running", load: "Downloading" };
     const COVER = ".WYgDg9NyCcMIVuMyZ_NBC";
     /* The covers the theme's hover leaves alone, and the cover of the game page. */
-    const SKIP = "._3J3TT6n8aRkFb-N931OMLl, ._6vZ6meNc3IOx5f_OdA1Ey, [data-sd-cover-hover]";
+    const SKIP = "._3J3TT6n8aRkFb-N931OMLl, ._6vZ6meNc3IOx5f_OdA1Ey, ._3VOR2AeYATx3qSE0I-Pm-5, [data-sd-cover-hover]";
     /* The pointer has to rest this long, so that no button flashes on the way across the covers. */
     const REST = 250, SMALL = 170;
 

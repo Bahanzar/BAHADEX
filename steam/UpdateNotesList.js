@@ -1,6 +1,16 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.8.2-beta.2",
+        fixed: [
+            ["Library (Recently Played): fixed the wide horizontal Recently Played card receiving the vertical-cover 3D box / zoom effect and Play button, keeping its playtime footer bar clean and unclipped", "Kütüphane (Son Oynananlar): geniş yatay Son Oynananlar kartına dikey kapak 3D kutu / büyütme efekti ve Oyna düğmesi uygulanması düzeltildi; oynama süresi alt şeridi artık kesilmeden ve taşmadan görünüyor"],
+        ],
+        better: [
+            ["Library: added an Off option under Cover animation (Cover Hover) to completely disable cover zoom and 3D turn", "Kütüphane: Kapak hareketi ayarına büyüme ve 3D dönüşü tamamen kapatan Kapalı seçeneği eklendi"],
+            ["Library: toned down cover hover zoom scales (3D Box: 1.25× → 1.18×, Zoom: 1.30× → 1.14×) for a more balanced look", "Kütüphane: kapak büyütme oranları komşu kapakları daha az kapatacak biçimde yumuşatıldı (3D kutu: 1.25× → 1.18×, Büyüt: 1.30× → 1.14×)"],
+        ],
+    },
+    {
         v: "0.8.2-beta",
         better: [
             ["Welcome window & defaults: back/forward navigation buttons now start enabled by default; Welcome adds Windows & Custom HSV/Hex accent colors, a 4-way Top of the library selector (with inline style options for Continue & Last 2 weeks), and an On hover / Replace selector for currency conversion", "Karşılama penceresi ve varsayılanlar: geri/ileri düğmeleri artık ilk kurulumda açık geliyor; Karşılama kartına Windows ve Özel HSV/Hex vurgu rengi, alt görünüm seçicili 4'lü Kütüphanenin üstü seçimi ve fiyat çevirme için Üzerine gelince / Fiyatın yerine seçimi eklendi"],

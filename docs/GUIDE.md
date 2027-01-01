@@ -1,4 +1,4 @@
-# BAHADEX guide (0.8.2 beta)
+# BAHADEX guide (0.8.2 beta.2)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 
@@ -42,7 +42,7 @@ The same icons mean the same thing everywhere in Steam: **two sliders** open set
 
 ### Covers
 
-- Covers turn like a game box when you point at them, or only grow and stay still (**Cover hover**).
+- Covers turn like a game box when you point at them, only grow, or stay still (**Cover hover**).
 - **Game card:** rest on a cover for a second and a card opens beside it.
   - *Compact* has the name, year, playtime and Steam score.
   - *Standard* adds a picture, the genre, the Metacritic score, size on disk and your progress against the How Long To Beat times.

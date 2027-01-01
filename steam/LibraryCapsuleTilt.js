@@ -4,13 +4,13 @@
     window.__sdCapsuleTilt = true;
     const CAPSULE = ".WYgDg9NyCcMIVuMyZ_NBC";
     const SKIP =
-        "._3J3TT6n8aRkFb-N931OMLl, ._6vZ6meNc3IOx5f_OdA1Ey";
+        "._3J3TT6n8aRkFb-N931OMLl, ._6vZ6meNc3IOx5f_OdA1Ey, ._3VOR2AeYATx3qSE0I-Pm-5";
     const ACTIVE = "sd-lib-tilt-active";
     const ZOOMING = "sd-lib-tilt-zooming";
     const EXITING = "sd-lib-tilt-exiting";
     const STYLES = {
-        box: { scale: 1.25, maxX: 25, maxY: 10, box: true, persp: 900 },
-        zoom: { scale: 1.3, maxX: 0, maxY: 0, box: false, persp: 900 },
+        box: { scale: 1.18, maxX: 25, maxY: 10, box: true, persp: 900 },
+        zoom: { scale: 1.14, maxX: 0, maxY: 0, box: false, persp: 900 },
     };
     const SMALL = {};
     function small(st) {
@@ -28,9 +28,10 @@
         return v;
     }
     function styleNow(card) {
+        const v = sdVar("--sd-cover-hover");
+        if (v === "off") return null;
         const own = card && card.getAttribute && card.getAttribute("data-sd-cover-hover");
         if (own && STYLES[own]) return STYLES[own];
-        const v = sdVar("--sd-cover-hover");
         const st = STYLES[v] || STYLES.box;
         return card && card.closest && card.closest(".sd-cs") ? small(st) : st;
     }
@@ -281,7 +282,9 @@
             }
             prepQueued = false;
             prepAt = performance.now();
-            const flat = !styleNow(null).box;
+            const cur = styleNow(null);
+            if (!cur) return;
+            const flat = !cur.box;
             document.querySelectorAll(CAPSULE).forEach(function (card) {
                 if (card === activeCard || card.matches(SKIP) || card.closest(SKIP)) return;
                 if (card.getAttribute("data-sd-cover-hover")) return;
@@ -442,6 +445,7 @@
         card._sdZoomGen = zoomGen;
 
         const st = styleNow(card);
+        if (!st) return false;
         const r0 = cellRect(card);
         const dy = calcTopShift(card, st, r0);
 
@@ -467,11 +471,16 @@
                 card.classList.remove(ZOOMING);
             }
         }, ZOOM_MS);
+        return true;
     }
 
     function applyTilt(card, e) {
+        if (!styleNow(card)) {
+            if (activeCard) softOut(activeCard);
+            return;
+        }
         if (card !== activeCard) {
-            beginZoom(card);
+            if (!beginZoom(card)) return;
             activeCard = card;
         }
 
@@ -537,4 +546,18 @@
         },
         true
     );
+
+    document.addEventListener("sd-setting", function (e) {
+        if (e && e.detail && e.detail.name && e.detail.name !== "Cover Hover") return;
+        sdVars.clear();
+        if (activeCard) {
+            const c = activeCard;
+            activeCard = null;
+            if (zoomTimer) {
+                clearTimeout(zoomTimer);
+                zoomTimer = null;
+            }
+            finishReset(c);
+        }
+    });
 })();

@@ -1,4 +1,4 @@
-# BAHADEX: ayrıntılı anlatım (0.8.2 beta)
+# BAHADEX: ayrıntılı anlatım (0.8.2 beta.2)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 
@@ -28,7 +28,7 @@ notları anahtar istemez.
 
 #### Kapaklar ve oyun kartı
 
-- Kapağın üzerine gelince kapak rengiyle uyumlu dönen 3D oyun kutusu (ya da yalnız büyüyen, sabit duran kapak; BAHADEX Ayarları → Kütüphane → Kapak hareketi).
+- Kapağın üzerine gelince kapak rengiyle uyumlu dönen 3D oyun kutusu (ya da yalnız büyüyen veya tamamen sabit duran kapak; BAHADEX Ayarları → Kütüphane → Kapak hareketi).
 - Kapağın üzerinde bir saniye durunca yanında **oyun kartı** (BAHADEX Ayarları → Kütüphane → Kapağın yanındaki bilgi kartı). Kısa: ad, yıl, oynama
   süresi ve Steam puanı (oyun sayfasındakiyle aynı), resimsiz. Standart (varsayılan): görsel, ad, yıl, tür, Steam ve Metacritic
   puanı, oyunun diskte kapladığı yer ve İlerleme (süreler HLTB for Steam eklentisinden): üç parçalı ince çubuk (ana hikâye,

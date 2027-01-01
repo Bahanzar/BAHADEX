@@ -6,7 +6,7 @@
 
 A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
-`0.8.2 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
+`0.8.2 beta.2` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 </div>
 
 > [!IMPORTANT]
-> **This is a beta (0.8.2), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
+> **This is a beta (0.8.2-beta.2), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## One search for everything
 
@@ -43,7 +43,7 @@ Drag the side menu's edge to make it wider, or push it in until only the icons a
 
 ## Library
 
-Covers turn like a game box when you point at them, and can carry a Play button if you want one. Sort, filter and jump to a letter, year or score from one toolbar.
+Covers turn like a game box when you point at them (or only zoom, or stay still), and can carry a Play button if you want one. Sort, filter and jump to a letter, year or score from one toolbar.
 
 ![The library home page with one cover turned in 3D and the detailed game card open beside it](https://github.com/Bahanzar/BAHADEX/blob/assets/library-card.webp?raw=true)
 

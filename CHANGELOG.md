@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.2 beta.2
+
+- Fixed, Library (Recently Played): excluded Steam's wide horizontal **Recently Played** hero card from the vertical-cover 3D box / zoom hover and **Play from Cover** button (#1), preserving Steam's built-in `overflow: hidden` frame and playtime footer bar without clipping or overflow.
+- Improved, Library: added an **`Off`** option to **Cover Hover** (`BAHADEX Settings → Library → Cover animation`) to completely disable cover zoom and 3D turn, with instant live reset when switching settings.
+- Improved, Library: toned down default cover hover zoom scales (`3D Box`: `1.25×` → `1.18×`, `Zoom`: `1.30×` → `1.14×`) for a cleaner, more balanced feel alongside neighboring covers.
+
 ## 0.8.2 beta
 
 - Improved, First-run & Welcome window: back and forward navigation buttons (`Navigation Bar`) are now enabled by default (`Address and Buttons`) on fresh installs and after **Reset everything**. The Welcome card now includes **Windows** and inline HSV/Hex **Custom** accent colors, a 4-way **Top of the library** selector (`Off`, `Continue`, `Next Up`, `Last 2 weeks`) with inline style pickers (`One line`, `Band`, `Stage` / `Detailed`), and an explicit **On hover / Replace** display selector for currency conversion.

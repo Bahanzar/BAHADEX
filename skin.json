@@ -395,7 +395,7 @@
         },
         "Cover Hover": {
             "tab": "Library",
-            "description": "A hovered cover turns like a 3D game box, or only grows and stays still.",
+            "description": "A hovered cover turns like a 3D game box, only grows, or stays still.",
             "default": "3D Box",
             "values": {
                 "3D Box": {},
@@ -403,6 +403,12 @@
                     "TargetCss": {
                         "affects": ["^Steam$"],
                         "src": "config/CoverHoverZoom.css"
+                    }
+                },
+                "Off": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"],
+                        "src": "config/CoverHoverOff.css"
                     }
                 }
             }
@@ -1855,5 +1861,5 @@
     "name": "BAHADEX",
     "splash_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/library.webp",
     "tags": ["Dark", "Light", "OLED", "Redesign", "Customizable"],
-    "version": "0.8.2-beta"
+    "version": "0.8.2-beta.2"
 }
