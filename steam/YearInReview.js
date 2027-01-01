@@ -49,6 +49,8 @@
     title: "Yıllık Özet", close: "Kapat", refresh: "Yenile", refreshing: "Okunuyor…",
     readYr: (y, p) => "Okunuyor " + y + " (%" + p + ")",
     readRec: (d, t, p) => "Faturalar " + d + "/" + t + " (%" + p + ")",
+    readAch: (d, t, p) => "Başarımlar " + d + "/" + t + " (%" + p + ")",
+    achScanning: "Başarımlar okunuyor… Tamamlandığında takvim ve grafik otomatik dolacak.",
     readErrBtn: "⚠ Okunamadı · Tekrar dene",
     achNoDesc: "Açıklama yok", achRarityOf: (r) => "Oyuncuların %" + r + "'i açtı",
     share: "Özet Kartı", hideAmt: "Tutarları Gizle", showAmt: "Tutarları Göster",
@@ -132,6 +134,8 @@
     title: "Year in Review", close: "Close", refresh: "Refresh", refreshing: "Reading…",
     readYr: (y, p) => "Reading " + y + " (" + p + "%)",
     readRec: (d, t, p) => "Receipts " + d + "/" + t + " (" + p + "%)",
+    readAch: (d, t, p) => "Achievements " + d + "/" + t + " (" + p + "%)",
+    achScanning: "Reading achievements… The calendar and charts will fill in automatically when done.",
     readErrBtn: "⚠ Read failed · Retry",
     achNoDesc: "No description", achRarityOf: (r) => r + "% of players unlocked",
     share: "Summary Card", hideAmt: "Hide Amounts", showAmt: "Show Amounts",
@@ -1037,26 +1041,85 @@
   }
 
   let histBusy = false, histErr = false, histStatus = "";
+  let achBusy = false, achStatus = "";
   function updateRefBtn() {
-    const b = page && page.querySelector("#sd-yr-ref-btn");
-    if (!b) return;
-    if (loadingReplay || histBusy) {
-      b.textContent = histStatus || T.refreshing;
-      b.disabled = true;
-      b.classList.remove("is-err");
-      b.title = "";
-    } else if (histErr) {
-      b.textContent = T.readErrBtn;
-      b.disabled = false;
-      b.classList.add("is-err");
-      b.title = T.sErr;
-    } else {
-      b.textContent = "↻ " + T.refresh;
-      b.disabled = false;
-      b.classList.remove("is-err");
-      b.title = "";
+    if (!page) return;
+    const b = page.querySelector("#sd-yr-ref-btn");
+    const busy = loadingReplay || histBusy || achBusy;
+    const label = achStatus || histStatus || T.refreshing;
+    if (b) {
+      if (busy) {
+        b.textContent = label;
+        b.disabled = true;
+        b.classList.remove("is-err");
+        b.title = "";
+      } else if (histErr) {
+        b.textContent = T.readErrBtn;
+        b.disabled = false;
+        b.classList.add("is-err");
+        b.title = T.sErr;
+      } else {
+        b.textContent = "↻ " + T.refresh;
+        b.disabled = false;
+        b.classList.remove("is-err");
+        b.title = "";
+      }
+    }
+    if (achBusy && (!model || !model.achCount)) {
+      page.querySelectorAll("#sd-yr-cal-sub, #sd-yr-ach-sub").forEach((n) => { n.textContent = achStatus || T.achScanning; });
     }
   }
+  function hasStartedAchGames() {
+    let found = false;
+    getProgressMap().forEach((v) => { if (v && v.u > 0) found = true; });
+    return found;
+  }
+  async function reloadAchAndRender() {
+    achDbCache = null;
+    yearsDetected = false;
+    yearModels = {};
+    careerBriefs = null;
+    if (page) {
+      await recomputeAndRender(false);
+      loadAllYearsBg();
+    }
+  }
+  async function ensureAchScanned(force) {
+    const ap = window.__sdAchPage;
+    if (!ap || typeof ap.scan !== "function" || achBusy) return;
+    const dbEmpty = !achDbCache || !Object.keys(achDbCache).length;
+    const alreadyRunning = typeof ap.isScanning === "function" && ap.isScanning();
+    if (!alreadyRunning && !force && !(dbEmpty && hasStartedAchGames())) return;
+    achBusy = true;
+    const curProg = typeof ap.progress === "function" ? ap.progress() : [0, 0];
+    achStatus = curProg[1] > 0 ? T.readAch(curProg[0], curProg[1], Math.round((curProg[0] / curProg[1]) * 100)) : T.refreshing;
+    updateRefBtn();
+    try {
+      await ap.scan(dbEmpty);
+    } catch (e) {}
+    finally {
+      achBusy = false;
+      achStatus = "";
+      await reloadAchAndRender();
+      updateRefBtn();
+    }
+  }
+  document.addEventListener("sd-achpage-step", (e) => {
+    const d = e && e.detail;
+    if (!d || !d.total) return;
+    achStatus = T.readAch(d.done || 0, d.total, Math.min(100, Math.round(((d.done || 0) / d.total) * 100)));
+    if (page) updateRefBtn();
+  });
+  document.addEventListener("sd-achpage-done", () => {
+    if (achBusy) return;
+    achDbCache = null;
+    yearsDetected = false;
+    yearModels = {};
+    careerBriefs = null;
+    if (page) {
+      recomputeAndRender(false).then(() => loadAllYearsBg());
+    }
+  });
   function runOffscreenBv(url, rid, expectOp, timeoutMs, onProgress) {
     return new Promise((resolve) => {
       const SC = O.SteamClient;
@@ -1941,6 +2004,8 @@
         if (w.BrowserWindow === window && w.m_history) { unlisten = w.m_history.listen(() => close()); break; }
       }
     } catch (e) { unlisten = null; }
+    achDbCache = null;
+    yearsDetected = false;
     loadYear(state.year, false);
   }
 
@@ -1949,7 +2014,7 @@
     state.gBoughtMonth = -1;
     state.gLimit = 40;
     if (year < 2022) state.ovRange = "all";
-    if (force) { yearModels = {}; careerBriefs = null; }
+    if (force) { achDbCache = null; yearsDetected = false; yearModels = {}; careerBriefs = null; }
     loadingReplay = true;
     render();
     await loadCache();
@@ -1964,6 +2029,7 @@
     loadingReplay = false;
     await recomputeAndRender(force);
     loadAllYearsBg();
+    ensureAchScanned(force);
     readScreenshotsForYear(year, force).then((shots) => {
       if (!page || state.year !== year) return;
       const prevLen = memShots.length;
@@ -2139,12 +2205,13 @@
     privBtn.addEventListener("click", () => { pref.hideMoney = !pref.hideMoney; savePref(); render(); });
     row2.append(privBtn);
 
-    const refBtn = el("button", "sd-yr-btn" + (!loadingReplay && !histBusy && histErr ? " is-err" : ""),
-      loadingReplay || histBusy ? (histStatus || T.refreshing) : (histErr ? T.readErrBtn : "↻ " + T.refresh));
+    const refBusy = loadingReplay || histBusy || achBusy;
+    const refBtn = el("button", "sd-yr-btn" + (!refBusy && histErr ? " is-err" : ""),
+      refBusy ? (achStatus || histStatus || T.refreshing) : (histErr ? T.readErrBtn : "↻ " + T.refresh));
     refBtn.type = "button";
     refBtn.id = "sd-yr-ref-btn";
-    refBtn.disabled = loadingReplay || histBusy;
-    if (!loadingReplay && !histBusy && histErr) refBtn.title = T.sErr;
+    refBtn.disabled = refBusy;
+    if (!refBusy && histErr) refBtn.title = T.sErr;
     refBtn.addEventListener("click", () => loadYear(state.year, true));
     row2.append(refBtn);
 
@@ -2493,7 +2560,9 @@
     const calCard = el("div", "sd-yr-card");
     const calH = el("div", "sd-yr-card-head");
     const calT = el("div");
-    const calInfo = el("p", "", T.hmSub);
+    const calWait = achBusy && !m.achCount;
+    const calInfo = el("p", "", calWait ? (achStatus || T.achScanning) : T.hmSub);
+    calInfo.id = "sd-yr-cal-sub";
     calT.append(el("h2", "", T.hmTitle + " · " + state.year), calInfo);
     calH.append(calT);
     calCard.append(calH);
@@ -2655,7 +2724,7 @@
       : T.noData;
     stats.append(
       box(T.ovHours, repYrs > 0 ? fmtHours(sumSec) + " " + T.hr : T.noData, hrsSub),
-      box(T.ovAch, sumAch.toLocaleString(NUM), T.ovAvg + " " + Math.round(sumAch / nY).toLocaleString(NUM) + T.ovPerYr + " · " + sumPerf + " %100", "is-gold"),
+      box(T.ovAch, sumAch.toLocaleString(NUM), T.ovAvg + " " + Math.round(sumAch / nY).toLocaleString(NUM) + T.ovPerYr + " · " + sumPerf + " " + (TR ? "%100" : "100%"), "is-gold"),
       box(T.ovBought, sumBought.toLocaleString(NUM), T.ovAvg + " " + Math.round(sumBought / nY).toLocaleString(NUM) + " " + T.games + T.ovPerYr),
       box(T.ovPeak, peakYr ? String(peakYr.year) : T.noData, peakYr ? (peakYr.hasReplay ? fmtHours(peakYr.totalSec) + " " + T.hr : peakYr.achCount.toLocaleString(NUM) + " " + T.mAch.toLowerCase()) : T.noData, "is-accent", peakYr ? () => { if (peakYr.year !== state.year) { state.selMonth = null; loadYear(peakYr.year, false); } } : null)
     );
@@ -2844,7 +2913,7 @@
       if (showBoughtTag && g.buyTs > 0 && new Date(g.buyTs * 1000).getFullYear() === state.year) {
         gm.append(el("span", "sd-yr-badge is-green", T.gTagBought));
       }
-      if (showPerfTag && g.isPerfect) gm.append(el("span", "sd-yr-badge is-gold", "%100"));
+      if (showPerfTag && g.isPerfect) gm.append(el("span", "sd-yr-badge is-gold", TR ? "%100" : "100%"));
     };
 
     if (isBought) {
@@ -3101,7 +3170,10 @@
     card.id = "sd-yr-ach";
     const head = el("div", "sd-yr-card-head");
     const hT = el("div");
-    hT.append(el("h2", "", T.aTitle), el("p", "", T.aSub));
+    const achWait = achBusy && !m.achCount;
+    const achSub = el("p", "", achWait ? (achStatus || T.achScanning) : T.aSub);
+    achSub.id = "sd-yr-ach-sub";
+    hT.append(el("h2", "", T.aTitle), achSub);
     head.append(hT);
     if (window.__sdAchPage && typeof window.__sdAchPage.open === "function") {
       const btn = el("button", "sd-yr-btn", T.openAch);
@@ -3551,7 +3623,7 @@
         add({
           kind: "ms", cat: "milestone", ts: p.ts, accent: "gold",
           title: gameName(pid), sub: p.u + "/" + p.n + " " + T.mAch.toLowerCase(),
-          tag: T.tlPerf, badge: "%100", badgeCls: "is-gold",
+          tag: T.tlPerf, badge: TR ? "%100" : "100%", badgeCls: "is-gold",
           img: headerArt(pid), appid: pid,
         });
       });

@@ -217,7 +217,13 @@ function db() {
 async function dbPut(appid, val) {
   const d = await db();
   if (!d) return;
-  try { d.transaction("games", "readwrite").objectStore("games").put(val, String(appid)); } catch (e) {}
+  return new Promise((res) => {
+    try {
+      const tx = d.transaction("games", "readwrite");
+      tx.objectStore("games").put(val, String(appid));
+      tx.oncomplete = tx.onerror = tx.onabort = () => res();
+    } catch (e) { res(); }
+  });
 }
 async function dbAll() {
   const d = await db();
@@ -329,27 +335,33 @@ async function readGame(appid) {
 
 let scanning = null;
 let scanAt = [0, 0];
+function emitScan(name, detail) {
+  try { document.dispatchEvent(new CustomEvent(name, { detail })); } catch (e) {}
+}
 function onScanStep(a, b) {
   scanAt = [a, b];
+  emitScan("sd-achpage-step", { done: a, total: b });
   if (!page || !scrollEl) return;
   status(a, b);
   if (a % 150 === 0) { const top = scrollEl.scrollTop; render(scrollEl); scrollEl.scrollTop = top; status(a, b); }
 }
-function scan() {
+function scan(force) {
   if (scanning) return scanning;
-  const uid = currentUid();
-  if (uid && store._uid && store._uid !== uid) {
-    store = { _uid: uid };
-    accountSwitched = true;
-    try { localStorage.setItem(CLEAR_KEY, "1"); } catch (e) {}
-  } else if (uid && !store._uid) {
-    store._uid = uid;
-  }
-  const todo = progress().filter((g) => g.u > 0 && (!store[g.appid] || store[g.appid].u !== g.u || store[g.appid].needRates));
-  const total = todo.length;
   let done = 0;
   scanning = (async () => {
+    try { await CS().ready; } catch (e) {}
+    const uid = currentUid();
+    if (uid && store._uid && store._uid !== uid) {
+      store = { _uid: uid };
+      accountSwitched = true;
+      try { localStorage.setItem(CLEAR_KEY, "1"); } catch (e) {}
+    } else if (uid && !store._uid) {
+      store._uid = uid;
+    }
     if (accountSwitched) await clearIdb();
+    const todo = progress().filter((g) => g.u > 0 && (force || !store[g.appid] || store[g.appid].u !== g.u || store[g.appid].needRates));
+    const total = todo.length;
+    if (total > 0) onScanStep(0, total);
     const workers = Array.from({ length: Math.min(3, total) }, async () => {
       while (todo.length) {
         const g = todo.shift();
@@ -376,8 +388,9 @@ function scan() {
     if (changed) lsSet(store);
     lastAt = Date.now();
     try { localStorage.setItem(LAST_KEY, String(lastAt)); } catch (e) {}
+    emitScan("sd-achpage-done", { changed, lastAt });
     return changed;
-  })().finally(() => { scanning = null; status(0, 0); });
+  })().finally(() => { scanning = null; scanAt = [0, 0]; status(0, 0); });
   return scanning;
 }
 
@@ -1889,6 +1902,6 @@ function calendarCard() {
   return c;
 }
 
-window.__sdAchPage = { open, close, label: T.title };
+window.__sdAchPage = { open, close, label: T.title, scan, isScanning: () => !!scanning, progress: () => scanAt.slice(), lastAt: () => lastAt };
 setTimeout(() => { if (!page && lastAt > 0) scan(); }, 60000);
 })();

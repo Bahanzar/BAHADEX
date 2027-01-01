@@ -279,17 +279,22 @@
         return !!el.closest(SPACIOUS_SEL);
     }
 
-    function isCrossedOut(el) {
+    const SKIP_ROOT_SEL = ".sd-try-tip, .sd-try-ghbar, #global_hover, [data-sd-sp-native='1'], [data-sd-sh-native='1'], [data-sd-wl-native='1'], html.sd-sp:not(.sd-sp-classic) #StoreTemplate, html.sd-wl:not(.sd-wl-classic) #StoreTemplate";
+    const FINAL_PRICE_SEL = ".discount_final_price, .sd-sp-final, .sd-t100-now";
+
+    function isCrossedOut(el, cs) {
         if (el.matches(".discount_original_price, s, del, strike") || el.closest(".discount_original_price, s, del, strike")) return true;
+        if (el.matches(FINAL_PRICE_SEL)) return false;
         try {
-            if ((getComputedStyle(el).textDecorationLine || "").indexOf("line-through") >= 0) return true;
+            const style = cs || getComputedStyle(el);
+            if ((style.textDecorationLine || "").indexOf("line-through") >= 0) return true;
         } catch (e) {}
         return false;
     }
 
     function isLeafPriceEl(el) {
         if (!el || el.nodeType !== 1 || SKIP_TAGS.has(el.tagName)) return false;
-        if (el.closest(".sd-try-tip, .sd-try-ghbar, #global_hover")) return false;
+        if (el.closest(SKIP_ROOT_SEL)) return false;
         if (el.childElementCount > 0) {
             for (let i = 0; i < el.children.length; i++) {
                 if (parsePrice(el.children[i].textContent) != null) return false;
@@ -298,7 +303,7 @@
         return parsePrice(el.textContent) != null;
     }
 
-    function findSiblingWas(el, amount, cur) {
+    function findSiblingWas(el, amount, cur, origSet) {
         let box = el.closest(".discount_block, .discount_prices, .game_purchase_action_bg, [class*='StoreSalePriceWidgetContainer'], [class*='Price']");
         if (!box) box = el.parentElement;
         if (!box) return 0;
@@ -308,13 +313,14 @@
             const p = parsePrice(cands[i].textContent);
             if (p && p.cur === cur && p.amount > amount) return p.amount;
         }
+        if (box.classList && (box.classList.contains("sd-sp-rprice") || box.classList.contains("sd-sp-rh-val") || box.classList.contains("sd-t100-price"))) return 0;
         const kids = box.querySelectorAll("*");
         if (kids.length <= 16) {
             for (let i = 0; i < kids.length; i++) {
                 const k = kids[i];
                 if (k === el || k.contains(el) || el.contains(k)) continue;
                 const p = parsePrice(k.textContent);
-                if (p && p.cur === cur && p.amount > amount && isCrossedOut(k)) return p.amount;
+                if (p && p.cur === cur && p.amount > amount && ((origSet && origSet.has(k)) || isCrossedOut(k))) return p.amount;
             }
         }
         return 0;
@@ -328,18 +334,15 @@
         }
     }
 
-    function applyReplace(el, text) {
-        if (!el.dataset.sdTryFs) {
-            try {
-                const cs = getComputedStyle(el);
-                if (cs.fontSize && parseFloat(cs.fontSize) > 0) {
-                    el.dataset.sdTryFs = cs.fontSize;
-                    el.style.setProperty("--sd-try-fs", cs.fontSize);
-                }
-                if (cs.lineHeight && cs.lineHeight !== "0px") {
-                    el.style.setProperty("--sd-try-lh", cs.lineHeight);
-                }
-            } catch (e) {}
+    function applyReplace(el, text, metrics) {
+        if (!el.dataset.sdTryFs && metrics) {
+            if (metrics.fs && parseFloat(metrics.fs) > 0) {
+                el.dataset.sdTryFs = metrics.fs;
+                el.style.setProperty("--sd-try-fs", metrics.fs);
+            }
+            if (metrics.lh && metrics.lh !== "0px") {
+                el.style.setProperty("--sd-try-lh", metrics.lh);
+            }
         }
         el.removeAttribute("data-sd-try-inline");
         el.style.setProperty("font-size", "0", "important");
@@ -379,6 +382,7 @@
     function resetRendered() {
         document.querySelectorAll("[data-sd-try-inline]").forEach((e) => e.removeAttribute("data-sd-try-inline"));
         document.querySelectorAll("[data-sd-try-replace]").forEach(clearReplace);
+        document.querySelectorAll("[data-sd-try-tag]").forEach((e) => { delete e.dataset.sdTryTag; });
         syncSummaryLines(false, "");
         removeGhBar();
         hideTip();
@@ -392,6 +396,7 @@
             delete e.dataset.sdTryWas;
             delete e.dataset.sdTrySrc;
             delete e.dataset.sdTryOrig;
+            delete e.dataset.sdTryTag;
         });
     }
 
@@ -402,11 +407,14 @@
         if (mode === "off") { clearAll(); return; }
         ensureRates();
         if (!rates || !root) return;
+        if (root.closest && root.closest(SKIP_ROOT_SEL)) return;
         const dst = getTargetCur();
         if (!rates[dst]) return;
 
         const isReplace = mode === "replace";
+        const stamp = mode + "|" + dst + "|" + ratesAt;
         const found = [];
+        const clearSame = [];
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
             acceptNode: function (node) {
                 const v = node.nodeValue;
@@ -431,52 +439,73 @@
             const parsed = parsePrice(raw);
             if (!parsed) continue;
             if (parsed.cur === dst) {
-                el.removeAttribute("data-sd-try-inline");
-                clearReplace(el);
-                delete el.dataset.sdTryAmt;
+                if (el.dataset.sdTryAmt || el.hasAttribute("data-sd-try-replace") || el.hasAttribute("data-sd-try-inline")) clearSame.push(el);
                 continue;
             }
-            found.push([el, raw, parsed]);
+            if (el.dataset.sdTrySrc === raw && el.dataset.sdTryTag === stamp) continue;
+            found.push({ el, raw, parsed, orig: false, metrics: null, was: 0, spacious: false });
         }
 
+        /* Batch all style reads before any DOM writes to avoid forced recalc thrashing. */
+        const origSet = new Set();
         for (let i = 0; i < found.length; i++) {
-            const [el, raw, parsed] = found[i];
-            const orig = isCrossedOut(el);
-            el.dataset.sdTryAmt = String(parsed.amount);
-            el.dataset.sdTryCur = parsed.cur;
-            el.dataset.sdTrySrc = raw;
-            if (orig) {
+            const it = found[i];
+            let cs = null;
+            if (isReplace && !it.el.dataset.sdTryFs) {
+                try {
+                    cs = getComputedStyle(it.el);
+                    it.metrics = { fs: cs.fontSize, lh: cs.lineHeight };
+                } catch (e) {}
+            }
+            it.orig = isCrossedOut(it.el, cs);
+            if (it.orig) origSet.add(it.el);
+        }
+        for (let i = 0; i < found.length; i++) {
+            const it = found[i];
+            if (it.orig) continue;
+            it.was = findSiblingWas(it.el, it.parsed.amount, it.parsed.cur, origSet);
+            if (!isReplace) it.spacious = isSpacious(it.el, mode);
+        }
+
+        /* Apply all DOM mutations in one write-only pass. */
+        for (let i = 0; i < clearSame.length; i++) {
+            const el = clearSame[i];
+            el.removeAttribute("data-sd-try-inline");
+            clearReplace(el);
+            delete el.dataset.sdTryAmt;
+            delete el.dataset.sdTryTag;
+        }
+        for (let i = 0; i < found.length; i++) {
+            const it = found[i];
+            const el = it.el;
+            el.dataset.sdTryAmt = String(it.parsed.amount);
+            el.dataset.sdTryCur = it.parsed.cur;
+            el.dataset.sdTrySrc = it.raw;
+            el.dataset.sdTryTag = stamp;
+            if (it.orig) {
                 el.dataset.sdTryOrig = "1";
                 el.removeAttribute("data-sd-try-inline");
             } else {
                 el.removeAttribute("data-sd-try-orig");
+                if (it.was > it.parsed.amount) el.dataset.sdTryWas = String(it.was);
+                else el.removeAttribute("data-sd-try-was");
             }
             if (isReplace) {
-                const conv = convert(parsed.amount, parsed.cur, dst);
-                if (conv != null) applyReplace(el, formatMoney(conv, dst, true));
+                const conv = convert(it.parsed.amount, it.parsed.cur, dst);
+                if (conv != null) applyReplace(el, formatMoney(conv, dst, true), it.metrics);
             } else {
                 clearReplace(el);
-            }
-        }
-
-        for (let i = 0; i < found.length; i++) {
-            const [el, , parsed] = found[i];
-            if (el.dataset.sdTryOrig === "1") continue;
-            const was = findSiblingWas(el, parsed.amount, parsed.cur);
-            if (was > parsed.amount) el.dataset.sdTryWas = String(was);
-            else el.removeAttribute("data-sd-try-was");
-
-            if (isReplace) continue;
-            if (isSpacious(el, mode)) {
-                const conv = convert(parsed.amount, parsed.cur, dst);
-                if (conv != null) {
-                    const badge = "≈ " + formatMoney(conv, dst, true);
-                    if (el.getAttribute("data-sd-try-inline") !== badge) {
-                        el.setAttribute("data-sd-try-inline", badge);
+                if (!it.orig && it.spacious) {
+                    const conv = convert(it.parsed.amount, it.parsed.cur, dst);
+                    if (conv != null) {
+                        const badge = "≈ " + formatMoney(conv, dst, true);
+                        if (el.getAttribute("data-sd-try-inline") !== badge) {
+                            el.setAttribute("data-sd-try-inline", badge);
+                        }
                     }
+                } else {
+                    el.removeAttribute("data-sd-try-inline");
                 }
-            } else {
-                el.removeAttribute("data-sd-try-inline");
             }
         }
         if (!noSummary) syncSummaryLines(isReplace, dst);
@@ -782,7 +811,7 @@
             for (let i = 0; i < muts.length; i++) {
                 const m = muts[i];
                 const t = m.target && m.target.nodeType === 1 ? m.target : m.target && m.target.parentElement;
-                if (!t || t === tip || (t.closest && t.closest(".sd-try-tip, .sd-try-ghbar, #global_hover"))) continue;
+                if (!t || t === tip || (t.closest && t.closest(SKIP_ROOT_SEL))) continue;
                 if (m.type === "characterData") { scheduleRoot(t); continue; }
                 for (let j = 0; j < m.addedNodes.length; j++) {
                     const n = m.addedNodes[j];

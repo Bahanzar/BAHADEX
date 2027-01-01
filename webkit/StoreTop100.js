@@ -268,6 +268,7 @@
             } catch (e) { res(map); }
         });
     }
+    let dbSaves = 0;
     async function dbSaveBatch(listRec, gameList) {
         const d = await openDb();
         if (!d) return;
@@ -282,7 +283,7 @@
                 tx.onabort = () => res();
             } catch (e) { res(); }
         });
-        dbPrune();
+        if (++dbSaves % 10 === 0) dbPrune();
     }
     async function dbPatchGames(patches) {
         const d = await openDb();
@@ -351,7 +352,16 @@
                 me.pt.clear();
                 Object.keys(j.pt).forEach((k) => { const m = Number(j.pt[k]); if (m > 0) me.pt.set(Number(k), m); });
                 me.ptReady = true;
-                if (body) { body.sdHtml = null; lastKey = ""; paint(); }
+                if (!body || S.loading) return;
+                if (S.tab !== "timeline" && S.chip !== "unplayed" && body.querySelector(".sd-t100-it")) {
+                    body.querySelectorAll(".sd-t100-it.is-owned[data-ds-appid]").forEach((row) => {
+                        const old = row.querySelector(".sd-t100-own-chk");
+                        if (old) old.outerHTML = ownedPill(Number(row.dataset.dsAppid));
+                    });
+                    paint(true);
+                } else {
+                    body.sdHtml = null; lastKey = ""; paint();
+                }
             }
         });
         setTimeout(() => { if (!done) { done = true; off(); } }, 3500);
@@ -1027,14 +1037,19 @@
     }
 
     const rowMeta = new Map();
+    const rowElMap = new Map();
     let rowObs = null, rowSeq = 0, rowWorkers = 0;
     const rowQueue = [];
+    function patchRowEl(row, m) {
+        if (!row || !m) return;
+        put(row.querySelector(".sd-sp-c-crit"), rowCritMarkup(m));
+        put(row.querySelector(".sd-sp-c-hltb"), rowHltbMarkup(m));
+    }
     function patchRowMeta(id, m) {
         if (!body || S.view !== "list" || !m) return;
-        body.querySelectorAll('.sd-sp-row[data-ds-appid="' + id + '"]').forEach((row) => {
-            put(row.querySelector(".sd-sp-c-crit"), rowCritMarkup(m));
-            put(row.querySelector(".sd-sp-c-hltb"), rowHltbMarkup(m));
-        });
+        const row = rowElMap.get(id);
+        if (row && row.isConnected) { patchRowEl(row, m); return; }
+        body.querySelectorAll('.sd-sp-row[data-ds-appid="' + id + '"]').forEach((r) => patchRowEl(r, m));
     }
     let metaPreloaded = false;
     function preloadRowMeta() {
@@ -1045,10 +1060,11 @@
         G.all().then((list) => {
             if (!Array.isArray(list)) return;
             list.forEach((m) => { if (m && m.k) rowMeta.set(Number(m.k), m); });
-            if (body && S.view === "list") {
-                body.querySelectorAll(".sd-sp-row[data-ds-appid]").forEach((row) => {
-                    const m = rowMeta.get(Number(row.dataset.dsAppid));
-                    if (m) patchRowMeta(Number(row.dataset.dsAppid), m);
+            if (body && S.view === "list" && rowElMap.size) {
+                rowElMap.forEach((row, id) => {
+                    if (!row.isConnected) return;
+                    const m = rowMeta.get(id);
+                    if (m) patchRowEl(row, m);
                 });
             }
         }).catch(() => {});
@@ -1077,12 +1093,13 @@
         while (rowWorkers < 3 && rowQueue.length) run();
     }
     function observeListRows() {
-        rowSeq++; rowQueue.length = 0;
+        rowSeq++; rowQueue.length = 0; rowElMap.clear();
         if (rowObs) { rowObs.disconnect(); rowObs = null; }
         if (!body || S.view !== "list" || !window.sdGameData) return;
         preloadRowMeta();
         const rows = body.querySelectorAll(".sd-sp-row[data-ds-appid]");
         if (!rows.length) return;
+        rows.forEach((r) => rowElMap.set(Number(r.dataset.dsAppid), r));
         rowObs = new IntersectionObserver((ents) => {
             ents.forEach((en) => {
                 if (!en.isIntersecting) return;
@@ -1159,6 +1176,7 @@
                     data_request: { include_assets: true, include_basic_info: true },
                 })), { credentials: "omit", signal: AbortSignal.timeout(15000) });
                 if (!r.ok) throw new Error("http " + r.status);
+                const updated = [];
                 (((await r.json()).response || {}).store_items || []).forEach((x) => {
                     const g = byId.get(Number(x.appid));
                     if (!g) return;
@@ -1168,19 +1186,34 @@
                         : "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + g.id + "/header.jpg";
                     g.about = decode((x.basic_info && x.basic_info.short_description) || "");
                     patches.push({ id: g.id, img: g.img, about: g.about });
-                    fillAsset(g);
+                    updated.push(g);
                 });
+                if (updated.length) fillAssetsBatch(updated);
             } catch (e) { chunk.forEach((g) => askedDetail.delete(g.id)); }
         }
         if (patches.length) dbPatchGames(patches);
     }
-    function fillAsset(g) {
-        if (!body) return;
-        body.querySelectorAll('.sd-t100-it[data-ds-appid="' + g.id + '"]').forEach((e) => {
-            const m = e.querySelector(".sd-t100-media, .sd-sp-row-img, .sd-t100-deal-pic");
-            if (m && !m.querySelector("img")) m.insertAdjacentHTML("beforeend", pic(g));
-            const p = e.querySelector(".sd-t100-about");
-            if (p) p.textContent = g.about;
+    function fillAssetsBatch(games) {
+        if (!body || !games.length) return;
+        requestAnimationFrame(() => {
+            if (!body) return;
+            const byEl = new Map();
+            body.querySelectorAll(".sd-t100-it[data-ds-appid]").forEach((e) => {
+                const id = Number(e.dataset.dsAppid);
+                let arr = byEl.get(id);
+                if (!arr) { arr = []; byEl.set(id, arr); }
+                arr.push(e);
+            });
+            games.forEach((g) => {
+                const els = byEl.get(g.id);
+                if (!els) return;
+                els.forEach((e) => {
+                    const m = e.querySelector(".sd-t100-media, .sd-sp-row-img, .sd-t100-deal-pic");
+                    if (m && !m.querySelector("img")) m.insertAdjacentHTML("beforeend", pic(g));
+                    const p = e.querySelector(".sd-t100-about");
+                    if (p) p.textContent = g.about;
+                });
+            });
         });
     }
 
@@ -1580,7 +1613,7 @@
 
         const bodyKey = isTimeline
             ? [S.tab, S.tlMode, S.repGroup, S.customTags.join(","), S.tlYear, S.tlDir, S.tlOwnedOnly ? 1 : 0, S.tags.join(","), S.exTags.join(","), S.rev, H.free ? 1 : 0, H.adult ? 1 : 0, H.ea ? 1 : 0, H.vr ? 1 : 0, H.iap ? 1 : 0, me.ptReady ? 1 : 0, S.scan ? S.scan.done : -1, scopeMem.size].join("|")
-            : [S.tab, S.year, S.tags.join(","), S.exTags.join(","), S.chip, S.modWish, S.modSale, S.sort, S.dir, S.view, S.rev, H.free ? 1 : 0, me.ptReady ? 1 : 0, S.loading, S.failed, ownedN, wishN, visible.length].join("|") + "|" + visible.map((x) => x.r.id).join(",");
+            : [S.tab, S.year, S.tags.join(","), S.exTags.join(","), S.chip, S.modWish, S.modSale, S.sort, S.dir, S.view, S.rev, H.free ? 1 : 0, S.chip === "unplayed" && me.ptReady ? 1 : 0, S.loading, S.failed, ownedN, wishN, visible.length].join("|") + "|" + visible.map((x) => x.r.id).join(",");
         if (soft && bodyKey === lastKey) return;
         lastKey = bodyKey;
         if (isStage) paintTimelineStage();
@@ -2097,13 +2130,14 @@
         load(false);
     }
 
+    /* Wait until Steam's /specials React tree has hydrated so it doesn't throw #418 or wipe our root */
+    const taken = () => { try { return Object.keys(document).some((k) => k.indexOf("__reactContainer$") === 0); } catch (e) { return false; } };
+    let bootTries = 0;
     function boot() {
-        const wait = () => {
-            if (document.body) mount();
-            else requestAnimationFrame(wait);
-        };
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wait, { once: true });
-        else wait();
+        if (document.body && window.SSR && (taken() || bootTries >= 20)) { mount(); return; }
+        if (bootTries++ < 50) setTimeout(boot, 100);
+        else if (document.body) mount();
     }
-    boot();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+    else boot();
 })();

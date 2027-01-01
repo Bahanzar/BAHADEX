@@ -1,6 +1,18 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.8.1-beta",
+        fixed: [
+            ["Year in Review: if achievements have not been scanned yet (or when you click Refresh), Year in Review now scans them automatically with live progress and fills in the calendar and charts right away", "Yıllık Özet: başarımlar henüz taranmadıysa (veya Yenile'ye tıklandığında) artık canlı ilerlemeyle kendiliğinden taranıyor; başarım takvimi ve grafikler tarama bitince otomatik doluyor"],
+            ["Top 100 & Price Conversion: fixed 3–4 second page freezes when Replace Price was enabled, by batching currency conversion style reads and skipping hidden native Steam page content", "En İyi 100 ve Fiyat Dönüşümü: Fiyatı Değiştir kipi açıkken oluşan 3–4 saniyelik sayfa kilitlenmeleri giderildi; kur dönüşümü artık gizli Steam öğelerini atlayıp tek seferde güncelliyor"],
+            ["Year in Review: fixed a few 100% badges showing in Turkish format when using English", "Yıllık Özet: İngilizce arayüzde Türkçe biçimde kalan birkaç %100 etiketi düzeltildi"],
+        ],
+        better: [
+            ["Top 100: smoother startup, cover loading and local playtime updates without rebuilding the whole list", "En İyi 100: daha akıcı açılış, toplu kapak/puan güncellemesi ve tüm listeyi baştan kurmadan yerinde oyun süresi yenilemesi"],
+            ["Library: Next Up and library sort filters now use the cached setting reader for faster navigation", "Kütüphane: Sıradaki ve sıralama filtreleri daha akıcı geçişler için önbellekli ayar okuyucusuna geçirildi"],
+        ],
+    },
+    {
         v: "0.8.0-beta",
         top: [
             { en: ["Top 100 charts & animated Timeline", "A new Top 100 page in the Store menu with Best, Most Reviewed, Hidden Gems, Free, Worst (Hall of Shame) and an interactive 2004–2027 Timeline plus official Steam Genres & Themes."],

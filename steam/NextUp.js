@@ -34,7 +34,7 @@
     const PLUS = "M12 5v14M5 12h14", CROSS = "M7 7l10 10M17 7L7 17", GRIP = "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01";
     const path = () => { try { return O.SteamUIStore.WindowStore.MainWindowInstance.m_history.location.pathname; } catch (e) { return ""; } };
     const go = (p) => { try { O.SteamUIStore.Navigate(p); } catch (e) {} };
-    const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+    const css = (n) => (window.sdCssVar ? window.sdCssVar(n) : getComputedStyle(root).getPropertyValue(n)).trim();
     const mode = () => css("--sd-next");
     /* Beside Continue Playing there is a place for the list only while that is on; without it the list is a shelf. */
     const asShelf = () => { const m = mode(); return m === "shelf" || (m === "inside" && !css("--sd-continue")); };

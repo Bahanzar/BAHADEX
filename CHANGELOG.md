@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 beta
+
+- Fixed, Year in Review: opening Year in Review on a fresh install (before visiting Achievement Statistics) or clicking **Refresh** now automatically scans timestamped achievements with live progress and fills in the Achievement Calendar, monthly achievement chart, and Achievement Story as soon as the scan completes. Also fixed `%100` badges showing in Turkish format under the English UI.
+- Fixed, Top 100 & Price Conversion: eliminated 3–4 second page freezes when **Price Conversion → Replace Price** was active on Top 100 (and other dense store pages) by batching all `getComputedStyle` reads ahead of DOM writes in `webkit/PriceTRY.js`, skipping hidden native Steam DOMs (`#StoreTemplate` / `data-sd-*-native="1"`), and skipping unchanged price nodes.
+- Improved, Top 100: waits for Steam's `/specials` React hydration before mounting, batches cover and Critic/HLTB row updates with `O(1)` lookups, updates local playtime badges in place without rebuilding all 100 rows, and throttles IndexedDB pruning.
+- Performance: `steam/NextUp.js` and `steam/LibrarySortFilter.js` now read theme CSS variables through the cached `window.sdCssVar()` helper.
+
 ## 0.8.0 beta
 
 - New: **Top 100** page (`/specials?sd=top100`, in the Store menu beside Games You Missed). Six views — **Best**, **Most Reviewed**, **Hidden Gems** (`90%+` positive, `100–2,500` reviews), **Free**, **Worst** (Hall of Shame), and **By Year** (an interactive animated **Timeline** from `2027` back to `2004` with a vertical 24-year ruler, Top 10 hover preview cards and 4 career summary cards, plus official Steam **Genres & Themes**, **Your Top Tags**, and a custom tag tracker).

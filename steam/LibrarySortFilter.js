@@ -155,7 +155,7 @@
 
     function own() {
         function num(name, def) {
-            const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue(name), 10);
+            const v = parseInt(window.sdCssVar ? window.sdCssVar(name) : getComputedStyle(document.documentElement).getPropertyValue(name), 10);
             return isFinite(v) ? v : def;
         }
         return {
