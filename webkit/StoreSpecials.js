@@ -1379,6 +1379,11 @@
             btn.classList.toggle("is-on", !wasOn);
             btn.textContent = !wasOn ? "★" : "☆";
             btn.title = !wasOn ? T.wishRem : T.wishAdd;
+            const card = btn.closest(".sd-sp-card");
+            if (card && !card.classList.contains("is-own")) card.classList.toggle("is-wish", !wasOn);
+            const row = btn.closest(".sd-sp-row");
+            const rowImg = row && row.querySelector(".sd-sp-row-img");
+            if (rowImg && !rowImg.classList.contains("is-own")) rowImg.classList.toggle("is-wish", !wasOn);
         }
         updateHeaderStats();
         try {
@@ -1797,7 +1802,7 @@
         const genres = genresFor(it, 2);
         const rel = fmtCardRel(it.releaseTs);
         return (
-            '<a class="sd-sp-card" href="' + esc(it.url) + '" data-ds-appid="' + it.id + '">' +
+            '<a class="sd-sp-card' + (owned ? " is-own" : onW ? " is-wish" : "") + '" href="' + esc(it.url) + '" data-ds-appid="' + it.id + '">' +
               '<div class="sd-sp-card-in">' +
                 '<div class="sd-sp-media">' +
                   '<img src="' + esc(it.img) + '" alt="" loading="lazy" />' +

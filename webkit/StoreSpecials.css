@@ -1119,6 +1119,22 @@ html.sd-sp #sd-sp-restore { display: none !important; }
     border-color: var(--sp-edge-hi);
     box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
 }
+.sd-sp-card.is-own .sd-sp-card-in {
+    border-color: color-mix(in srgb, var(--sp-own) 52%, var(--sp-edge));
+    box-shadow: inset 0 3px 0 var(--sp-own);
+    background: color-mix(in srgb, var(--sp-own) 7%, var(--sp-card));
+}
+.sd-sp-card.is-own:hover .sd-sp-card-in {
+    border-color: color-mix(in srgb, var(--sp-own) 78%, var(--sp-edge-hi));
+}
+.sd-sp-card.is-wish .sd-sp-card-in {
+    border-color: color-mix(in srgb, var(--sp-wish) 52%, var(--sp-edge));
+    box-shadow: inset 0 3px 0 var(--sp-wish);
+    background: color-mix(in srgb, var(--sp-wish) 6%, var(--sp-card));
+}
+.sd-sp-card.is-wish:hover .sd-sp-card-in {
+    border-color: color-mix(in srgb, var(--sp-wish) 78%, var(--sp-edge-hi));
+}
 .sd-sp-card.is-preview { z-index: 24; }
 .sd-sp-card.is-preview .sd-sp-card-in {
     position: absolute;

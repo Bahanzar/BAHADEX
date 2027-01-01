@@ -1223,6 +1223,7 @@
             ["scores", t("Sorting and filtering by score. Each game once a month.", "Puana göre sıralama ve filtre. Her oyun ayda bir.")],
             ["makers", t("Finding games in search. Each game every three months.", "Aramada oyun bulma. Her oyun üç ayda bir.")],
             ["ach", t("Colors on covers. Steam keeps them and updates them as you play.", "Kapaklardaki renkler. Steam saklar, oynadıkça yeniler.")],
+            ["achhist", t("Achievement Statistics and Year in Review calendar. Updates as you unlock.", "Başarım İstatistikleri ve Yıllık Özet takvimi. Başarım açtıkça yenilenir.")],
             ["delisted", t("Its own page in the library. Every week.", "Kütüphanedeki kendi sayfası. Her hafta.")],
             ["sizes", t("The order of the same name. Every week, while you use it.", "Aynı adlı sıralama. Kullandıkça haftada bir.")],
             ["friends", t("The Friends Playing order. Every day, while you use it.", "Oynayan arkadaşlar sıralaması. Kullandıkça günde bir.")]],

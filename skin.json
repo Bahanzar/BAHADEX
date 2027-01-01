@@ -376,7 +376,7 @@
         "Navigation Bar": {
             "tab": "Menu & Window",
             "description": "Address bar over store and community pages, and the back and forward buttons in the title row.",
-            "default": "Address",
+            "default": "Address and Buttons",
             "values": {
                 "Address and Buttons": {},
                 "Address": {
@@ -1855,5 +1855,5 @@
     "name": "BAHADEX",
     "splash_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/library.webp",
     "tags": ["Dark", "Light", "OLED", "Redesign", "Customizable"],
-    "version": "0.8.1-beta"
+    "version": "0.8.2-beta"
 }

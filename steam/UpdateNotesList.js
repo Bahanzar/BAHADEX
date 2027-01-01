@@ -1,6 +1,20 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.8.2-beta",
+        better: [
+            ["Welcome window & defaults: back/forward navigation buttons now start enabled by default; Welcome adds Windows & Custom HSV/Hex accent colors, a 4-way Top of the library selector (with inline style options for Continue & Last 2 weeks), and an On hover / Replace selector for currency conversion", "Karşılama penceresi ve varsayılanlar: geri/ileri düğmeleri artık ilk kurulumda açık geliyor; Karşılama kartına Windows ve Özel HSV/Hex vurgu rengi, alt görünüm seçicili 4'lü Kütüphanenin üstü seçimi ve fiyat çevirme için Üzerine gelince / Fiyatın yerine seçimi eklendi"],
+            ["Feed: side-menu unread badges are now split into Library game news and Followed game news (defaulting to Followed only), and Steam News offers a Show last 30 days button when there are no posts in the last 7 days", "Akış: yan menü rozeti artık Kütüphanemdeki ve Takip ettiğim oyun haberleri olarak iki ayrı anahtar (varsayılan yalnız Takip ettiklerim); Steam Haberleri'nde son 7 günde yazı yoksa Son 30 günü göster düğmesi çıkar"],
+            ["Store pages: Games You Missed and Specials cards now show green (In Library) and blue (Wishlist) frames matching Top 100 in both Dark and Light themes", "Mağaza sayfaları: Kaçırdığın Oyunlar ve İndirimler kartlarına da Top 100 ile uyumlu yeşil (Kütüphanede) ve mavi (İstek Listesi) çerçeveler eklendi"],
+            ["Top 100: yearly charts (2027–2004) now load automatically in the background with a compact Loading years pill in place of Refresh, and the By Year scan bar moved to the top", "En İyi 100: yıllık listeler (2027–2004) artık arka planda otomatik yükleniyor; Yenile düğmesi tarama sırasında Yıllar yükleniyor rozetine dönüşüyor ve Yıllara Göre tarama çubuğu üste taşındı"],
+            ["Settings & Diagnostics: Achievement history now appears under Library data, and Diagnostics Copy Report includes active key settings and all background job states", "Ayarlar ve Tanılama: Başarım geçmişi artık Kütüphane verileri listesinde görünüyor ve Tanılama raporu aktif ana ayarlarla arka plan iş durumlarını da içeriyor"],
+        ],
+        fixed: [
+            ["Top 100: fixed games from other years (e.g. a 2015 game in a 2020 list) leaking into yearly charts when Steam's search index matches a secondary date", "En İyi 100: Steam arama dizininin ikincil tarih eşleştirmesi nedeniyle yanlış yıldan oyunların yıllık listelere sızması düzeltildi"],
+            ["Reset everything: store caches (Top 100 & hover metadata) are now wiped reliably even when a Store page is open during reset", "Her şeyi sıfırla: sıfırlama sırasında bir Mağaza sayfası açık olsa bile Top 100 ve mağaza önbellekleri artık eksiksiz siliniyor"],
+        ],
+    },
+    {
         v: "0.8.1-beta",
         fixed: [
             ["Year in Review: if achievements have not been scanned yet (or when you click Refresh), Year in Review now scans them automatically with live progress and fills in the calendar and charts right away", "Yıllık Özet: başarımlar henüz taranmadıysa (veya Yenile'ye tıklandığında) artık canlı ilerlemeyle kendiliğinden taranıyor; başarım takvimi ve grafikler tarama bitince otomatik doluyor"],

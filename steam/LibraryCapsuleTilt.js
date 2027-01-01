@@ -19,6 +19,7 @@
     }
     const sdVars = new Map(), sdVarsT0 = Date.now();
     function sdVar(name) {
+        if (typeof window.sdCssVar === "function") return String(window.sdCssVar(name) || "").trim();
         const now = Date.now(), e = sdVars.get(name);
         if (e && now - e.t < (now - sdVarsT0 < 15000 ? 1500 : 5000)) return e.v;
         let v = e ? e.v : "";

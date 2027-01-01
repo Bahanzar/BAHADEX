@@ -99,6 +99,8 @@
         repScanHint: "Taranan listeler 14 gün boyunca yerel veritabanında saklanır; sonraki açılışlarda anında görünür.",
         repScanBtn: (n) => "Eksikleri Tara (" + fmt(n) + ")", repScanAllBtn: "Tümünü Yenile", repStopBtn: "Durdur",
         repScanning: (lbl, a, b) => "Taranıyor · " + lbl + " (" + fmt(a) + " / " + fmt(b) + ")",
+        bgPill: (a, b) => "Yıllar yükleniyor · " + fmt(a) + "/" + fmt(b),
+        bgPillTip: "Tüm yılların Top 100 listeleri arka planda yerel veritabanına kaydediliyor; bir sonraki açılışta anında açılır.",
         kpiTotal: "Toplam Kapsama", kpiStrong: "En Güçlü", kpiClose: "Tamamlanmaya En Yakın", kpiGap: "En Çok Eksiğin",
         kpiLeft: (n) => fmt(n) + " oyun kaldı", kpiWait: "Tarama bekleniyor",
         heroWishTip: (n) => "Bu Top 100'den " + fmt(n) + " oyun istek listende",
@@ -177,6 +179,8 @@
         repScanHint: "Scanned charts stay in the local database for 14 days and open instantly next time.",
         repScanBtn: (n) => "Scan Remaining (" + fmt(n) + ")", repScanAllBtn: "Refresh All", repStopBtn: "Stop",
         repScanning: (lbl, a, b) => "Scanning · " + lbl + " (" + fmt(a) + " / " + fmt(b) + ")",
+        bgPill: (a, b) => "Loading years · " + fmt(a) + "/" + fmt(b),
+        bgPillTip: "Caching every year's Top 100 list locally in the background so it opens instantly next time.",
         kpiTotal: "Total Coverage", kpiStrong: "Strongest", kpiClose: "Closest to 100", kpiGap: "Biggest Gap",
         kpiLeft: (n) => (n === 1 ? "1 game left" : fmt(n) + " games left"), kpiWait: "Waiting for scan",
         heroWishTip: (n) => fmt(n) + " " + (n === 1 ? "game" : "games") + " from this Top 100 on your wishlist",
@@ -231,7 +235,11 @@
                     if (!d.objectStoreNames.contains("games")) d.createObjectStore("games", { keyPath: "id" });
                     if (!d.objectStoreNames.contains("lists")) d.createObjectStore("lists", { keyPath: "k" });
                 };
-                req.onsuccess = () => res(req.result);
+                req.onsuccess = () => {
+                    const d = req.result;
+                    d.onversionchange = () => { try { d.close(); } catch (e) {} dbP = null; };
+                    res(d);
+                };
                 req.onerror = () => res(null);
             } catch (e) { res(null); }
         }));
@@ -621,11 +629,14 @@
 
     async function fetchScopeFromSteam(tab, year, tags, signal) {
         const found = new Map();
+        const span = yearSpan(year);
         const addItems = (resp) => {
             const list = (resp && resp.store_items) || [];
             list.forEach((raw) => {
                 const rec = toRecord(raw);
-                if (rec) found.set(rec.id, rec);
+                if (!rec) return;
+                if (span && (!rec.t || rec.t < span[0] || rec.t > span[1])) return;
+                found.set(rec.id, rec);
             });
             return Number((resp && resp.metadata && resp.metadata.total_matching_records) || list.length);
         };
@@ -740,6 +751,62 @@
         try { return await p; } finally { if (scopePending.get(key) === p) scopePending.delete(key); }
     }
 
+    let bgWarmCtl = null, bgWarm = null, bgWarmStarted = false, lastMeta = { text: "", spin: false };
+    function paintMetaLine(metaText, spin) {
+        if (metaText !== undefined) lastMeta = { text: metaText, spin: !!spin };
+        const el = root && $("#sd-t100-meta");
+        if (!el) return;
+        put(el, bgWarm
+            ? '<span class="sd-t100-bgpill" title="' + esc(T.bgPillTip) + '"><i></i><span>' + esc(T.bgPill(bgWarm.done, bgWarm.total)) + "</span></span>"
+            : "<span>" + esc(lastMeta.text) + "</span>" +
+              '<button type="button" class="sd-t100-ref' + (lastMeta.spin ? " is-spin" : "") + '" data-act="refresh" title="' + esc(T.refresh) + '">' + REF_ICO + "<span>" + esc(T.refresh) + "</span></button>");
+    }
+    function paintBgPill() { paintMetaLine(); }
+    function stopBgWarm() {
+        if (bgWarmCtl) { bgWarmCtl.abort(); bgWarmCtl = null; }
+        if (bgWarm) { bgWarm = null; paintBgPill(); }
+    }
+    async function startBgYearWarm() {
+        if (bgWarmStarted || bgWarmCtl || S.scan) return;
+        bgWarmStarted = true;
+        const specs = YEARS.map((y) => ({ id: "y:" + y, label: y, tab: "best", year: y, tags: [] }));
+        await hydrateScopes(specs);
+        const countReady = () => specs.filter((sp) => scopeMem.has(scopeKey(sp.tab, sp.year, sp.tags))).length;
+        const todo = specs.filter((sp) => !scopeMem.has(scopeKey(sp.tab, sp.year, sp.tags)));
+        if (!todo.length || S.scan) return;
+        const ctl = bgWarmCtl = new AbortController();
+        bgWarm = { done: countReady(), total: specs.length, label: todo[0].label };
+        paintBgPill();
+        if (S.tab === "timeline" && S.tlMode === "timeline" && !S.tags.length) paint(true);
+        for (let i = 0; i < todo.length && !ctl.signal.aborted; i++) {
+            const sp = todo[i];
+            if (!scopeMem.has(scopeKey(sp.tab, sp.year, sp.tags))) {
+                bgWarm = { done: countReady(), total: specs.length, label: sp.label };
+                paintBgPill();
+                try {
+                    const sig = AbortSignal.any ? AbortSignal.any([ctl.signal, AbortSignal.timeout(25000)]) : ctl.signal;
+                    await getScope(sp.tab, sp.year, sp.tags, { force: false, signal: sig });
+                } catch (e) {
+                    if (ctl.signal.aborted) return;
+                    await new Promise((r) => setTimeout(r, 1200));
+                }
+                if (ctl.signal.aborted) return;
+                bgWarm = { done: countReady(), total: specs.length, label: sp.label };
+                paintBgPill();
+                if (S.tab === "timeline" && S.tlMode === "timeline" && !S.tags.length) {
+                    body.sdHtml = null; lastKey = ""; paint();
+                }
+                if (i + 1 < todo.length) await new Promise((r) => setTimeout(r, 320));
+            }
+        }
+        if (bgWarmCtl === ctl) {
+            bgWarmCtl = null; bgWarm = null; paintBgPill();
+            if (S.tab === "timeline" && S.tlMode === "timeline" && !S.tags.length) {
+                body.sdHtml = null; lastKey = ""; paint();
+            }
+        }
+    }
+
     function stopMultiWork() {
         if (scanCtl) { scanCtl.abort(); scanCtl = null; S.scan = null; }
     }
@@ -771,6 +838,7 @@
     }
 
     async function startBatchScan(specs, forceAll) {
+        stopBgWarm();
         if (scanCtl) scanCtl.abort();
         const ctl = scanCtl = new AbortController();
         const todo = forceAll ? specs.slice() : specs.filter((sp) => !scopeMem.has(scopeKey(sp.tab, sp.year, sp.tags)));
@@ -881,12 +949,14 @@
     }
 
     /* Filter & rank a candidate pool into a clean Top 100 list (used by all tabs, By Year, and Report). */
-    function buildTop100From(pool, tab) {
+    function buildTop100From(pool, tab, year) {
         const H = S.hide;
         const minRev = tab === "gems" ? 100 : S.rev;
+        const span = year ? yearSpan(year) : null;
         const exSet = S.exTags.length ? new Set(S.exTags) : null;
         const filtered = (pool || []).filter((r) => {
             if (me.ignored.has(r.id)) return false;
+            if (span && (!r.t || r.t < span[0] || r.t > span[1])) return false;
             if (tab === "gems") {
                 if (r.p < 90 || r.c < 100 || r.c > 2500) return false;
             } else {
@@ -904,7 +974,7 @@
         });
         return rankPool(filtered, tab).slice(0, LIMIT).map((r, i) => ({ r, rank: i + 1 }));
     }
-    const buildTop100 = () => buildTop100From(candidates, S.tab);
+    const buildTop100 = () => buildTop100From(candidates, S.tab, S.year);
 
     function applyOwnershipChip(top100) {
         if (S.chip === "owned") return top100.filter((x) => me.owned.has(x.r.id));
@@ -997,7 +1067,7 @@
         }
         return fmt(n);
     }
-    function yearOf(t) { return t ? String(new Date(t * 1000).getFullYear()) : ""; }
+    function yearOf(t) { return t ? String(new Date(t * 1000).getUTCFullYear()) : ""; }
     function rowMetaGenres(r) {
         const list = ((r.g && r.g[0]) || []).concat((r.g && r.g[1]) || []).map(tagName).filter(Boolean);
         return list.slice(0, 3).join(" · ");
@@ -1393,7 +1463,7 @@
         const rows = specs.map((sp) => {
             const rec = scopeMem.get(scopeKey(sp.tab, sp.year, sp.tags));
             if (!rec) return { sp, ready: false, total: 0, owned: 0, played: 0, unplayed: 0, wish: 0, mins: 0, top100: [] };
-            const t100 = buildTop100From(rec.items, sp.tab);
+            const t100 = buildTop100From(rec.items, sp.tab, sp.year);
             const o = t100.filter((x) => me.owned.has(x.r.id));
             const pl = me.ptReady ? o.filter((x) => me.pt.get(x.r.id) > 0).length : o.length;
             const m = me.ptReady ? o.reduce((acc, x) => acc + (me.pt.get(x.r.id) || 0), 0) : 0;
@@ -1427,9 +1497,7 @@
               (has ? '<i style="width:' + playW + '%"></i>' + (me.ptReady ? '<i class="is-soft" style="width:' + unpW + '%"></i>' : "") + '<i class="is-wish" style="width:' + wishW + '%"></i>' : "") +
             "</div>" +
             (leftParts || rightParts ? '<div class="sd-t100-own-split">' + leftParts + rightParts + "</div>" : ""));
-        put($("#sd-t100-meta"),
-            "<span>" + esc(metaText) + "</span>" +
-            '<button type="button" class="sd-t100-ref' + (spin ? " is-spin" : "") + '" data-act="refresh" title="' + esc(T.refresh) + '">' + REF_ICO + "<span>" + esc(T.refresh) + "</span></button>");
+        paintMetaLine(metaText, spin);
     }
 
     function paint(soft) {
@@ -1459,13 +1527,14 @@
         $("#sd-t100-lead").textContent = isTimeline ? T.leadTimeline : S.tab === "reviewed" ? T.leadReviewed : S.tab === "gems" ? T.leadGems : S.tab === "free" ? T.leadFree(S.rev) : S.tab === "worst" ? T.leadWorst(S.rev) : T.leadBest(S.rev);
 
         /* Hero owned box */
+        const activeScan = S.scan || (bgWarm && S.tab === "timeline" && S.tlMode === "timeline" && !S.tags.length ? bgWarm : null);
         if (isTimeline) {
             const specs = reportSpecs();
             const st = scopeStats(specs);
             if (isStage) {
                 const curRow = st.rows.find((r) => r.sp.year === S.tlYear);
-                const meta = S.scan ? T.repScanning(S.scan.label, S.scan.done, S.scan.total) : T.repScanned(st.ready, specs.length);
-                if (curRow && curRow.ready) paintHeroOwn(curRow.owned, curRow.played, curRow.total, curRow.wish, curRow.mins, false, meta, !!S.scan);
+                const meta = activeScan ? T.repScanning(activeScan.label, activeScan.done, activeScan.total) : T.repScanned(st.ready, specs.length);
+                if (curRow && curRow.ready) paintHeroOwn(curRow.owned, curRow.played, curRow.total, curRow.wish, curRow.mins, false, meta, !!activeScan);
                 else paintHeroOwn(st.owned, st.played, st.total, st.wish, st.mins, !st.ready, meta, true);
             } else {
                 paintHeroOwn(st.owned, st.played, st.total, st.wish, st.mins, !st.ready, S.scan ? T.repScanning(S.scan.label, S.scan.done, S.scan.total) : T.repScanned(st.ready, specs.length), !!S.scan);
@@ -1692,17 +1761,18 @@
                       : '<div class="sd-t100-blank"><h2>' + esc(yr) + "</h2><p>" + esc(S.tlOwnedOnly ? T.yrOwnEmpty : T.yrEmpty) + "</p></div>") +
             "</div></section>";
 
-        const scanNotice = (S.scan || leftN > 0)
-            ? '<div class="sd-t100-scanbar"><div class="sd-t100-scan-l"><strong>' + esc(S.scan ? T.repScanning(S.scan.label, S.scan.done, S.scan.total) : T.repScanned(st.ready, specs.length)) + "</strong><span>" + esc(T.repScanHint) + "</span>" +
-              (S.scan ? '<div class="sd-t100-scan-prog"><i style="transform:scaleX(' + (S.scan.total ? (S.scan.done / S.scan.total).toFixed(3) : 0) + ')"></i></div>' : "") +
+        const activeScan = S.scan || (bgWarm && !S.tags.length ? bgWarm : null);
+        const scanNotice = (activeScan || leftN > 0)
+            ? '<div class="sd-t100-scanbar"><div class="sd-t100-scan-l"><strong>' + esc(activeScan ? T.repScanning(activeScan.label, activeScan.done, activeScan.total) : T.repScanned(st.ready, specs.length)) + "</strong><span>" + esc(T.repScanHint) + "</span>" +
+              (activeScan ? '<div class="sd-t100-scan-prog"><i style="transform:scaleX(' + (activeScan.total ? (activeScan.done / activeScan.total).toFixed(3) : 0) + ')"></i></div>' : "") +
               '</div><div class="sd-t100-scan-r">' +
-              (S.scan
+              (activeScan
                   ? '<button type="button" class="sd-t100-btn" data-act="stopscan">' + esc(T.repStopBtn) + "</button>"
                   : '<button type="button" class="sd-t100-btn-ac" data-act="scanrep">' + esc(T.repScanBtn(leftN)) + "</button>") +
               "</div></div>"
             : "";
 
-        put(body, '<div class="sd-t100-tl-shell">' + rulerHtml + stageHtml + '</div><div class="sd-t100-tl-kpis">' + scanNotice + buildKpisHtml(st) + "</div>");
+        put(body, scanNotice + '<div class="sd-t100-tl-shell">' + rulerHtml + stageHtml + '</div><div class="sd-t100-tl-kpis">' + buildKpisHtml(st) + "</div>");
         if (items.length) loadDetails(items);
         if (!curRow.ready) ensureTimelineYear(yr, false);
     }
@@ -1963,7 +2033,7 @@
         if (d.act === "tlownonly") { S.tlOwnedOnly = !S.tlOwnedOnly; paint(); return; }
         if (d.act === "scanrep") { startBatchScan(reportSpecs(), false); return; }
         if (d.act === "scanrepall") { startBatchScan(reportSpecs(), true); return; }
-        if (d.act === "stopscan") { stopMultiWork(); paint(); return; }
+        if (d.act === "stopscan") { stopMultiWork(); stopBgWarm(); paint(); return; }
         if (d.rm) {
             if (d.rm === "q") { S.q = ""; $("#sd-t100-q").value = ""; $("#sd-t100-swrap").classList.remove("is-open"); paint(); return; }
             if (d.rm === "year") { S.year = "all"; load(false); return; }
@@ -2096,6 +2166,7 @@
         q.addEventListener("input", () => { ensureTags(); clearTimeout(qt); qt = setTimeout(() => { S.q = q.value; paint(); }, 120); });
         q.addEventListener("blur", () => { if (!q.value.trim()) $("#sd-t100-swrap").classList.remove("is-open"); });
         window.addEventListener("pagehide", () => {
+            stopBgWarm();
             writeSt(sessionStorage, SS_AT, { at: Date.now(), tab: S.tab, year: S.year, tags: S.tags, exTags: S.exTags, chip: S.chip, modWish: S.modWish, modSale: S.modSale, sort: S.sort, dir: S.dir, tlMode: S.tlMode, tlYear: S.tlYear, tlOwnedOnly: S.tlOwnedOnly, repGroup: S.repGroup, q: S.q, y: window.scrollY });
         });
         new MutationObserver(keepUp).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
@@ -2127,7 +2198,7 @@
         else document.addEventListener("sd-gamedata", () => { preloadRowMeta(); observeListRows(); }, { once: true });
         readIgnored();
         requestPlaytime();
-        load(false);
+        load(false).finally(() => { setTimeout(() => { startBgYearWarm(); }, 700); });
     }
 
     /* Wait until Steam's /specials React tree has hydrated so it doesn't throw #418 or wipe our root */

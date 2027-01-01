@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.2 beta
+
+- Improved, First-run & Welcome window: back and forward navigation buttons (`Navigation Bar`) are now enabled by default (`Address and Buttons`) on fresh installs and after **Reset everything**. The Welcome card now includes **Windows** and inline HSV/Hex **Custom** accent colors, a 4-way **Top of the library** selector (`Off`, `Continue`, `Next Up`, `Last 2 weeks`) with inline style pickers (`One line`, `Band`, `Stage` / `Detailed`), and an explicit **On hover / Replace** display selector for currency conversion.
+- Improved, Feed: split the side-menu unread badge setting into separate **Library game news** and **Followed game news** toggles (defaulting to **Followed game news** only on fresh installs), and added a **Show last 30 days** button (plus a **Last 30 days** range in the date menu) on **Steam News** when no official posts were published in the last 7 days.
+- Improved, Store visual unity: added matching green (In Library) and blue (Wishlist) card and list-thumbnail frames to **Games You Missed** and **Specials**, consistent with **Top 100** across all four themes including Light mode.
+- Improved, Top 100: automatically preloads missing yearly charts (`2027–2004`) gently in the background on first open, morphing the Hero **Refresh** slot into a compact `Loading years · X/24` pill (with zero layout shift) and moving the **By Year** scan bar to the top of the Timeline.
+- Fixed, Top 100: enforced a strict UTC release-year check on both live Steam queries and cached lists so games with secondary store/edition dates (e.g. a 2015 game appearing inside a 2020 list) no longer leak into the wrong year.
+- Fixed, Reset everything: closed open store IndexedDB connections (`sd-top100`, `sd-store-hovermeta`) on `versionchange` and added a pending web-reset fallback in `themes/WebTheme.js` so **Reset everything** cleanly wipes store caches even when a Store page is open.
+- Maintenance & Diagnostics: registered **Achievement history** (`achhist`) in `DataJobs.js` and **Settings → Library data**, added active key settings and `DataJobs` status summaries to **Diagnostics → Copy Report**, and moved `LibraryCapsuleTilt.js` to `window.sdCssVar()`.
+
 ## 0.8.1 beta
 
 - Fixed, Year in Review: opening Year in Review on a fresh install (before visiting Achievement Statistics) or clicking **Refresh** now automatically scans timestamped achievements with live progress and fills in the Achievement Calendar, monthly achievement chart, and Achievement Story as soon as the scan completes. Also fixed `%100` badges showing in Turkish format under the English UI.

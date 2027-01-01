@@ -410,9 +410,10 @@
         return '<button type="button" class="sd-sp-cart' + (on ? " is-in" : "") + '" data-get="' + r.id + '" title="' + esc(r.f ? T.toLib : on ? T.inCart : T.toCart) + '">' + esc(getText(r, on)) + "</button>";
     }
     const getText = (r, on) => (r.f ? (on ? T.inLib : T.addLib) : on ? T.cartOn : T.addCart);
+    const ownCls = (r) => (me.owned.has(r.id) ? " is-own" : me.wish.has(r.id) ? " is-wish" : "");
     function cardHtml(r) {
         const x = info.get(r.id), on = me.wish.has(r.id);
-        return '<a class="sd-sp-card sd-mi-card sd-mi-it" href="' + esc(url(r)) + '" data-ds-appid="' + r.id + '"><div class="sd-sp-card-in">' +
+        return '<a class="sd-sp-card sd-mi-card sd-mi-it' + ownCls(r) + '" href="' + esc(url(r)) + '" data-ds-appid="' + r.id + '"><div class="sd-sp-card-in">' +
             '<div class="sd-sp-media sd-mi-media">' + pic(x) + '<div class="sd-sp-badges">' + marks(r) + "</div>" +
             '<button type="button" class="sd-sp-ign-cov" data-hide="' + r.id + '" title="' + esc(T.hide) + '" aria-label="' + esc(r.n + ": " + T.hide) + '">' + X + "</button></div>" +
             '<div class="sd-sp-info"><div class="sd-sp-info-top"><div class="sd-sp-info-txt"><h3 class="sd-sp-name" title="' + esc(r.n) + '">' + esc(r.n) + "</h3>" +
@@ -453,7 +454,7 @@
     }
     function rowHtml(r) {
         const x = info.get(r.id), e = enteredText(r, true);
-        return '<a class="sd-mi-row sd-mi-it' + (me.wish.has(r.id) ? " is-wish" : "") + '" href="' + esc(url(r)) + '" data-ds-appid="' + r.id + '">' +
+        return '<a class="sd-mi-row sd-mi-it' + ownCls(r) + '" href="' + esc(url(r)) + '" data-ds-appid="' + r.id + '">' +
             '<div class="sd-mi-row-l"><div class="sd-mi-thumb">' + pic(x) + '</div><div class="sd-mi-row-t"><div class="sd-mi-row-n"><h3 class="sd-sp-name" title="' + esc(r.n) + '">' + esc(r.n) + "</h3>" + badges(r) + "</div>" +
             '<div class="sd-mi-tags is-row"><b>' + esc(genreOf(r)) + "</b>" + chips(r) + "</div></div></div>" +
             '<div class="sd-mi-opt sd-mi-when"><span>' + esc(dateOf(r.t)) + "</span>" + (e ? "<b>" + esc(e) + "</b>" : "") + "</div>" +
@@ -778,7 +779,12 @@
         if ([...all()].some((b) => b.disabled)) return;
         all().forEach((b) => { b.disabled = true; b.textContent = T.adding; });
         const ok = r.f ? await toLibrary(r) : !!window.sdCart && await window.sdCart.add({ id, packageid: r.k, bundleid: r.b });
-        if (ok) { if (r.f) me.owned.add(id); else me.cart.add(r.k ? "s" + r.k : "b" + r.b); }
+        if (ok) {
+            if (r.f) {
+                me.owned.add(id);
+                body.querySelectorAll('.sd-mi-it[data-ds-appid="' + id + '"]').forEach((el) => { el.classList.remove("is-wish"); el.classList.add("is-own"); });
+            } else me.cart.add(r.k ? "s" + r.k : "b" + r.b);
+        }
         all().forEach((b) => { b.disabled = !!ok && !!r.f; b.classList.toggle("is-in", !!ok); b.textContent = getText(r, !!ok); });
         /* No button of Steam on the page, as behind an age check: the page itself opens */
         if (ok === null) { location.href = url(r); return; }

@@ -16,7 +16,11 @@
             try {
                 const q = indexedDB.open(DB, 1);
                 q.onupgradeneeded = () => { if (!q.result.objectStoreNames.contains("meta")) q.result.createObjectStore("meta", { keyPath: "k" }); };
-                q.onsuccess = () => res(q.result);
+                q.onsuccess = () => {
+                    const d = q.result;
+                    d.onversionchange = () => { try { d.close(); } catch (e) {} dbP = null; };
+                    res(d);
+                };
                 q.onerror = () => res(null);
             } catch (e) { res(null); }
         }));

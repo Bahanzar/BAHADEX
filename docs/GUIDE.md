@@ -1,4 +1,4 @@
-# BAHADEX guide (0.8.1 beta)
+# BAHADEX guide (0.8.2 beta)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 
@@ -12,7 +12,7 @@ Each setting is one line. A switch turns on or off right there; any other line s
 
 **Library data**, under Connections & upkeep, shows when each list the theme keeps was last read (Early Access, scores, achievements, prices and more). Refresh one, or all of them one after another. The theme also refreshes them by itself.
 
-The first time the theme runs, a **welcome window** opens beside the library: theme, accent color, five features that are off at first, and a few tips. What you pick shows behind it right away. It comes only once, on a new install; **Welcome window** at the bottom left of the settings window opens it again.
+The first time the theme runs, a **welcome window** opens beside the library: theme, accent color (including Windows and Custom HSV/Hex), a 4-way **Top of the library** selector (Off, Continue, Next Up, Last 2 weeks) with inline style choices, key toggles (cover colors, currency conversion with On hover / Replace mode, Friends inside Steam), and a few tips. What you pick shows behind it right away. It comes only once, on a new install; **Welcome window** at the bottom left of the settings window opens it again.
 
 After an update, a small card in the library shows what changed. The version number in the settings window opens the same list at any time.
 

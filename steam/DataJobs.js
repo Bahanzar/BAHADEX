@@ -6,8 +6,8 @@
     const TR = /^(turkish|tr)/i.test((() => { try { return new URLSearchParams(O.location.search).get("LANGUAGE") || (O.LocalizationManager.m_rgLocalesToUse || [])[0]; } catch (e) { return ""; } })() || document.documentElement.lang || navigator.language || "");
     const NUM = TR ? "tr-TR" : "en-US";
     const NAMES = TR
-        ? { early: "Erken erişim", scores: "Steam puanları", makers: "Yapımcı ve seriler", ach: "Başarımlar", delisted: "Mağazada olmayanlar", sizes: "Diskteki boyut", friends: "Arkadaşların oynadıkları", fx: "Döviz kurları", cal: "Çıkış takvimi" }
-        : { early: "Early Access", scores: "Steam scores", makers: "Developers and series", ach: "Achievements", delisted: "Not in Store", sizes: "Size on disk", friends: "Friends' playtime", fx: "Exchange rates", cal: "Release calendar" };
+        ? { early: "Erken erişim", scores: "Steam puanları", makers: "Yapımcı ve seriler", ach: "Başarımlar", achhist: "Başarım geçmişi", delisted: "Mağazada olmayanlar", sizes: "Diskteki boyut", friends: "Arkadaşların oynadıkları", fx: "Döviz kurları", cal: "Çıkış takvimi" }
+        : { early: "Early Access", scores: "Steam scores", makers: "Developers and series", ach: "Achievements", achhist: "Achievement history", delisted: "Not in Store", sizes: "Size on disk", friends: "Friends' playtime", fx: "Exchange rates", cal: "Release calendar" };
     /* A moment's work, asked for in BAHADEX Settings only: never in the ring. */
     const SHORT = { fx: 1, cal: 1 };
     const T = TR ? {
@@ -277,7 +277,8 @@
     document.addEventListener("keydown", (e) => { if (open && e.key === "Escape") { open = false; closed(); draw(); } }, true);
     window.addEventListener("online", () => { jobs.forEach((j) => { if (j.state === "wait") retry(j, 5000); }); });
 
-    window.sdJobs = { set: set, turn: turn, items: items, retry: (id, fn) => { retries[id] = fn; }, source: (id, s) => { sources[id] = s; }, info: info, refresh: refresh };
+    const allInfo = () => Object.keys(sources).map((id) => Object.assign({ id: id }, info(id))).filter(Boolean);
+    window.sdJobs = { set: set, turn: turn, items: items, retry: (id, fn) => { retries[id] = fn; }, source: (id, s) => { sources[id] = s; }, info: info, all: allInfo, refresh: refresh };
     /* The readings are written in other files, and Steam loads those in any order. */
     const early = window.sdJobsWith || [];
     window.sdJobsWith = { push: (fn) => { try { fn(window.sdJobs); } catch (e) {} } };

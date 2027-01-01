@@ -1,4 +1,4 @@
-# BAHADEX: ayrıntılı anlatım (0.8.1 beta)
+# BAHADEX: ayrıntılı anlatım (0.8.2 beta)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 
@@ -796,8 +796,8 @@ Kütüphane, Oyun sayfası, Mağaza, Arkadaşlar, Oyun sırasında, Bağlantıla
 - Değiştirdiğin ayarın önünde nokta durur, üzerine gelince varsayılana döndürür. Sol alttaki **Değiştirdiklerin** yalnız
   bunları gösterir.
 - Para birimi fiyat çevirisinin, fragman Big Picture'ın içinde. Arkadaş panelinin yeri ve tarafı tek seçim.
-- **Kütüphane verileri** (Bağlantılar ve bakım): temanın sakladığı dokuz listenin son okunma zamanı ve yenile düğmesi: erken
-  erişim, Steam puanları, yapımcı ve seriler, başarımlar, Mağazada Olmayanlar, diskteki boyut, arkadaşların oynadıkları,
+- **Kütüphane verileri** (Bağlantılar ve bakım): temanın sakladığı on listenin son okunma zamanı ve yenile düğmesi: erken
+  erişim, Steam puanları, yapımcı ve seriler, başarımlar, başarım geçmişi, Mağazada Olmayanlar, diskteki boyut, arkadaşların oynadıkları,
   döviz kurları, çıkış takvimi. "Hepsini yenile" uzun olanları sırayla okur. Yenisi gelene
   kadar eski veri kullanılır.
 
@@ -807,8 +807,9 @@ başlatmak gerekmez. Aynı ayarlar Millennium → Themes → BAHADEX → Configu
 ### Karşılama penceresi
 
 Tema ilk kez çalıştığında, bir kütüphane sayfası açılınca kütüphanenin yanında bir kez çıkar (menü soldaysa sağda, sağdaysa solda);
-güncelleyenler görmez. Dört tema ve 13 vurgu rengi, başta kapalı gelen beş özellik (Devam et, Sıradakiler, Rengi kapaktan al,
-fiyat çevirme ve para birimi, Steam'in içinde arkadaşlar) ve birkaç ipucu vardır. Seçtiğin arkada hemen görünür.
+güncelleyenler görmez. Dört tema, Windows ve satır içi HSV/Hex seçicili Özel renk dahil 15 vurgu rengi, alt görünüm seçicili
+4'lü **Kütüphanenin üstü** seçimi (Kapalı, Devam et, Sıradakiler, Son 2 hafta), başta kapalı gelen özellikler (Rengi kapaktan al,
+Üzerine gelince / Fiyatın yerine kipli fiyat çevirme ve para birimi, Steam'in içinde arkadaşlar) ve birkaç ipucu vardır. Seçtiğin arkada hemen görünür.
 Pencere açıkken Steam kullanılabilir; Başla ya da Esc kapatır. BAHADEX Ayarları'nın sol altındaki Karşılama
 penceresi onu yeniden açar. "Her şeyi sıfırla"dan sonra da bir kez çıkar.
 

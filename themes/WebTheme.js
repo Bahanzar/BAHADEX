@@ -172,9 +172,24 @@
         if (!bv || typeof bv.RegisterForMessageFromParent !== "function" || typeof bv.PostMessageToParent !== "function") return;
         bv.RegisterForMessageFromParent((msg) => {
             if (msg !== "sd-reset") return;
-            try { Object.keys(localStorage).forEach((k) => { if (/^sd-/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
-            ["sd-store-hovermeta", "sd-wl-itad", "sd-top100"].forEach((n) => { try { indexedDB.deleteDatabase(n); } catch (e) {} });
-            setTimeout(() => bv.PostMessageToParent("sd-reset-done", "1"), 400);
+            try {
+                Object.keys(localStorage).forEach((k) => { if (/^sd-/.test(k)) localStorage.removeItem(k); });
+                localStorage.setItem("sd-web-reset-pending", "1");
+            } catch (e) {}
+            const dbs = ["sd-store-hovermeta", "sd-wl-itad", "sd-top100"];
+            let blocked = false;
+            const jobs = dbs.map((n) => new Promise((res) => {
+                try {
+                    const req = indexedDB.deleteDatabase(n);
+                    req.onsuccess = () => res(true);
+                    req.onerror = () => { blocked = true; res(false); };
+                    req.onblocked = () => { blocked = true; };
+                } catch (e) { blocked = true; res(false); }
+            }));
+            Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 1200))]).then(() => {
+                if (!blocked) { try { localStorage.removeItem("sd-web-reset-pending"); } catch (e) {} }
+                bv.PostMessageToParent("sd-reset-done", "1");
+            });
         });
         const ready = () => bv.PostMessageToParent("sd-reset-ready", "1");
         if (document.readyState === "complete") ready(); else window.addEventListener("load", ready, { once: true });
@@ -185,6 +200,12 @@
     const fetchSig = () => (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined);
 
     if (location.hostname === "store.steampowered.com") {
+        try {
+            if (localStorage.getItem("sd-web-reset-pending") === "1") {
+                localStorage.removeItem("sd-web-reset-pending");
+                ["sd-store-hovermeta", "sd-wl-itad", "sd-top100"].forEach((n) => { try { indexedDB.deleteDatabase(n); } catch (e) {} });
+            }
+        } catch (e) {}
         try {
             const drop = [];
             for (let i = 0; i < localStorage.length; i++) {

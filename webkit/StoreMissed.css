@@ -1,6 +1,18 @@
 /* Games You Missed: what StoreMissed.js adds to the look of StoreSpecials.css. */
-html.sd-mi { --mi-ok: #4ade80; }
-@container style(--sd-light: 1) { html.sd-mi body { --mi-ok: #15803d; } }
+html.sd-mi {
+    --mi-ok: #4ade80;
+    --mi-own: #22c55e;
+    --mi-own-edge: color-mix(in srgb, #22c55e 52%, var(--sp-edge));
+    --mi-wish-edge: color-mix(in srgb, var(--sp-wish) 52%, var(--sp-edge));
+}
+@container style(--sd-light: 1) {
+    html.sd-mi body {
+        --mi-ok: #15803d;
+        --mi-own: #15803d;
+        --mi-own-edge: rgba(21, 128, 61, 0.48);
+        --mi-wish-edge: rgba(2, 84, 129, 0.46);
+    }
+}
 
 .sd-mi-hero { padding: 18px 22px; }
 .sd-mi-hero .sd-sp-hero-sub { max-width: 640px; }
@@ -78,8 +90,9 @@ a.sd-mi-row:hover { background: var(--sp-chip); }
 .sd-mi-row.is-hd { border-bottom-color: var(--sp-edge); font-size: 11px; font-weight: 600; color: var(--sp-muted); }
 .sd-mi-row .is-end { text-align: right; }
 .sd-mi-row-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.sd-mi-thumb { flex: none; width: 120px; aspect-ratio: 616 / 353; border-radius: 7px; border: 1px solid var(--sp-edge); overflow: hidden; background: var(--sp-sunk); }
-.sd-mi-row.is-wish .sd-mi-thumb { border-color: var(--sp-wish); }
+.sd-mi-thumb { flex: none; width: 120px; aspect-ratio: 616 / 353; border-radius: 7px; border: 1.5px solid var(--sp-edge); overflow: hidden; background: var(--sp-sunk); }
+.sd-mi-row.is-own .sd-mi-thumb { border-color: color-mix(in srgb, var(--mi-own) 75%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--mi-own) 20%, transparent); }
+.sd-mi-row.is-wish .sd-mi-thumb { border-color: color-mix(in srgb, var(--sp-wish) 78%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--sp-wish) 20%, transparent); }
 .sd-mi-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sd-mi-row-t { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .sd-mi-row-n { display: flex; align-items: center; gap: 8px; }
@@ -100,6 +113,10 @@ a.sd-mi-row:hover { background: var(--sp-chip); }
 @media (max-width: 1000px) { .sd-mi-row { grid-template-columns: minmax(0, 1fr) 130px 66px; } .sd-mi-opt { display: none !important; } }
 
 /* The card itself comes from StoreSpecials.css; here the date and the score also show at rest. */
+.sd-mi-card.is-own .sd-sp-card-in { border-color: var(--mi-own-edge); box-shadow: inset 0 3px 0 var(--mi-own); background: color-mix(in srgb, var(--mi-own) 7%, var(--sp-card)); }
+.sd-mi-card.is-own:hover .sd-sp-card-in { border-color: color-mix(in srgb, var(--mi-own) 78%, var(--sp-edge-hi)); }
+.sd-mi-card.is-wish .sd-sp-card-in { border-color: var(--mi-wish-edge); box-shadow: inset 0 3px 0 var(--sp-wish); background: color-mix(in srgb, var(--sp-wish) 6%, var(--sp-card)); }
+.sd-mi-card.is-wish:hover .sd-sp-card-in { border-color: color-mix(in srgb, var(--sp-wish) 78%, var(--sp-edge-hi)); }
 .sd-mi-card .sd-sp-meta-rel { display: inline-flex; }
 .sd-mi-card .sd-sp-rbar-sub { display: flex; }
 .sd-mi-card .sd-mi-now { font-size: 18px; font-weight: 750; }

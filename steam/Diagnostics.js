@@ -89,16 +89,20 @@
         issueErrors: (n) => n + " JS error(s) captured in this session (see JS Errors tab).",
     };
 
-    /* What a bug report needs first: versions, colours and the other plugins. */
-    const env = { theme: "?", millennium: "?", steam: "?", os: "?", colors: "?", plugins: "?" };
+    /* What a bug report needs first: versions, colours, key settings and the other plugins. */
+    const env = { theme: "?", millennium: "?", steam: "?", os: "?", colors: "?", plugins: "?", price: "?", store: "?", hover: "?" };
     (function readEnv() {
         try {
             O.MILLENNIUM_API.ffi("core", "Core_GetStartConfig")().then((raw) => {
                 const c = typeof raw === "string" ? JSON.parse(raw) : raw;
                 const at = c.active_theme || {}, on = Array.isArray(c.enabledPlugins) ? c.enabledPlugins : [];
+                const cond = (c.conditions || {})[at.native] || {};
                 env.theme = String((at.data && at.data.version) || "?");
                 env.millennium = String(c.millenniumVersion || "?");
-                env.colors = String(((c.conditions || {})[at.native] || {}).Theme || "?");
+                env.colors = String(cond.Theme || "?");
+                env.price = String(cond["Price Conversion"] || "Off") + (cond["Target Currency"] ? " (" + String(cond["Target Currency"]).slice(0, 3) + ")" : "");
+                env.store = String(cond["Store Game Page"] || "?");
+                env.hover = String(cond["Cover Hover"] || "?");
                 env.plugins = on.map((x) => (typeof x === "string" ? x : x && (x.name || (x.data && x.data.name)) || "")).filter((x) => x && x !== "core").join(", ") || "none";
             }).catch(() => {});
             O.SteamClient.System.GetSystemInfo().then((i) => {
@@ -566,6 +570,7 @@
         const domOk = r.anchors.filter((a) => a.ok).length;
         lines.push("## BAHADEX In-Theme Diagnostics & Performance Report");
         lines.push("- **Versions:** BAHADEX " + env.theme + " (" + env.colors + ") · Millennium " + env.millennium + " · Steam " + env.steam + " · " + env.os);
+        lines.push("- **Key Settings:** Price=" + env.price + " · Store=" + env.store + " · CoverHover=" + env.hover);
         lines.push("- **Other plugins:** " + env.plugins);
         lines.push("- **Status:** " + r.status.toUpperCase() + " (fail: " + r.failCount + ", warn: " + r.warnCount + ") · " + r.checkedAt);
         lines.push("- **Performance:** " + perf.fps + " FPS · Avg " + perf.avgMs + " ms · 5s Peak " + perf.peakMs + " ms · Stutters(>50ms): " + perf.totalStutters + " · Heap: " + perf.heapUsedMB + "/" + perf.heapTotalMB + " MB · DOM: " + perf.domNodes);
@@ -582,6 +587,13 @@
             lines.push("  - " + (a.ok ? "[OK]" : "[MISS]") + " " + a.name + (a.ok ? " (" + a.w + "x" + a.h + "px)" : ""));
         });
         lines.push("- **Storage:** " + r.storage.keys + " keys, " + r.storage.kb + " KB, corrupt=" + r.storage.corrupt.length);
+        try {
+            const jobs = window.sdJobs && typeof window.sdJobs.all === "function" ? window.sdJobs.all() : [];
+            if (jobs.length) {
+                const jTxt = jobs.map((j) => j.id + "=" + j.state + (j.at ? "(" + new Date(j.at).toISOString().slice(0, 10) + ")" : j.day ? "(d" + j.day + ")" : "(never)")).join(", ");
+                lines.push("- **Library Data (DataJobs):** " + jTxt);
+            }
+        } catch (e) {}
         if (stutters.length) {
             lines.push("- **Recent Stutters (" + stutters.length + "):**");
             stutters.slice(0, 10).forEach((s) => {

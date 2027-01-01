@@ -341,6 +341,7 @@ function emitScan(name, detail) {
 function onScanStep(a, b) {
   scanAt = [a, b];
   emitScan("sd-achpage-step", { done: a, total: b });
+  try { if (window.sdJobs && b > 0) window.sdJobs.set("achhist", "run", a, b); } catch (e) {}
   if (!page || !scrollEl) return;
   status(a, b);
   if (a % 150 === 0) { const top = scrollEl.scrollTop; render(scrollEl); scrollEl.scrollTop = top; status(a, b); }
@@ -389,6 +390,7 @@ function scan(force) {
     lastAt = Date.now();
     try { localStorage.setItem(LAST_KEY, String(lastAt)); } catch (e) {}
     emitScan("sd-achpage-done", { changed, lastAt });
+    try { if (window.sdJobs) window.sdJobs.set("achhist", "ok"); } catch (e) {}
     return changed;
   })().finally(() => { scanning = null; scanAt = [0, 0]; status(0, 0); });
   return scanning;
@@ -1903,5 +1905,9 @@ function calendarCard() {
 }
 
 window.__sdAchPage = { open, close, label: T.title, scan, isScanning: () => !!scanning, progress: () => scanAt.slice(), lastAt: () => lastAt };
+(window.sdJobsWith = window.sdJobsWith || []).push((J) => {
+  J.retry("achhist", () => { scan(false).catch(() => {}); });
+  J.source("achhist", { when: () => ({ at: lastAt }), all: async () => { await scan(false); return true; } });
+});
 setTimeout(() => { if (!page && lastAt > 0) scan(); }, 60000);
 })();

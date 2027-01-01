@@ -25,7 +25,7 @@
         search: "Haber, oyun ya da arkadaş ara", markAll: "Hepsini okundu say", markAllTip: (n) => "Tüm günlerdeki " + n + " okunmamış haberi okundu say", close: "Kapat",
         tabs: { all: "Özet", games: "Oyunlar", friends: "Arkadaşlar", groups: "Gruplar ve Küratörler", steam: "Steam Haberleri" },
         gs: { all: "Tüm oyunlar", library: "Kütüphanem", following: "Takip ettiklerim" },
-        nCards: (n, d) => (d === "today" ? "Bugün " : d === "week" ? "Bu hafta " : "") + n + " gönderi", isNew: "Yeni", all: (n) => "Tümü (" + n + ")",
+        nCards: (n, d) => (d === "today" ? "Bugün " : d === "week" ? "Bu hafta " : d === "month" ? "Son 30 günde " : "") + n + " gönderi", isNew: "Yeni", all: (n) => "Tümü (" + n + ")",
         ovSpanL: { "24h": "Son 24 saat", week: "Bu hafta" }, yourGames: "Oyunların", show: "Göster", everything: "Hepsi", hiddenKind: "Gizli",
         kindsNote: "Hiç istemediğin türleri gizlemek için:", kindsLink: "Akış ayarları", allFriends: (n) => "Tüm arkadaşlar (" + n + ")", allGames: (n) => "Tüm oyunlar (" + n + ")",
         cgActive: "En etkinler", cgAllLink: "Tüm küratörler ve gruplar", folManageLink: "Takip ettiğin oyunları yönet", newsHub: "Steam Haber Merkezi",
@@ -33,9 +33,9 @@
         revOf: (g) => g + " için inceleme yazdı", postedQ: (t) => "paylaştı: “" + t + "”",
         cgLine: (v, rel) => (rel ? "yayınladı: " : v === 1 ? "önermiyor: " : v === 2 ? "yazdı: " : "öneriyor: "), andMoreG: (n) => " ve " + n + " oyun daha",
         gear: { title: "Akış ayarları", back: "Geri", shows: "Neler görünsün", kinds: "Gönderi türleri", nHidden: (n) => n + " gizli", none: "Yok", fav: "Yalnız favori arkadaşlar", installed: "Yalnız yüklü oyunlar", hidden: "Gizlenen kişi ve oyunlar",
-            looks: "Görünüş", more: "Gönderi okuma", badge: "Yan menüdeki sayı", bNews: "Okunmamış oyun haberleri", bSocial: "Arkadaşlar, gruplar ve küratörler", bSteam: "Steam haberleri", activity: "Arkadaş etkinliği sayfası", status: "Durum paylaş" },
+            looks: "Görünüş", more: "Gönderi okuma", badge: "Yan menüdeki sayı", bLib: "Kütüphanemdeki oyun haberleri", bFol: "Takip ettiğim oyun haberleri", bSocial: "Arkadaşlar, gruplar ve küratörler", bSteam: "Steam haberleri", activity: "Arkadaş etkinliği sayfası", status: "Durum paylaş" },
         sk: { news: "Steam duyuruları", client: "İstemci güncellemeleri", os: "SteamOS ve donanım", vr: "SteamVR", dev: "Steamworks" },
-        today: "Bugün", yesterday: "Dün", week: "Bu hafta",
+        today: "Bugün", yesterday: "Dün", week: "Bu hafta", month: "Son 30 gün",
         filtersAll: "Hepsi", allOn: "Hepsini aç", fAll: "Hepsi", fNone: "Hiçbiri",
         fGroups: { news: "Oyun haberleri", steam: "Steam haberleri", friends: "Arkadaşlar", groups: "Küratörler ve gruplar", scope: "Kapsam" },
         news: { major: "Büyük güncellemeler", patch: "Yama notları", event: "Etkinlikler", sale: "İndirimler", news: "Duyurular" },
@@ -47,7 +47,7 @@
         inLib: "Kütüphanede", follow: "Takipte",
         showLess: "Daha az göster", gamesH: "Akıştaki oyunlar",
         folH: "Takip ettiğin oyunlar", cgH: "Küratörler ve gruplar", lastNews: "Son haberler", curPage: "Küratör sayfası",
-        none: "Bu filtrelere uyan bir şey yok", noneDay: "Bu gün için gönderi yok", showWeek: (n) => "Bu haftayı göster (" + n + ")", clear: "Filtreleri temizle", loading: "Akış alınıyor…", more: (n) => n + " kart daha",
+        none: "Bu filtrelere uyan bir şey yok", noneDay: "Bu gün için gönderi yok", noneSteamWeek: "Son 7 günde yeni Steam haberi yok", showWeek: (n) => "Bu haftayı göster (" + n + ")", showMonth: (n) => "Son 30 günü göster (" + n + ")", clear: "Filtreleri temizle", loading: "Akış alınıyor…", more: (n) => n + " kart daha",
         group: "Grup", curator: "Küratör", creator: "Yayıncı",
         sum: {
             ach: (n, g, one) => n + " başarım" + (one ? " · " + one : " · " + g + " oyunda"),
@@ -134,7 +134,7 @@
         search: "Search news, games, friends…", markAll: "Mark all as read", markAllTip: (n) => "Mark all " + n + " unread news items across all days as read", close: "Close",
         tabs: { all: "Overview", games: "Games", friends: "Friends", groups: "Groups & Curators", steam: "Steam News" },
         gs: { all: "All games", library: "My library", following: "Following" },
-        nCards: (n, d) => n + (n === 1 ? " post" : " posts") + (d === "today" ? " today" : d === "week" ? " this week" : ""), isNew: "New", all: (n) => "All " + n,
+        nCards: (n, d) => n + (n === 1 ? " post" : " posts") + (d === "today" ? " today" : d === "week" ? " this week" : d === "month" ? " in the last 30 days" : ""), isNew: "New", all: (n) => "All " + n,
         ovSpanL: { "24h": "Last 24 hours", week: "This week" }, yourGames: "Your games", show: "Show", everything: "Everything", hiddenKind: "Hidden",
         kindsNote: "Kinds you never want can be hidden in", kindsLink: "Feed settings", allFriends: (n) => "All " + n + " friends", allGames: (n) => "All " + n + " games",
         cgActive: "Most active", cgAllLink: "All curators and groups", folManageLink: "Manage games you follow", newsHub: "Steam News Hub",
@@ -142,9 +142,9 @@
         revOf: (g) => "reviewed " + g, postedQ: (t) => "posted “" + t + "”",
         cgLine: (v, rel) => (rel ? "released " : v === 1 ? "does not recommend " : v === 2 ? "wrote about " : "recommends "), andMoreG: (n) => " and " + n + " more",
         gear: { title: "Feed settings", back: "Back", shows: "What shows", kinds: "Kinds of posts", nHidden: (n) => n + " hidden", none: "None", fav: "Only favorite friends", installed: "Only installed games", hidden: "Hidden people and games",
-            looks: "How it looks", more: "Reading posts", badge: "Badge on the side menu", bNews: "Unread game news", bSocial: "Friends, groups and curators", bSteam: "Steam news", activity: "Friend activity page", status: "Post a status" },
+            looks: "How it looks", more: "Reading posts", badge: "Badge on the side menu", bLib: "Library game news", bFol: "Followed game news", bSocial: "Friends, groups and curators", bSteam: "Steam news", activity: "Friend activity page", status: "Post a status" },
         sk: { news: "Steam announcements", client: "Client updates", os: "SteamOS & hardware", vr: "SteamVR", dev: "Steamworks" },
-        today: "Today", yesterday: "Yesterday", week: "This week",
+        today: "Today", yesterday: "Yesterday", week: "This week", month: "Last 30 days",
         filtersAll: "All", allOn: "Turn all on", fAll: "All", fNone: "None",
         fGroups: { news: "Game news", steam: "Steam news", friends: "Friends", groups: "Curators & groups", scope: "Scope" },
         news: { major: "Major updates", patch: "Patch notes", event: "Events", sale: "Sales & free weekends", news: "Announcements" },
@@ -156,7 +156,7 @@
         inLib: "In library", follow: "Following",
         showLess: "Show less", gamesH: "Games in the feed",
         folH: "Games you follow", cgH: "Curators and groups", lastNews: "Latest news", curPage: "Curator page",
-        none: "Nothing matches these filters", noneDay: "No posts for this day", showWeek: (n) => "Show this week (" + n + ")", clear: "Clear filters", loading: "Getting the feed…", more: (n) => n + " more",
+        none: "Nothing matches these filters", noneDay: "No posts for this day", noneSteamWeek: "No Steam news in the last 7 days", showWeek: (n) => "Show this week (" + n + ")", showMonth: (n) => "Show last 30 days (" + n + ")", clear: "Clear filters", loading: "Getting the feed…", more: (n) => n + " more",
         group: "Group", curator: "Curator", creator: "Creator",
         sum: {
             ach: (n, g, one) => n + (n === 1 ? " achievement" : " achievements") + (one ? " in " + one : " in " + g + (g === 1 ? " game" : " games")),
@@ -342,7 +342,7 @@
 
     const DEF = {
         tab: "all", gs: "all", off: ["s:vr", "s:dev"], scope: { installed: false, fav: false, unread: false },
-        badge: { on: true, src: { library: true, following: true, steam: false, groups: false, curators: false, friends: false } },
+        badge: { on: true, src: { library: false, following: true, steam: false, groups: false, curators: false, friends: false } },
         seen: { groups: 0, curators: 0, friends: 0 },
         disp: { inline: true, comments: false, shots: false, long: false, rating: true, nick: false },
         muted: {}, side: "all",
@@ -737,6 +737,7 @@
     function dayLabel(id, cls) {
         const s = el("span", cls || "");
         if (id === "week") { s.append(T.week); return s; }
+        if (id === "month") { s.append(T.month); return s; }
         s.append(dayName(id));
         if (id >= 2) {
             const d = new Date();
@@ -1370,7 +1371,7 @@
     const DAY_IDS = [0, 1, 2, 3, 4, 5, 6, "week"];
     let dayN = {};
     function drawDays(m) {
-        DAY_IDS.forEach((id) => {
+        (st.tab === "steam" ? DAY_IDS.concat(["month"]) : DAY_IDS).forEach((id) => {
             if (id === "week") m.append(el("div", "sd-fd-mdiv"));
             const on = id === st.day, n = dayN[id] || 0;
             const b = btn("sd-fd-dayrow" + (on ? " is-on" : "") + (n ? "" : " is-zero"), "", null, () => {
@@ -1475,7 +1476,7 @@
         m.append(go(G.more, "", step("more")));
         m.append(mh(G.badge));
         const src = cfg.badge.src;
-        [["bNews", ["library", "following"]], ["bSocial", ["friends", "groups", "curators"]], ["bSteam", ["steam"]]].forEach(([k, ids]) => {
+        [["bLib", ["library"]], ["bFol", ["following"]], ["bSocial", ["friends", "groups", "curators"]], ["bSteam", ["steam"]]].forEach(([k, ids]) => {
             const on = cfg.badge.on && ids.some((x) => src[x]);
             m.append(sw(G[k], on, () => {
                 if (!cfg.badge.on) { Object.keys(src).forEach((x) => { src[x] = false; }); cfg.badge.on = true; }
@@ -3697,7 +3698,7 @@
 
         const q = st.q.trim().toLocaleLowerCase(NUM);
         const byQ = (c) => !q || text(c).toLocaleLowerCase(NUM).indexOf(q) >= 0;
-        const byDay = (c, d) => (d === "week" ? c.d < 7 : c.d === d);
+        const byDay = (c, d) => (d === "month" ? c.d < 30 : d === "week" ? c.d < 7 : c.d === d);
         const byGame = (c) => !st.game || appsOf(c).indexOf(st.game) >= 0;
         const nowS = Math.floor(Date.now() / 1000);
         const inOv = (c) => (st.ovSpan === "week" ? c.d < 7 : (nowS - cardTime(c)) <= 86400);
@@ -3749,7 +3750,7 @@
             : base.filter((c) => byGame(c));
 
         els.sub.textContent = (isOverview || isGames) && !folManage ? (unreadN ? T.unread(unreadN.toLocaleString(NUM)) : T.allRead)
-            : anyManage ? "" : T.nCards(list.length, frActor || cgActor || st.day === "week" ? "week" : st.day === 0 ? "today" : "");
+            : anyManage ? "" : T.nCards(list.length, frActor || cgActor || st.day === "week" ? "week" : st.day === "month" ? "month" : st.day === 0 ? "today" : "");
         els.mark.hidden = !unreadN || isFriends || isGroups || anyManage;
         els.post.hidden = !isFriends || !!(HOST && !HOST.canPost);
         const mt = T.markAllTip(unreadN.toLocaleString(NUM));
@@ -3760,9 +3761,9 @@
         els.gseg.hidden = !isGames || folManage || !!pickedGame;
         els.gseg.sync();
         dayN = {};
-        DAY_IDS.forEach((id) => { dayN[id] = frOnly ? frPool.filter((c) => byDay(c, id)).length : cgOnly ? cgPool.filter((c) => byDay(c, id)).length : ok.filter((c) => inTab(c, st.tab) && byDay(c, id)).length; });
+        (isSteam ? DAY_IDS.concat(["month"]) : DAY_IDS).forEach((id) => { dayN[id] = frOnly ? frPool.filter((c) => byDay(c, id)).length : cgOnly ? cgPool.filter((c) => byDay(c, id)).length : ok.filter((c) => inTab(c, st.tab) && (!isSteam || !st.steamKind || c.skind === st.steamKind) && byDay(c, id)).length; });
         els.days.textContent = "";
-        els.days.append(st.day === 0 ? T.today : st.day === "week" ? T.week : dayLabel(st.day), icon("chevd", "sd-fd-dn"));
+        els.days.append(st.day === 0 ? T.today : st.day === "week" ? T.week : st.day === "month" ? T.month : dayLabel(st.day), icon("chevd", "sd-fd-dn"));
         if (pop && pop.id === "days") popRedraw();
         els.days.parentElement.hidden = anyManage || isOverview || !!frActor;
         const chip = els.chip;
@@ -3818,14 +3819,19 @@
             else if (!list.length && !cgActor) {
                 const e = el("div", "sd-fd-empty");
                 e.append(icon("paper"));
-                const weekN = st.day !== "week" && !st.game && !frActor && !isOverview ? (dayN.week || 0) : 0;
+                const weekN = st.day !== "week" && st.day !== "month" && !st.game && !frActor && !isOverview ? (dayN.week || 0) : 0;
+                const monthN = isSteam && st.day !== "month" && !st.game && !q ? (dayN.month || 0) : 0;
                 const clear = () => {
                     off.clear(); Object.keys(cfg.scope).forEach((k) => { cfg.scope[k] = false; }); save();
-                    st.day = "week"; st.game = null; st.actor = null; st.steamKind = ""; st.friend = ""; st.friendKind = ""; st.q = ""; els.q.value = ""; render();
+                    st.day = isSteam && !(dayN.week || 0) ? "month" : "week"; st.game = null; st.actor = null; st.steamKind = ""; st.friend = ""; st.friendKind = ""; st.q = ""; els.q.value = ""; render();
                 };
                 if (weekN && !q && !frOnly) {
                     e.append(el("span", "", T.noneDay));
                     e.append(btn("sd-fd-btn", T.showWeek(cap(weekN)), null, () => { st.day = "week"; st.limit = PAGE_N; render(); }));
+                    if (tabOff) e.append(btn("sd-fd-link", T.clear, null, clear));
+                } else if (monthN) {
+                    e.append(el("span", "", T.noneSteamWeek));
+                    e.append(btn("sd-fd-btn", T.showMonth(cap(monthN)), null, () => { st.day = "month"; st.limit = PAGE_N; render(); }));
                     if (tabOff) e.append(btn("sd-fd-link", T.clear, null, clear));
                 } else e.append(el("span", "", T.none), btn("sd-fd-btn", T.clear, null, clear));
                 main.append(e);
