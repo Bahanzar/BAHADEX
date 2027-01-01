@@ -173,7 +173,7 @@
         bv.RegisterForMessageFromParent((msg) => {
             if (msg !== "sd-reset") return;
             try { Object.keys(localStorage).forEach((k) => { if (/^sd-/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
-            ["sd-store-hovermeta", "sd-wl-itad"].forEach((n) => { try { indexedDB.deleteDatabase(n); } catch (e) {} });
+            ["sd-store-hovermeta", "sd-wl-itad", "sd-top100"].forEach((n) => { try { indexedDB.deleteDatabase(n); } catch (e) {} });
             setTimeout(() => bv.PostMessageToParent("sd-reset-done", "1"), 400);
         });
         const ready = () => bv.PostMessageToParent("sd-reset-ready", "1");

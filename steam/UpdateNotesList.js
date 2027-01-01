@@ -1,6 +1,26 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.8.0-beta",
+        top: [
+            { en: ["Top 100 charts & animated Timeline", "A new Top 100 page in the Store menu with Best, Most Reviewed, Hidden Gems, Free, Worst (Hall of Shame) and an interactive 2004–2027 Timeline plus official Steam Genres & Themes."],
+              tr: ["En İyi 100 ve animasyonlu Zaman Tüneli", "Mağaza menüsünde yeni En İyi 100 sayfası: En İyiler, En Çok İncelenenler, Gizli Cevherler, Ücretsiz, En Kötüler (Utanç Tablosu), 2004–2027 Zaman Tüneli ve resmî Steam Türler ve Temalar."] },
+            { en: ["Library coverage & local playtime", "See how many Top 100 games you own, played, left unplayed or wishlisted — with local playtime totals, combinable include/exclude chips, Critic scores, HLTB lengths and a fast local database."],
+              tr: ["Kütüphane kapsaman ve yerel oyun süresi", "Her Top 100'den kaçına sahip olduğunu, oynadıklarını, hiç açmadıklarını, istek listeni ve toplam saatini anında gör; birleştirilebilir +/− filtreler, eleştirmen puanları, HLTB süreleri ve yerel veritabanıyla."] },
+            { en: ["Unified Store filters & bilingual tag search", "Store Home, Specials, Wishlist, Games You Missed and Top 100 now share the same filter menu with scrollbar-free Year/Language grids and instant Turkish & English multi-tag search."],
+              tr: ["Ortak Mağaza filtreleri ve çift dilli etiket araması", "Mağaza Ana Sayfası, Özel Teklifler, İstek Listesi, Kaçırdıkların ve En İyi 100 artık kaydırmasız Yıl/Dil ızgaraları ve anında Türkçe/İngilizce çoklu etiket aramasıyla aynı filtre dilinde."] },
+        ],
+        better: [
+            ["1-click Cards/List toggle on Top 100 and Specials Overview where no Per-Page setting is needed", "Sayfa başına seçeneği gerekmeyen En İyi 100 ve Özel Teklifler Genel Bakış sekmelerinde tek tıkla Kartlar/Liste geçişi"],
+            ["Library and game page covers now use sharp corners, removing the corner jump on 3D Box hover", "Kütüphane ve oyun sayfası kapakları artık keskin köşeli; 3D Box geçişindeki köşe sıçraması giderildi"],
+            ["Paid tabs on Specials and Store Home can now unhide games you already own when browsing for gifts or deals", "Özel Teklifler ve Mağaza Ana Sayfası'ndaki ücretli sekmelerde sahip olduğun oyunları gizleme filtresi artık kapatılabiliyor"],
+        ],
+        fixed: [
+            ["Store tag filters now read up to 20 tags per game so niche tags in positions 13–20 are no longer missed", "Mağaza etiket filtreleri artık oyun başına 20 etikete kadar okuyor; 13.–20. sıradaki niş etiketler artık düşmüyor"],
+            ["Store Home horizontal shelf hover cards no longer clip their bottom drawer", "Mağaza Ana Sayfası yatay raflarındaki büyük hover kartlarının alt çekmecesi artık kesilmiyor"],
+        ],
+    },
+    {
         v: "0.7.9-beta",
         fresh: [
             ["Game page: optional Steam Deck compatibility badge (Verified, Playable or Unsupported) from Steam's own data, off by default under BAHADEX Settings → Game page → Info line", "Oyun sayfası: Steam'in kendi verisinden isteğe bağlı Steam Deck uyumluluğu rozeti (Onaylı, Oynanır ya da Desteklenmiyor); varsayılan kapalı, BAHADEX Ayarları → Oyun sayfası → Bilgi satırı altında"],

@@ -1,4 +1,4 @@
-# BAHADEX guide (0.7.9 beta)
+# BAHADEX guide (0.8.0 beta)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 
@@ -144,6 +144,8 @@ Every new store page is one click away from Steam's own version. **Page width** 
   - Its filter has the release date (this month, last month, last 3 months), the minimum score and number of reviews, and what to hide. Games that Steam itself marks as adult content, and games with in-app purchases, are hidden at first.
   - **Hide Prologues** is on at first: free openings of a paid game. A game is hidden only when Steam also has the full game with the same name by the same maker.
   - The **Events** tab lists everything live on Steam now: events Steam features, publisher sales, franchise sales, festivals and broadcasts. Each line has the publisher, the time left and how many of its games are on your wishlist; click that number to see them in the Wishlist tab. Sort by wishlist, ending soon or newest. The calendar beside it has all the dates Valve has announced.
+- **Top 100** (`/specials?sd=top100`, in the Store menu beside Games You Missed) ranks Steam games across six views: **Best**, **Most Reviewed**, **Hidden Gems** (`90%+` positive, `100–2,500` reviews), **Free**, **Worst** (Hall of Shame) and **By Year** (an animated 2004–2027 **Timeline** with hover preview cards and 4 career summary cards, plus official Steam **Genres & Themes**, **Your Top Tags** and a custom tag tracker).
+  - Compares every list live against your library, wishlist and local playtime (`X / 100` progress bar with played/unplayed split, wishlist count and total hours), with year/era picker, include & exclude bilingual multi-tag search, 7-mode Sort, `100–10K` Min Reviews, two-group combinable filter chips (`All / Owned / Unplayed / Missing` plus 3-state `+ / −` `Wishlist` and `On Sale`), frameless List view with Critics & HLTB, 1-click Cards/List toggle, and a normalized local IndexedDB database (`sd-top100`, cleared by Reset Everything).
 - **Games You Missed** lists new games with at least 100 reviews and a score of 8 or higher. It is the score out of 10 that you see on the cards.
   - Tabs for this month, the two months before it, the past year and **Discovered Late**: games from the past year that found their players late, in the last four weeks. They passed 100 reviews at least 4 weeks after their release, or 500 or 1,000 reviews at least 12 weeks after it.
   - **New Additions** has the games that recently reached 100, 500 or 1,000 reviews. What you have not seen stays for up to two months; the rest leaves seven days after you saw it. *Seen them all* clears it at once.
@@ -155,7 +157,8 @@ Every new store page is one click away from Steam's own version. **Page width** 
   - a planner that adds up the games you pick against your budget;
   - a bell on each game for a target price. Games that reach it get their own tab.
 - **Hide In-App Purchases** is in the filter of all four pages. Turn it on in one and it is on in the others too; the Free tab has its own. It goes by what the maker of a game says on Steam, and a few do not say it.
-- **View**, next to Filter on Specials, Games You Missed and the wishlist: cards or a list, and 24, 48 or 96 games at a time. *Show More* adds the same number again. Each page remembers its own choice.
+- **Unified Store filters & bilingual multi-tag search** across Store Home, Specials, Games You Missed, Wishlist and Top 100: shared Min Score, Min Reviews, scrollbar-free 4-column Year (`2027–2004` + Era) and 2-column Language grids, silent `+18` default, and instant Turkish/English tag search.
+- **View**, next to Filter on Specials, Games You Missed, Wishlist and Top 100: cards or a list (1-click toggle where no Per-Page setting applies, such as Top 100 and Specials Overview), and 24, 48 or 96 games at a time on paginated views. *Show More* adds the same number again. Each page remembers its own choice.
 - Point at a cover to see its trailer or screenshots, without sound. The large card also says who you can play with: **Online Co-op**, **Online PvP** and **Local Co-op** in color, **Single-player** in gray. Where a game has none of the three, it shows the nearest kind, such as MMO or LAN Co-op. This comes from Steam's own categories, not from player tags.
 
 ### Prices

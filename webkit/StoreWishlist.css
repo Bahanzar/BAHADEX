@@ -402,7 +402,7 @@ html.sd-wl.sd-sky .sd-wl-bar {
     color: var(--wl-text);
 }
 .sd-wl-pop.is-open { display: block; }
-.sd-wl-pop.is-wide { width: 690px; max-width: calc(100vw - 48px); }
+.sd-wl-pop.is-wide { width: 716px; max-width: calc(100vw - 48px); }
 .sd-wl-pop.is-sort { width: 228px; padding: 8px; }
 
 .sd-wl-sopt {
@@ -552,10 +552,113 @@ html.sd-wl.sd-sky .sd-wl-bar {
     font-weight: 600;
 }
 .sd-wl-fpill.is-excl.is-on {
-    color: color-mix(in srgb, var(--wl-neg) 88%, #fff);
+    color: color-mix(in srgb, var(--wl-neg) 88%, var(--wl-text));
     border-color: color-mix(in srgb, var(--wl-neg) 48%, transparent);
     background: color-mix(in srgb, var(--wl-neg) 14%, transparent);
 }
+.sd-wl-fpill.is-excl.is-on::before { content: "−"; margin-right: 1px; }
+.sd-wl-fpill.is-excl.is-quiet.is-on {
+    border-style: dashed;
+    background: color-mix(in srgb, var(--wl-neg) 8%, transparent);
+}
+.sd-wl-ftabs {
+    display: grid;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--wl-edge);
+    background: var(--wl-sunk);
+}
+.sd-wl-ftab {
+    appearance: none;
+    border: 0;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--wl-muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: color 0.14s, background 0.14s;
+}
+.sd-wl-ftab:hover { color: var(--wl-text); }
+.sd-wl-ftab.is-on { background: var(--wl-ac); color: #fff; }
+.sd-wl-qual-row {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 10px;
+    align-items: start;
+    margin-top: 10px;
+}
+.sd-wl-qual-col { min-width: 0; }
+.sd-wl-qual-col .sd-wl-pop-sec {
+    margin: 0 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sd-wl-date-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+}
+.sd-wl-date-row .sd-wl-fpill { padding: 0 8px; white-space: nowrap; flex: none; }
+.sd-wl-date-row .sd-wl-subpop-wrap { min-width: 0; flex: 1 1 auto; }
+.sd-wl-date-row .sd-wl-subbtn { width: 100%; padding: 0 22px 0 8px; }
+@media (max-width: 420px) { .sd-wl-date-row { flex-wrap: wrap; } }
+.sd-wl-subpop-wrap { position: relative; display: inline-flex; }
+.sd-wl-subbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    min-width: 72px;
+}
+.sd-wl-subbtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-wl-subbtn.is-open { color: var(--wl-text); border-color: var(--wl-edge-hi); background-color: var(--wl-chip-h); }
+.sd-wl-subpop {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 95;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--wl-edge-hi);
+    background: var(--wl-pop);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+}
+.sd-wl-subpop.is-open { display: block; }
+.sd-wl-year-pop { width: 248px; }
+.sd-wl-lang-pop { width: 236px; }
+.sd-wl-subpop-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.sd-wl-subpop-hd .sd-wl-pop-sec { margin: 0; }
+.sd-wl-subpop .sd-wl-pop-div { margin: 9px 0 7px; }
+.sd-wl-subpop .sd-wl-pop-sec { margin: 0 0 6px; }
+.sd-wl-year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.sd-wl-era-grid, .sd-wl-lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.sd-wl-year-grid .sd-wl-fpill,
+.sd-wl-era-grid .sd-wl-fpill,
+.sd-wl-lang-grid .sd-wl-fpill {
+    width: 100%;
+    height: 26px;
+    padding: 0 6px;
+    justify-content: center;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sd-wl-lang-grid .sd-wl-fpill { justify-content: flex-start; padding: 0 8px; }
+.sd-wl-tag-en { font-style: normal; font-size: 11px; opacity: 0.68; font-weight: 400; }
 .sd-wl-langsel {
     appearance: none;
     height: 27px;
@@ -583,7 +686,7 @@ html.sd-wl.sd-sky .sd-wl-bar {
 .sd-wl-achip.is-excl {
     border-color: color-mix(in srgb, var(--wl-neg) 46%, transparent);
     background: color-mix(in srgb, var(--wl-neg) 13%, var(--wl-card));
-    color: color-mix(in srgb, var(--wl-neg) 88%, #fff);
+    color: color-mix(in srgb, var(--wl-neg) 88%, var(--wl-text));
 }
 .sd-wl-fpill em { font-style: normal; font-size: 10.5px; opacity: 0.68; font-variant-numeric: tabular-nums; }
 

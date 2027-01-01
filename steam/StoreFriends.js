@@ -212,6 +212,20 @@
         return c ? { ok: true, html: webAv(c.html), more: c.more } : { ok: false };
     }
 
+    function playtime() {
+        const pt = {};
+        try {
+            const m = O.appStore && O.appStore.m_mapApps;
+            if (!m || typeof m.forEach !== "function") return null;
+            m.forEach((a, id) => {
+                if (!a) return;
+                const mins = Number(a.minutes_playtime_forever || 0);
+                if (mins > 0) pt[Number(id)] = mins;
+            });
+            return pt;
+        } catch (e) { return null; }
+    }
+
     const seen = new WeakSet();
     function answer(br, raw) {
         let p = null;
@@ -222,6 +236,13 @@
         if (p.op === "geo") { const g = geo(); reply(g ? { ok: true, geo: g } : { ok: false }); return; }
         if (p.op === "pc") { pc().then(reply, () => reply({ ok: false })); return; }
         if (p.op === "user") { userCard(p).then(reply, () => reply({ ok: false })); return; }
+        if (p.op === "playtime") {
+            (onStore() ? Promise.resolve(true) : arrived()).then((ok) => {
+                const pt = ok ? playtime() : null;
+                reply(pt ? { ok: true, pt: pt } : { ok: false });
+            }, () => reply({ ok: false }));
+            return;
+        }
         if (!(appid > 0)) { reply({ ok: false }); return; }
         /* Friends' names and playtime are answered only on the store. */
         const ask = () => p.op === "reviews" ? reviews(appid, p.accs).then((r) => ({ ok: true, reviews: r })) : friends(appid).then((f) => ({ ok: true, friends: f }));

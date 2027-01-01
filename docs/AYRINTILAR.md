@@ -1,4 +1,4 @@
-# BAHADEX: ayrıntılı anlatım (0.7.9 beta)
+# BAHADEX: ayrıntılı anlatım (0.8.0 beta)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 
@@ -421,6 +421,7 @@ notları anahtar istemez.
     listende olduğu; sayıya tıklayınca o oyunlar İstek Listem sekmesinde açılır. Sıralama: istek listesi · bitişi yakın · yeni başlayan. Her türde
     ilk 12 satır, sonra "daha fazla". Sağda Valve'ın Steamworks'te duyurduğu bütün tarihler (iptal edilen üstü çizili). Liste 3 saat saklanır.
   - Tüm İndirimler ve Ücretsiz sekmesindeki arama mağazanın kendi aramasını kullanır.
+- **En İyi 100 sayfası** (`/specials?sd=top100`, Mağaza menüsünde **Kaçırdıkların** yanında): altı görünüm — **En İyiler**, **En Çok İncelenenler**, **Gizli Cevherler** (`%90+` olumlu, `100–2.500` inceleme), **Ücretsiz**, **En Kötüler** (Utanç Tablosu) ve **Yıllara Göre** (`2027–2004` dikey 24 yıllık cetvelli animasyonlu **Zaman Tüneli**, büyük hover önizleme kartları, 4 genel kapsama kartı + resmî Steam **Türler ve Temalar**, **Senin Etiketlerin** ve kalıcı **Özel** etiket takipçisi). Her listeyi kütüphanen, istek listen ve yerel oynama sürenle canlı karşılaştırır (`X / 100` oynandı/oynanmadı çubuğu, istek sayısı ve toplam saat); dönem/yıl seçici, çift dilli içer/hariç tut çoklu etiket araması, 7'li sıralama, `100–10 B` en az inceleme, iki gruplu birleştirilebilir filtre hapları (`Tümü / Sahip Olduklarım / Hiç Oynamadıklarım / Eksiklerim` + 3 durumlu `+ / −` `İstek Listem` ve `İndirimde`), Specials ile aynı çerçevesiz Eleştirmen/HLTB liste görünümü, tek tık Kartlar/Liste geçişi ve yerel normalleştirilmiş IndexedDB veritabanı (`sd-top100`, "Her şeyi sıfırla" ile temizlenir) içerir.
 - Kaçırdıkların sayfası (`/specials?sd=missed`, Mağaza menüsünde **Özel Teklifler** altında; Özel Teklifler sayfasının kardeşi): en az
   100 incelemesi ve kartlardaki puanı en az 8 olan yeni oyunlar. Sekmeler: Yeni Girenler (çıkış ayına göre bölümlü) · Bu Ay ·
   önceki iki ay · Son 1 Yıl · Geç Keşfedilenler (son 4 hafta içinde, çıkıştan en az 4 hafta sonra 100 ya da en az 12 hafta sonra
@@ -439,9 +440,8 @@ notları anahtar istemez.
   arka planda bakılır ve ekrandaki liste sen gezerken değişmez.
 - **Oyun İçi Satın Alımı Gizle:** mağaza ana sayfası, Özel Teklifler, Kaçırdıkların ve İstek Listesi'nin filtresinde. Dördünde ortak ve
   varsayılan kapalı; Ücretsiz sekmesinin ayrı seçimi var, varsayılan açık. Yapımcının Steam'deki beyanına bakar; beyan etmeyen birkaç oyun kalır.
-- Özel Teklifler, Kaçırdıkların ve İstek Listesi'nde Filtre'nin yanında **Görünüm** düğmesi: yerleşim (kartlar ya da liste) ve sayfa başına
-  24, 48 ya da 96 oyun. "Daha Fazla Göster" aynı sayı kadar ekler. Her sayfa kendi seçimini hatırlar (İstek Listesi 96, ötekiler 24 ile
-  başlar). Özel Teklifler'in Özet sekmesindeki raflar bu sayıya uymaz, menüde de yalnız yerleşim çıkar.
+- **Ortak mağaza filtreleri ve çift dilli çoklu etiket araması:** Mağaza Ana Sayfası, Özel Teklifler, Kaçırdıkların, İstek Listesi ve En İyi 100 aynı filtre düzenini paylaşır (En Az Puan, En Az İnceleme, kaydırmasız 4 sütunlu `2027–2004` Yıl/Dönem ve 2 sütunlu Dil ızgaraları, sessiz `+18`, anında Türkçe/İngilizce etiket araması ve Özel Teklifler / Mağaza Ana Sayfası ücretli sekmelerinde kapatılabilir `Sahip Olduklarım` filtresi).
+- Özel Teklifler, Kaçırdıkların, İstek Listesi ve En İyi 100'de Filtre'nin yanında **Görünüm** düğmesi: yerleşim (kartlar ya da liste; sayfa başına seçeneği bulunmayan En İyi 100 ve Özel Teklifler Genel Bakış sekmesinde menü açmadan doğrudan tek tık geçiş) ve sayfalı listelerde sayfa başına 24, 48 ya da 96 oyun. "Daha Fazla Göster" aynı sayı kadar ekler. Her sayfa kendi seçimini hatırlar (İstek Listesi 96, ötekiler 24 ile başlar).
 - İstek Listesi sayfası (`/wishlist/`): Steam'in 2010'lardan kalma yoğun satırları yerine sakin ve düzenli
   BAHADEX görünümü — üstte avatar, toplam öge sayısı ve tıklanabilir özet kartları (İndirimde · %75+ İndirim ·
   Yakında), hemen altında Steam'in kendi İstek Listesi Kategorileri şeridi (ör. CO-OP, Must Buy, Kategorisiz),

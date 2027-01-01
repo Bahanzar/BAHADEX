@@ -6,7 +6,7 @@
 
 Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekranlarının baştan tasarımı — tek bir uygulama hissi için, [Millennium](https://steambrew.app) üzerinde.
 
-`0.7.9 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
+`0.8.0 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
 
 [English](https://github.com/Bahanzar/BAHADEX/blob/main/README.md) · **Türkçe** · [Kurulum](#kurulum) · [Gizlilik](#hesabın-ve-bilgilerin) · [Ayrıntılar](https://github.com/Bahanzar/BAHADEX/blob/main/docs/AYRINTILAR.md) · [Değişiklikler (EN)](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Hata bildir](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekr
 </div>
 
 > [!IMPORTANT]
-> **Bu bir beta sürümüdür (0.7.9), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
+> **Bu bir beta sürümüdür (0.8.0), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## Her şey için tek arama
 
@@ -192,6 +192,7 @@ Light, Dark, OLED ve Deep Night; 13 vurgu rengi, istersen Windows'taki rengin ya
 - **Steam'deki ücretsiz oyunlar:** bugün alıp saklayabileceğin ücretli oyunlar (son günüyle) ve filtreleriyle bütün ücretsiz oyunlar.
 - **Steam'deki etkinlikler:** canlı bütün yayıncı indirimleri ve festivaller, istek listenden kaç oyun olduğu ve Valve'ın takvimi.
 - **Takvim:** istek listendeki oyunların çıkış tarihleri.
+- **En İyi 100:** En İyiler, En Çok İncelenenler, Gizli Cevherler, Ücretsiz, En Kötüler (Utanç Tablosu), 2004–2027 animasyonlu Zaman Tüneli ve resmî Steam Türler ve Temalar; kütüphanen, istek listen ve oynama sürenle canlı karşılaştırılır ve yerel IndexedDB veritabanında saklanır.
 - **Kaçırdıkların:** en az 100 incelemesi ve en az 8 puanı olan yeni oyunlar, ay ay; son bakışından beri girenler ayrı sekmede.
 - **Keşif kuyruğu klavyeyle:** sıradaki, önceki, istek listesi ve yoksay birer tuş.
 - **Fiyat çevirisi:** 39 para birimi, başta kapalı.

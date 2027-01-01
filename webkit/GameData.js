@@ -7,7 +7,8 @@
     const TTL = 24 * 3600e3, RETRY = 2 * 60e3, HT_OK = 14 * 86400e3, HT_NONE = 3 * 86400e3;
     const mem = new Map(), pending = new Map();
     try { localStorage.removeItem("sd-sm-as-v1"); localStorage.removeItem("sd-sm-itad-mc-v1"); indexedDB.deleteDatabase("sd-wl-itad"); } catch (e) {}
-    const TR = /^tr/i.test(document.documentElement.lang || "");
+    const langCookie = (/\bSteam_Language=([^;]+)/i.exec(document.cookie || "") || [])[1] || "";
+    const TR = /^tr\b|turkish/i.test(langCookie || document.documentElement.lang || navigator.language || "");
 
     let dbP = null;
     function db() {
@@ -231,6 +232,83 @@
             (per ? part(TR ? "Sayfa başına" : "Per page", [24, 48, 96].map((n) => ["per", n, n === per, n])) : "") + "</div>";
     }
 
-    window.sdGameData = { get, all, players, play, lift, viewMenu };
+    /* Bilingual Steam tag dictionary (local + English aliases), cached 7 days across all store pages. */
+    const TAG_KEY = "sd-store-tags-v1", TAG_TTL = 7 * 86400e3;
+    const foldTag = (s) => String(s || "").replace(/\u0130/g, "i").replace(/I/g, "i").toLowerCase()
+        .replace(/\u0131/g, "i").replace(/\u011f/g, "g").replace(/\u00fc/g, "u").replace(/\u015f/g, "s").replace(/\u00f6/g, "o").replace(/\u00e7/g, "c");
+    let tagCatalog = null, tagLoadP = null;
+    function buildTagCatalog(enArr, trArr) {
+        const byId = new Map(), list = [];
+        const enMap = new Map((enArr || []).map((x) => [Number(x[0]), String(x[1])]));
+        const trMap = new Map((trArr || []).map((x) => [Number(x[0]), String(x[1])]));
+        const allIds = new Set([...enMap.keys(), ...trMap.keys()]);
+        allIds.forEach((id) => {
+            if (!id) return;
+            const en = enMap.get(id) || "", tr = trMap.get(id) || "";
+            const name = TR ? (tr || en) : (en || tr);
+            if (!name) return;
+            const entry = { id, name, en: en || name, fName: foldTag(name), fEn: foldTag(en || name) };
+            byId.set(id, entry);
+            list.push(entry);
+        });
+        const search = (rawQ, limit) => {
+            const q = foldTag(String(rawQ || "").trim());
+            if (!q) return [];
+            const max = limit || 14, scored = [];
+            for (let i = 0; i < list.length; i++) {
+                const t = list[i];
+                const mLoc = t.fName.indexOf(q), mEn = t.fEn.indexOf(q);
+                if (mLoc < 0 && mEn < 0) continue;
+                const exact = t.fName === q || t.fEn === q ? 0 : (mLoc === 0 || mEn === 0 ? 1 : 2);
+                const viaEn = mLoc < 0 && mEn >= 0 && t.en.toLowerCase() !== t.name.toLowerCase();
+                scored.push({ t, r: exact, pos: mLoc >= 0 ? mLoc : mEn + 50, viaEn });
+            }
+            scored.sort((a, b) => a.r - b.r || a.pos - b.pos || a.t.name.length - b.t.name.length);
+            return scored.slice(0, max).map((x) => ({ id: x.t.id, name: x.t.name, en: x.t.en, viaEn: x.viaEn }));
+        };
+        const matchesQuery = (tagIds, rawQ) => {
+            const q = foldTag(String(rawQ || "").trim());
+            if (!q || !Array.isArray(tagIds)) return false;
+            for (let i = 0; i < tagIds.length; i++) {
+                const t = byId.get(Number(tagIds[i]));
+                if (t && (t.fName.indexOf(q) >= 0 || t.fEn.indexOf(q) >= 0)) return true;
+            }
+            return false;
+        };
+        const label = (id) => { const t = byId.get(Number(id)); return t ? t.name : ""; };
+        return { list, byId, search, matchesQuery, label, fold: foldTag };
+    }
+    function tagsSync() {
+        if (tagCatalog) return tagCatalog;
+        try {
+            const raw = JSON.parse(localStorage.getItem(TAG_KEY) || "null");
+            if (raw && raw.at && Date.now() - raw.at < TAG_TTL && Array.isArray(raw.en) && raw.en.length && (!TR || (Array.isArray(raw.tr) && raw.tr.length))) {
+                tagCatalog = buildTagCatalog(raw.en, raw.tr);
+                return tagCatalog;
+            }
+        } catch (e) {}
+        return null;
+    }
+    function tags() {
+        const hit = tagsSync();
+        if (hit) return Promise.resolve(hit);
+        if (tagLoadP) return tagLoadP;
+        tagLoadP = (async () => {
+            const pull = async (lang) => {
+                const arr = await json("https://store.steampowered.com/tagdata/populartags/" + lang, "omit");
+                return Array.isArray(arr) ? arr.filter((x) => x && x.tagid && x.name).map((x) => [Number(x.tagid), String(x.name)]) : [];
+            };
+            const [en, tr] = await Promise.all([pull("english"), TR ? pull("turkish") : Promise.resolve([])]);
+            if (en.length) {
+                try { localStorage.setItem(TAG_KEY, JSON.stringify({ at: Date.now(), en, tr })); } catch (e) {}
+                tagCatalog = buildTagCatalog(en, tr);
+            }
+            tagLoadP = null;
+            return tagCatalog;
+        })();
+        return tagLoadP;
+    }
+
+    window.sdGameData = { get, all, players, play, lift, viewMenu, tags, tagsSync, foldTag };
     document.dispatchEvent(new CustomEvent("sd-gamedata"));
 })();

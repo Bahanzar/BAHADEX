@@ -49,6 +49,10 @@
                 name: TR ? "Kaçırdıkların" : "Games You Missed",
                 steamURL: "https://store.steampowered.com/specials?sd=missed",
             },
+            "SdTop100": {
+                name: TR ? "En İyi 100" : "Top 100",
+                steamURL: "https://store.steampowered.com/specials?sd=top100",
+            },
             "SdCart": {
                 name: TR ? "Sepet" : "Cart",
                 steamURL: "https://store.steampowered.com/cart/",
@@ -86,7 +90,7 @@
 
     const GROUPS = {
         "Store Supernav": [
-            ["#Menu_Featured", "SdSpecials", "SdMissed", "#Menu_DiscoveryQueue", "#Menu_Wishlist", "SdCart", "SdPersonalCalendar", "#Menu_PointsShop"],
+            ["#Menu_Featured", "SdSpecials", "SdMissed", "SdTop100", "#Menu_DiscoveryQueue", "#Menu_Wishlist", "SdCart", "SdPersonalCalendar", "#Menu_PointsShop"],
             ["#Menu_News", "#Menu_Stats"],
         ],
         "Library Supernav": [

@@ -7,8 +7,8 @@
 
     const API = "https://api.steampowered.com/";
     const ASSET_BASE = "https://shared.akamai.steamstatic.com/store_item_assets/";
-    const LS_BOOK = "sd-mi-book-v1", LS_PREF = "sd-mi-pref-v1", LS_HIDE_VR = "sd-store-hide-vr", LS_HIDE_IAP = "sd-store-hide-iap";
-    const SS_ROWS = "sd-mi-rows-v5", SS_AT = "sd-mi-at-v1", ROWS_TTL = 10 * 60e3;
+    const LS_BOOK = "sd-mi-book-v1", LS_PREF = "sd-mi-pref-v1", LS_HIDE_VR = "sd-store-hide-vr", LS_HIDE_IAP = "sd-store-hide-iap", LS_HIDE_18 = "sd-sp-free-adult";
+    const SS_ROWS = "sd-mi-rows-v7", SS_AT = "sd-mi-at-v1", ROWS_TTL = 10 * 60e3;
     const DAY = 86400, NEW_KEEP = 60, SEEN_KEEP = 7, LATE_KEEP = 28;
     /* Days after the release that count as late, for 100, 500 and 1,000 reviews. */
     const LATE_AFTER = [28, 84, 84];
@@ -33,8 +33,8 @@
         search: "Oyun ya da tür ara…", sortBtn: "Sırala", asc: "Artan", desc: "Azalan",
         sEntered: "En Yeni Giren", sGem: "Önce Gizli Cevherler", sScore: "Steam Puanı", sReviews: "İnceleme Sayısı", sRelease: "Çıkış Tarihi", sPrice: "Fiyat",
         dEntered: "100, 500 ya da 1.000 incelemeye en son ulaşan oyun üstte.", dGem: "Beğeni oranı en yüksek oyun üstte. Oran eşitse az incelenen, yani daha az bilinen öne geçer.", dScore: "Kartlarda gördüğün, 10 üzerinden puana göre. Beğeni oranı aynıysa çok incelenen oyunun puanı daha yüksektir.", dReviews: "En çok incelenen oyun üstte.", dRelease: "En yeni çıkan oyun üstte.", dPrice: "Şu anki fiyata göre, indirim dahil.",
-        filter: "Filtre", fScore: "En az puan", fReviews: "En az inceleme", fHide: "Gizle", left: "oyun kalıyor", reset: "Sıfırla",
-        hAdult: "+18", hAdultTip: "Steam'in resmî yetişkin içerik işareti olan oyunlar", hEa: "Erken Erişim", hEaTip: "Geliştirmesi süren oyunlar", hVr: "Yalnızca VR", hVrTip: "VR gözlüğü olmadan oynanmayan oyunlar", hIap: "Oyun içi satın alma", hIapTip: "Yapımcısının Steam'de oyun içi satın alma var dediği oyunlar", hWish: "İstek listem", hWishTip: "İstek listende zaten olanlar", hOwn: "Kütüphanem", hOwnTip: "Kütüphanende zaten olanlar",
+        filter: "Filtre", filterTitle: "FİLTRELER", fScore: "EN AZ PUAN", fReviews: "EN AZ İNCELEME", fHide: "GİZLE", fTags: "ETİKETLER", tagSearchPh: "Etiket ara… (Cozy, Souls-like…)", tagNone: "Eşleşen etiket yok.", left: "oyun kalıyor", reset: "Sıfırla",
+        hAdult: "+18", hAdultTip: "Steam'in resmî yetişkin içerik işareti olan oyunlar (varsayılan sessiz)", hEa: "Erken Erişim", hEaTip: "Geliştirmesi süren oyunlar", hVr: "Yalnızca VR", hVrTip: "VR gözlüğü olmadan oynanmayan oyunlar", hIap: "Oyun İçi Satın Alım", hIapTip: "Yapımcısının Steam'de oyun içi satın alma var dediği oyunlar", hWish: "İstek Listesi", hWishTip: "İstek listende zaten olanlar", hOwn: "Sahip Olduklarım", hOwnTip: "Kütüphanende zaten olanlar",
         pScore: (p) => "Puan " + ten(p) + "+", pReviews: (n) => fmt(n) + "+ inceleme", pAdult: "+18 görünüyor", pHidden: (n) => n + " gizli", pQuery: (q) => "Arama: " + q,
         hiddenN: (n) => fmt(n) + " oyunu bu sayfada gizledin", bringBack: "Geri getir",
        
@@ -63,8 +63,8 @@
         search: "Search games or genres…", sortBtn: "Sort", asc: "Asc", desc: "Desc",
         sEntered: "Recently Added", sGem: "Hidden Gems First", sScore: "Steam Score", sReviews: "Number of Reviews", sRelease: "Release Date", sPrice: "Price",
         dEntered: "The game that last reached 100, 500 or 1,000 reviews comes first.", dGem: "Highest share of positive reviews first. On a tie, the game with fewer reviews, so the lesser known one, wins.", dScore: "By the score out of 10 that you see on the cards. With the same share of positive reviews, more reviews give a higher score.", dReviews: "The most reviewed game comes first.", dRelease: "The newest game comes first.", dPrice: "By the price right now, discounts included.",
-        filter: "Filter", fScore: "Minimum score", fReviews: "Minimum reviews", fHide: "Hide", left: "games left", reset: "Reset",
-        hAdult: "18+", hAdultTip: "Games that Steam itself marks as adult content", hEa: "Early Access", hEaTip: "Games still in development", hVr: "VR only", hVrTip: "Games that need a VR headset", hIap: "In-app purchases", hIapTip: "Games whose maker says on Steam that they have in-app purchases", hWish: "My wishlist", hWishTip: "Games already on your wishlist", hOwn: "My library", hOwnTip: "Games already in your library",
+        filter: "Filter", filterTitle: "FILTERS", fScore: "MIN SCORE", fReviews: "MIN REVIEWS", fHide: "EXCLUDE", fTags: "TAGS", tagSearchPh: "Search tags… (Cozy, Souls-like…)", tagNone: "No matching tags.", left: "games left", reset: "Reset",
+        hAdult: "18+", hAdultTip: "Games that Steam itself marks as adult content (quiet default)", hEa: "Early Access", hEaTip: "Games still in development", hVr: "VR Only", hVrTip: "Games that need a VR headset", hIap: "In-App Purchases", hIapTip: "Games whose maker says on Steam that they have in-app purchases", hWish: "Wishlist", hWishTip: "Games already on your wishlist", hOwn: "Owned", hOwnTip: "Games already in your library",
         pScore: (p) => "Score " + ten(p) + "+", pReviews: (n) => fmt(n) + "+ reviews", pAdult: "18+ shown", pHidden: (n) => n + " hidden", pQuery: (q) => "Search: " + q,
         hiddenN: (n) => "You hid " + fmt(n) + (n === 1 ? " game" : " games") + " on this page", bringBack: "Bring back",
        
@@ -136,16 +136,18 @@
     }
 
     const P0 = read(localStorage, LS_PREF) || {};
-    const flagOn = (k) => { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } };
+    const flagOn = (k, def) => { try { const v = localStorage.getItem(k); return v == null ? !!def : v === "1"; } catch (e) { return !!def; } };
+    const shortRev = (n) => (n >= 1000 ? (n / 1000) + (TR ? " B" : "K") : String(n));
     const S = {
         tab: "", chip: "all", sort: "", dir: "desc", q: "", pop: "", shown: 0, view: P0.view === "list" ? "list" : "grid",
         pct: SCORES.includes(P0.pct) ? P0.pct : 80, rev: REVIEWS.includes(P0.rev) ? P0.rev : 100, per: PER.includes(P0.per) ? P0.per : PER[0],
-        hide: { adult: P0.adult !== false, ea: P0.ea === true, vr: flagOn(LS_HIDE_VR), iap: flagOn(LS_HIDE_IAP), wish: P0.wish === true, own: P0.own === true },
+        tags: [], tagQ: "",
+        hide: { adult: flagOn(LS_HIDE_18, P0.adult !== false), ea: P0.ea === true, vr: flagOn(LS_HIDE_VR, false), iap: flagOn(LS_HIDE_IAP, false), wish: P0.wish === true, own: P0.own === true },
         loading: true, failed: false, hold: true, whole: false, part: 0, scan: null,
     };
     function savePref() {
         write(localStorage, LS_PREF, { view: S.view, per: S.per, pct: S.pct, rev: S.rev, adult: S.hide.adult, ea: S.hide.ea, wish: S.hide.wish, own: S.hide.own });
-        try { localStorage.setItem(LS_HIDE_VR, S.hide.vr ? "1" : "0"); localStorage.setItem(LS_HIDE_IAP, S.hide.iap ? "1" : "0"); } catch (e) {}
+        try { localStorage.setItem(LS_HIDE_VR, S.hide.vr ? "1" : "0"); localStorage.setItem(LS_HIDE_IAP, S.hide.iap ? "1" : "0"); localStorage.setItem(LS_HIDE_18, S.hide.adult ? "1" : "0"); } catch (e) {}
     }
 
     const now0 = new Date();
@@ -164,7 +166,7 @@
     async function loadSpan(a, b) {
         const filters = Object.assign(span(a, b), { review_score_filter: { min_score: 8, allow_unreviewed: false } });
         for (let start = 0; start < 5000;) {
-            const j = await storeQuery({ start, count: 1000, sort: 10, filters }, { include_release: true, include_reviews: true, include_platforms: true, include_tag_count: 12 });
+            const j = await storeQuery({ start, count: 1000, sort: 10, filters }, { include_release: true, include_reviews: true, include_platforms: true, include_tag_count: 20 });
             const list = j.store_items || [];
             list.forEach(addRow);
             start += list.length;
@@ -181,10 +183,11 @@
     function addRow(x) {
         const rv = (x.reviews && x.reviews.summary_filtered) || {}, rel = x.release || {}, o = x.best_purchase_option || {};
         if (!x.appid || !x.name || !(rv.review_count >= 100) || !(rv.percent_positive >= 80) || !rel.steam_release_date) return;
+        const allTags = (x.tags || []).map((t) => Number(t.tagid)).filter(Boolean);
         rows.set(x.appid, {
             id: x.appid, n: x.name, u: x.store_url_path || "app/" + x.appid, t: rel.steam_release_date, c: rv.review_count, p: rv.percent_positive,
             ea: x.is_early_access || rel.is_early_access ? 1 : 0, f: x.is_free ? 1 : 0, s: o.formatted_final_price || "", $: Number(o.final_price_in_cents || 0), o: Number(o.discount_pct || 0), k: Number(o.packageid || 0), b: Number(o.bundleid || 0),
-            od: o.formatted_original_price || "", ds: x.content_descriptorids || [], vr: x.platforms && x.platforms.vr_support && x.platforms.vr_support.vrhmd_only ? 1 : 0, ia: x.categories && [].concat(x.categories.feature_categoryids || [], x.categories.supported_player_categoryids || []).includes(35) ? 1 : 0, g: tagPick((x.tags || []).map((t) => t.tagid)), pl: (x.categories && x.categories.supported_player_categoryids) || [],
+            od: o.formatted_original_price || "", ds: x.content_descriptorids || [], vr: x.platforms && x.platforms.vr_support && x.platforms.vr_support.vrhmd_only ? 1 : 0, ia: x.categories && [].concat(x.categories.feature_categoryids || [], x.categories.supported_player_categoryids || []).includes(35) ? 1 : 0, g: tagPick(allTags), at: allTags, pl: (x.categories && x.categories.supported_player_categoryids) || [],
         });
     }
     const countOut = (key, a, b) => storeQuery({ start: 0, count: 1, filters: span(a, b) }).then((j) => { out[key] = Number((j.metadata || {}).total_matching_records || 0); }).catch(() => {});
@@ -323,20 +326,33 @@
         all: () => true, gem: (r) => r.p >= 90 && r.c < 500, talk: (r) => r.c >= 1000, sale: (r) => r.o > 0, ea: (r) => !!r.ea, free: (r) => !!r.f,
     };
     const fold = (s) => String(s).toLocaleLowerCase(LOC);
+    const rowTags = (r) => (Array.isArray(r.at) && r.at.length ? r.at : r.g[0].concat(r.g[1]));
     function passes(r, chip) {
         if (hidden.has(r.id) || me.ignored.has(r.id)) return false;
         if (scoreOf(r.p, r.c) < S.pct || (chip !== "gem" && r.c < S.rev)) return false;
         if (S.hide.adult && r.ds.some((d) => ADULT.includes(d))) return false;
         if (r.ds.some((d) => me.noDesc.has(d))) return false;
         if ((S.hide.ea && r.ea) || (S.hide.vr && r.vr) || (S.hide.iap && r.ia) || (S.hide.wish && me.wish.has(r.id)) || (S.hide.own && me.owned.has(r.id))) return false;
+        if (S.tags.length) {
+            const rt = rowTags(r);
+            if (!S.tags.every((tid) => rt.indexOf(tid) >= 0)) return false;
+        }
         return CHIPS[chip](r);
     }
     const pick = (tab, chip) => { const i = limit(chip), l = []; rows.forEach((r) => { if (IN[tab](r, i) && passes(r, chip)) l.push(r); }); return l; };
-    const tagName = (t) => me.tags[String(t)] || "";
+    const tagName = (t) => {
+        const cat = window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync();
+        return me.tags[String(t)] || (cat && cat.label(t)) || "";
+    };
     const genreOf = (r) => r.g[0].map(tagName).filter(Boolean).join(" · ");
     const tagList = (r) => r.g[1].map(tagName).filter(Boolean);
     const chips = (r) => tagList(r).map((t) => "<span>" + esc(t) + "</span>").join("");
-    const found = (l) => { const q = fold(S.q.trim()); return q ? l.filter((r) => fold(r.n).includes(q) || fold(genreOf(r) + " " + tagList(r).join(" ")).includes(q)) : l; };
+    const found = (l) => {
+        const rawQ = S.q.trim(), q = fold(rawQ);
+        if (!q) return l;
+        const tCat = window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync();
+        return l.filter((r) => fold(r.n).includes(q) || fold(genreOf(r) + " " + tagList(r).join(" ")).includes(q) || (tCat && tCat.matchesQuery(rowTags(r), rawQ)));
+    };
 
     const autoSort = () => (S.tab === "new" || S.tab === "late" ? "entered" : "gem");
     const SORTS = {
@@ -452,7 +468,28 @@
     const cols = () => (S.view === "list" ? 4 : Number(getComputedStyle(document.documentElement).getPropertyValue("--sd-store-cols")) || 4);
 
     const TABS = () => [["new", T.tabNew], ["m0", T.tabMonth], ["m1", monthName(M[2].m)], ["m2", monthName(M[3].m)], ["year", T.tabYear], ["late", T.tabLate]];
-    const filtersOn = () => S.pct !== 80 || S.rev !== 100 || !S.hide.adult || S.hide.ea || S.hide.vr || S.hide.iap || S.hide.wish || S.hide.own;
+    const filtersOn = () => S.pct !== 80 || S.rev !== 100 || S.tags.length > 0 || !S.hide.adult || S.hide.ea || S.hide.vr || S.hide.iap || S.hide.wish || S.hide.own;
+    function ensureMiTags() {
+        if (window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync()) return;
+        const loadT = () => window.sdGameData && window.sdGameData.tags && window.sdGameData.tags().then((c) => { if (c && S.pop === "filter") paintTagBox(); });
+        if (window.sdGameData) loadT();
+        else document.addEventListener("sd-gamedata", loadT, { once: true });
+    }
+    function paintTagBox() {
+        const box = root && $("#sd-mi-tag-box");
+        if (!box) return;
+        const q = S.tagQ.trim();
+        const selRow = S.tags.length
+            ? '<div class="sd-sp-fpills sd-sp-tag-sel">' + S.tags.map((tid) => '<button type="button" class="sd-sp-fpill is-on" data-ftag="' + tid + '">' + esc(tagName(tid) || ("#" + tid)) + "<span>×</span></button>").join("") + "</div>"
+            : "";
+        if (!q) { box.innerHTML = selRow; return; }
+        const cat = window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync();
+        if (!cat) { ensureMiTags(); box.innerHTML = selRow + '<div class="sd-sp-tag-empty">' + esc(T.loading) + "</div>"; return; }
+        const hits = cat.search(q, 12);
+        box.innerHTML = selRow + (hits.length
+            ? '<div class="sd-sp-fpills">' + hits.map((h) => '<button type="button" class="sd-sp-fpill' + (S.tags.indexOf(h.id) >= 0 ? " is-on" : "") + '" data-ftag="' + h.id + '">' + esc(h.name) + (h.viaEn ? '<em class="sd-sp-tag-en">(' + esc(h.en) + ")</em>" : "") + "</button>").join("") + "</div>"
+            : '<div class="sd-sp-tag-empty">' + esc(T.tagNone) + "</div>");
+    }
     const put = (e, h) => { if (e && e.sdHtml !== h) e.innerHTML = e.sdHtml = h; };
     const $ = (s) => root.querySelector(s);
 
@@ -488,13 +525,14 @@
         put($("#sd-mi-hint"), '<span>' + esc(hint) + "</span>" + (S.tab === "new" && list.length ? '<button type="button" class="sd-sp-mbtn" data-act="seenall">' + esc(T.seenAll) + "</button>" : ""));
 
         const H = S.hide, pills = [];
-        if (S.q.trim()) pills.push(["q", T.pQuery(S.q.trim())]);
-        if (S.pct !== 80) pills.push(["pct", T.pScore(S.pct)]);
-        if (S.rev !== 100) pills.push(["rev", T.pReviews(S.rev)]);
-        if (!H.adult) pills.push(["adult", T.pAdult]);
-        [["ea", T.hEa], ["vr", T.hVr], ["iap", T.hIap], ["wish", T.hWish], ["own", T.hOwn]].forEach((h) => { if (H[h[0]]) pills.push([h[0], T.pHidden(h[1])]); });
+        if (S.q.trim()) pills.push(["q", T.pQuery(S.q.trim()), false]);
+        if (S.pct !== 80) pills.push(["pct", T.pScore(S.pct), false]);
+        if (S.rev !== 100) pills.push(["rev", T.pReviews(S.rev), false]);
+        S.tags.forEach((tid) => pills.push(["tag:" + tid, tagName(tid) || ("#" + tid), false]));
+        [["vr", T.hVr], ["iap", T.hIap], ["ea", T.hEa], ["own", T.hOwn], ["wish", T.hWish]].forEach((h) => { if (H[h[0]]) pills.push([h[0], "− " + h[1], true]); });
+        if (!H.adult) pills.push(["adult", T.pAdult, false]);
         const pe = $("#sd-mi-pills");
-        put(pe, pills.map((p) => '<button type="button" class="sd-sp-achip" data-rm="' + p[0] + '">' + esc(p[1]) + "<span>✕</span></button>").join(""));
+        put(pe, pills.map((p) => '<button type="button" class="sd-sp-achip' + (p[2] ? " is-excl" : "") + '" data-rm="' + esc(p[0]) + '">' + esc(p[1]) + "<span>×</span></button>").join("") + (pills.length ? '<button type="button" class="sd-sp-pop-reset" data-act="reset">' + esc(T.reset) + "</button>" : ""));
         pe.classList.toggle("has-any", !!pills.length);
 
         const fn = pills.filter((p) => p[0] !== "q").length, fb = $("#sd-mi-fbtn"), sb = $("#sd-mi-sbtn");
@@ -507,12 +545,30 @@
         if (S.pop === "sort") put(sp, '<div class="sd-sp-pop-head"><span class="sd-sp-pop-title">' + esc(T.sortBtn) + '</span><div class="sd-sp-dir"><button type="button" data-dir="asc"' + (S.dir === "asc" ? ' class="is-on"' : "") + ">↑ " + esc(T.asc) + '</button><button type="button" data-dir="desc"' + (S.dir === "desc" ? ' class="is-on"' : "") + ">↓ " + esc(T.desc) + '</button></div></div><div class="sd-sp-sort-list">' +
             Object.keys(SORTS).filter((k) => k !== "entered" || S.tab === "new" || S.tab === "late").map((k) => '<button type="button" class="sd-sp-sort-item' + ((S.sort || autoSort()) === k ? " is-on" : "") + '" data-sort="' + k + '"><span class="sd-sp-sort-l">' + esc(SORTS[k][0]()) + '</span><span class="sd-sp-sort-chk">✓</span></button>').join("") + '</div><p class="sd-mi-why">' + esc(SORTS[S.sort || autoSort()][2]) + "</p>");
         if (S.pop === "filter") {
-            const seg = (key, vals, name) => '<div class="sd-mi-seg" role="group">' + vals.map((v) => '<button type="button" data-' + key + '="' + v + '" aria-pressed="' + (S[key] === v) + '"' + (S[key] === v ? ' class="is-on"' : "") + ">" + esc(name(v)) + "</button>").join("") + "</div>";
-            const hp = [["adult", T.hAdult, T.hAdultTip], ["ea", T.hEa, T.hEaTip], ["vr", T.hVr, T.hVrTip], ["iap", T.hIap, T.hIapTip], ["wish", T.hWish, T.hWishTip], ["own", T.hOwn, T.hOwnTip]];
-            put(fp, '<div class="sd-mi-f"><span>' + esc(T.fScore) + "</span>" + seg("pct", SCORES, ten) + '</div><div class="sd-mi-f"><span>' + esc(T.fReviews) + "</span>" + seg("rev", REVIEWS, fmt) + '</div><div class="sd-mi-f"><span>' + esc(T.fHide) + '</span><div class="sd-sp-fpills">' +
-                hp.map((h) => '<button type="button" class="sd-sp-fpill is-excl' + (H[h[0]] ? " is-on" : "") + '" data-hid="' + h[0] + '" aria-pressed="' + H[h[0]] + '" title="' + esc(h[2]) + '">' + ic(H[h[0]] ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>', 2.6) + esc(h[1]) + "</button>").join("") + "</div></div>" +
+            const hp = [["vr", T.hVr, T.hVrTip, false], ["iap", T.hIap, T.hIapTip, false], ["ea", T.hEa, T.hEaTip, false], ["adult", T.hAdult, T.hAdultTip, true], ["own", T.hOwn, T.hOwnTip, false], ["wish", T.hWish, T.hWishTip, false]];
+            const hadFocus = document.activeElement && document.activeElement.id === "sd-mi-tag-q";
+            put(fp,
+                '<div class="sd-sp-pop-head"><span class="sd-sp-pop-title">' + esc(T.filterTitle) + '</span><button type="button" class="sd-sp-pop-reset" data-act="reset">' + esc(T.reset) + "</button></div>" +
+                '<div class="sd-sp-qual-row">' +
+                  '<div class="sd-sp-qual-col"><div class="sd-sp-pop-sec">' + esc(T.fScore) + '</div><div class="sd-sp-ftabs" style="grid-template-columns:repeat(' + SCORES.length + ',minmax(0,1fr))">' +
+                    SCORES.map((v) => '<button type="button" class="sd-sp-ftab' + (S.pct === v ? " is-on" : "") + '" data-pct="' + v + '" aria-pressed="' + (S.pct === v) + '">' + esc(ten(v) + "+") + "</button>").join("") +
+                  "</div></div>" +
+                  '<div class="sd-sp-qual-col"><div class="sd-sp-pop-sec">' + esc(T.fReviews) + '</div><div class="sd-sp-ftabs" style="grid-template-columns:repeat(' + REVIEWS.length + ',minmax(0,1fr))">' +
+                    REVIEWS.map((v) => '<button type="button" class="sd-sp-ftab' + (S.rev === v ? " is-on" : "") + '" data-rev="' + v + '" aria-pressed="' + (S.rev === v) + '">' + esc(shortRev(v)) + "</button>").join("") +
+                  "</div></div>" +
+                "</div>" +
+                '<div class="sd-sp-pop-div"></div>' +
+                '<div class="sd-sp-pop-sec">' + esc(T.fHide) + '</div><div class="sd-sp-fpills">' +
+                  hp.map((h) => '<button type="button" class="sd-sp-fpill is-excl' + (h[3] ? " is-quiet" : "") + (H[h[0]] ? " is-on" : "") + '" data-hid="' + h[0] + '" aria-pressed="' + H[h[0]] + '" title="' + esc(h[2]) + '">' + esc(h[1]) + "</button>").join("") +
+                "</div>" +
+                '<div class="sd-sp-pop-div"></div>' +
+                '<div class="sd-sp-pop-sec">' + esc(T.fTags) + "</div>" +
+                '<input type="search" class="sd-sp-tag-q" id="sd-mi-tag-q" value="' + esc(S.tagQ) + '" placeholder="' + esc(T.tagSearchPh) + '" autocomplete="off" />' +
+                '<div id="sd-mi-tag-box"></div>' +
                 (hidden.size ? '<div class="sd-mi-fend"><span>' + esc(T.hiddenN(hidden.size)) + '</span><button type="button" class="sd-sp-pop-reset" data-act="unhide">' + esc(T.bringBack) + "</button></div>" : "") +
-                '<div class="sd-mi-fend"><span><b>' + fmt(list.length) + "</b> " + esc(T.left) + '</span><button type="button" class="sd-sp-pop-reset" data-act="reset">' + esc(T.reset) + "</button></div>");
+                '<div class="sd-mi-fend"><span><b>' + fmt(list.length) + "</b> " + esc(T.left) + "</span></div>");
+            paintTagBox();
+            if (hadFocus) { const ti = $("#sd-mi-tag-q"); if (ti) ti.focus(); }
         }
         const vb = $("#sd-mi-vbtn"), vp = $("#sd-mi-vpop");
         put(vb, S.view === "list" ? ROWS : TILES);
@@ -756,10 +812,23 @@
         else if (d.pct) { S.pct = Number(d.pct); S.shown = S.per; savePref(); }
         else if (d.rev) { S.rev = Number(d.rev); S.shown = S.per; savePref(); }
         else if (d.hid) { S.hide[d.hid] = !S.hide[d.hid]; if (d.hid === "ea" && S.hide.ea && S.chip === "ea") S.chip = "all"; savePref(); }
+        else if (d.ftag) {
+            const tid = Number(d.ftag);
+            if (tid) {
+                const idx = S.tags.indexOf(tid);
+                if (idx >= 0) S.tags.splice(idx, 1); else S.tags.push(tid);
+                S.tagQ = "";
+                S.shown = S.per;
+                paint();
+                const ti = $("#sd-mi-tag-q"); if (ti) { ti.value = ""; ti.focus(); }
+                return;
+            }
+        }
         else if (d.rm) {
             if (d.rm === "q") { S.q = ""; $("#sd-mi-q").value = ""; $("#sd-mi-swrap").classList.remove("is-open"); }
             else if (d.rm === "pct") S.pct = 80;
             else if (d.rm === "rev") S.rev = 100;
+            else if (d.rm.indexOf("tag:") === 0) { const tid = Number(d.rm.slice(4)); S.tags = S.tags.filter((x) => x !== tid); }
             else S.hide[d.rm] = d.rm === "adult";
             savePref();
         }
@@ -768,7 +837,7 @@
         else if (d.act === "more") S.shown += S.per;
         else if (d.act === "retry") { S.failed = false; load(); }
         else if (d.act === "unhide") { hidden.clear(); saveBook(true); }
-        else if (d.act === "reset") { S.pct = 80; S.rev = 100; S.hide = { adult: true, ea: false, vr: false, iap: false, wish: false, own: false }; if (!inPop) { S.chip = "all"; S.q = ""; $("#sd-mi-q").value = ""; } savePref(); }
+        else if (d.act === "reset") { S.pct = 80; S.rev = 100; S.tags = []; S.tagQ = ""; S.hide = { adult: true, ea: false, vr: false, iap: false, wish: false, own: false }; if (!inPop) { S.chip = "all"; S.q = ""; $("#sd-mi-q").value = ""; } savePref(); }
         else if (d.act === "seenall") {
             undoSeen = book.seen.map((m) => Object.assign({}, m));
             pick("new", S.chip).forEach((r) => { setSeen(r, 0); fresh.delete(r.id); });
@@ -834,9 +903,19 @@
         toast.addEventListener("click", onClick);
         document.addEventListener("click", (e) => { if (S.pop && !root.contains(e.target)) { S.pop = ""; paint(true); } });
         document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.pop) { S.pop = ""; paint(true); } });
+        root.addEventListener("input", (e) => {
+            if (e.target && e.target.id === "sd-mi-tag-q") {
+                S.tagQ = e.target.value || "";
+                ensureMiTags();
+                paintTagBox();
+            }
+        });
+        root.addEventListener("focusin", (e) => {
+            if (e.target && (e.target.id === "sd-mi-tag-q" || e.target.id === "sd-mi-q")) ensureMiTags();
+        });
         const q = $("#sd-mi-q");
         let qt = 0;
-        q.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { S.q = q.value; S.shown = S.per; paint(); }, 120); });
+        q.addEventListener("input", () => { ensureMiTags(); clearTimeout(qt); qt = setTimeout(() => { S.q = q.value; S.shown = S.per; paint(); }, 120); });
         q.addEventListener("blur", () => { if (!q.value.trim()) $("#sd-mi-swrap").classList.remove("is-open"); });
         window.addEventListener("pagehide", () => {
             write(sessionStorage, SS_AT, { at: Date.now(), tab: S.tab, chip: S.chip, sort: S.sort, dir: S.dir, shown: S.shown, y: window.scrollY });

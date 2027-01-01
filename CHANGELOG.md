@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 beta
+
+- New: **Top 100** page (`/specials?sd=top100`, in the Store menu beside Games You Missed). Six views — **Best**, **Most Reviewed**, **Hidden Gems** (`90%+` positive, `100–2,500` reviews), **Free**, **Worst** (Hall of Shame), and **By Year** (an interactive animated **Timeline** from `2027` back to `2004` with a vertical 24-year ruler, Top 10 hover preview cards and 4 career summary cards, plus official Steam **Genres & Themes**, **Your Top Tags**, and a custom tag tracker).
+- New, Top 100: live comparison against your Steam library and wishlist — hero progress bar (`X / 100`) with played/unplayed split, wishlist count and total playtime read locally from Steam with zero extra network calls; two-group combinable filter chips (`All / Owned / Unplayed / Missing` plus 3-state `+ Include / − Exclude` modifiers for `Wishlist` and `On Sale`); include & exclude bilingual multi-tag picker; 7-mode Sort menu; frameless List view with Metacritic, OpenCritic and HowLongToBeat matching Specials; 1-click Cards/List toggle; and a normalized 2-store local IndexedDB cache (`sd-top100`, also cleared by Reset Everything).
+- New: **Unified Store filter system & bilingual multi-tag search** across the Store Home, Specials, Wishlist, Games You Missed and Top 100 — shared Min Score (`All / 8+ / 9+`), Min Reviews (`All / 100 / 1K / 10K` or `100–10K` on Top 100), scrollbar-free 4-column Year (`2027–2004` + Era) and 2-column Language grids, silent `+18` default, toggleable `Owned` filter on paid Specials and Store Home tabs, and instant EN/TR tag search (`sdGameData.tags()`).
+- Improved: **1-click Cards/List view toggle** on pages without a Per-Page setting (Top 100 and Specials Overview tab).
+- Improved: **Library & game page covers** are now sharp-cornered (`0 px`), eliminating the corner jump on 3D Box hover and aligning cleanly with gold/silver frames.
+- Fixed: Store tag filtering now requests up to `20` tags per game (`include_tag_count: 20`), preventing niche tags in positions 13–20 from being dropped on the client.
+- Fixed: Store Home horizontal shelf hover cards no longer clip at the bottom edge when showing multi-row player/critic/HLTB drawers.
+
 ## 0.7.9 beta
 
 - New, off by default: **Steam Deck compatibility** on the library game page (`BAHADEX Settings → Game page → Info line`). Shows Verified, Playable or Unsupported with a handheld icon from Steam's own local data — zero network requests, updates live without restart.

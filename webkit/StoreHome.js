@@ -21,6 +21,7 @@
     const LS_CH_CC = "sd-sh-charts-cc";
     const LS_HIDE_VR = "sd-store-hide-vr";
     const LS_HIDE_IAP = "sd-store-hide-iap";
+    const LS_HIDE_18 = "sd-sp-free-adult";
 
     const PSTOPS_SS_PREFIX = "sd-store-pstops-v1:";
     const PSTOPS_TTL = 6 * 3600e3;
@@ -94,18 +95,35 @@
         resetBtn: "Sıfırla",
         secPrice: "Fiyat",
         secDiscount: "En Az İndirim",
+        secScore: "En Az Puan",
+        secRev: "En Az İnceleme",
+        secDate: "Çıkış Tarihi",
         secExclude: "Gizle",
         secFeatures: "Özellikler",
-        secGenre: "Tür",
+        secGenre: "Tür & Etiket",
+        secTags: "Etiketler",
         secLang: "Dil",
         langOther: "Diğer…",
+        tagSearchPh: "Etiket ara… (Cozy, Souls-like…)",
+        tagNone: "Eşleşen etiket yok.",
+        fDates: { month: "Bu Ay", three: "Son 3 Ay", year: "Son 1 Yıl" },
+        fYearPh: "Yıl…",
+        fGrpYear: "Belirli Yıl",
+        fGrpEra: "Dönem",
+        fEras: { "era:2020-2024": "2020–2024", "era:2015-2019": "2015–2019", "era:2010-2014": "2010–2014", "era:pre2010": "2010 öncesi" },
+        pScore: (n) => "Puan " + n + "+",
+        pRev: (s) => s + "+ inceleme",
         pAny: "Tümü",
         pFree: "Ücretsiz",
         fOnSale: "İndirimde",
-        fHideWish: "İstek Listesini Gizle",
-        fHideVr: "Yalnızca VR Gizle",
-        fHideEa: "Erken Erişim Gizle",
-        fHideIap: "Oyun İçi Satın Alımı Gizle",
+        fHideWish: "İstek Listesi",
+        fHideVr: "Yalnızca VR",
+        fHideEa: "Erken Erişim",
+        fHideIap: "Oyun İçi Satın Alım",
+        fHide18: "+18",
+        tip18: "Steam'in yetişkin içeriği olarak işaretlediği oyunlar (varsayılan sessiz)",
+        fHideOwn: "Sahip Olduklarım",
+        ownTip: "Varsayılan gizlidir; kapatarak sahip olduğun oyunları da görebilirsin",
         iapTip: "Yapımcısının Steam'de oyun içi satın alma var dediği oyunlar",
         fSP: "Tek Oyunculu",
         fMP: "Çok Oyunculu",
@@ -233,18 +251,35 @@
         resetBtn: "Reset",
         secPrice: "Price",
         secDiscount: "Min Discount",
+        secScore: "Min Score",
+        secRev: "Min Reviews",
+        secDate: "Release Date",
         secExclude: "Exclude",
         secFeatures: "Features",
-        secGenre: "Genre",
+        secGenre: "Genre & Tags",
+        secTags: "Tags",
         secLang: "Language",
         langOther: "Other…",
+        tagSearchPh: "Search tags… (Cozy, Souls-like…)",
+        tagNone: "No matching tags.",
+        fDates: { month: "This Month", three: "Last 3M", year: "Past Year" },
+        fYearPh: "Year…",
+        fGrpYear: "Specific Year",
+        fGrpEra: "Era",
+        fEras: { "era:2020-2024": "2020–2024", "era:2015-2019": "2015–2019", "era:2010-2014": "2010–2014", "era:pre2010": "Before 2010" },
+        pScore: (n) => "Score " + n + "+",
+        pRev: (s) => s + "+ reviews",
         pAny: "Any",
         pFree: "Free",
         fOnSale: "On Sale",
-        fHideWish: "Hide Wishlist",
-        fHideVr: "Hide VR Only",
-        fHideEa: "Hide Early Access",
-        fHideIap: "Hide In-App Purchases",
+        fHideWish: "Wishlist",
+        fHideVr: "VR Only",
+        fHideEa: "Early Access",
+        fHideIap: "In-App Purchases",
+        fHide18: "18+",
+        tip18: "Games that Steam itself marks as adult content (quiet default)",
+        fHideOwn: "Owned",
+        ownTip: "Hidden by default; turn off to also browse games you own",
         iapTip: "Games whose maker says on Steam that they have in-app purchases",
         fSP: "Singleplayer",
         fMP: "Multiplayer",
@@ -426,6 +461,45 @@
         state.mainF.hideIap = state.catF.hideIap = on;
         try { localStorage.setItem(LS_HIDE_IAP, on ? "1" : "0"); } catch (e) {}
     }
+    function getSavedHide18() {
+        try { const v = localStorage.getItem(LS_HIDE_18); return v == null ? true : v === "1"; } catch (e) { return true; }
+    }
+    function setSavedHide18(on) {
+        state.mainF.hide18 = state.catF.hide18 = on;
+        try { localStorage.setItem(LS_HIDE_18, on ? "1" : "0"); } catch (e) {}
+    }
+
+    const ADULT = [3, 4];
+    const isAdult = (marks) => Array.isArray(marks) && marks.some((m) => ADULT.indexOf(m) >= 0);
+    const MIN_SCORES = [0, 80, 90], MIN_REVIEWS = [0, 100, 1000, 10000];
+    const DATE_YEARS = (function () {
+        const y0 = new Date().getFullYear(), out = [];
+        for (let y = y0; y >= y0 - 23; y--) out.push(y);
+        return out;
+    })();
+    const shortRevStep = (v) => (!v ? T.pAny : v >= 1000 ? (v / 1000) + (TR ? " B" : "K") : String(v));
+    const dateLabel = (val) => (!val ? "" : T.fDates[val] || (val.indexOf("y:") === 0 ? val.slice(2) : (T.fEras[val] || val)));
+    function dateSpan(v) {
+        if (!v) return [0, Infinity];
+        const d = new Date(), nowSec = Math.floor(Date.now() / 1000);
+        if (v === "month") return [Math.floor(new Date(d.getFullYear(), d.getMonth(), 1) / 1000), Math.floor(new Date(d.getFullYear(), d.getMonth() + 1, 1) / 1000)];
+        if (v === "three") return [nowSec - 90 * 86400, nowSec + 86400];
+        if (v === "year") return [nowSec - 365 * 86400, nowSec + 86400];
+        if (v.indexOf("y:") === 0) {
+            const yr = Number(v.slice(2));
+            if (yr >= 1970 && yr <= 2100) return [Math.floor(new Date(yr, 0, 1) / 1000), Math.floor(new Date(yr + 1, 0, 1) / 1000)];
+        }
+        const m = /^era:(\d{4})-(\d{4})$/.exec(v);
+        if (m) return [Math.floor(new Date(Number(m[1]), 0, 1) / 1000), Math.floor(new Date(Number(m[2]) + 1, 0, 1) / 1000)];
+        if (v === "era:pre2010") return [1, Math.floor(new Date(2010, 0, 1) / 1000)];
+        return [0, Infinity];
+    }
+    const inDates = (ts, v) => {
+        if (!v) return true;
+        if (!ts || ts <= 0) return false;
+        const [from, to] = dateSpan(v);
+        return ts >= from && ts < to;
+    };
 
     const PRICE_MAX = 999999999;
     let priceStops = [0, 500, 1000, 2000, 3000, 5000, PRICE_MAX];
@@ -598,7 +672,8 @@
         const g = GENRE_BY_ID.get(tid);
         if (g) return genreLabel(g);
         if (FEATURE_BY_ID.has(tid)) return FEATURE_BY_ID.get(tid);
-        return data.tagNames.get(tid) || "";
+        const cat = window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync();
+        return data.tagNames.get(tid) || (cat && cat.label(tid)) || "";
     };
 
     const data = {
@@ -662,14 +737,21 @@
         return {
             maxPrice: PRICE_MAX,
             minDiscount: 0,
+            minScore: 0,
+            minReviews: 0,
+            releaseDate: "",
             onSale: false,
             hideWishlist: false,
             hideVr: keepPrefs ? getSavedHideVr() : false,
             hideEa: false,
             hideIap: keepPrefs ? getSavedHideIap() : false,
+            hide18: keepPrefs ? getSavedHide18() : true,
+            hideOwned: true,
             features: [],
             genreTag: 0,
             subTags: [],
+            extraTags: [],
+            tagQuery: "",
             lang: -1,
             search: "",
         };
@@ -690,6 +772,7 @@
         chartCountry: (function () { try { const s = localStorage.getItem(LS_CH_CC); return s != null ? s : ""; } catch (e) { return ""; } })(),
         chartCcOpen: false,
         openPop: "",
+        openSub: "",
         mainF: makeFilters(true),
         catKey: "",
         catTab: "topsellers",
@@ -699,16 +782,22 @@
         classic: (function () { try { return localStorage.getItem(LS_CLASSIC) === "1"; } catch (e) { return false; } })(),
     };
 
-    function countPopoverFilters(f) {
+    const isUpcomingScope = (scope) => (scope === "cat" ? state.catTab === "upcoming" : state.tab === "upcoming");
+
+    function countPopoverFilters(f, scope) {
+        const up = scope ? isUpcomingScope(scope) : false;
         let n = 0;
         if (f.maxPrice < PRICE_MAX) n++;
         if (f.minDiscount > 0) n++;
+        if (!up && f.minScore > 0) n++;
+        if (!up && f.minReviews > 0) n++;
+        if (!up && f.releaseDate) n++;
         if (f.onSale) n++;
         if (f.hideWishlist) n++;
         if (f.hideVr) n++;
         if (f.hideEa) n++;
         if (f.hideIap) n++;
-        n += f.features.length;
+        n += f.features.length + f.extraTags.length;
         if (f.genreTag) n++;
         if (f.lang >= 0) n++;
         return n;
@@ -716,8 +805,11 @@
 
     function hasMainActiveFilters() {
         const f = state.mainF;
+        const up = state.tab === "upcoming";
         if (f.search.trim()) return true;
-        if (f.maxPrice < PRICE_MAX || f.minDiscount > 0 || f.onSale || f.hideWishlist || f.hideEa || f.features.length > 0 || f.genreTag > 0 || f.lang >= 0) return true;
+        if (!f.hideOwned) return true;
+        if (!up && (f.minScore > 0 || f.minReviews > 0 || !!f.releaseDate)) return true;
+        if (f.maxPrice < PRICE_MAX || f.minDiscount > 0 || f.onSale || f.hideWishlist || f.hideEa || f.features.length > 0 || f.extraTags.length > 0 || f.genreTag > 0 || f.lang >= 0) return true;
         return false;
     }
 
@@ -832,10 +924,11 @@
             bundleid: Number(opt.bundleid || (prev && prev.bundleid) || 0),
             finalStr: opt.formatted_final_price || (prev && prev.finalStr) || (raw.is_free ? T.free : (rel.is_coming_soon ? (rel.custom_release_date_message || T.comingSoon) : "")),
             origStr: opt.formatted_original_price || (prev && prev.origStr) || "",
-            tagIds: tagIds.length ? tagIds : ((prev && prev.tagIds) || []),
+            tagIds: tagIds.length >= ((prev && prev.tagIds && prev.tagIds.length) || 0) ? tagIds : prev.tagIds,
             revPct: rev && rev.review_count >= 5 ? Number(rev.percent_positive || 0) : ((prev && prev.revPct) || 0),
             revCount: rev ? Number(rev.review_count || 0) : ((prev && prev.revCount) || 0),
             revLabel: (rev && rev.review_score_label) || (prev && prev.revLabel) || "",
+            marks: raw.content_descriptorids || (prev && prev.marks) || [],
             trailer: tUrl || (prev && prev.trailer) || "",
             trailerChecked: hasTr || !!(prev && prev.trailerChecked),
             screenshots: ssUrls.length ? ssUrls : ((prev && prev.screenshots) || []),
@@ -1028,7 +1121,7 @@
                     include_platforms: true,
                     include_supported_languages: true,
                     include_trailers: true,
-                    include_tag_count: 14,
+                    include_tag_count: 20,
                 },
             });
             const r = await fetchT("https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=" + encodeURIComponent(inp));
@@ -1211,12 +1304,18 @@
             }
         }
         if (Object.keys(pf).length) filters.price_filters = pf;
+        if (f.hide18) filters.content_descriptors_excluded = ADULT.slice();
+        if (tabKey !== "upcoming" && f.releaseDate) {
+            const [from, to] = dateSpan(f.releaseDate);
+            if (isFinite(to)) filters.release_date_filter = { release_date_type: 1, start_date: from, end_date: to - 1 };
+        }
 
         const tags = [];
         const cats = [];
         if (baseTagId) tags.push({ tagids: [baseTagId] });
         if (f.genreTag && f.genreTag !== baseTagId) tags.push({ tagids: [f.genreTag] });
         f.subTags.forEach((tid) => tags.push({ tagids: [tid] }));
+        f.extraTags.forEach((tid) => tags.push({ tagids: [tid] }));
         f.features.forEach((fk) => {
             const def = FEATURE_BY_KEY.get(fk);
             if (!def) return;
@@ -1237,14 +1336,20 @@
             baseTagId || 0,
             f.maxPrice,
             f.minDiscount,
+            tabKey === "upcoming" ? 0 : f.minScore,
+            tabKey === "upcoming" ? 0 : f.minReviews,
+            tabKey === "upcoming" ? "" : f.releaseDate,
             f.onSale ? 1 : 0,
             f.hideWishlist ? 1 : 0,
             f.hideVr ? 1 : 0,
             f.hideEa ? 1 : 0,
             f.hideIap ? 1 : 0,
+            f.hide18 ? 1 : 0,
+            f.hideOwned ? 1 : 0,
             f.lang,
             f.genreTag || 0,
             f.subTags.slice().sort((a, b) => a - b).join(","),
+            f.extraTags.slice().sort((a, b) => a - b).join(","),
             f.features.slice().sort().join(","),
             (f.search || "").trim().toLowerCase(),
         ].join("|");
@@ -1276,7 +1381,7 @@
             const maxCents = (f.maxPrice > 0 && f.maxPrice < PRICE_MAX) ? f.maxPrice : 0;
 
             const qp = buildSteamQueryParams(tabKey, f, baseTagId);
-            const dataReq = { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 14 };
+            const dataReq = { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 20 };
 
             if (qTerm) {
                 const req = JSON.stringify({
@@ -1295,13 +1400,18 @@
                     list.forEach((raw) => {
                         const it = normalizeApiItem(raw);
                         if (!it) return;
-                        if (data.owned.has(it.id) || data.ignored.has(it.id)) return;
+                        if ((f.hideOwned && data.owned.has(it.id)) || data.ignored.has(it.id)) return;
+                        if (f.hide18 && isAdult(it.marks)) return;
                         if (f.hideWishlist && data.wishlist.has(it.id)) return;
                         if (f.hideVr && it.isVrOnly) return;
                         if (f.hideEa && it.isEarlyAccess) return;
                         if (f.hideIap && it.hasIap) return;
                         if (f.features.indexOf("ea") >= 0 && !it.isEarlyAccess) return;
                         if (f.lang >= 0 && (!it.langIds || it.langIds.indexOf(f.lang) < 0)) return;
+                        if (tabKey !== "upcoming" && f.minScore && sortScore(it) < f.minScore) return;
+                        if (tabKey !== "upcoming" && f.minReviews && it.revCount < f.minReviews) return;
+                        if (tabKey !== "upcoming" && f.releaseDate && !inDates(it.releaseTs, f.releaseDate)) return;
+                        if (f.extraTags.length && !f.extraTags.every((tid) => it.tagIds.indexOf(tid) >= 0)) return;
                         if (wantSale && it.pct <= 0) return;
                         if (f.minDiscount > 0 && it.pct < f.minDiscount) return;
                         if (f.maxPrice <= 0 && !it.isFree) return;
@@ -1317,7 +1427,8 @@
             }
 
             const wantEaOnly = f.features.indexOf("ea") >= 0;
-            const batchSize = (wantSale || f.lang >= 0 || f.hideWishlist || f.hideEa || f.hideIap || wantEaOnly) ? 80 : 48;
+            const strictQuality = tabKey !== "upcoming" && (f.minScore > 0 || f.minReviews > 0 || !!f.releaseDate);
+            const batchSize = strictQuality ? 100 : (wantSale || f.lang >= 0 || f.hideWishlist || f.hideEa || f.hideIap || wantEaOnly) ? 80 : 48;
             const pullAt = async (startOffset, sortOverride) => {
                 const req = JSON.stringify({
                     query: { start: startOffset, count: batchSize, sort: sortOverride != null ? sortOverride : qp.sort, filters: qp.filters },
@@ -1339,13 +1450,17 @@
                 res.items.forEach((raw) => {
                     const it = normalizeApiItem(raw);
                     if (!it) return;
-                    if (data.owned.has(it.id) || data.ignored.has(it.id)) return;
+                    if ((f.hideOwned && data.owned.has(it.id)) || data.ignored.has(it.id)) return;
+                    if (f.hide18 && isAdult(it.marks)) return;
                     if (f.hideWishlist && data.wishlist.has(it.id)) return;
                     if (f.hideVr && it.isVrOnly) return;
                     if (f.hideEa && it.isEarlyAccess) return;
                     if (f.hideIap && it.hasIap) return;
                     if (wantEaOnly && !it.isEarlyAccess) return;
                     if (f.lang >= 0 && (!it.langIds || it.langIds.indexOf(f.lang) < 0)) return;
+                    if (tabKey !== "upcoming" && f.minScore && sortScore(it) < f.minScore) return;
+                    if (tabKey !== "upcoming" && f.minReviews && it.revCount < f.minReviews) return;
+                    if (tabKey !== "upcoming" && f.releaseDate && !inDates(it.releaseTs, f.releaseDate)) return;
                     if (wantSale && it.pct <= 0) return;
                     if (f.minDiscount > 0 && it.pct < f.minDiscount) return;
                     if (f.maxPrice <= 0 && !it.isFree) return;
@@ -1354,7 +1469,7 @@
                     if (slot.ids.indexOf(it.id) < 0) slot.ids.push(it.id);
                 });
             };
-            const strictFilter = maxCents > 0 || f.minDiscount > 0 || f.lang >= 0;
+            const strictFilter = maxCents > 0 || f.minDiscount > 0 || f.lang >= 0 || strictQuality;
             const minPool = Math.max(slot.shown, 16);
             if (strictFilter && slot.start === 0) {
                 const bursts = await Promise.all([
@@ -1405,7 +1520,7 @@
                 const req = JSON.stringify({
                     query: { start: slot.start, count: isDeals ? 80 : 48, sort: qp.sort, filters: qp.filters },
                     context: { language: data.language, country_code: data.country },
-                    data_request: { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 14 },
+                    data_request: { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 20 },
                 });
                 const r = await fetchT("https://api.steampowered.com/IStoreQueryService/Query/v1?input_json=" + encodeURIComponent(req));
                 if (!r.ok) throw new Error("http " + r.status);
@@ -1665,7 +1780,7 @@
                       '<h3 class="sd-sh-name" title="' + esc(it.name) + '">' + esc(it.name) + "</h3>" +
                       '<div class="sd-sh-meta-row">' +
                         '<div class="sd-sh-meta">' + esc(sub) + "</div>" +
-                        (onW ? '<span class="sd-sh-badge is-wish">' + esc(T.badgeWish) + "</span>" : "") +
+                        (owned ? '<span class="sd-sh-badge is-own">' + esc(T.chartsOwned) + "</span>" : (onW ? '<span class="sd-sh-badge is-wish">' + esc(T.badgeWish) + "</span>" : "")) +
                         (it.isEarlyAccess ? '<span class="sd-sh-ea-tag">' + esc(T.fEa) + "</span>" : "") +
                         (showRel ? '<span class="sd-sh-meta-rel" title="' + esc(rel.tip) + '">' + esc(rel.txt) + "</span>" : "") +
                       "</div>" +
@@ -1999,7 +2114,7 @@
         const btn = rootEl.querySelector("#sd-sh-" + scope + "-fbtn");
         const num = rootEl.querySelector("#sd-sh-" + scope + "-fnum");
         const f = scope === "cat" ? state.catF : state.mainF;
-        const n = countPopoverFilters(f);
+        const n = countPopoverFilters(f, scope);
         if (btn) {
             btn.classList.toggle("is-open", state.openPop === scope);
             btn.classList.toggle("has-val", n > 0);
@@ -2007,6 +2122,51 @@
         if (num) {
             num.style.display = n > 0 ? "" : "none";
             num.textContent = String(n);
+        }
+    }
+
+    function ensureTagCatalog(scope) {
+        if (window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync()) return;
+        gameData().then((g) => (g && g.tags ? g.tags() : null)).then((cat) => {
+            if (cat && rootEl && state.openPop === scope) renderTagBox(scope);
+        });
+    }
+
+    function renderTagBox(scope) {
+        if (!rootEl) return;
+        const box = rootEl.querySelector("#sd-sh-" + scope + "-tag-box");
+        if (!box) return;
+        const f = scope === "cat" ? state.catF : state.mainF;
+        const q = (f.tagQuery || "").trim();
+        const selRow = f.extraTags.length
+            ? '<div class="sd-sh-fpills sd-sh-tag-sel">' + f.extraTags.map((tid) =>
+                '<button type="button" class="sd-sh-fpill is-on" data-fp="' + scope + '" data-kind="extratag" data-val="' + tid + '">' + esc(tagLabel(tid) || ("#" + tid)) + "<span>×</span></button>"
+              ).join("") + "</div>"
+            : "";
+        if (q) {
+            const cat = window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync();
+            if (!cat) {
+                ensureTagCatalog(scope);
+                box.innerHTML = selRow + '<div class="sd-sh-tag-empty">' + esc(T.loading) + "</div>";
+                return;
+            }
+            const hits = cat.search(q, 14);
+            box.innerHTML = selRow + (hits.length
+                ? '<div class="sd-sh-fpills">' + hits.map((h) => {
+                    const on = f.extraTags.indexOf(h.id) >= 0;
+                    const alias = h.viaEn ? '<em class="sd-sh-tag-en">(' + esc(h.en) + ")</em>" : "";
+                    return '<button type="button" class="sd-sh-fpill' + (on ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="extratag" data-val="' + h.id + '">' + esc(h.name) + alias + "</button>";
+                }).join("") + "</div>"
+                : '<div class="sd-sh-tag-empty">' + esc(T.tagNone) + "</div>");
+            return;
+        }
+        if (scope === "main") {
+            const gPills = GENRE_CATALOG.map((g) =>
+                '<button type="button" class="sd-sh-fpill' + (f.genreTag === g.tagId ? " is-on" : "") + '" data-fp="main" data-kind="genre" data-val="' + g.tagId + '">' + esc(genreLabel(g)) + "</button>"
+            ).join("");
+            box.innerHTML = selRow + '<div class="sd-sh-fpills">' + gPills + "</div>";
+        } else {
+            box.innerHTML = selRow;
         }
     }
 
@@ -2055,11 +2215,55 @@
         const priceTickLbl = (v) => fmtPriceTick(v);
         const discTickLbl = (v) => (v <= 0 ? "0%" : (v + "%"));
 
+        const up = isUpcomingScope(scope);
         const exclPills =
-            '<button type="button" class="sd-sh-fpill is-excl' + (f.hideWishlist ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="hidewish">' + esc(T.fHideWish) + "</button>" +
             '<button type="button" class="sd-sh-fpill is-excl' + (f.hideVr ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="hidevr">' + esc(T.fHideVr) + "</button>" +
+            '<button type="button" class="sd-sh-fpill is-excl' + (f.hideIap ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="hideiap" title="' + esc(T.iapTip) + '">' + esc(T.fHideIap) + "</button>" +
             '<button type="button" class="sd-sh-fpill is-excl' + (f.hideEa ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="hideea">' + esc(T.fHideEa) + "</button>" +
-            '<button type="button" class="sd-sh-fpill is-excl' + (f.hideIap ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="hideiap" title="' + esc(T.iapTip) + '">' + esc(T.fHideIap) + "</button>";
+            '<button type="button" class="sd-sh-fpill is-excl is-quiet' + (f.hide18 ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="hide18" title="' + esc(T.tip18) + '">' + esc(T.fHide18) + "</button>" +
+            '<button type="button" class="sd-sh-fpill is-excl is-quiet' + (f.hideOwned ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="hideown" title="' + esc(T.ownTip) + '">' + esc(T.fHideOwn) + "</button>" +
+            '<button type="button" class="sd-sh-fpill is-excl' + (f.hideWishlist ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="hidewish">' + esc(T.fHideWish) + "</button>";
+
+        const isDropDate = Boolean(f.releaseDate && !T.fDates[f.releaseDate]);
+        const yOpen = state.openSub === scope + ":year";
+        const qualAndDateHtml = up ? "" : (
+            '<div class="sd-sh-qual-row">' +
+              '<div class="sd-sh-qual-col">' +
+                '<div class="sd-sh-pop-sec">' + esc(T.secScore) + "</div>" +
+                '<div class="sd-sh-ftabs" style="grid-template-columns:repeat(' + MIN_SCORES.length + ',minmax(0,1fr))">' +
+                  MIN_SCORES.map((v) => '<button type="button" class="sd-sh-ftab' + (f.minScore === v ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="score" data-val="' + v + '">' + esc(v ? (v / 10) + "+" : T.pAny) + "</button>").join("") +
+                "</div>" +
+              "</div>" +
+              '<div class="sd-sh-qual-col">' +
+                '<div class="sd-sh-pop-sec">' + esc(T.secRev) + "</div>" +
+                '<div class="sd-sh-ftabs" style="grid-template-columns:repeat(' + MIN_REVIEWS.length + ',minmax(0,1fr))">' +
+                  MIN_REVIEWS.map((v) => '<button type="button" class="sd-sh-ftab' + (f.minReviews === v ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="reviews" data-val="' + v + '">' + esc(shortRevStep(v)) + "</button>").join("") +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+            '<div class="sd-sh-pop-sec">' + esc(T.secDate) + "</div>" +
+            '<div class="sd-sh-date-row">' +
+              Object.keys(T.fDates).map((k) => '<button type="button" class="sd-sh-fpill' + (f.releaseDate === k ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="date" data-val="' + k + '">' + esc(T.fDates[k]) + "</button>").join("") +
+              '<div class="sd-sh-subpop-wrap">' +
+                '<button type="button" class="sd-sh-langsel sd-sh-subbtn' + (isDropDate ? " is-on" : "") + (yOpen ? " is-open" : "") + '" data-subpop="' + scope + ':year" aria-label="' + esc(T.secDate) + '"><span>' + esc(isDropDate ? dateLabel(f.releaseDate) : T.fYearPh) + "</span></button>" +
+                '<div class="sd-sh-subpop sd-sh-year-pop' + (yOpen ? " is-open" : "") + '">' +
+                  '<div class="sd-sh-subpop-hd">' +
+                    '<span class="sd-sh-pop-sec">' + esc(T.fGrpYear) + "</span>" +
+                    (isDropDate ? '<button type="button" class="sd-sh-pop-reset" data-fp="' + scope + '" data-kind="dateclear">' + esc(T.resetBtn) + "</button>" : "") +
+                  "</div>" +
+                  '<div class="sd-sh-year-grid">' +
+                    DATE_YEARS.map((y) => '<button type="button" class="sd-sh-fpill' + (f.releaseDate === "y:" + y ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="date" data-val="y:' + y + '">' + y + "</button>").join("") +
+                  "</div>" +
+                  '<div class="sd-sh-pop-div"></div>' +
+                  '<div class="sd-sh-pop-sec">' + esc(T.fGrpEra) + "</div>" +
+                  '<div class="sd-sh-era-grid">' +
+                    Object.keys(T.fEras).map((k) => '<button type="button" class="sd-sh-fpill' + (f.releaseDate === k ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="date" data-val="' + k + '">' + esc(T.fEras[k]) + "</button>").join("") +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+            '<div class="sd-sh-pop-div"></div>'
+        );
 
         const featPills =
             '<button type="button" class="sd-sh-fpill' + (f.onSale ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="sale">' + esc(T.fOnSale) + "</button>" +
@@ -2068,6 +2272,7 @@
             ).join("");
 
         const isMoreLang = f.lang >= 0 && !LANG_QUICK.some((l) => l.id === f.lang);
+        const lOpen = state.openSub === scope + ":lang";
         const langSec =
             '<div class="sd-sh-pop-div"></div>' +
             '<div class="sd-sh-pop-sec">' + esc(T.secLang) + "</div>" +
@@ -2075,44 +2280,35 @@
               LANG_QUICK.map((l) =>
                   '<button type="button" class="sd-sh-fpill' + (f.lang === l.id ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="lang" data-val="' + l.id + '">' + esc(l.label) + "</button>"
               ).join("") +
-              '<select class="sd-sh-langsel' + (isMoreLang ? " is-on" : "") + '" data-langsel="' + scope + '" aria-label="' + esc(T.secLang) + '">' +
-                '<option value="">' + esc(T.langOther) + "</option>" +
-                LANG_MORE.map((l) => '<option value="' + l.id + '"' + (f.lang === l.id ? " selected" : "") + ">" + esc(l.label) + "</option>").join("") +
-              "</select>" +
+              '<div class="sd-sh-subpop-wrap">' +
+                '<button type="button" class="sd-sh-langsel sd-sh-subbtn' + (isMoreLang ? " is-on" : "") + (lOpen ? " is-open" : "") + '" data-subpop="' + scope + ':lang" aria-label="' + esc(T.secLang) + '"><span>' + esc(isMoreLang ? (LANG_BY_ID.get(f.lang) || T.langOther) : T.langOther) + "</span></button>" +
+                '<div class="sd-sh-subpop sd-sh-lang-pop' + (lOpen ? " is-open" : "") + '">' +
+                  '<div class="sd-sh-lang-grid">' +
+                    LANG_MORE.map((l) => '<button type="button" class="sd-sh-fpill' + (f.lang === l.id ? " is-on" : "") + '" data-fp="' + scope + '" data-kind="lang" data-val="' + l.id + '">' + esc(l.label) + "</button>").join("") +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
             "</div>";
 
-        let leftBody =
+        const leftBody =
             buildStopSlider("price", priceStops, pIdx, priceTickLbl, fmtPriceSlider(f.maxPrice), f.maxPrice < PRICE_MAX) +
             buildStopSlider("disc", DISC_STOPS, dIdx, discTickLbl, fmtDiscSlider(f.minDiscount), f.minDiscount > 0) +
             '<div class="sd-sh-pop-div"></div>' +
+            qualAndDateHtml +
             '<div class="sd-sh-pop-sec">' + esc(T.secExclude) + "</div>" +
             '<div class="sd-sh-fpills">' + exclPills + "</div>";
 
-        let rightSec = "";
-        if (scope === "main") {
-            leftBody +=
-                '<div class="sd-sh-pop-div"></div>' +
-                '<div class="sd-sh-pop-sec">' + esc(T.secFeatures) + "</div>" +
-                '<div class="sd-sh-fpills">' + featPills + "</div>";
-            const gPills = GENRE_CATALOG.map((g) =>
-                '<button type="button" class="sd-sh-fpill' + (f.genreTag === g.tagId ? " is-on" : "") + '" data-fp="main" data-kind="genre" data-val="' + g.tagId + '">' + esc(genreLabel(g)) + "</button>"
-            ).join("");
-            rightSec =
-                '<div class="sd-sh-pop-div sd-sh-fcol-div"></div>' +
-                '<div class="sd-sh-fcol-r">' +
-                  '<div class="sd-sh-pop-sec">' + esc(T.secGenre) + "</div>" +
-                  '<div class="sd-sh-fpills">' + gPills + "</div>" +
-                  langSec +
-                "</div>";
-        } else {
-            rightSec =
-                '<div class="sd-sh-pop-div sd-sh-fcol-div"></div>' +
-                '<div class="sd-sh-fcol-r">' +
-                  '<div class="sd-sh-pop-sec">' + esc(T.secFeatures) + "</div>" +
-                  '<div class="sd-sh-fpills">' + featPills + "</div>" +
-                  langSec +
-                "</div>";
-        }
+        const rightSec =
+            '<div class="sd-sh-pop-div sd-sh-fcol-div"></div>' +
+            '<div class="sd-sh-fcol-r">' +
+              '<div class="sd-sh-pop-sec">' + esc(scope === "main" ? T.secGenre : T.secTags) + "</div>" +
+              '<input type="search" class="sd-sh-tag-q" id="sd-sh-' + scope + '-tag-q" data-tagq="' + scope + '" value="' + esc(f.tagQuery || "") + '" placeholder="' + esc(T.tagSearchPh) + '" autocomplete="off" />' +
+              '<div id="sd-sh-' + scope + '-tag-box"></div>' +
+              langSec +
+              '<div class="sd-sh-pop-div"></div>' +
+              '<div class="sd-sh-pop-sec">' + esc(T.secFeatures) + "</div>" +
+              '<div class="sd-sh-fpills">' + featPills + "</div>" +
+            "</div>";
 
         pop.innerHTML =
             '<div class="sd-sh-pop-head">' +
@@ -2124,6 +2320,7 @@
               rightSec +
             "</div>";
 
+        renderTagBox(scope);
         fitPopover(pop);
     }
 
@@ -2132,10 +2329,14 @@
         const wrap = rootEl.querySelector("#sd-sh-" + scope + "-chips");
         if (!wrap) return;
         const f = scope === "cat" ? state.catF : state.mainF;
+        const up = isUpcomingScope(scope);
         const chips = [];
         if (f.search.trim()) chips.push({ k: "search", v: "", lbl: '"' + f.search.trim() + '"' });
         if (f.maxPrice < PRICE_MAX) chips.push({ k: "price", v: String(PRICE_MAX), lbl: fmtPriceSlider(f.maxPrice) });
         if (f.minDiscount > 0) chips.push({ k: "disc", v: "0", lbl: fmtDiscSlider(f.minDiscount) });
+        if (!up && f.minScore > 0) chips.push({ k: "score", v: "0", lbl: T.pScore(f.minScore / 10) });
+        if (!up && f.minReviews > 0) chips.push({ k: "reviews", v: "0", lbl: T.pRev(shortRevStep(f.minReviews)) });
+        if (!up && f.releaseDate) chips.push({ k: "dateclear", v: "", lbl: dateLabel(f.releaseDate) });
         if (f.onSale) chips.push({ k: "sale", v: "", lbl: T.fOnSale });
         if (f.hideWishlist) chips.push({ k: "hidewish", v: "", lbl: "− " + T.fHideWish, excl: true });
         if (f.hideVr) chips.push({ k: "hidevr", v: "", lbl: "− " + T.fHideVr, excl: true });
@@ -2146,6 +2347,9 @@
             const g = GENRE_BY_ID.get(f.genreTag);
             chips.push({ k: "genre", v: String(f.genreTag), lbl: g ? genreLabel(g) : String(f.genreTag) });
         }
+        f.extraTags.forEach((tid) => {
+            chips.push({ k: "extratag", v: String(tid), lbl: tagLabel(tid) || ("#" + tid) });
+        });
         f.features.forEach((fk) => {
             const def = FEATURE_BY_KEY.get(fk);
             chips.push({ k: "feat", v: fk, lbl: def ? def.label : fk });
@@ -2602,7 +2806,7 @@
         for (let i = 0; i < slot.ids.length && items.length < cap; i++) {
             const it = data.items.get(slot.ids[i]);
             if (!it || data.ignored.has(it.id)) continue;
-            if (!filtered && ((state.mainF.hideVr && it.isVrOnly) || (state.mainF.hideIap && it.hasIap))) continue;
+            if (!filtered && ((state.mainF.hideVr && it.isVrOnly) || (state.mainF.hideIap && it.hasIap) || (state.mainF.hide18 && isAdult(it.marks)))) continue;
             items.push(it);
         }
         const st = items.length ? "" : idsState(slot.ids.slice(0, cap));
@@ -3573,6 +3777,17 @@
         } else if (kind === "sale") {
             f.onSale = !f.onSale;
             if (f.onSale && f.maxPrice <= 0) f.maxPrice = PRICE_MAX;
+        } else if (kind === "score") {
+            f.minScore = Number(val) || 0;
+        } else if (kind === "reviews") {
+            f.minReviews = Number(val) || 0;
+        } else if (kind === "date") {
+            const v = String(val || "");
+            f.releaseDate = f.releaseDate === v ? "" : v;
+            state.openSub = "";
+        } else if (kind === "dateclear") {
+            f.releaseDate = "";
+            state.openSub = "";
         } else if (kind === "hidewish") {
             f.hideWishlist = !f.hideWishlist;
         } else if (kind === "hidevr") {
@@ -3582,6 +3797,10 @@
             setSavedHideVr(nextVr);
         } else if (kind === "hideiap") {
             setHideIap(!f.hideIap);
+        } else if (kind === "hide18") {
+            setSavedHide18(!f.hide18);
+        } else if (kind === "hideown") {
+            f.hideOwned = !f.hideOwned;
         } else if (kind === "hideea") {
             f.hideEa = !f.hideEa;
             if (f.hideEa) {
@@ -3591,9 +3810,19 @@
         } else if (kind === "lang") {
             const nv = Number(val);
             f.lang = (isNaN(nv) || nv < 0 || f.lang === nv) ? -1 : nv;
+            state.openSub = "";
         } else if (kind === "langset") {
             const nv = val === "" ? -1 : Number(val);
             f.lang = isNaN(nv) ? -1 : nv;
+            state.openSub = "";
+        } else if (kind === "extratag") {
+            const tid = Number(val);
+            if (tid) {
+                const idx = f.extraTags.indexOf(tid);
+                if (idx >= 0) f.extraTags.splice(idx, 1);
+                else f.extraTags.push(tid);
+                f.tagQuery = "";
+            }
         } else if (kind === "feat") {
             const k = String(val || "");
             const idx = f.features.indexOf(k);
@@ -3631,6 +3860,8 @@
         state.catF.hideVr = false;
         setSavedHideVr(false);
         setHideIap(false);
+        setSavedHide18(true);
+        state.openSub = "";
         const inp = rootEl && rootEl.querySelector("#sd-sh-" + scope + "-sinp");
         const wrap = rootEl && rootEl.querySelector("#sd-sh-" + scope + "-swrap");
         if (inp) inp.value = "";
@@ -3977,13 +4208,27 @@
                 e.stopPropagation();
                 const sc = ftog.dataset.ftoggle;
                 state.openPop = state.openPop === sc ? "" : sc;
+                state.openSub = "";
                 renderFilterPopover("main");
                 renderFilterPopover("cat");
                 return;
             }
+            const subPop = e.target.closest("[data-subpop]");
+            if (subPop) {
+                e.stopPropagation();
+                const k = subPop.dataset.subpop;
+                state.openSub = state.openSub === k ? "" : k;
+                renderFilterPopover(k.split(":")[0]);
+                return;
+            }
             const fp = e.target.closest("[data-fp]");
             if (fp) {
-                applyFilterChange(fp.dataset.fp, fp.dataset.kind, fp.dataset.val || "");
+                const sc = fp.dataset.fp, kd = fp.dataset.kind;
+                applyFilterChange(sc, kd, fp.dataset.val || "");
+                if (kd === "extratag") {
+                    const ti = rootEl.querySelector("#sd-sh-" + sc + "-tag-q");
+                    if (ti) ti.focus();
+                }
                 return;
             }
             const freset = e.target.closest("[data-freset]");
@@ -4147,6 +4392,15 @@
             renderActiveChips(sc);
         };
         rootEl.addEventListener("input", (e) => {
+            const tq = e.target.closest("[data-tagq]");
+            if (tq) {
+                const sc = tq.dataset.tagq;
+                const f = sc === "cat" ? state.catF : state.mainF;
+                f.tagQuery = tq.value || "";
+                ensureTagCatalog(sc);
+                renderTagBox(sc);
+                return;
+            }
             const sl = e.target.closest("input[data-sl]");
             if (sl) {
                 const sc = sl.dataset.sl;
@@ -4180,12 +4434,11 @@
                 else triggerMainUpdate(false);
             }, 260);
         });
+        rootEl.addEventListener("focusin", (e) => {
+            const tq = e.target.closest("[data-tagq]");
+            if (tq) ensureTagCatalog(tq.dataset.tagq);
+        });
         rootEl.addEventListener("change", (e) => {
-            const lsel = e.target.closest("select[data-langsel]");
-            if (lsel) {
-                applyFilterChange(lsel.dataset.langsel, "langset", lsel.value);
-                return;
-            }
             const sl = e.target.closest("input[data-sl]");
             if (!sl) return;
             const sc = sl.dataset.sl;
@@ -4203,8 +4456,17 @@
         });
 
         document.addEventListener("click", (e) => {
+            if (state.openSub && !e.target.closest(".sd-sh-subpop-wrap")) {
+                const sc = state.openSub.split(":")[0];
+                state.openSub = "";
+                if (!e.target.closest(".sd-sh-mwrap")) state.openPop = "";
+                renderFilterPopover(sc);
+                if (!state.openPop) { renderFilterPopover("main"); renderFilterPopover("cat"); }
+                return;
+            }
             if (state.openPop && !e.target.closest(".sd-sh-mwrap")) {
                 state.openPop = "";
+                state.openSub = "";
                 renderFilterPopover("main");
                 renderFilterPopover("cat");
             }
@@ -4216,6 +4478,11 @@
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
                 if (state.chartCcOpen) { state.chartCcOpen = false; renderLiveChartsSection(); }
+                else if (state.openSub) {
+                    const sc = state.openSub.split(":")[0];
+                    state.openSub = "";
+                    renderFilterPopover(sc);
+                }
                 else if (state.openPop) {
                     state.openPop = "";
                     renderFilterPopover("main");

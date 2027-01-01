@@ -29,20 +29,11 @@ html.sd-mi { --mi-ok: #4ade80; }
 .sd-mi-dir { color: var(--sp-ac-t); }
 .sd-mi-fn:empty { display: none; }
 
-.sd-mi-fpop { width: 344px; padding: 16px; }
-.sd-mi-fpop.is-open { display: flex; flex-direction: column; gap: 16px; }
-.sd-mi-f { display: flex; flex-direction: column; gap: 8px; }
-.sd-mi-f > span { font-size: 12.5px; font-weight: 600; color: var(--sp-muted); }
-.sd-mi-seg { display: flex; gap: 3px; padding: 3px; border-radius: 9px; border: 1px solid var(--sp-edge); background: var(--sp-sunk); }
-.sd-mi-seg button {
-    appearance: none; flex: 1 1 0; height: 30px; padding: 0 6px; border: 0; border-radius: 7px; background: transparent;
-    color: var(--sp-text); font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; cursor: pointer; transition: background 0.14s;
-}
-.sd-mi-seg button:hover { background: var(--sp-chip-h); }
-.sd-mi-seg button.is-on { background: color-mix(in srgb, var(--sp-ac) 85%, #000); color: #fff; }
-.sd-mi-fpop .sd-sp-fpill { height: 30px; padding: 0 11px; font-size: 12.5px; font-weight: 600; }
-.sd-mi-fpop .sd-sp-fpill svg { width: 12px; height: 12px; }
-.sd-mi-fend { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 13px; border-top: 1px solid var(--sp-edge); font-size: 13px; }
+.sd-mi-fpop { width: 372px; padding: 14px; }
+.sd-mi-fpop.is-open { display: block; }
+.sd-mi-fpop .sd-sp-qual-row { margin-top: 2px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sd-mi-fend { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--sp-edge); font-size: 12px; color: var(--sp-muted); }
+.sd-mi-fend b { color: var(--sp-text); font-variant-numeric: tabular-nums; }
 
 .sd-mi-sec { display: flex; align-items: baseline; gap: 10px; margin-bottom: 11px; }
 .sd-mi-sec h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--sp-text); }

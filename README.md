@@ -6,7 +6,7 @@
 
 A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
-`0.7.9 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
+`0.8.0 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 </div>
 
 > [!IMPORTANT]
-> **This is a beta (0.7.9), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
+> **This is a beta (0.8.0), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## One search for everything
 
@@ -192,6 +192,7 @@ Light, Dark, OLED and Deep Night, with 13 accent colors, the color you use in Wi
 - **Free games on Steam:** paid games that are free to keep today, with the last day, and every free to play game, with filters.
 - **Events on Steam:** every live publisher sale and festival, with the number of its games on your wishlist, and Valve's calendar.
 - **A calendar** of upcoming games on your wishlist.
+- **Top 100:** Best, Most Reviewed, Hidden Gems, Free, Worst (Hall of Shame) and an interactive 2004–2027 Timeline plus official Steam Genres & Themes, compared live against your library, wishlist and playtime, cached in a local IndexedDB database.
 - **Games You Missed:** new games with at least 100 reviews and a score of 8 or higher, month by month, with a tab for what is new since your last visit.
 - **The Discovery Queue with the keyboard:** next, back, wishlist and ignore, one key each.
 - **Price conversion** into 39 currencies, off at first.

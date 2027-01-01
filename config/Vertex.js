@@ -110,6 +110,7 @@
         featured: '<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
         specials: '<circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.2" cy="9.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="14.8" r="1" fill="currentColor" stroke="none"/>',
         missed: '<path d="M4.4 12a7.8 7.8 0 1 0 2.5-5.7"/><path d="M4.2 4.2v3.9h3.9"/><path d="M12.2 7.8v4.5l3 1.8"/>',
+        top100: '<path d="M4 19.5h16M5.5 19.5v-5h4v5M9.5 19.5v-8.5h5v8.5M14.5 19.5v-6.5h4v6.5"/><path d="M12 4.2l.9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3z"/>',
         queue: '<circle cx="12" cy="12" r="8.5"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/>',
         wishlist: '<path d="M12 20s-7.5-4.8-7.5-10.2a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8C19.5 15.2 12 20 12 20z"/>',
         cart: '<circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17.5" cy="19.5" r="1.4"/><path d="M3 4.5h2.5l2 10.5h10.5l2-7.5H6.5"/>',
@@ -195,6 +196,7 @@
         if (r === "/library/downloads") return "downloads";
         if (/\/cart\/?$/i.test(u)) return "cart";
         if (/[?&]sd=missed\b/.test(u)) return "missed";
+        if (/[?&]sd=top100\b/.test(u)) return "top100";
         if (/\/specials(\/|$|\?)/i.test(u)) return "specials";
         if (/personalcalendar/i.test(u)) return "calendar";
         if (/\/news(\/|$|\?)/i.test(u)) return "news";
@@ -215,6 +217,7 @@
         if (n === "Not in Store" || n === "Mağazada Olmayanlar") return "delisted";
         if (n === "Cart" || n === "Sepet") return "cart";
         if (n === "Specials" || n === "Özel Teklifler") return "specials";
+        if (n === "Top 100" || n === "En İyi 100") return "top100";
         if (n === "Notifications" || n === "Bildirimler") return "notifications";
         if (n === "Community Hub" || n === "Topluluk Merkezi") return "communityhub";
         return "dot";

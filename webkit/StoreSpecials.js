@@ -3,8 +3,8 @@
     "use strict";
     if (window.__sdStoreSpecials) return;
     if (!/^\/specials\/?$/i.test(location.pathname || "")) return;
-    /* This address belongs to StoreMissed.js */
-    if (/[?&]sd=missed(&|$)/.test(location.search || "")) return;
+    /* This address belongs to StoreMissed.js or StoreTop100.js */
+    if (/[?&]sd=(missed|top100)(&|$)/.test(location.search || "")) return;
     window.__sdStoreSpecials = true;
 
     const fetchT = (url, opts) => {
@@ -62,10 +62,10 @@
         fSecCat: "KATEGORİ",
         fSecLang: "DİL",
         langOther: "Diğer…",
-        fHideWish: "İstek Listesini Gizle",
-        fHideVr: "Yalnızca VR Gizle",
-        fHideEa: "Erken Erişim Gizle",
-        fHideIap: "Oyun İçi Satın Alımı Gizle", iapTip: "Yapımcısının Steam'de oyun içi satın alma var dediği oyunlar",
+        fHideWish: "İstek Listesi",
+        fHideVr: "Yalnızca VR",
+        fHideEa: "Erken Erişim",
+        fHideIap: "Oyun İçi Satın Alım", iapTip: "Yapımcısının Steam'de oyun içi satın alma var dediği oyunlar",
         chipEa: "Erken Erişim",
         fSP: "Tek Oyunculu",
         fMP: "Çok Oyunculu",
@@ -78,6 +78,8 @@
         catTheme: "Tema",
         catFeature: "Özellik",
         catYours: "Etiketlerin",
+        tagSearchPh: "Etiket ara… (Cozy, Souls-like…)",
+        tagNone: "Eşleşen etiket yok.",
         fSubPrefix: "Alt türler",
         fAny: "Tümü",
         loadingWish: "Tüm istek listen sıralanıyor…",
@@ -107,10 +109,12 @@
         dlcFor: (n) => (n ? "DLC · " + n : "DLC"),
         items: (n) => n + " ürün",
         freeEmpty: "Bu filtrelere uyan ücretsiz oyun yok.",
-        fHideOwn: "Sahip Olduklarımı Gizle", fHidePro: "Prologue'ları Gizle", proTip: "Aynı yapımcının aynı adlı tam oyunu Steam'de varsa gizlenir",
-        fSecDate: "ÇIKIŞ TARİHİ", fDates: { month: "Bu Ay", last: "Geçen Ay", three: "Son 3 Ay" },
-        fHide18: "+18'i Gizle", tip18: "Steam'in yetişkin içeriği olarak işaretlediği oyunlar",
-        fSecScore: "EN AZ PUAN", fSecRev: "EN AZ İNCELEME", pScore: (n) => "Puan " + n + "+", pRev: (n) => n + "+ inceleme",
+        fHideOwn: "Sahip Olduklarım", ownTip: "Ücretli sekmelerde varsayılan gizlidir; kapatarak sahip olduğun oyunları da görebilirsin", fHidePro: "Prologue'lar", proTip: "Aynı yapımcının aynı adlı tam oyunu Steam'de varsa gizlenir (varsayılan sessiz)",
+        fSecDate: "ÇIKIŞ TARİHİ", fDates: { month: "Bu Ay", three: "Son 3 Ay", year: "Son 1 Yıl" },
+        fYearPh: "Yıl…", fGrpYear: "Belirli Yıl", fGrpEra: "Dönem",
+        fEras: { "era:2020-2024": "2020–2024", "era:2015-2019": "2015–2019", "era:2010-2014": "2010–2014", "era:pre2010": "2010 öncesi" },
+        fHide18: "+18", tip18: "Steam'in yetişkin içeriği olarak işaretlediği oyunlar (varsayılan sessiz)",
+        fSecScore: "EN AZ PUAN", fSecRev: "EN AZ İNCELEME", pScore: (n) => "Puan " + n + "+", pRev: (s) => s + "+ inceleme",
         freeSort: { played: "En Çok Oynanan", fresh: "En Yeni", rated: "En Beğenilen" },
         failed: "Steam'e ulaşılamadı.", again: "Yeniden dene",
         calTitle: "Steam Takvimi", calSub: "Valve'ın duyurduğu tarihler, senin saatine göre", calNow: "Şu an", calNext: "Sıradaki", calBig: "Sıradaki büyük indirim",
@@ -212,10 +216,10 @@
         fSecCat: "CATEGORY",
         fSecLang: "LANGUAGE",
         langOther: "Other…",
-        fHideWish: "Hide Wishlist",
-        fHideVr: "Hide VR Only",
-        fHideEa: "Hide Early Access",
-        fHideIap: "Hide In-App Purchases", iapTip: "Games whose maker says on Steam that they have in-app purchases",
+        fHideWish: "Wishlist",
+        fHideVr: "VR Only",
+        fHideEa: "Early Access",
+        fHideIap: "In-App Purchases", iapTip: "Games whose maker says on Steam that they have in-app purchases",
         chipEa: "Early Access",
         fSP: "Singleplayer",
         fMP: "Multiplayer",
@@ -228,6 +232,8 @@
         catTheme: "Theme",
         catFeature: "Feature",
         catYours: "Your Tags",
+        tagSearchPh: "Search tags… (Cozy, Souls-like…)",
+        tagNone: "No matching tags.",
         fSubPrefix: "Sub-categories",
         fAny: "Any",
         loadingWish: "Loading full wishlist for sorting…",
@@ -257,10 +263,12 @@
         dlcFor: (n) => (n ? "DLC · " + n : "DLC"),
         items: (n) => n + (n === 1 ? " item" : " items"),
         freeEmpty: "No free games match the current filters.",
-        fHideOwn: "Hide Owned", fHidePro: "Hide Prologues", proTip: "Hidden when the same maker sells the full game under the same name",
-        fSecDate: "RELEASE DATE", fDates: { month: "This Month", last: "Last Month", three: "Last 3 Months" },
-        fHide18: "Hide 18+", tip18: "Games that Steam itself marks as adult content",
-        fSecScore: "MINIMUM SCORE", fSecRev: "MINIMUM REVIEWS", pScore: (n) => "Score " + n + "+", pRev: (n) => n + "+ reviews",
+        fHideOwn: "Owned", ownTip: "Hidden by default on paid tabs; turn off to also browse games you own", fHidePro: "Prologues", proTip: "Hidden when the same maker sells the full game under the same name (quiet default)",
+        fSecDate: "RELEASE DATE", fDates: { month: "This Month", three: "Last 3M", year: "Past Year" },
+        fYearPh: "Year…", fGrpYear: "Specific Year", fGrpEra: "Era",
+        fEras: { "era:2020-2024": "2020–2024", "era:2015-2019": "2015–2019", "era:2010-2014": "2010–2014", "era:pre2010": "Before 2010" },
+        fHide18: "18+", tip18: "Games that Steam itself marks as adult content (quiet default)",
+        fSecScore: "MIN SCORE", fSecRev: "MIN REVIEWS", pScore: (n) => "Score " + n + "+", pRev: (s) => s + "+ reviews",
         freeSort: { played: "Most Played", fresh: "Newest", rated: "Top Rated" },
         failed: "Couldn't reach Steam.", again: "Try again",
         calTitle: "Steam Calendar", calSub: "Dates announced by Valve, in your time", calNow: "On now", calNext: "Up next", calBig: "Next big sale",
@@ -421,10 +429,15 @@
     const LANG_BY_ID = new Map(LANG_QUICK.concat(LANG_MORE).map((l) => [l.id, l.label]));
 
     const savedFlag = (k, def) => { try { const v = localStorage.getItem("sd-sp-free-" + k); return v == null ? def : v === "1"; } catch (e) { return def; } };
-    const savedStep = (k, steps) => { try { const v = Number(localStorage.getItem("sd-sp-free-" + k)); return steps.includes(v) ? v : 0; } catch (e) { return 0; } };
-    const saveStep = (k, v) => { try { localStorage.setItem("sd-sp-free-" + k, String(v)); } catch (e) {} };
-    const MIN_SCORES = [0, 80, 85, 90], MIN_REVIEWS = [0, 50, 100, 500, 1000];
+    const MIN_SCORES = [0, 80, 90], MIN_REVIEWS = [0, 100, 1000, 10000];
+    const DATE_YEARS = (function () {
+        const y0 = new Date().getFullYear(), out = [];
+        for (let y = y0; y >= y0 - 23; y--) out.push(y);
+        return out;
+    })();
     const saveFlag = (k, on) => { try { localStorage.setItem("sd-sp-free-" + k, on ? "1" : "0"); } catch (e) {} };
+    const shortRevStep = (v) => (!v ? T.fAny : v >= 1000 ? (v / 1000) + (TR ? " B" : "K") : String(v));
+    const dateLabel = (val) => (!val ? "" : T.fDates[val] || (val.indexOf("y:") === 0 ? val.slice(2) : (T.fEras[val] || val)));
 
     const state = {
         tab: "overview",
@@ -434,10 +447,11 @@
         freeSort: "played",
         evSort: "wish", evAll: new Set(), fEvent: null,
         fHideOwn: savedFlag("own", false),
+        fPaidOwn: true,
         fHidePro: savedFlag("pro", true),
         fHide18: savedFlag("adult", true),
-        fPct: savedStep("score", MIN_SCORES),
-        fRev: savedStep("reviews", MIN_REVIEWS),
+        fPct: 0,
+        fRev: 0,
         fDate: "",
         query: "",
         fHideWish: false,
@@ -449,10 +463,14 @@
         fMaxPrice: 0,
         fMinDisc: 0,
         fCatTab: "genre",
+        fCatOrigin: "",
         fCat: null,
         fSub: null,
+        fTags: [],
+        tagQuery: "",
         fLang: -1,
         openPop: "",
+        openSub: "",
         view: (function () { try { return localStorage.getItem(LS_VIEW) === "list" ? "list" : "grid"; } catch (e) { return "grid"; } })(),
         classic: (function () { try { return localStorage.getItem(LS_CLASSIC) === "1"; } catch (e) { return false; } })(),
         per: 24,
@@ -743,7 +761,7 @@
             finalStr: opt.formatted_final_price || (prev && prev.finalStr) || "",
             origStr: opt.formatted_original_price || (prev && prev.origStr) || "",
             endTs: endTs || (prev && prev.endTs) || 0,
-            tagIds: tagIds.length ? tagIds : ((prev && prev.tagIds) || []),
+            tagIds: tagIds.length >= ((prev && prev.tagIds && prev.tagIds.length) || 0) ? tagIds : prev.tagIds,
             revPct: rev && rev.review_count >= 5 ? Number(rev.percent_positive || 0) : ((prev && prev.revPct) || 0),
             revCount: rev ? Number(rev.review_count || 0) : ((prev && prev.revCount) || 0),
             revLabel: (rev && rev.review_score_label) || (prev && prev.revLabel) || "",
@@ -994,7 +1012,7 @@
             const inp = JSON.stringify({
                 ids: todo.map((id) => ({ appid: id })),
                 context: { language: data.language, country_code: data.country },
-                data_request: { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 12 },
+                data_request: { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 20 },
             });
             const r = await fetchT("https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=" + encodeURIComponent(inp));
             if (!r.ok) return 0;
@@ -1069,6 +1087,7 @@
         };
         addNode(state.fCat);
         addNode(state.fSub);
+        state.fTags.forEach((tid) => { if (tid && tagIds.indexOf(tid) < 0) tagIds.push(tid); });
         return { tagIds, catIds, needDeck };
     }
 
@@ -1079,6 +1098,11 @@
         if (onFree()) { saveFlag("iap", state.fFreeIap = on); return; }
         state.fHideIap = on;
         try { localStorage.setItem(LS_HIDE_IAP, on ? "1" : "0"); } catch (e) {}
+    };
+    const hideOwn = () => (onFree() ? state.fHideOwn : state.fPaidOwn);
+    const setHideOwn = (on) => {
+        if (onFree()) { saveFlag("own", state.fHideOwn = on); return; }
+        state.fPaidOwn = on;
     };
     const onFree = () => state.tab === "free";
     const SEARCH_PAGE = 50;
@@ -1095,7 +1119,8 @@
             !(state.fHide18 && isAdult(it.marks)) && it.revCount >= state.fRev && (!state.fPct || sortScore(it) >= state.fPct) && inDates(it.releaseTs) &&
             !(state.fHideWish && data.wishlist.has(it.id)) && !(state.fHideVr && it.isVrOnly) && !(state.fHideEa && it.isEarlyAccess) && !(state.fFreeIap && it.catIds.includes(IAP)) &&
             (state.fLang < 0 || (it.langIds && it.langIds.indexOf(state.fLang) >= 0)) &&
-            matchesTaxNode(it, state.fCat) && matchesTaxNode(it, state.fSub));
+            matchesTaxNode(it, state.fCat) && matchesTaxNode(it, state.fSub) &&
+            state.fTags.every((tid) => it.tagIds.indexOf(tid) >= 0));
     }
 
     /* Only Steam's own adult marks; player tags are not reliable */
@@ -1103,10 +1128,27 @@
     const isAdult = (marks) => marks.some((m) => ADULT.includes(m));
 
     function dateSpan() {
-        const d = new Date(), first = (back) => new Date(d.getFullYear(), d.getMonth() - back, 1) / 1000;
-        return { month: [first(0), first(-1)], last: [first(1), first(0)], three: [first(2), first(-1)] }[state.fDate] || [0, Infinity];
+        const v = state.fDate;
+        if (!v) return [0, Infinity];
+        const d = new Date(), nowSec = Math.floor(Date.now() / 1000);
+        if (v === "month") return [Math.floor(new Date(d.getFullYear(), d.getMonth(), 1) / 1000), Math.floor(new Date(d.getFullYear(), d.getMonth() + 1, 1) / 1000)];
+        if (v === "three") return [nowSec - 90 * 86400, nowSec + 86400];
+        if (v === "year") return [nowSec - 365 * 86400, nowSec + 86400];
+        if (v.indexOf("y:") === 0) {
+            const yr = Number(v.slice(2));
+            if (yr >= 1970 && yr <= 2100) return [Math.floor(new Date(yr, 0, 1) / 1000), Math.floor(new Date(yr + 1, 0, 1) / 1000)];
+        }
+        const m = /^era:(\d{4})-(\d{4})$/.exec(v);
+        if (m) return [Math.floor(new Date(Number(m[1]), 0, 1) / 1000), Math.floor(new Date(Number(m[2]) + 1, 0, 1) / 1000)];
+        if (v === "era:pre2010") return [1, Math.floor(new Date(2010, 0, 1) / 1000)];
+        return [0, Infinity];
     }
-    const inDates = (ts) => { const [from, to] = dateSpan(); return !state.fDate || (ts >= from && ts < to); };
+    const inDates = (ts) => {
+        if (!state.fDate) return true;
+        if (!ts || ts <= 0) return false;
+        const [from, to] = dateSpan();
+        return ts >= from && ts < to;
+    };
 
     /* A prologue is hidden only when the same maker has the full game on Steam */
     const PRO_KEY = "sd-sp-prologues-v1", PRO_KEEP = 30 * 86400000;
@@ -1145,9 +1187,10 @@
     }
 
     /* Owned, date and reviews are sorted out on a light list first; only what is shown is asked in full. */
-    const sifting = () => onFree() && !state.query && (state.fHideOwn || state.fFreeIap || state.fRev || state.fPct || !!state.fDate);
-    async function sift(page, sort, filters) {
-        for (let go = true; go && data.free === page;) {
+    const sifting = (free) => !state.query && (state.fRev || state.fPct || !!state.fDate || (free ? (state.fHideOwn || state.fFreeIap) : (state.fHideIap || state.fHideWish || state.fHideEa)));
+    async function sift(page, sort, filters, free) {
+        const box = free ? "free" : "browse", scan0 = page.start;
+        for (let go = true; go && data[box] === page;) {
             const r = await fetchT("https://api.steampowered.com/IStoreQueryService/Query/v1?input_json=" + encodeURIComponent(JSON.stringify({
                 query: { start: page.start, count: 1000, sort: sort, filters: filters },
                 context: { language: data.language, country_code: data.country }, data_request: { include_release: true, include_reviews: true },
@@ -1162,36 +1205,41 @@
                 const id = Number(x.appid || x.id), rev = (x.reviews && (x.reviews.summary_filtered || x.reviews.summary_unfiltered)) || {}, n = Number(rev.review_count || 0);
                 const one = { id: id, name: x.name || "", revCount: n, revPct: Number(rev.percent_positive || 0) };
                 const has = (cat) => Object.values(x.categories || {}).some((c) => Array.isArray(c) && c.includes(cat));
-                if (page.light.has(id) || !inDates(when(x)) || n < state.fRev || (state.fPct && sortScore(one) < state.fPct) || data.ignored.has(id) || (state.fHideOwn && data.owned.has(id)) ||
-                    (state.fHideWish && data.wishlist.has(id)) || (state.fHideVr && has(54)) || (state.fFreeIap && has(IAP)) || (state.fHideEa && x.is_early_access) || !x.is_free ||
-                    (state.fHide18 && isAdult(x.content_descriptorids || []))) return;
+                const disc = Number((x.best_purchase_option && x.best_purchase_option.discount_pct) || 0);
+                if (page.light.has(id) || !inDates(when(x)) || n < state.fRev || (state.fPct && sortScore(one) < state.fPct) || data.ignored.has(id) ||
+                    (hideOwn() && data.owned.has(id)) ||
+                    (state.fHideWish && state.tab !== "wishlist" && data.wishlist.has(id)) || (state.fHideVr && has(54)) || (hideIap() && has(IAP)) || (state.fHideEa && x.is_early_access) ||
+                    (free ? !x.is_free : (x.is_free || !(disc > 0))) || (state.fHide18 && isAdult(x.content_descriptorids || []))) return;
                 found.push(one);
                 page.light.set(id, one);
             });
-            if (state.fHidePro && state.fDate) await checkPrologues(found);
-            page.ids.push(...found.map((x) => x.id).filter((id) => !(state.fHidePro && prologues.get(id))));
+            if (free && state.fHidePro && state.fDate) await checkPrologues(found);
+            page.ids.push(...found.map((x) => x.id).filter((id) => !(free && state.fHidePro && prologues.get(id))));
             if (!list.length) page.start = page.total;
-            go = !!state.fDate && page.start < page.total;
+            go = free && !!state.fDate && state.freeSort === "rated" && page.start < page.total && (page.start - scan0) < 5000;
         }
-        if (!state.fDate || state.freeSort !== "rated") return;
+        if (!free || !state.fDate || state.freeSort !== "rated") return;
         const score = new Map(page.ids.map((id) => [id, sortScore(page.light.get(id))]));
         page.ids.sort((a, b) => score.get(b) - score.get(a) || page.light.get(b).revCount - page.light.get(a).revCount);
     }
 
-    async function siftPage(page, sort, filters) {
+    async function siftPage(page, sort, filters, free) {
+        const box = free ? "free" : "browse";
         if (!page.light) {
             page.light = new Map();
             page.asked = 0;
-            await loadTop100Map();
-            if (!state.fDate && state.freeSort === "played") (await playedNow()).forEach((id) => { if (freeGames([id]).length) { page.light.set(id, {}); page.ids.push(id); } });
+            if (free) {
+                await loadTop100Map();
+                if (!state.fDate && state.freeSort === "played") (await playedNow()).forEach((id) => { if (freeGames([id]).length) { page.light.set(id, {}); page.ids.push(id); } });
+            }
         }
-        for (let i = 0; i < 12 && data.free === page && freeGames(page.ids).length < state.shown; i++) {
+        for (let i = 0; i < 12 && data[box] === page && serverList(page).length < state.shown; i++) {
             if (page.asked < page.ids.length) {
                 const part = page.ids.slice(page.asked, page.asked + 50), miss = part.filter((id) => !(data.items.get(id) || {}).langsChecked);
                 if (miss.length) (await askItems(miss)).forEach(normalizeApiItem);
-                await checkPrologues(part.map((id) => data.items.get(id)));
+                if (free) await checkPrologues(part.map((id) => data.items.get(id)));
                 page.asked += part.length;
-            } else if (page.start < page.total || !page.start) await sift(page, sort, filters);
+            } else if (page.start < page.total || !page.start) await sift(page, sort, filters, free);
             else break;
         }
     }
@@ -1231,7 +1279,7 @@
         const inp = JSON.stringify({
             ids: ids.map((id) => ({ appid: id })),
             context: { language: data.language, country_code: data.country },
-            data_request: { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 12, ...more },
+            data_request: { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 20, ...more },
         });
         const r = await fetchT("https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=" + encodeURIComponent(inp));
         if (!r.ok) throw new Error("http " + r.status);
@@ -1252,17 +1300,17 @@
         if (data.excludedDescriptors.length) filters.content_descriptors_excluded = data.excludedDescriptors;
         if (state.fMinDisc && !free) filters.price_filters.min_discount_percent = state.fMinDisc;
         if (state.fMaxPrice && !free) filters.price_filters.max_price_in_cents = state.fMaxPrice;
-        if (free && state.fDate && !state.query) {
+        if (state.fDate && !state.query) {
             const [from, to] = dateSpan();
             filters.release_date_filter = { release_date_type: 1, start_date: from, end_date: to - 1 };
         }
-        if (free && state.fHide18) filters.content_descriptors_excluded = [...new Set(data.excludedDescriptors.concat(ADULT))];
+        if (state.fHide18) filters.content_descriptors_excluded = [...new Set(data.excludedDescriptors.concat(ADULT))];
         const cq = catQueryParts();
         if (state.fDeal === "ea" && !free) cq.tagIds.push(493);
         if (cq.tagIds.length) filters.tagids_must_match = cq.tagIds.map((id) => ({ tagids: [id] }));
         if (cq.catIds.length) filters.categoryids_must_match = cq.catIds.map((id) => ({ categoryids: [id] }));
         if (cq.needDeck) filters.compatibility_filter = { device: 1, categories: [3] };
-        const key = JSON.stringify({ apiSort, filters, q: state.query, hw: state.fHideWish, hv: state.fHideVr, hea: state.fHideEa, iap: hideIap(), lang: state.fLang, f: free ? [state.fHideOwn, state.fHidePro, state.fHide18, state.fPct, state.fRev, state.fDate] : 0 });
+        const key = JSON.stringify({ apiSort, filters, q: state.query, hw: state.fHideWish, hv: state.fHideVr, hea: state.fHideEa, iap: hideIap(), own: hideOwn(), lang: state.fLang, h18: state.fHide18, pct: state.fPct, rev: state.fRev, dt: state.fDate, f: free ? state.fHidePro : 0 });
         const same = data[box].key === key;
         if (onlyNew && same && data[box].ids.length) { renderBody(); return; }
         if (reset || !same) data[box] = { key: key, ids: [], start: 0, total: 0, loading: false, sort: apiSort };
@@ -1271,7 +1319,7 @@
         page.loading = true;
         renderBody();
         try {
-            if (sifting()) { await siftPage(page, apiSort, filters); page.failed = false; return; }
+            if (sifting(free)) { await siftPage(page, apiSort, filters, free); page.failed = false; return; }
             if (free && !page.start && state.freeSort === "played" && !state.query) page.ids.push(...await playedNow());
             const batchSz = (state.fLang >= 0 || state.fHideWish || state.fHideEa || state.fHideIap || state.fDeal === "ea") ? 80 : 48;
             const take = (raw) => {
@@ -1292,7 +1340,7 @@
                 const req = JSON.stringify({
                     query: qObj,
                     context: { language: data.language, country_code: data.country },
-                    data_request: { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 12 },
+                    data_request: { include_assets: true, include_reviews: true, include_release: true, include_platforms: true, include_supported_languages: true, include_trailers: true, include_tag_count: 20 },
                 });
                 const r = await fetchT("https://api.steampowered.com/IStoreQueryService/Query/v1?input_json=" + encodeURIComponent(req));
                 if (!r.ok) return 0;
@@ -1409,7 +1457,7 @@
             seen.add(id);
             const it = data.items.get(id);
             if (!it || it.pct <= 0) continue;
-            if (data.owned.has(id) || data.ignored.has(id)) continue;
+            if ((hideOwn() && data.owned.has(id)) || data.ignored.has(id)) continue;
             out.push(it);
         }
         return out;
@@ -1419,7 +1467,7 @@
         const out = [];
         data.items.forEach((it) => {
             if (!it || it.pct <= 0) return;
-            if (data.owned.has(it.id) || data.ignored.has(it.id) || (it.type === 4 && it.keepEnds)) return;
+            if ((hideOwn() && data.owned.has(it.id)) || data.ignored.has(it.id) || (it.type === 4 && it.keepEnds)) return;
             out.push(it);
         });
         return out;
@@ -1431,8 +1479,12 @@
         if (state.fHideVr) n++;
         if (state.fHideEa) n++;
         if (state.fHideIap && !onFree()) n++;
-        n += onFree() ? state.fHideOwn + !!state.fPct + !!state.fRev + !!state.fDate : !!state.fDeal + !!state.fMaxPrice + !!state.fMinDisc;
+        if (state.fPct) n++;
+        if (state.fRev) n++;
+        if (state.fDate) n++;
+        n += onFree() ? +state.fHideOwn : (!!state.fDeal + !!state.fMaxPrice + !!state.fMinDisc);
         if (state.fCat) n++;
+        n += state.fTags.length;
         if (state.fLang >= 0) n++;
         if (state.fEvent) n++;
         return n;
@@ -1442,10 +1494,14 @@
         return Boolean(
             (state.fHideWish && state.tab !== "wishlist") ||
             state.fHideEa ||
+            state.fPct ||
+            state.fRev ||
+            state.fDate ||
             state.fDeal ||
             state.fMaxPrice ||
             state.fMinDisc ||
             state.fCat ||
+            state.fTags.length > 0 ||
             state.fLang >= 0 ||
             state.query ||
             state.sort !== "featured"
@@ -1481,8 +1537,12 @@
         if (state.fHideWish && state.tab !== "wishlist") arr = arr.filter((it) => !data.wishlist.has(it.id));
         if (state.fHideVr) arr = arr.filter((it) => !it.isVrOnly);
         if (state.fHideEa) arr = arr.filter((it) => !it.isEarlyAccess);
+        if (state.fHide18) arr = arr.filter((it) => !isAdult(it.marks));
         if (state.fEvent) arr = arr.filter((it) => state.fEvent.ids.has(it.id));
         if (state.fHideIap) arr = arr.filter((it) => !it.catIds.includes(IAP));
+        if (state.fPct) arr = arr.filter((it) => sortScore(it) >= state.fPct);
+        if (state.fRev) arr = arr.filter((it) => it.revCount >= state.fRev);
+        if (state.fDate) arr = arr.filter((it) => inDates(it.releaseTs));
         if (state.fLang >= 0) arr = arr.filter((it) => it.langIds && it.langIds.indexOf(state.fLang) >= 0);
         if (state.fDeal === "topSeller") arr = arr.filter((it) => data.reasonSets.topSeller.has(it.id) || data.reasonSets.regionalTop.has(it.id));
         else if (state.fDeal === "hot") arr = arr.filter((it) => data.reasonSets.hot.has(it.id));
@@ -1496,6 +1556,7 @@
         if (state.fMinDisc) arr = arr.filter((it) => it.pct >= state.fMinDisc);
         if (state.fCat) arr = arr.filter((it) => matchesTaxNode(it, state.fCat));
         if (state.fSub) arr = arr.filter((it) => matchesTaxNode(it, state.fSub));
+        if (state.fTags.length) arr = arr.filter((it) => state.fTags.every((tid) => it.tagIds.indexOf(tid) >= 0));
 
         arr = arr.slice();
         const dir = state.sortDir === "asc" ? 1 : -1;
@@ -2458,7 +2519,7 @@
     const inRow = () => (state.view === "list" ? 4 : Number(getComputedStyle(document.documentElement).getPropertyValue("--sd-store-cols")) || 4);
     [1600, 1950].forEach((w) => matchMedia("(min-width: " + w + "px)").addEventListener("change", () => { if (state.view !== "list" && state.tab === "overview") renderBody(); }));
 
-    const fromServer = () => state.tab === "browse" || onFree() || (state.tab === "overview" && (!!state.fCat || state.fLang >= 0 || state.fDeal === "ea") && (!state.fDeal || state.fDeal === "ea"));
+    const fromServer = () => state.tab === "browse" || onFree() || (state.tab === "overview" && (!!state.fCat || state.fTags.length > 0 || state.fLang >= 0 || !!state.fDate || !!state.fPct || !!state.fRev || state.fDeal === "ea") && (!state.fDeal || state.fDeal === "ea"));
     const moreOnServer = () => { const p = serverPage(); if (p.light) return p.asked < p.ids.length || p.start < p.total; return p.start < p.total && p.ids.length < mostIds(); };
 
     /* Shows the first n games of a list and loads what is missing. */
@@ -2492,7 +2553,7 @@
         }
 
         if (state.tab === "overview" && !hasFilter) {
-            const vrKeep = (i) => (!state.fHideVr || !i.isVrOnly) && !(state.fHideIap && i.catIds.includes(IAP));
+            const vrKeep = (i) => (!state.fHideVr || !i.isVrOnly) && !(state.fHideIap && i.catIds.includes(IAP)) && !(state.fHide18 && isAdult(i.marks));
             const row = inRow();
             const picks = itemsFromIds(data.topPicks).filter(vrKeep).slice(0, row);
             const usedIds = new Set(picks.map((i) => i.id));
@@ -2555,11 +2616,13 @@
             const list = full.slice(0, state.shown);
             const canMore = full.length > state.shown || moreOnServer();
             const narrowed = free ? activeFilterCount() > 0 || !!state.query : hasFilter;
-            const kept = free && data.keep && !state.query && !state.fCat && state.fLang < 0 && !state.fDate && !state.fRev && !state.fPct
+            const kept = free && data.keep && !state.query && !state.fCat && !state.fTags.length && state.fLang < 0 && !state.fDate && !state.fRev && !state.fPct
                 ? data.keep.map((id) => data.items.get(id)).filter((it) => it && keepLeft(it) && !(state.fHideOwn && data.owned.has(it.id)) && !(state.fHide18 && isAdult(it.marks)) && !data.ignored.has(it.id)) : [];
             /* Hidden games are in the server's count, so it is shown only when the list is counted here */
-            const count = !free ? page.total || list.length : page.loading ? 0 : !moreOnServer() ? full.length : state.fDate && page.light && state.fLang < 0 ? page.ids.length : 0;
-            const headTitle = state.fCat ? (state.fSub ? state.fCat.label + " › " + state.fSub.label : state.fCat.label) : free ? T.freeTitle : T.tabBrowse;
+            const count = page.loading ? 0 : !moreOnServer() ? full.length : page.light ? 0 : page.total || list.length;
+            const headTitle = state.fCat ? (state.fSub ? state.fCat.label + " › " + state.fSub.label : state.fCat.label)
+                : state.fTags.length ? state.fTags.map((tid) => tagDisplayName(tid)).join(" + ")
+                : free ? T.freeTitle : T.tabBrowse;
             bodyEl.innerHTML =
                 (kept.length ? (
                     "<section>" +
@@ -2572,12 +2635,12 @@
                 ) : "") +
                 "<section>" +
                   '<div class="sd-sp-sec-head">' +
-                    '<h2 class="sd-sp-sec-title"><strong>' + esc(headTitle) + "</strong>" + (count || !free ? " · " + esc(T.gamesCount(count)) : "") + "</h2>" +
+                    '<h2 class="sd-sp-sec-title"><strong>' + esc(headTitle) + "</strong>" + (count ? " · " + esc(T.gamesCount(count)) : "") + "</h2>" +
                     (narrowed ? '<button type="button" class="sd-sp-link" data-action="clear">' + esc(T.clearFilters) + "</button>" : "") +
                   "</div>" +
-                  (free && page.failed && !page.loading && !list.length
+                  (page.failed && !page.loading && !list.length
                       ? '<div class="sd-sp-empty"><div>' + esc(T.failed) + '</div><button type="button" class="sd-sp-more" data-action="again">' + esc(T.again) + "</button></div>"
-                      : page.loading && (!list.length || (free && !page.start))
+                      : page.loading && (!list.length || !page.start)
                       ? '<div class="sd-sp-grid">' + '<div class="sd-sp-skel"></div>'.repeat(8) + "</div>"
                       : renderListMarkup(list)) +
                   (canMore ? '<div class="sd-sp-more-wrap"><button type="button" class="sd-sp-more" data-action="more"' + (page.loading ? " disabled" : "") + ">" + esc(page.loading ? T.loading : T.loadMore) + "</button></div>" : "") +
@@ -2705,9 +2768,44 @@
         fltPop.classList.toggle("is-wide", hasCat && window.innerWidth >= 740);
     }
 
+    function tagDisplayName(tid) {
+        const cat = window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync();
+        return tagLabel(tid) || (cat && cat.label(tid)) || ("#" + tid);
+    }
+
+    function ensureTagCatalog() {
+        if (window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync()) return;
+        gameData().then((g) => (g && g.tags ? g.tags() : null)).then((cat) => {
+            if (cat && rootEl && state.openPop === "filter") renderCatSection();
+        });
+    }
+
     function renderCatSection() {
         const box = rootEl && rootEl.querySelector("#sd-sp-cat-box");
         if (!box) return;
+        const q = state.tagQuery.trim();
+        const selRow = state.fTags.length
+            ? '<div class="sd-sp-fpills sd-sp-tag-sel">' + state.fTags.map((tid) =>
+                '<button type="button" class="sd-sp-fpill is-on" data-ftag="' + tid + '">' + esc(tagDisplayName(tid)) + "<span>×</span></button>"
+              ).join("") + "</div>"
+            : "";
+        if (q) {
+            const cat = window.sdGameData && window.sdGameData.tagsSync && window.sdGameData.tagsSync();
+            if (!cat) {
+                ensureTagCatalog();
+                box.innerHTML = selRow + '<div class="sd-sp-tag-empty">' + esc(T.loading) + "</div>";
+                return;
+            }
+            const hits = cat.search(q, 14);
+            box.innerHTML = selRow + (hits.length
+                ? '<div class="sd-sp-fpills">' + hits.map((h) => {
+                    const on = state.fTags.indexOf(h.id) >= 0;
+                    const alias = h.viaEn ? '<em class="sd-sp-tag-en">(' + esc(h.en) + ")</em>" : "";
+                    return '<button type="button" class="sd-sp-fpill' + (on ? " is-on" : "") + '" data-ftag="' + h.id + '">' + esc(h.name) + alias + "</button>";
+                }).join("") + "</div>"
+                : '<div class="sd-sp-tag-empty">' + esc(T.tagNone) + "</div>");
+            return;
+        }
         const nodes = data.taxonomy[state.fCatTab] || [];
         const pills = nodes.map((n) => {
             const on = state.fCat && state.fCat.key === n.key;
@@ -2726,7 +2824,7 @@
                   "</div>" +
                 "</div>";
         }
-        box.innerHTML = '<div class="sd-sp-fpills">' + pills + "</div>" + subHtml;
+        box.innerHTML = selRow + '<div class="sd-sp-fpills">' + pills + "</div>" + subHtml;
     }
 
     function syncControlUI() {
@@ -2779,21 +2877,47 @@
             if (hv) hv.classList.toggle("is-on", state.fHideVr);
             const hea = fltPop.querySelector('[data-ftoggle="hideea"]');
             if (hea) hea.classList.toggle("is-on", state.fHideEa);
-            fltPop.querySelector('[data-ftoggle="iap"]').classList.toggle("is-on", hideIap());
-            [["own", state.fHideOwn], ["pro", state.fHidePro], ["adult", state.fHide18]].forEach(([k, on]) => fltPop.querySelector('[data-ftoggle="' + k + '"]').classList.toggle("is-on", on));
+            const iapBtn = fltPop.querySelector('[data-ftoggle="iap"]');
+            if (iapBtn) {
+                iapBtn.classList.toggle("is-on", hideIap());
+                iapBtn.classList.toggle("is-quiet", free);
+            }
+            const ownBtn = fltPop.querySelector('[data-ftoggle="own"]');
+            if (ownBtn) {
+                ownBtn.classList.toggle("is-on", hideOwn());
+                ownBtn.classList.toggle("is-quiet", !free);
+                ownBtn.title = free ? "" : T.ownTip;
+            }
+            [["pro", state.fHidePro], ["adult", state.fHide18]].forEach(([k, on]) => fltPop.querySelector('[data-ftoggle="' + k + '"]').classList.toggle("is-on", on));
             fltPop.querySelectorAll("[data-fpct], [data-frev]").forEach((b) => b.classList.toggle("is-on", b.dataset.fpct != null ? Number(b.dataset.fpct) === state.fPct : Number(b.dataset.frev) === state.fRev));
             fltPop.querySelectorAll("[data-fdate]").forEach((b) => b.classList.toggle("is-on", b.dataset.fdate === state.fDate));
+            const yBtn = fltPop.querySelector('[data-subpop="year"]');
+            if (yBtn) {
+                const isDrop = Boolean(state.fDate && !T.fDates[state.fDate]);
+                yBtn.classList.toggle("is-on", isDrop);
+                yBtn.classList.toggle("is-open", state.openSub === "year");
+                const sp = yBtn.querySelector("span");
+                if (sp) sp.textContent = isDrop ? dateLabel(state.fDate) : T.fYearPh;
+            }
+            const yClr = fltPop.querySelector("[data-clear-date]");
+            if (yClr) yClr.style.display = state.fDate && !T.fDates[state.fDate] ? "" : "none";
             fltPop.querySelectorAll("[data-fdeal]").forEach((b) => b.classList.toggle("is-on", b.dataset.fdeal === state.fDeal));
             fltPop.querySelectorAll("[data-flang]").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.flang) === state.fLang));
-            const lsel = fltPop.querySelector("select[data-langsel]");
-            if (lsel) {
+            const lBtn = fltPop.querySelector('[data-subpop="lang"]');
+            if (lBtn) {
                 const isMore = state.fLang >= 0 && !LANG_QUICK.some((l) => l.id === state.fLang);
-                lsel.value = isMore ? String(state.fLang) : "";
-                lsel.classList.toggle("is-on", isMore);
+                lBtn.classList.toggle("is-on", isMore);
+                lBtn.classList.toggle("is-open", state.openSub === "lang");
+                const sp = lBtn.querySelector("span");
+                if (sp) sp.textContent = isMore ? (LANG_BY_ID.get(state.fLang) || T.langOther) : T.langOther;
             }
+            fltPop.querySelectorAll("[data-subpanel]").forEach((p) => p.classList.toggle("is-open", state.openPop === "filter" && state.openSub === p.dataset.subpanel));
             updateSliderInPlace("price");
             updateSliderInPlace("disc");
-            fltPop.querySelectorAll("[data-fcattab]").forEach((b) => b.classList.toggle("is-on", b.dataset.fcattab === state.fCatTab));
+            fltPop.querySelectorAll("[data-fcattab]").forEach((b) => {
+                b.classList.toggle("is-on", b.dataset.fcattab === state.fCatTab);
+                b.classList.toggle("has-pick", Boolean(state.fCat && state.fCatOrigin === b.dataset.fcattab && state.fCatTab !== b.dataset.fcattab));
+            });
             renderCatSection();
             fitFilterPopover();
         }
@@ -2807,9 +2931,9 @@
             if (state.fHideIap && !free) pills.push('<button type="button" class="sd-sp-achip is-excl" data-rm="iap">− ' + esc(T.fHideIap) + "<span>×</span></button>");
             if (state.fEvent) pills.unshift('<button type="button" class="sd-sp-achip" data-rm="event">' + esc(state.fEvent.name) + "<span>×</span></button>");
             if (free && state.fHideOwn) pills.push('<button type="button" class="sd-sp-achip is-excl" data-rm="own">− ' + esc(T.fHideOwn) + "<span>×</span></button>");
-            if (free && state.fDate) pills.push('<button type="button" class="sd-sp-achip" data-rm="date">' + esc(T.fDates[state.fDate]) + "<span>×</span></button>");
-            if (free && state.fPct) pills.push('<button type="button" class="sd-sp-achip" data-rm="score">' + esc(T.pScore(stepNum(state.fPct / 10))) + "<span>×</span></button>");
-            if (free && state.fRev) pills.push('<button type="button" class="sd-sp-achip" data-rm="reviews">' + esc(T.pRev(stepNum(state.fRev))) + "<span>×</span></button>");
+            if (state.fDate) pills.push('<button type="button" class="sd-sp-achip" data-rm="date">' + esc(dateLabel(state.fDate)) + "<span>×</span></button>");
+            if (state.fPct) pills.push('<button type="button" class="sd-sp-achip" data-rm="score">' + esc(T.pScore(stepNum(state.fPct / 10))) + "<span>×</span></button>");
+            if (state.fRev) pills.push('<button type="button" class="sd-sp-achip" data-rm="reviews">' + esc(T.pRev(shortRevStep(state.fRev))) + "<span>×</span></button>");
             if (state.fDeal && !free) pills.push('<button type="button" class="sd-sp-achip" data-rm="deal">' + esc(dealLabel(state.fDeal)) + "<span>×</span></button>");
             if (state.fMaxPrice && !free) pills.push('<button type="button" class="sd-sp-achip" data-rm="price">≤ ' + esc(priceLabelFor(state.fMaxPrice)) + "<span>×</span></button>");
             if (state.fMinDisc && !free) pills.push('<button type="button" class="sd-sp-achip" data-rm="disc">' + (TR ? "%" + state.fMinDisc + "+" : "≥ " + state.fMinDisc + "%") + "<span>×</span></button>");
@@ -2818,6 +2942,9 @@
                 const cLbl = state.fSub ? (state.fCat.label + " › " + state.fSub.label) : state.fCat.label;
                 pills.push('<button type="button" class="sd-sp-achip" data-rm="cat">' + esc(cLbl) + "<span>×</span></button>");
             }
+            state.fTags.forEach((tid) => {
+                pills.push('<button type="button" class="sd-sp-achip" data-rm="tag:' + tid + '">' + esc(tagDisplayName(tid)) + "<span>×</span></button>");
+            });
             if (state.query) pills.push('<button type="button" class="sd-sp-achip" data-rm="query">“' + esc(state.query) + "”<span>×</span></button>");
             if (pills.length) {
                 pills.push('<button type="button" class="sd-sp-pop-reset" data-action="clear">' + esc(T.filterReset) + "</button>");
@@ -2830,11 +2957,16 @@
 
         const vBtn = rootEl.querySelector("#sd-sp-vbtn"), vPop = rootEl.querySelector("#sd-sp-vpop");
         if (vBtn && vPop) {
-            const open = state.openPop === "view", shelves = state.tab === "overview" && !hasExplicitViewFilter();
+            const shelves = state.tab === "overview" && !hasExplicitViewFilter();
+            if (shelves && state.openPop === "view") state.openPop = "";
+            const open = !shelves && state.openPop === "view";
+            const vTip = shelves ? (state.view === "list" ? (TR ? "Kart görünümüne geç" : "Switch to Cards view") : (TR ? "Liste görünümüne geç" : "Switch to List view")) : T.view;
             vBtn.innerHTML = state.view === "list" ? ICON_ROWS : ICON_TILES;
+            vBtn.title = vTip;
+            vBtn.setAttribute("aria-label", vTip);
             vBtn.classList.toggle("is-open", open);
             vPop.classList.toggle("is-open", open);
-            if (open && window.sdGameData) vPop.innerHTML = window.sdGameData.viewMenu(state.view, shelves ? 0 : state.per);
+            if (open && window.sdGameData) vPop.innerHTML = window.sdGameData.viewMenu(state.view, state.per);
         }
         const ctrlsEl = rootEl.querySelector(".sd-sp-controls");
         if (ctrlsEl) ctrlsEl.classList.toggle("is-events", state.tab === "events");
@@ -2852,7 +2984,7 @@
         else if (tab === "events") {
             loadEvents();
             renderBody();
-        }
+        } else if (fromServer()) fetchBrowsePage(false, true);
         else renderBody();
         if (Math.abs(window.scrollY - savedY) > 2) window.scrollTo(0, savedY);
         if (tab === "wishlist") {
@@ -2935,20 +3067,50 @@
         const countdown = formatSaleCountdown();
         const ic = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>";
         const exclPills =
-            '<button type="button" class="sd-sp-fpill is-excl" data-ftoggle="hidewish">' + esc(T.fHideWish) + "</button>" +
             '<button type="button" class="sd-sp-fpill is-excl" data-ftoggle="hidevr">' + esc(T.fHideVr) + "</button>" +
-            '<button type="button" class="sd-sp-fpill is-excl" data-ftoggle="hideea">' + esc(T.fHideEa) + "</button>" +
             '<button type="button" class="sd-sp-fpill is-excl" data-ftoggle="iap" title="' + esc(T.iapTip) + '">' + esc(T.fHideIap) + "</button>" +
-            '<button type="button" class="sd-sp-fpill is-excl" data-free data-ftoggle="adult" title="' + esc(T.tip18) + '">' + esc(T.fHide18) + "</button>" +
-            '<button type="button" class="sd-sp-fpill is-excl" data-free data-ftoggle="own">' + esc(T.fHideOwn) + "</button>" +
-            '<button type="button" class="sd-sp-fpill is-excl" data-free data-ftoggle="pro" title="' + esc(T.proTip) + '">' + esc(T.fHidePro) + "</button>";
-        const freeSecs =
-            '<div class="sd-sp-pop-div" data-free></div><div class="sd-sp-pop-sec" data-free>' + esc(T.fSecDate) + '</div><div class="sd-sp-fpills" data-free>' +
-            Object.keys(T.fDates).map((k) => '<button type="button" class="sd-sp-fpill" data-fdate="' + k + '">' + esc(T.fDates[k]) + "</button>").join("") + "</div>" +
-            '<div class="sd-sp-pop-div" data-free></div>' +
-            [["pct", T.fSecScore, MIN_SCORES, 10], ["rev", T.fSecRev, MIN_REVIEWS, 1]].map(([k, name, steps, by]) =>
-                '<div class="sd-sp-pop-sec" data-free>' + esc(name) + '</div><div class="sd-sp-ftabs" data-free style="grid-template-columns:repeat(' + steps.length + ',minmax(0,1fr))">' +
-                steps.map((v) => '<button type="button" class="sd-sp-ftab" data-f' + k + '="' + v + '">' + esc(v ? stepNum(v / by) : T.fAny) + "</button>").join("") + "</div>").join("");
+            '<button type="button" class="sd-sp-fpill is-excl" data-ftoggle="hideea">' + esc(T.fHideEa) + "</button>" +
+            '<button type="button" class="sd-sp-fpill is-excl is-quiet" data-ftoggle="adult" title="' + esc(T.tip18) + '">' + esc(T.fHide18) + "</button>" +
+            '<button type="button" class="sd-sp-fpill is-excl" data-ftoggle="own">' + esc(T.fHideOwn) + "</button>" +
+            '<button type="button" class="sd-sp-fpill is-excl" data-ftoggle="hidewish">' + esc(T.fHideWish) + "</button>" +
+            '<button type="button" class="sd-sp-fpill is-excl is-quiet" data-free data-ftoggle="pro" title="' + esc(T.proTip) + '">' + esc(T.fHidePro) + "</button>";
+        const qualSecHtml =
+            '<div class="sd-sp-qual-row">' +
+              '<div class="sd-sp-qual-col">' +
+                '<div class="sd-sp-pop-sec">' + esc(T.fSecScore) + "</div>" +
+                '<div class="sd-sp-ftabs" style="grid-template-columns:repeat(' + MIN_SCORES.length + ',minmax(0,1fr))">' +
+                  MIN_SCORES.map((v) => '<button type="button" class="sd-sp-ftab" data-fpct="' + v + '">' + esc(v ? (v / 10) + "+" : T.fAny) + "</button>").join("") +
+                "</div>" +
+              "</div>" +
+              '<div class="sd-sp-qual-col">' +
+                '<div class="sd-sp-pop-sec">' + esc(T.fSecRev) + "</div>" +
+                '<div class="sd-sp-ftabs" style="grid-template-columns:repeat(' + MIN_REVIEWS.length + ',minmax(0,1fr))">' +
+                  MIN_REVIEWS.map((v) => '<button type="button" class="sd-sp-ftab" data-frev="' + v + '">' + esc(shortRevStep(v)) + "</button>").join("") +
+                "</div>" +
+              "</div>" +
+            "</div>";
+        const dateSecHtml =
+            '<div class="sd-sp-pop-sec">' + esc(T.fSecDate) + "</div>" +
+            '<div class="sd-sp-date-row">' +
+              Object.keys(T.fDates).map((k) => '<button type="button" class="sd-sp-fpill" data-fdate="' + k + '">' + esc(T.fDates[k]) + "</button>").join("") +
+              '<div class="sd-sp-subpop-wrap">' +
+                '<button type="button" class="sd-sp-langsel sd-sp-subbtn" data-subpop="year" aria-label="' + esc(T.fSecDate) + '"><span>' + esc(T.fYearPh) + "</span></button>" +
+                '<div class="sd-sp-subpop sd-sp-year-pop" data-subpanel="year">' +
+                  '<div class="sd-sp-subpop-hd">' +
+                    '<span class="sd-sp-pop-sec">' + esc(T.fGrpYear) + "</span>" +
+                    '<button type="button" class="sd-sp-pop-reset" data-clear-date="1" style="display:none">' + esc(T.filterReset) + "</button>" +
+                  "</div>" +
+                  '<div class="sd-sp-year-grid">' +
+                    DATE_YEARS.map((y) => '<button type="button" class="sd-sp-fpill" data-fdate="y:' + y + '">' + y + "</button>").join("") +
+                  "</div>" +
+                  '<div class="sd-sp-pop-div"></div>' +
+                  '<div class="sd-sp-pop-sec">' + esc(T.fGrpEra) + "</div>" +
+                  '<div class="sd-sp-era-grid">' +
+                    Object.keys(T.fEras).map((k) => '<button type="button" class="sd-sp-fpill" data-fdate="' + k + '">' + esc(T.fEras[k]) + "</button>").join("") +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+            "</div>";
         const dealPills = [
             data.reasonSets.hot.size ? ['<button type="button" class="sd-sp-fpill" data-fdeal="hot">' + esc(T.chipHot) + "</button>"] : [],
             (data.reasonSets.topSeller.size || data.reasonSets.regionalTop.size) ? ['<button type="button" class="sd-sp-fpill" data-fdeal="topSeller">' + esc(T.chipTop) + "</button>"] : [],
@@ -2966,10 +3128,14 @@
               LANG_QUICK.map((l) =>
                   '<button type="button" class="sd-sp-fpill" data-flang="' + l.id + '">' + esc(l.label) + "</button>"
               ).join("") +
-              '<select class="sd-sp-langsel" data-langsel="1" aria-label="' + esc(T.fSecLang) + '">' +
-                '<option value="">' + esc(T.langOther) + "</option>" +
-                LANG_MORE.map((l) => '<option value="' + l.id + '">' + esc(l.label) + "</option>").join("") +
-              "</select>" +
+              '<div class="sd-sp-subpop-wrap">' +
+                '<button type="button" class="sd-sp-langsel sd-sp-subbtn" data-subpop="lang" aria-label="' + esc(T.fSecLang) + '"><span>' + esc(T.langOther) + "</span></button>" +
+                '<div class="sd-sp-subpop sd-sp-lang-pop" data-subpanel="lang">' +
+                  '<div class="sd-sp-lang-grid">' +
+                    LANG_MORE.map((l) => '<button type="button" class="sd-sp-fpill" data-flang="' + l.id + '">' + esc(l.label) + "</button>").join("") +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
             "</div>";
         const hasTax = data.taxonomy.genre.length || data.taxonomy.theme.length || data.taxonomy.feature.length || data.taxonomy.yours.length;
 
@@ -3056,16 +3222,17 @@
                           '<div id="sd-sp-sl-price-host" data-paid>' + renderSliderHtml("price") + "</div>" +
                           '<div id="sd-sp-sl-disc-host" data-paid>' + renderSliderHtml("disc") + "</div>" +
                           '<div class="sd-sp-pop-div" data-paid></div>' +
+                          qualSecHtml +
+                          dateSecHtml +
+                          '<div class="sd-sp-pop-div"></div>' +
                           '<div class="sd-sp-pop-sec">' + esc(T.fSecExcl) + "</div>" +
-                          '<div class="sd-sp-fpills">' + exclPills + "</div>" + freeSecs +
-                          '<div class="sd-sp-pop-div" data-paid></div>' +
-                          '<div class="sd-sp-pop-sec" data-paid>' + esc(T.fSecDeal) + "</div>" +
-                          '<div class="sd-sp-fpills" data-paid>' + dealPills + "</div>" +
+                          '<div class="sd-sp-fpills">' + exclPills + "</div>" +
                         "</div>" +
                         (hasTax ? (
                             '<div class="sd-sp-pop-div sd-sp-fcol-div"></div>' +
                             '<div class="sd-sp-fcol-r">' +
                               '<div class="sd-sp-pop-sec">' + esc(T.fSecCat) + "</div>" +
+                              '<input type="search" class="sd-sp-tag-q" id="sd-sp-tag-q" placeholder="' + esc(T.tagSearchPh) + '" autocomplete="off" />' +
                               '<div class="sd-sp-ftabs">' +
                                 '<button type="button" class="sd-sp-ftab is-on" data-fcattab="genre">' + esc(T.catGenre) + "</button>" +
                                 '<button type="button" class="sd-sp-ftab" data-fcattab="theme">' + esc(T.catTheme) + "</button>" +
@@ -3074,10 +3241,21 @@
                               "</div>" +
                               '<div id="sd-sp-cat-box"></div>' +
                               langSecHtml +
+                              '<div class="sd-sp-pop-div" data-paid></div>' +
+                              '<div class="sd-sp-pop-sec" data-paid>' + esc(T.fSecDeal) + "</div>" +
+                              '<div class="sd-sp-fpills" data-paid>' + dealPills + "</div>" +
                             "</div>"
                         ) : (
                             '<div class="sd-sp-pop-div sd-sp-fcol-div"></div>' +
-                            '<div class="sd-sp-fcol-r">' + langSecHtml.replace('<div class="sd-sp-pop-div"></div>', "") + "</div>"
+                            '<div class="sd-sp-fcol-r">' +
+                              '<div class="sd-sp-pop-sec">' + esc(T.fSecCat) + "</div>" +
+                              '<input type="search" class="sd-sp-tag-q" id="sd-sp-tag-q" placeholder="' + esc(T.tagSearchPh) + '" autocomplete="off" />' +
+                              '<div id="sd-sp-cat-box"></div>' +
+                              langSecHtml +
+                              '<div class="sd-sp-pop-div" data-paid></div>' +
+                              '<div class="sd-sp-pop-sec" data-paid>' + esc(T.fSecDeal) + "</div>" +
+                              '<div class="sd-sp-fpills" data-paid>' + dealPills + "</div>" +
+                            "</div>"
                         )) +
                       "</div>" +
                     "</div>" +
@@ -3100,12 +3278,17 @@
         statDeepEl = rootEl.querySelector("#sd-sp-sd");
         tabWishN = rootEl.querySelector("#sd-sp-twn");
 
-        const ensurePoolLangsHydrated = () => {
-            if (state.fLang < 0) return;
+        const ensurePoolHydrated = () => {
+            const needLang = state.fLang >= 0;
+            const needRev = state.fPct > 0 || state.fRev > 0 || !!state.fDate;
+            if (!needLang && !needRev) return;
             const need = [];
-            data.items.forEach((it) => { if (it && it.pct > 0 && !it.langsChecked) need.push(it.id); });
+            data.items.forEach((it) => {
+                if (!it || !(it.pct > 0)) return;
+                if ((needLang && !it.langsChecked) || (needRev && !it.reviewsChecked && !it.hasReviews)) need.push(it.id);
+            });
             if (need.length) {
-                hydrateIds(need, false, true).then((n) => { if (n > 0) renderBody(); });
+                hydrateIds(need, needRev, needLang).then((n) => { if (n > 0) renderBody(); });
             }
         };
 
@@ -3116,7 +3299,7 @@
             if (fromServer() && refetchBrowse) fetchBrowsePage(true);
             else {
                 renderBody();
-                ensurePoolLangsHydrated();
+                ensurePoolHydrated();
             }
         };
 
@@ -3145,8 +3328,33 @@
             const popBtn = e.target.closest("[data-pop]");
             if (popBtn) {
                 e.stopPropagation();
+                if (popBtn.dataset.pop === "view" && state.tab === "overview" && !hasExplicitViewFilter()) {
+                    state.view = state.view === "list" ? "grid" : "list";
+                    try { localStorage.setItem(LS_VIEW, state.view); } catch (er) {}
+                    state.openPop = "";
+                    state.openSub = "";
+                    syncControlUI();
+                    renderBody();
+                    return;
+                }
                 state.openPop = state.openPop === popBtn.dataset.pop ? "" : popBtn.dataset.pop;
+                state.openSub = "";
                 syncControlUI();
+                return;
+            }
+            const subPopBtn = e.target.closest("[data-subpop]");
+            if (subPopBtn) {
+                e.stopPropagation();
+                state.openSub = state.openSub === subPopBtn.dataset.subpop ? "" : subPopBtn.dataset.subpop;
+                syncControlUI();
+                return;
+            }
+            const clrDate = e.target.closest("[data-clear-date]");
+            if (clrDate) {
+                e.stopPropagation();
+                state.fDate = "";
+                state.openSub = "";
+                applyChange(true);
                 return;
             }
             const viewBtn = e.target.closest(".sd-vm [data-view]");
@@ -3196,7 +3404,7 @@
                 else if (k === "hidevr") { state.fHideVr = !state.fHideVr; setSavedHideVr(state.fHideVr); }
                 else if (k === "hideea") { state.fHideEa = !state.fHideEa; if (state.fHideEa && state.fDeal === "ea") state.fDeal = ""; }
                 else if (k === "iap") setHideIap(!hideIap());
-                else if (k === "own") saveFlag(k, state.fHideOwn = !state.fHideOwn);
+                else if (k === "own") setHideOwn(!hideOwn());
                 else if (k === "pro") saveFlag(k, state.fHidePro = !state.fHidePro);
                 else if (k === "adult") saveFlag(k, state.fHide18 = !state.fHide18);
                 applyChange(true);
@@ -3204,14 +3412,15 @@
             }
             const step = e.target.closest("[data-fpct], [data-frev]");
             if (step) {
-                if (step.dataset.fpct != null) saveStep("score", state.fPct = Number(step.dataset.fpct));
-                else saveStep("reviews", state.fRev = Number(step.dataset.frev));
+                if (step.dataset.fpct != null) state.fPct = Number(step.dataset.fpct);
+                else state.fRev = Number(step.dataset.frev);
                 applyChange(true);
                 return;
             }
             const fdate = e.target.closest("[data-fdate]");
             if (fdate) {
                 state.fDate = state.fDate === fdate.dataset.fdate ? "" : fdate.dataset.fdate;
+                state.openSub = "";
                 applyChange(true);
                 return;
             }
@@ -3219,6 +3428,7 @@
             if (flang) {
                 const lv = Number(flang.dataset.flang);
                 state.fLang = state.fLang === lv ? -1 : lv;
+                state.openSub = "";
                 applyChange(true);
                 return;
             }
@@ -3258,9 +3468,11 @@
                 const hit = list.find((n) => n.key === fcat.dataset.fcat) || null;
                 if (state.fCat && hit && state.fCat.key === hit.key) {
                     state.fCat = null;
+                    state.fCatOrigin = "";
                     state.fSub = null;
                 } else {
                     state.fCat = hit;
+                    state.fCatOrigin = hit ? state.fCatTab : "";
                     state.fSub = null;
                 }
                 applyChange(true);
@@ -3274,6 +3486,23 @@
                 applyChange(true);
                 return;
             }
+            const ftag = e.target.closest("[data-ftag]");
+            if (ftag) {
+                e.stopPropagation();
+                const tid = Number(ftag.dataset.ftag);
+                if (tid) {
+                    const idx = state.fTags.indexOf(tid);
+                    if (idx >= 0) state.fTags.splice(idx, 1);
+                    else state.fTags.push(tid);
+                    if (state.tagQuery) {
+                        state.tagQuery = "";
+                        const ti = rootEl.querySelector("#sd-sp-tag-q");
+                        if (ti) { ti.value = ""; ti.focus(); }
+                    }
+                    applyChange(true);
+                }
+                return;
+            }
             const rm = e.target.closest("[data-rm]");
             if (rm) {
                 const k = rm.dataset.rm;
@@ -3282,27 +3511,31 @@
                 else if (k === "hideea") state.fHideEa = false;
                 else if (k === "event") state.fEvent = null;
                 else if (k === "iap") setHideIap(false);
-                else if (k === "own") saveFlag(k, state.fHideOwn = false);
-                else if (k === "score") saveStep(k, state.fPct = 0);
-                else if (k === "reviews") saveStep(k, state.fRev = 0);
+                else if (k === "own") setHideOwn(false);
+                else if (k === "score") state.fPct = 0;
+                else if (k === "reviews") state.fRev = 0;
                 else if (k === "date") state.fDate = "";
                 else if (k === "lang") state.fLang = -1;
                 else if (k === "deal") state.fDeal = "";
                 else if (k === "price") state.fMaxPrice = 0;
                 else if (k === "disc") state.fMinDisc = 0;
-                else if (k === "cat") { state.fCat = null; state.fSub = null; }
+                else if (k === "cat") { state.fCat = null; state.fCatOrigin = ""; state.fSub = null; }
+                else if (k.indexOf("tag:") === 0) {
+                    const tid = Number(k.slice(4));
+                    state.fTags = state.fTags.filter((x) => x !== tid);
+                }
                 else if (k === "query") {
                     state.query = "";
                     const qi = rootEl.querySelector("#sd-sp-q"); if (qi) qi.value = "";
                     const sw = rootEl.querySelector("#sd-sp-swrap"); if (sw) sw.classList.remove("is-open");
                 }
-                applyChange(k === "iap" || k === "own" || k === "score" || k === "reviews" || k === "date" || k === "price" || k === "disc" || k === "cat" || k === "query" || k === "lang" || k === "hideea" || k === "hidewish" || k === "hidevr" || k === "deal");
+                applyChange(k === "iap" || k === "own" || k === "score" || k === "reviews" || k === "date" || k === "price" || k === "disc" || k === "cat" || k.indexOf("tag:") === 0 || k === "query" || k === "lang" || k === "hideea" || k === "hidewish" || k === "hidevr" || k === "deal");
                 return;
             }
             const tab = e.target.closest(".sd-sp-tab");
-            if (tab) { state.openPop = ""; setTab(tab.dataset.tab); return; }
+            if (tab) { state.openPop = ""; state.openSub = ""; setTab(tab.dataset.tab); return; }
             const jump = e.target.closest("[data-jump]");
-            if (jump) { state.openPop = ""; setTab(jump.dataset.jump); return; }
+            if (jump) { state.openPop = ""; state.openSub = ""; setTab(jump.dataset.jump); return; }
             const evWish = e.target.closest("[data-evwish]");
             if (evWish) {
                 const c = ev && ev.cards[evWish.dataset.evwish];
@@ -3326,10 +3559,16 @@
                 if (a === "clear") {
                     state.fHideWish = false; state.fHideVr = false; setSavedHideVr(false); state.fHideEa = false;
                     state.fLang = -1; state.fDeal = ""; state.fMaxPrice = 0; state.fMinDisc = 0;
-                    state.fCat = null; state.fSub = null;
+                    state.fPct = 0; state.fRev = 0; state.fDate = "";
+                    state.fCat = null; state.fCatOrigin = ""; state.fSub = null;
+                    state.fTags = []; state.tagQuery = "";
+                    const tqi = rootEl.querySelector("#sd-sp-tag-q"); if (tqi) tqi.value = "";
+                    state.openSub = "";
                     state.query = ""; state.sort = "featured"; state.sortDir = "desc"; state.freeSort = "played"; state.fEvent = null;
                     setHideIap(onFree());
-                    if (onFree()) { state.fDate = ""; saveFlag("own", state.fHideOwn = false); saveStep("score", state.fPct = 0); saveStep("reviews", state.fRev = 0); saveFlag("adult", state.fHide18 = true); saveFlag("pro", state.fHidePro = true); }
+                    setHideOwn(!onFree());
+                    saveFlag("adult", state.fHide18 = true);
+                    if (onFree()) saveFlag("pro", state.fHidePro = true);
                     const qi = rootEl.querySelector("#sd-sp-q"); if (qi) qi.value = "";
                     const sw = rootEl.querySelector("#sd-sp-swrap"); if (sw) sw.classList.remove("is-open");
                     applyChange(true);
@@ -3346,15 +3585,25 @@
         });
 
         document.addEventListener("click", (e) => {
+            if (state.openSub && !e.target.closest(".sd-sp-subpop-wrap")) {
+                state.openSub = "";
+                if (!e.target.closest(".sd-sp-menu-wrap")) state.openPop = "";
+                syncControlUI();
+                return;
+            }
             if (!state.openPop) return;
             if (!e.target.closest(".sd-sp-menu-wrap")) {
                 state.openPop = "";
+                state.openSub = "";
                 syncControlUI();
             }
         });
         window.addEventListener("resize", () => { if (state.openPop === "filter") fitFilterPopover(); }, { passive: true });
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && state.openPop) {
+            if (e.key === "Escape" && state.openSub) {
+                state.openSub = "";
+                syncControlUI();
+            } else if (e.key === "Escape" && state.openPop) {
                 state.openPop = "";
                 syncControlUI();
             } else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/i.test((document.activeElement && document.activeElement.tagName) || "")) {
@@ -3378,6 +3627,12 @@
         let qTimer = 0;
         let slTimer = 0;
         rootEl.addEventListener("input", (e) => {
+            if (e.target && e.target.id === "sd-sp-tag-q") {
+                state.tagQuery = e.target.value || "";
+                ensureTagCatalog();
+                renderCatSection();
+                return;
+            }
             const sl = e.target.closest("input[data-sl]");
             if (!sl) return;
             const kind = sl.dataset.sl;
@@ -3392,14 +3647,10 @@
             clearTimeout(slTimer);
             slTimer = setTimeout(() => applyChange(true), 150);
         });
+        rootEl.addEventListener("focusin", (e) => {
+            if (e.target && e.target.id === "sd-sp-tag-q") ensureTagCatalog();
+        });
         rootEl.addEventListener("change", (e) => {
-            const lsel = e.target.closest("select[data-langsel]");
-            if (lsel) {
-                const nv = lsel.value === "" ? -1 : Number(lsel.value);
-                state.fLang = isNaN(nv) ? -1 : nv;
-                applyChange(true);
-                return;
-            }
             const sl = e.target.closest("input[data-sl]");
             if (!sl) return;
             clearTimeout(slTimer);
