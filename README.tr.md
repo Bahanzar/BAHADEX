@@ -99,6 +99,16 @@ Steam, OpenCritic ve Metacritic puanları yan yana; sürümler, sahip olduğun D
 </tr>
 </table>
 
+Mağaza menüsünde iki keşif sayfası daha var (burada **Light** temasıyla). **En İyi 100**; En İyiler, En Çok İncelenenler, Gizli Cevherler, Ücretsiz, En Kötüler (Utanç Tablosu), 2004–2027 Zaman Tüneli ve resmî Türler/Temalar listelerini kütüphanen, istek listen ve oynama sürenle canlı karşılaştırır. **Kaçırdıkların** ise son bir yılın yüksek puanlı yeni oyunlarını ay ay, geç keşfedilenleri ayrı sekmede takip eder.
+
+<table>
+<tr><th width="50%">En İyi 100</th><th width="50%">Kaçırdıkların</th></tr>
+<tr>
+<td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/top100.webp?raw=true" alt="Light temada kütüphane kapsaması, birleştirilebilir filtreler, eleştirmen puanları ve oynama süresiyle En İyi 100 sayfası" width="100%"></td>
+<td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/games-you-missed.webp?raw=true" alt="Light temada son dönemin yüksek puanlı yeni oyunlarını gösteren Kaçırdıkların sayfası" width="100%"></td>
+</tr>
+</table>
+
 ## Oyun içinde
 
 <kbd>Shift</kbd> + <kbd>Tab</kbd>'a basınca bu oturumda ne kadar oynadığını ve başarımlarını görürsün; kumanda menüsünde de aynısı var. Açtığın başarım temanın görünümünde bir kartla çıkar.
@@ -192,8 +202,6 @@ Light, Dark, OLED ve Deep Night; 13 vurgu rengi, istersen Windows'taki rengin ya
 - **Steam'deki ücretsiz oyunlar:** bugün alıp saklayabileceğin ücretli oyunlar (son günüyle) ve filtreleriyle bütün ücretsiz oyunlar.
 - **Steam'deki etkinlikler:** canlı bütün yayıncı indirimleri ve festivaller, istek listenden kaç oyun olduğu ve Valve'ın takvimi.
 - **Takvim:** istek listendeki oyunların çıkış tarihleri.
-- **En İyi 100:** En İyiler, En Çok İncelenenler, Gizli Cevherler, Ücretsiz, En Kötüler (Utanç Tablosu), 2004–2027 animasyonlu Zaman Tüneli ve resmî Steam Türler ve Temalar; kütüphanen, istek listen ve oynama sürenle canlı karşılaştırılır ve yerel IndexedDB veritabanında saklanır.
-- **Kaçırdıkların:** en az 100 incelemesi ve en az 8 puanı olan yeni oyunlar, ay ay; son bakışından beri girenler ayrı sekmede.
 - **Keşif kuyruğu klavyeyle:** sıradaki, önceki, istek listesi ve yoksay birer tuş.
 - **Fiyat çevirisi:** 39 para birimi, başta kapalı.
 - **Geniş sayfalar:** büyük pencerede bir sırada beş ya da altı oyun; eski genişlik ayarlarda.

@@ -99,6 +99,16 @@ Your wishlist can be covers or a compact list. Add up the games you pick against
 </tr>
 </table>
 
+Two extra discovery pages sit in the Store menu (shown here in the **Light** theme). **Top 100** ranks Steam's Best, Most Reviewed, Hidden Gems, Free, Worst (Hall of Shame) and a 2004–2027 Timeline plus official Genres & Themes — compared live against your library, wishlist and playtime. **Games You Missed** tracks well-rated releases from the past year month by month, with a tab for games that found their audience late.
+
+<table>
+<tr><th width="50%">Top 100</th><th width="50%">Games You Missed</th></tr>
+<tr>
+<td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/top100.webp?raw=true" alt="Top 100 page in the Light theme with library coverage, combinable filters, critic scores and playtime" width="100%"></td>
+<td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/games-you-missed.webp?raw=true" alt="Games You Missed page in the Light theme showing recent highly rated releases" width="100%"></td>
+</tr>
+</table>
+
 ## In the game
 
 <kbd>Shift</kbd> + <kbd>Tab</kbd> shows how long you have played this session and your achievements, and the controller menu shows the same. An achievement you unlock appears as a card in the theme's style.
@@ -192,8 +202,6 @@ Light, Dark, OLED and Deep Night, with 13 accent colors, the color you use in Wi
 - **Free games on Steam:** paid games that are free to keep today, with the last day, and every free to play game, with filters.
 - **Events on Steam:** every live publisher sale and festival, with the number of its games on your wishlist, and Valve's calendar.
 - **A calendar** of upcoming games on your wishlist.
-- **Top 100:** Best, Most Reviewed, Hidden Gems, Free, Worst (Hall of Shame) and an interactive 2004–2027 Timeline plus official Steam Genres & Themes, compared live against your library, wishlist and playtime, cached in a local IndexedDB database.
-- **Games You Missed:** new games with at least 100 reviews and a score of 8 or higher, month by month, with a tab for what is new since your last visit.
 - **The Discovery Queue with the keyboard:** next, back, wishlist and ignore, one key each.
 - **Price conversion** into 39 currencies, off at first.
 - **Wide pages** in a big window, with five or six games in a row; the old width is a setting.
