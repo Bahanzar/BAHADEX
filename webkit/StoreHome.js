@@ -1850,7 +1850,8 @@
     let lateDrawer = null;
     function fetchHoverMeta(appid) {
         if (hoverMetaPending.has(appid)) return hoverMetaPending.get(appid);
-        const p = gameData().then((g) => g && g.get(appid, { late: (row) => {
+        const it = data.items.get(appid);
+        const p = gameData().then((g) => g && g.get(appid, { rel: it && it.releaseTs, late: (row) => {
             hoverMetaMap.set(appid, row);
             if (lateDrawer && lateDrawer.id === appid) lateDrawer.attach(row);
         } })).then((row) => { if (row) hoverMetaMap.set(appid, row); return row || null; }, () => null)
@@ -2787,6 +2788,12 @@
         el.innerHTML = items.map((it) => cardMarkup(it, null)).join("");
         el.scrollLeft = 0;
         requestAnimationFrame(() => syncShelfChrome(scope));
+        const bulk = items.filter((it) => it && it.id && !it.isComingSoon).map((it) => ({ id: it.id, rel: it.releaseTs }));
+        if (bulk.length) {
+            gameData().then((g) => g && g.prefetch && g.prefetch(bulk, {
+                onBatch: (map) => { if (map) map.forEach((row, id) => hoverMetaMap.set(id, row)); },
+            }));
+        }
     }
 
     function renderChartGrid() {

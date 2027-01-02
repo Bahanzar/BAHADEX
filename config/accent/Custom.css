@@ -1,5 +1,5 @@
-/* Accent colour "Custom". */
+/* Accent colour "Custom" with exact WCAG sRGB-linear --on-accent contrast protection. */
 :root {
     --accent: var(--accent-custom, #785589) !important;
-    --on-accent: oklch(from var(--accent-custom, #785589) clamp(0.14, (0.59 - l) * 999, 1) 0 0) !important;
+    --on-accent: color(from var(--accent-custom, #785589) srgb-linear clamp(0, (0.1791 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 99999, 1) clamp(0, (0.1791 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 99999, 1) clamp(0, (0.1791 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 99999, 1)) !important;
 }

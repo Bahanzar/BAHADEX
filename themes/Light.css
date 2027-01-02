@@ -20,15 +20,15 @@
     --sd-fact-wish: #155d94 !important;
     --sd-card: #ffffff !important;
     --sd-bubble: #ffffff !important;
-    --sd-focus: color-mix(in srgb, var(--accent, #785589) 55%, #000) !important;
+    --sd-focus: oklch(from var(--accent, #785589) clamp(0.32, min(l, 0.48), 0.48) min(c, 0.22) h) !important;
     --sd-lit: #c8c8cc !important;
     --sd-lit-2: #b4b4ba !important;
-    --accent-light: color-mix(in srgb, var(--accent, #785589) 90%, #000) !important;
-    --accent-lighter: color-mix(in srgb, var(--accent, #785589) 80%, #000) !important;
+    --accent-light: oklch(from var(--accent, #785589) clamp(0.32, min(l, 0.48), 0.48) min(c, 0.20) h) !important;
+    --accent-lighter: oklch(from var(--accent, #785589) clamp(0.38, min(l, 0.54), 0.54) min(c, 0.18) h) !important;
     color-scheme: light;
 }
 :root .btnv6_blue_hoverfade, :root .btnv6_blue_hoverfade > span,
-:root .btn_grey_black, :root .btn_grey_black > span { color: color-mix(in srgb, var(--accent, #785589) 60%, #000) !important; }
+:root .btn_grey_black, :root .btn_grey_black > span { color: var(--accent-light) !important; }
 :root .sd-cal, :root .sd-ap, :root .sd-yr { --sd-cal-muted: color-mix(in srgb, var(--bx-text) 70%, var(--sd-paper)) !important; --sd-ap-muted: color-mix(in srgb, var(--bx-text) 70%, var(--sd-paper)) !important; --sd-yr-muted: color-mix(in srgb, var(--bx-text) 70%, var(--sd-paper)) !important; --sd-yr-sky: #08537b !important; }
 :root .sd-fd {
     --sd-f-card: #f5f5f7 !important;
@@ -45,7 +45,7 @@
 :root .sd-fd .is-workshop { --sd-k: #8a4a14 !important; }
 :root .sd-fd .is-social { --sd-k: #4f5661 !important; }
 :root .sd-fd .sd-fd-link, :root .sd-fd .sd-fd-new, :root .sd-fd .sd-fd-inlink,
-:root .sd-fd .sd-fd-lg, :root .sd-fd .sd-fd-chipb, :root .sd-fd .sd-fd-rc.is-mine { color: color-mix(in srgb, var(--accent, #785589) 48%, #000) !important; }
+:root .sd-fd .sd-fd-lg, :root .sd-fd .sd-fd-chipb, :root .sd-fd .sd-fd-rc.is-mine { color: var(--accent-light) !important; }
 
 :root:not(.sd-nt-on):not(.sd-at-on) .DesktopUI,
 :root ._1ENHEsrSLcTRtPQFl1F-wL,

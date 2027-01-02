@@ -84,6 +84,23 @@ h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
 .name { font-weight: 500; }
 .dim { font-size: 13px; font-weight: 400; color: var(--sd-set-dim); }
 .words .dim { margin-top: 2px; font-size: 13px; }
+.dep-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: color-mix(in srgb, #e0a030 52%, var(--bx-text));
+    background: color-mix(in srgb, #e0a030 14%, transparent);
+    border: 1px solid color-mix(in srgb, #e0a030 28%, transparent);
+}
+.r.is-dep-off > .r-line .sw,
+.line.sub.is-dep-off .words .name,
+.line.sub.is-dep-off .words .dim { opacity: 0.58; }
+.line.sub.is-dep-off .seg { opacity: 0.5; }
 .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .none { margin: 20px 0; color: var(--sd-set-dim); }
 

@@ -6,7 +6,7 @@
 
 Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekranlarının baştan tasarımı — tek bir uygulama hissi için, [Millennium](https://steambrew.app) üzerinde.
 
-`0.8.2 beta.2` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
+`0.8.3 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
 
 [English](https://github.com/Bahanzar/BAHADEX/blob/main/README.md) · **Türkçe** · [Kurulum](#kurulum) · [Gizlilik](#hesabın-ve-bilgilerin) · [Ayrıntılar](https://github.com/Bahanzar/BAHADEX/blob/main/docs/AYRINTILAR.md) · [Değişiklikler (EN)](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Hata bildir](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekr
 </div>
 
 > [!IMPORTANT]
-> **Bu bir beta sürümüdür (0.8.2-beta.2), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
+> **Bu bir beta sürümüdür (0.8.3-beta), tamamlanmış sürüm değildir.** Hatalarla karşılaşabilirsin ve 1.0'a kadar bazı şeyler değişebilir. Bir şey bozulursa Millennium ayarlarından başka bir temaya geç ve [bize bildir](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## Her şey için tek arama
 
@@ -145,7 +145,7 @@ Arkadaş listesinin ve sohbetin üç görünümü var: oyun simgeli geniş satı
 
 ## Yılın ve başarımların
 
-Yıllık Özet, Steam'in kendi özetini çıkarmadığı eski yılları da kapsar.
+Yıllık Özet, Steam'in kendi özetini çıkarmadığı eski yılları da kapsar. Steam profil sayfaları da buzlu cam **Modern** düzene geçer (tam ekran arka plan, oyuncu özeti şeridi, piksel hizalı vitrinler ve yapışkan sağ menü — istersen BAHADEX Ayarları → Mağaza → Profil sayfası yolundan **Steam'inki** görünümüne dönebilirsin).
 
 <table>
 <tr><th width="50%">Yıllık Özet</th><th width="50%">Başarım istatistikleri</th></tr>
@@ -300,6 +300,8 @@ Temanın kaydettikleri bilgisayarında kalır. Bunları **BAHADEX Ayarları → 
 
 - **Tanılama raporu.** **BAHADEX Ayarları → Bağlantılar ve bakım** bölümünde Tanılama'yı aç. Kütüphanenin sağ alt köşesinde çıkan küçük çubuğa tıkla, **Raporu Kopyala**'ya bas ve forma yapıştır. Raporda temanın, Millennium'un ve Steam'in sürümü, eklentilerin ve varsa hatalar yazar. Adın, e-postan ve Steam kimliğin çıkarılır; ama o sırada açık olan sayfa görünebilir, göndermeden önce bir göz at.
 - **Ekran görüntüsü.** Önce BAHADEX Ayarları'nda **Kişisel bilgileri bulanıklaştır**'ı aç; arkadaşlarının adları ve bakiyen görünmez.
+
+Çeviri düzeltmeleri, eklenti uyumu bildirimleri ve katkı kuralları için [CONTRIBUTING.md](https://github.com/Bahanzar/BAHADEX/blob/main/CONTRIBUTING.md) dosyasına bakabilirsin.
 
 ## Teşekkürler
 

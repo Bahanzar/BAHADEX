@@ -14,8 +14,8 @@
     document.addEventListener("pointerdown", function (e) {
         if (e.button !== 0) return;
         const box = e.target && e.target.closest && e.target.closest(BOX);
-        /* The Play button on a cover (CoverPlay.js) does not open the page. */
-        if (!box || e.target.closest(".sd-cplay")) return;
+        /* The Play button on a cover (CoverPlay.js) and the game page showcase cover do not open a page. */
+        if (!box || box.classList.contains("sd-gpm-cover") || e.target.closest(".sd-cplay")) return;
         box.classList.remove("sd-press");
         void box.offsetWidth;
         box.classList.add("sd-press");

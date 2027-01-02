@@ -1,9 +1,9 @@
-/* Lighter and darker tones made from --accent. */
+/* Lighter and darker tones made from --accent with automatic WCAG lightness floor on dark surfaces. */
 @import url(palette.css);
 
 :root {
-    --accent-light: color-mix(in srgb, var(--accent, #785589) 80%, white);
-    --accent-lighter: color-mix(in srgb, var(--accent, #785589) 60%, white);
+    --accent-light: oklch(from var(--accent, #785589) clamp(0.72, calc(l + 0.14), 0.90) min(c, 0.22) h);
+    --accent-lighter: oklch(from var(--accent, #785589) clamp(0.80, calc(l + 0.22), 0.94) min(c, 0.18) h);
     --accent-pale: color-mix(in srgb, var(--accent, #785589) 40%, white);
     --accent-palest: color-mix(in srgb, var(--accent, #785589) 20%, white);
     --accent-dark: color-mix(in srgb, var(--accent, #785589) 89%, black);

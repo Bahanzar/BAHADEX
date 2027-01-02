@@ -4,7 +4,7 @@
     window.__sdCapsuleTilt = true;
     const CAPSULE = ".WYgDg9NyCcMIVuMyZ_NBC";
     const SKIP =
-        "._3J3TT6n8aRkFb-N931OMLl, ._6vZ6meNc3IOx5f_OdA1Ey, ._3VOR2AeYATx3qSE0I-Pm-5";
+        "._3J3TT6n8aRkFb-N931OMLl, ._6vZ6meNc3IOx5f_OdA1Ey, ._3VOR2AeYATx3qSE0I-Pm-5, .sd-gpm-cover";
     const ACTIVE = "sd-lib-tilt-active";
     const ZOOMING = "sd-lib-tilt-zooming";
     const EXITING = "sd-lib-tilt-exiting";
@@ -548,6 +548,8 @@
     );
 
     document.addEventListener("sd-setting", function (e) {
+        layoutGen++;
+        rectCache = null;
         if (e && e.detail && e.detail.name && e.detail.name !== "Cover Hover") return;
         sdVars.clear();
         if (activeCard) {

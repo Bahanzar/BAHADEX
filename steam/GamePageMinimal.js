@@ -28,6 +28,12 @@
         players: (n) => "Şu an " + n + " oyuncu", noPlayers: "Şu an oynayan yok", playersTip: "Steam'de şu an bu oyunu oynayanlar",
         updated: (rel) => "Güncelleme: " + rel, updKey: "Son Güncelleme", updPatch: "Yama", updBuild: "Build ID",
         updSilent: "Sessiz build güncellemesi", updDays: (n) => n + " gün önce", updMo: (n) => n + " ay önce", updYr: (n) => n + " yıl önce",
+        dlOpen: "İndirmeler sayfasını aç", dlPaused: "Duraklatıldı", dlQueued: "Sırada", dlLeft: "kaldı",
+        dlSec: "sn", dlMin: "dk", dlHr: "sa", dlPerSec: "/sn",
+        dlStates: { Downloading: "İndiriliyor", Staging: "Hazırlanıyor", Committing: "Kaydediliyor", Verifying: "Doğrulanıyor",
+            Validating: "Doğrulanıyor", Preallocating: "Yer ayrılıyor", Installing: "Kuruluyor", Unpacking: "Açılıyor",
+            Patching: "Yamanıyor", Updating: "Güncelleniyor", Finalizing: "Tamamlanıyor", Preloading: "Ön yükleniyor",
+            Transferring: "Aktarılıyor", Reconfiguring: "Yapılandırılıyor", None: "Bekliyor" },
     } : {
         dev: "developed by", devTip: "This developer's games", hours: (h) => h + " hours",
         last: "Last Played", bought: "Purchased", today: "Today", yesterday: "Yesterday", never: "Never",
@@ -39,6 +45,12 @@
         players: (n) => n + (n === "1" ? " player" : " players") + " now", noPlayers: "No one playing now", playersTip: "Playing this game on Steam right now",
         updated: (rel) => "Updated " + rel, updKey: "Last Updated", updPatch: "Patch", updBuild: "Build ID",
         updSilent: "Silent build update", updDays: (n) => n + "d ago", updMo: (n) => n + "mo ago", updYr: (n) => n + "y ago",
+        dlOpen: "Open the Downloads page", dlPaused: "Paused", dlQueued: "Queued", dlLeft: "left",
+        dlSec: "s", dlMin: "min", dlHr: "h", dlPerSec: "/s",
+        dlStates: { Downloading: "Downloading", Staging: "Staging", Committing: "Committing", Verifying: "Verifying",
+            Validating: "Validating", Preallocating: "Allocating", Installing: "Installing", Unpacking: "Unpacking",
+            Patching: "Patching", Updating: "Updating", Finalizing: "Finalizing", Preloading: "Preloading",
+            Transferring: "Transferring", Reconfiguring: "Reconfiguring", None: "Waiting" },
     };
 
     const HEADER = "._2gZXhRmKUk68pA28-5ZmGQ";
@@ -549,7 +561,10 @@
             img.draggable = false;
             let n = 0;
             img.addEventListener("error", () => { n++; if (n < urls.length) img.src = urls[n]; else { cell.remove(); queue(); } });
-            img.addEventListener("load", () => { cell.classList.add("is-loaded"); if (info && info.contains(cell)) colour(id); });
+            img.addEventListener("load", () => {
+                cell.classList.add("is-loaded");
+                if (info && info.contains(cell)) { colour(id); syncCoverBox(cell, false); }
+            });
             img.src = urls[0];
             card.append(img);
             cell.append(card);
@@ -557,6 +572,107 @@
             box.append(cell);
         }
         return box;
+    }
+
+    const GPM_SCALE = 1.12;
+    const GPM_DEPTH = 0.12;
+    const edgeColors = new Map();
+    let edgeCv = null, edgeCtx = null, coverRaf = 0, coverScrollTop = 0;
+
+    function sampleEdge(img, box, src) {
+        if (!src || box.dataset.edgeSrc === src) return;
+        const hit = edgeColors.get(src);
+        if (hit) { box.style.setProperty("--sd-gc", hit); box.dataset.edgeSrc = src; return; }
+        if (!img || !img.complete || !img.naturalWidth) return;
+        try {
+            const CW = 16, CH = 24;
+            if (!edgeCv) {
+                edgeCv = document.createElement("canvas");
+                edgeCv.width = CW; edgeCv.height = CH;
+                edgeCtx = edgeCv.getContext("2d", { willReadFrequently: true });
+            }
+            if (!edgeCtx) return;
+            edgeCtx.clearRect(0, 0, CW, CH);
+            edgeCtx.drawImage(img, 0, 0, CW, CH);
+            const d = edgeCtx.getImageData(0, 0, CW, CH).data;
+            let r = 0, g = 0, b = 0, n = 0;
+            for (let y = 0; y < CH; y++) {
+                for (let x = 0; x < CW; x++) {
+                    if (x > 1 && x < CW - 2 && y > 1 && y < CH - 2) continue;
+                    const i = (y * CW + x) * 4;
+                    r += d[i]; g += d[i + 1]; b += d[i + 2]; n++;
+                }
+            }
+            if (!n) return;
+            r = Math.max(24, Math.min(255, Math.round(r / n)));
+            g = Math.max(24, Math.min(255, Math.round(g / n)));
+            b = Math.max(28, Math.min(255, Math.round(b / n)));
+            const hex = "#" + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+            const css = "linear-gradient(" + hex + "," + hex + ")";
+            if (edgeColors.size >= 200) edgeColors.delete(edgeColors.keys().next().value);
+            edgeColors.set(src, css);
+            box.style.setProperty("--sd-gc", css);
+            box.dataset.edgeSrc = src;
+        } catch (e) {}
+    }
+
+    function cover3dOn() { const v = sdVar("--sd-cover-hover"); return v !== "off" && v !== "zoom"; }
+
+    function syncCoverBox(cell, fromScroll, scTop) {
+        const c = cell || (info && info.querySelector(".sd-gpm-cover-cell"));
+        if (!c || !c.isConnected) return;
+        const card = c.querySelector(":scope > .sd-gpm-cover");
+        if (!card) return;
+        if (!cover3dOn()) {
+            card.classList.remove("is-3d");
+            return;
+        }
+        const img = card.querySelector(":scope > img");
+        const src = (img && (img.currentSrc || img.src)) || "";
+        let box = card.querySelector(":scope > .sd-gpm-box");
+        if (!box) {
+            box = el("div", "sd-gpm-box");
+            box.append(el("div", "sd-gpm-face sd-gpm-front"));
+            ["left", "right", "top", "bottom"].forEach((s) => box.append(el("div", "sd-gpm-face sd-gpm-" + s)));
+            card.prepend(box);
+        }
+        if (src && box.dataset.src !== src) {
+            box.dataset.src = src;
+            box.dataset.edgeSrc = "";
+            const front = box.querySelector(":scope > .sd-gpm-front");
+            if (front) front.style.backgroundImage = 'url("' + src.replace(/"/g, '\\"') + '")';
+        }
+        sampleEdge(img, box, src);
+        const w = c.offsetWidth || card.offsetWidth || 240;
+        const dpx = Math.max(18, Math.round(w * GPM_DEPTH * GPM_SCALE)) + "px";
+        if (box._sdGd !== dpx) {
+            box._sdGd = dpx;
+            box.style.setProperty("--sd-gk", String(GPM_SCALE));
+            box.style.setProperty("--sd-gd", dpx);
+        }
+        card.classList.add("is-3d");
+        const pos = root.getAttribute("data-sd-cover") || "";
+        const dir = (pos === "left" || pos === "split") ? 1 : -1;
+        const reduced = root.dataset.sdMotion === "off" || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        let st = scTop;
+        if (st == null) {
+            const sc = info && info.closest(SCROLLER);
+            st = sc ? sc.scrollTop : 0;
+        }
+        const p = reduced ? 0 : Math.max(0, Math.min(1, st / 360));
+        const ry = (24 * dir) - dir * (p * 20);
+        if (box.classList.contains("is-scroll") !== !!fromScroll) box.classList.toggle("is-scroll", !!fromScroll);
+        const tf = "perspective(900px) rotateY(" + ry.toFixed(2) + "deg)";
+        if (box.style.transform !== tf) box.style.transform = tf;
+    }
+
+    function coverTurn(scTop) {
+        coverScrollTop = scTop;
+        if (coverRaf) return;
+        coverRaf = requestAnimationFrame(() => {
+            coverRaf = 0;
+            syncCoverBox(null, true, coverScrollTop);
+        });
     }
 
     let menuFns;
@@ -808,9 +924,139 @@
     function remove() {
         if (head) { head.remove(); head = null; }
         if (info) { info.remove(); info = null; }
+        clearDl();
         cur = { id: 0, hSig: "", iStruct: "", iLive: "", coverMtime: 0, measuredCol: null };
         root.classList.remove("sd-gpm", "sd-gpm-logoedit");
         pageMode(false);
+    }
+
+    const PLAYBAR_ROW = "._1U7LKpx70kEsz3jJwAFOi- ._3fLo166MlaNqP8r8tTyRz ._9EHg918wH6CQCQlD5PWOO";
+    let dlEl = null, dlSig = "", dlTick = 0;
+
+    function fmtBytes(b) {
+        if (!(b > 0)) return "";
+        const u = ["B", "KB", "MB", "GB", "TB"];
+        let i = 0;
+        while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
+        return b.toLocaleString(NUM, { minimumFractionDigits: i >= 3 ? 1 : 0, maximumFractionDigits: i >= 3 ? 1 : 0 }) + " " + u[i];
+    }
+    function fmtEta(s) {
+        if (!(s > 0)) return "";
+        if (s < 60) return Math.ceil(s) + " " + T.dlSec;
+        if (s < 3600) return Math.ceil(s / 60) + " " + T.dlMin;
+        const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+        return h + " " + T.dlHr + (m ? " " + m + " " + T.dlMin : "");
+    }
+    function readDownload(id) {
+        if (!id || isShortcut(id)) return null;
+        const store = O.downloadsStore;
+        if (!store) return null;
+        let ov = null;
+        try { ov = (store.m_DownloadOverview && store.m_DownloadOverview.get("0")) || store.LocalDownloadOverview || null; } catch (e) {}
+        let items = [];
+        try { items = store.m_DownloadItems && store.m_DownloadItems.get("0") || []; } catch (e) {}
+        const item = items.find((x) => x && x.appid === id && !x.completed) || null;
+        const isCurrent = !!(ov && ov.update_appid === id);
+        if (!isCurrent && !item) return null;
+
+        const paused = isCurrent ? !!ov.paused : (!!(ov && ov.paused) || (item && item.queue_index === -1));
+        const active = isCurrent && !paused;
+        const queued = !isCurrent && !!item && !paused;
+
+        let done = 0, total = 0;
+        const pArr = (isCurrent && ov && ov.progress) || (item && item.update_type_info && item.update_type_info[0] && item.update_type_info[0].progress) || [];
+        const dlRow = pArr[2];
+        if (dlRow && dlRow.bytes_total > 0) {
+            done = dlRow.bytes_in_progress || 0;
+            total = dlRow.bytes_total;
+        } else {
+            for (let i = 0; i < pArr.length; i++) {
+                const p = pArr[i];
+                if (p && p.bytes_total > 0 && p.bytes_in_progress < p.bytes_total) { done = p.bytes_in_progress || 0; total = p.bytes_total; break; }
+            }
+        }
+
+        const fin = (n) => typeof n === "number" && isFinite(n);
+        let pct = NaN;
+        if (active && fin(ov.overall_percent_complete)) pct = ov.overall_percent_complete;
+        else if (item && fin(item.overall_percent_complete) && item.overall_percent_complete > 0) pct = item.overall_percent_complete;
+        else if (total > 0) pct = (100 * done) / total;
+        else {
+            const o = overview(id);
+            const sp = o && o.local_per_client_data && Number(o.local_per_client_data.status_percentage);
+            if (fin(sp) && sp > 0) pct = sp;
+        }
+        pct = fin(pct) ? Math.max(0, Math.min(100, pct)) : 0;
+
+        const stRaw = (isCurrent && ov.update_state) || "None";
+        const label = paused ? T.dlPaused : queued ? T.dlQueued : (T.dlStates[stRaw] || stRaw);
+        return {
+            active, paused, queued, label, pct, done, total,
+            speed: active && ov ? (ov.update_network_bytes_per_second || 0) : 0,
+            eta: active && ov ? (ov.overall_estimated_time_remaining_sec || 0) : 0,
+        };
+    }
+    function clearDl() {
+        if (dlTick) { clearInterval(dlTick); dlTick = 0; }
+        if (dlEl) { dlEl.remove(); dlEl = null; }
+        dlSig = "";
+    }
+    function syncDownload(id) {
+        if (!id || !sdOnGame() || !root.classList.contains("sd-gpm-page")) { clearDl(); return; }
+        const d = readDownload(id);
+        if (!d) { clearDl(); return; }
+        const row = document.querySelector(PLAYBAR_ROW);
+        if (!row) return;
+
+        if (!dlEl || !dlEl.isConnected || dlEl.parentElement !== row) {
+            if (dlEl) dlEl.remove();
+            dlEl = el("div", "sd-gpm-dl");
+            dlEl.setAttribute("role", "button");
+            dlEl.tabIndex = 0;
+            dlEl.title = T.dlOpen;
+            dlEl.setAttribute("aria-label", T.dlOpen);
+            const top = el("div", "sd-gpm-dl-top");
+            const st = el("span", "sd-gpm-dl-st");
+            st.append(el("i", "sd-gpm-dl-dot"), el("b", "sd-gpm-dl-lbl"));
+            const pctEl = el("span", "sd-gpm-dl-pct");
+            top.append(st, pctEl);
+            const track = el("div", "sd-gpm-dl-track");
+            track.append(el("i", "sd-gpm-dl-fill"));
+            const sub = el("div", "sd-gpm-dl-sub");
+            dlEl.append(top, track, sub);
+            const openDl = () => { try { O.SteamClient.URL.ExecuteSteamURL("steam://open/downloads"); } catch (e) {} };
+            dlEl.addEventListener("click", openDl);
+            dlEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDl(); } });
+            row.append(dlEl);
+            dlSig = "";
+        }
+
+        const pctInt = Math.floor(d.pct);
+        const pctStr = d.queued && !pctInt ? "" : (TR ? "%" + pctInt : pctInt + "%");
+        const sizeStr = d.total > 0 ? (fmtBytes(d.done) || "0 B") + " / " + fmtBytes(d.total) : "";
+        const subParts = [];
+        if (d.active && d.speed > 0) subParts.push(fmtBytes(d.speed) + T.dlPerSec);
+        if (d.active && d.eta > 0) subParts.push(fmtEta(d.eta) + " " + T.dlLeft);
+        const subTxt = subParts.length ? subParts.join(" · ") : (sizeStr || T.dlOpen);
+        const tipParts = [d.label + (pctStr ? " · " + pctStr : "")];
+        if (sizeStr) tipParts.push(sizeStr);
+        if (subParts.length) tipParts.push(subParts.join(" · "));
+        const sig = [d.active ? 1 : 0, d.paused ? 1 : 0, d.label, pctStr, subTxt, sizeStr, d.pct.toFixed(1)].join("|");
+        if (sig !== dlSig) {
+            dlSig = sig;
+            dlEl.classList.toggle("is-paused", d.paused || d.queued);
+            dlEl.title = tipParts.join(" · ") + "\n" + T.dlOpen;
+            dlEl.querySelector(".sd-gpm-dl-lbl").textContent = d.label;
+            dlEl.querySelector(".sd-gpm-dl-pct").textContent = pctStr;
+            dlEl.querySelector(".sd-gpm-dl-sub").textContent = subTxt;
+            dlEl.querySelector(".sd-gpm-dl-fill").style.transform = "scaleX(" + (d.pct / 100).toFixed(4) + ")";
+        }
+        if (!dlTick) {
+            dlTick = setInterval(() => {
+                if (document.hidden || !sdOnGame() || !cur.id) return;
+                try { syncDownload(cur.id); } catch (e) {}
+            }, 1000);
+        }
     }
 
     const SCROLLER = ".xOfwJtO8ewM-";
@@ -837,7 +1083,7 @@
     function setClass(c, on) { if (root.classList.contains(c) !== !!on) root.classList.toggle(c, !!on); }
     function pageMode(onPage) {
         setClass("sd-gpm-page", onPage);
-        if (!onPage) { setClass("sd-gpm-scrolled", false); setClass("sd-gpm-low", false); strip = null; caption(0); }
+        if (!onPage) { clearDl(); setClass("sd-gpm-scrolled", false); setClass("sd-gpm-low", false); strip = null; caption(0); }
     }
     let descWatchTimer = 0, descWatchId = 0;
     function stopDescWatch() {
@@ -906,6 +1152,7 @@
         root.classList.toggle("sd-gpm-scrolled", t.scrollTop > 8);
         low();
         caption(t.scrollTop);
+        coverTurn(t.scrollTop);
     }, { capture: true, passive: true });
 
     function place() {
@@ -977,6 +1224,8 @@
             measure();
         }
         colour(id);
+        syncCoverBox(null, false);
+        syncDownload(id);
     }
 
     /* Light: the name is white on the picture, dark without one or on a clearly bright one. */
@@ -1098,6 +1347,7 @@
             const w = Math.floor((foot - TOP_BAR) / 1.5);
             setVar("--sd-gpm-cover-max", w > 0 ? w + "px" : "");
         }
+        syncCoverBox(cell, false);
     }
     function setVar(name, v) {
         const at = pageOf() || info;
@@ -1130,7 +1380,7 @@
     new MutationObserver((list) => {
         if (!sdOnGame()) return;
         for (const m of list) {
-            for (const n of m.addedNodes) if (n.nodeType === 1 && !(n.classList && (n.classList.contains("sd-gpm-head") || n.classList.contains("sd-gpm-info")))) {
+            for (const n of m.addedNodes) if (n.nodeType === 1 && !(n.classList && (n.classList.contains("sd-gpm-head") || n.classList.contains("sd-gpm-info") || n.classList.contains("sd-gpm-dl") || n.classList.contains("sd-gpm-box")))) {
                 if (fresh()) { try { place(); return; } catch (e) {} }
                 queue(); return;
             }
@@ -1142,7 +1392,7 @@
     window.addEventListener("sd-overrides", () => { if (sdOnGame()) queue(); });
     document.addEventListener("sd-early", () => { if (sdOnGame()) queue(); });
     document.addEventListener("sd-setting", (e) => {
-        if (!e.detail || !/^(Game Colors|Cover Position|Theme|Player Count|Last Update|Steam Deck Badge)$/.test(e.detail.name)) return;
+        if (!e.detail || !/^(Game Colors|Cover Position|Cover Hover|Theme|Player Count|Last Update|Steam Deck Badge)$/.test(e.detail.name)) return;
         if (e.detail.name === "Player Count") playersPick = e.detail.value !== "Hide";
         if (e.detail.name === "Last Update") updPick = e.detail.value !== "Hide";
         if (e.detail.name === "Steam Deck Badge") deckPick = e.detail.value !== "Hide";

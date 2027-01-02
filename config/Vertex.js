@@ -458,6 +458,10 @@
             const accToggle = !(mini && parts.bell && parts.bell.classList.contains("is-new")) || e.button === 2;
             if (inAcc && accToggle && native.popFor === "acc") skipOpen = "acc";
             if (parts.steamBtn && parts.steamBtn.contains(e.target) && native.popFor === "steam") skipOpen = "steam";
+            if (e.button === 2 && native.popFor.indexOf("sec-") === 0) {
+                const sg = parts.groups[Number(native.popFor.slice(4))];
+                if (sg && sg.head && sg.head.contains(e.target)) skipOpen = native.popFor;
+            }
             if (skipOpen) setTimeout(function () { skipOpen = ""; }, 600);
         }
         if (native.fly) closeFly();
@@ -595,13 +599,7 @@
         }
         if (restore && wasOpen) restoreEl(prev);
     }
-    function showFly(g) {
-        if (!mini || !bar) return;
-        if ((fly || (native.fly && native.fly.m_bVisible)) && flyG === g) return;
-        closeFly();
-        closePop();
-        const p = parts.groups[g];
-        flyOpener = (document.activeElement && bar && bar.contains(document.activeElement)) ? document.activeElement : (p && p.head ? p.head : null);
+    function sectionMenuRows(p) {
         const rows = [];
         Array.prototype.forEach.call(p.inner.children, function (n) {
             if (n.classList.contains("sd-vx-sep")) { rows.push({ sep: true }); return; }
@@ -613,6 +611,53 @@
                 run: function () { n.click(); },
             });
         });
+        return rows;
+    }
+    function openSectionMenu(g) {
+        if (!bar) return;
+        const owner = "sec-" + g;
+        if (skipOpen === owner) { skipOpen = ""; hideNative("pop"); return; }
+        const p = parts.groups[g];
+        if (!p || !p.inner) return;
+        if (!p.inner.children.length) refresh();
+        const rows = sectionMenuRows(p);
+        if (!rows.length) return;
+        closeFly();
+        closePop();
+        popOpener = p.head || document.activeElement || null;
+        if (nativeMenu("pop", rows, beside(p.head.getBoundingClientRect().top, null), {}, owner)) return;
+        const f = el("div", "sd-vx-pop");
+        f.setAttribute("role", "menu");
+        Array.prototype.forEach.call(p.inner.children, function (n) {
+            if (n.classList.contains("sd-vx-sep")) { f.append(el("div", "sd-vx-pop-sep")); return; }
+            const lbl = n.querySelector(".sd-vx-llbl");
+            const row = el("div", "sd-vx-pop-item has-ico" + (n.classList.contains("is-active") ? " is-on" : ""));
+            row.setAttribute("role", "menuitem");
+            row.setAttribute("tabindex", "0");
+            const ico = el("span", "sd-vx-pop-ico");
+            ico.setAttribute("aria-hidden", "true");
+            ico.innerHTML = subSvg(n.dataset.sdIcon || "dot");
+            row.append(ico, el("span", "", (lbl ? lbl.textContent : n.textContent).trim()));
+            const run = function () { closePop(); n.click(); };
+            row.addEventListener("click", run);
+            row.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); } });
+            f.append(row);
+        });
+        const h = p.head.getBoundingClientRect();
+        besideBar(f, h.top, 230);
+        document.body.append(noMenu(f));
+        const fr = f.getBoundingClientRect();
+        if (fr.bottom > window.innerHeight - 8) f.style.top = Math.max(8, Math.round(window.innerHeight - 8 - fr.height)) + "px";
+        pop = f;
+    }
+    function showFly(g) {
+        if (!mini || !bar) return;
+        if ((fly || (native.fly && native.fly.m_bVisible)) && flyG === g) return;
+        closeFly();
+        closePop();
+        const p = parts.groups[g];
+        flyOpener = (document.activeElement && bar && bar.contains(document.activeElement)) ? document.activeElement : (p && p.head ? p.head : null);
+        const rows = sectionMenuRows(p);
         if (nativeMenu("fly", rows, beside(p.head.getBoundingClientRect().top, null), { bNoFocusWhenShown: true, bDisableMouseOverlay: true })) { flyG = g; return; }
         const f = el("div", "sd-vx-pop sd-vx-fly");
         f.setAttribute("role", "menu");
@@ -1303,6 +1348,13 @@
                 clearTimeout(flyT);
                 flyT = setTimeout(flyMaybeClose, 220);
             });
+            if (!S.feed) {
+                head.addEventListener("contextmenu", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openSectionMenu(g);
+                });
+            }
             head.addEventListener("click", function (e) {
                 if (e.target.closest(".sd-vx-toggle")) {
                     if (open.has(g)) open.delete(g); else { open.clear(); open.add(g); }
@@ -2219,15 +2271,29 @@
     }
 
     const LEFT_LIST = "._9sPoVBFyE_vE87mnZJ5aB";
-    let topScroller = null, topFrame = 0;
+    let topScroller = null, topPending = null, topFrame = 0, topTimer = 0;
+    const scrollerOk = new WeakMap();
+    function isMainScroller(t) {
+        let ok = scrollerOk.get(t);
+        if (ok !== undefined) return ok;
+        ok = !(bar.contains(t) || (window.__sdSearch && window.__sdSearch.contains(t)) || (t.closest && (t.closest(LEFT_LIST) || t.closest("#sd-fp"))));
+        scrollerOk.set(t, ok);
+        return ok;
+    }
     function topWanted(sc) {
         if (!sc || !sc.isConnected) return false;
         const p = where().path;
         if (!/^\/library/.test(p) || /^\/library\/app\//.test(p)) return false;
-        if (sc.clientHeight < 300) return false;
-        return sc.scrollTop > Math.max(400, sc.clientHeight * 0.5);
+        const ch = sc.clientHeight;
+        if (ch < 300) return false;
+        return sc.scrollTop > Math.max(400, ch * 0.5);
     }
     function updateTop() {
+        if (topPending) {
+            const cand = topPending;
+            topPending = null;
+            if (cand.isConnected && cand.clientHeight >= 300) topScroller = cand;
+        }
         if (!parts.top) return;
         const show = topWanted(topScroller);
         if (parts.top.hidden === show) parts.top.hidden = !show;
@@ -2235,10 +2301,15 @@
     document.addEventListener("scroll", function (e) {
         const t = e.target;
         if (!t || t.nodeType !== 1 || !bar) return;
-        if (bar.contains(t) || (window.__sdSearch && window.__sdSearch.contains(t)) || (t.closest && (t.closest(LEFT_LIST) || t.closest("#sd-fp")))) return;
-        if (t.clientHeight < 300) return;
-        topScroller = t;
-        if (!topFrame) topFrame = requestAnimationFrame(function () { topFrame = 0; updateTop(); });
+        if (t !== topScroller) {
+            if (!isMainScroller(t)) return;
+            topPending = t;
+        }
+        if (topTimer || topFrame) return;
+        topTimer = setTimeout(function () {
+            topTimer = 0;
+            topFrame = requestAnimationFrame(function () { topFrame = 0; updateTop(); });
+        }, 120);
     }, { capture: true, passive: true });
 
     function noMenu(node) {

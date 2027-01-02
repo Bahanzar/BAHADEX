@@ -37,7 +37,8 @@
         { id: "library", name: t("Library", "Kütüphane"), icon: "M4 4h6v7H4zM14 4h6v7h-6zM4 15h6v5H4zM14 15h6v5h-6z",
           rows: [
               { c: "Continue Playing", kind: "pics", name: t("Continue playing", "Devam et"), desc: t("Your last game, at the top of the home page.", "Son oynadığın oyun, ana sayfanın en üstünde."), w: "home top last game resume ana sayfa üst son oyun" },
-              { c: "Next Up", kind: "pics", name: t("Next Up", "Sıradakiler"), desc: t("Your list of games to play next. Right-click a game to add it.", "Oynayacağın oyunların listesi. Eklemek için oyuna sağ tıkla."), w: "queue backlog wish list sıra liste kuyruk" },
+              { c: "Next Up", kind: "pics", name: t("Next Up", "Sıradakiler"), desc: t("Your list of games to play next. Right-click a game to add it.", "Oynayacağın oyunların listesi. Eklemek için oyuna sağ tıkla."), w: "queue backlog wish list sıra liste kuyruk",
+                dep: (c) => (valueOf(c, "Next Up") === "In Continue Playing" && valueOf(c, "Continue Playing") === "Off" ? t("Continue playing is off — choose Own shelf or turn it on.", "Devam et kapalı — Ayrı raf seçin veya Devam et'i açın.") : "") },
               { c: "Last 2 Weeks", kind: "pics", name: t("Last 2 weeks", "Son 2 hafta"), desc: t("Your games and achievements, at the top of the home page.", "Oyunların ve başarımların, ana sayfanın en üstünde."), w: "recap summary stats playtime recent özet istatistik süre iki hafta disk" },
               { c: "What's New Band", on: yes, off: no, name: t("Steam's news shelf", "Steam'in haber rafı"), desc: t("What's New, on the home page.", "Yenilikler, ana sayfada."), w: "whats new updates news yenilikler haberler güncelleme" },
               { c: "Game Card", kind: "pics", name: t("Info card beside covers", "Kapağın yanındaki bilgi kartı"), desc: t("Opens when you rest on a cover.", "Kapağın üzerinde durunca açılır."), w: "game card hover oyun kartı üzerine gelince" },
@@ -51,7 +52,8 @@
         { id: "game", name: t("Game page", "Oyun sayfası"), icon: "M4 5h16v14H4zM4 14h16M7 8h4v8H7z",
           rows: [
               { c: "Cover Position", kind: "pics", name: t("Cover position", "Kapağın yeri"), desc: t("One game can differ: its Properties, Customization.", "Tek oyun için: Özellikler → Özelleştirme."), w: "left right text sol sağ yazı" },
-              { c: "Game Colors", on: "On", off: "Off", name: t("Colors from the cover", "Rengi kapaktan al"), desc: t("In the Light and Dark themes.", "Açık ve Koyu temada."), w: "accent dynamic renk" },
+              { c: "Game Colors", on: "On", off: "Off", name: t("Colors from the cover", "Rengi kapaktan al"), desc: t("In the Light and Dark themes.", "Açık ve Koyu temada."), w: "accent dynamic renk",
+                dep: (c) => { const th = valueOf(c, "Theme"); return th !== "Dark" && th !== "Light" ? t("Only applies in Light or Dark theme.", "Yalnız Açık veya Koyu temada etkin.") : ""; } },
               { c: "Friends Who Play", on: yes, off: no, name: t("Friends who play", "Oynayan arkadaşlar"), w: "friends arkadaş" },
               { c: "Game Notes", on: yes, off: no, name: t("Notes", "Notlar"), desc: t("Your Steam notes, right on the page.", "Steam notların, sayfanın içinde."), w: "note write not yaz" },
               { kind: "switches", id: "info-row", name: t("Info line", "Bilgi satırı"), desc: t("Players now, last update and Steam Deck, below the description.", "Açıklamanın altında şu an oynayanlar, son güncelleme ve Steam Deck."), w: "player count online update patch deck steam deck oyuncu sayısı güncelleme yama",
@@ -65,10 +67,12 @@
         { id: "store", name: t("Store", "Mağaza"), icon: "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",
           rows: [
               { c: "Store Game Page", kind: "pics", name: t("Game page layout", "Oyun sayfasının düzeni"), desc: t("The theme's, or Steam's own.", "Temanınki ya da Steam'inki."), w: "modern classic klasik görünüm" },
+              { c: "Profile Page", name: t("Profile page", "Profil sayfası"), desc: t("Frosted glass layout with highlights, or Steam's own.", "Buzlu cam ve özet şeritli modern düzen ya da Steam'inki."), w: "profile modern steam glass classic profil sayfası görünüm",
+                opts: [["Modern", "Modern"], ["Steam", STEAM_OWN]] },
               { c: "Store Width", kind: "pics", name: t("Page width", "Sayfa genişliği"), desc: t("Of the theme's own store pages.", "Temanın kendi mağaza sayfalarında."), w: "wide narrow geniş dar" },
               { c: "Price Conversion", name: t("Prices in your currency", "Fiyatlar kendi para biriminde"), desc: t("At live rates.", "Güncel kurla."), w: "price currency dollar euro tl lira convert fiyat döviz kur dolar çeviri",
                 opts: [["Off", t("Off", "Kapalı")], ["Hover Only", t("On hover", "Üzerine gelince")], ["Replace Price", t("Replace", "Fiyatın yerine")]],
-                more: [{ c: "Target Currency", kind: "select", when: (c) => valueOf(c, "Price Conversion") !== "Off", name: t("Currency", "Para birimi"), desc: t("What prices are converted to.", "Fiyatların çevrileceği para birimi.") }] },
+                more: [{ c: "Target Currency", kind: "select", dep: (c) => (valueOf(c, "Price Conversion") === "Off" ? t("Requires price conversion to be on.", "Fiyat çevirisi açıkken etkin.") : ""), name: t("Currency", "Para birimi"), desc: t("What prices are converted to.", "Fiyatların çevrileceği para birimi.") }] },
               { c: "Navigation Bar", kind: "pics", name: t("Address bar", "Adres çubuğu"), desc: t("Above store and community pages.", "Mağaza ve topluluk sayfalarının üstünde."), w: "navigation url back forward buttons gezinme geri ileri tuş" },
           ] },
         { id: "friends", name: t("Friends", "Arkadaşlar"),
@@ -92,7 +96,7 @@
                 opts: [["Off", t("Off", "Kapalı")], ["Simple", t("Simple", "Sade")], ["Detailed", t("Detailed", "Ayrıntılı")]] },
               { c: "Big Picture", name: "Big Picture", desc: t("Game pages on the big screen.", "Büyük ekranda oyun sayfaları."), w: "controller tv big screen kumanda büyük ekran televizyon",
                 opts: [["Theme", "BAHADEX"], ["Steam", STEAM_OWN]],
-                more: [{ c: "Big Picture Trailer", name: t("Trailer in Big Picture", "Big Picture'da fragman"), desc: t("Y on the controller mutes and unmutes it.", "Kumandada Y sesini açar ve kapatır."), w: "video sound ses",
+                more: [{ c: "Big Picture Trailer", dep: (c) => (valueOf(c, "Big Picture") !== "Theme" ? t("Available when BAHADEX Big Picture is on.", "BAHADEX Big Picture açıkken etkin.") : ""), name: t("Trailer in Big Picture", "Big Picture'da fragman"), desc: t("Y on the controller mutes and unmutes it.", "Kumandada Y sesini açar ve kapatır."), w: "video sound ses",
                     opts: [["Off", t("Off", "Kapalı")], ["Muted", t("Muted", "Sessiz")], ["With Sound", t("With sound", "Sesli")]] }] },
           ] },
         { id: "care", name: t("Connections & upkeep", "Bağlantılar ve bakım"),
@@ -541,13 +545,14 @@
         return o ? o[1] : "";
     }
     const warnOf = (r) => r.kind === "hltb" && (plugin === "off" || plugin === "none");
-    function choices(c, r) {
+    function choices(c, r, off) {
         const v = nowIn(c, r), pic = PICS[r.c], g = mk("div", pic ? "tiles" : "seg");
         g.setAttribute("role", "group");
         g.setAttribute("aria-label", r.name);
         (pic ? pic[0] : r.opts).forEach((x) => {
             const on = x[0] === v, b = key(button((pic ? "tile" : "") + (on ? " is-on" : ""), pic ? null : x[1], () => (r.put ? r.put(x[0]) : set(r.c, x[0]))), r.c + "|" + x[0]);
             if (pic) { const p = mk("span", "pic"); p.append(pic[1](d, x[0])); b.append(p, mk("span", "", x[1])); }
+            if (off) b.disabled = true;
             b.setAttribute("aria-pressed", String(on));
             g.append(b);
         });
@@ -581,16 +586,18 @@
             return [f, ...dataRows("library"), ...dataRows("prices")];
         }
         return [choices(c, r)].concat(r.c === "Next Up" ? nextClear() : [], (r.more || []).filter((m) => !m.when || m.when(c)).map((m) => {
-            const l = mk("div", "line sub");
-            l.append(words(m.name, m.desc), m.kind === "select" ? pickOne(c, m) : choices(c, m));
+            const note = typeof m.dep === "function" ? m.dep(c) : "";
+            const l = mk("div", "line sub" + (note ? " is-dep-off" : ""));
+            l.append(words(m.name, m.desc, note), m.kind === "select" ? pickOne(c, m, !!note) : choices(c, m, !!note));
             return l;
         }));
     }
-    function pickOne(c, r) {
+    function pickOne(c, r, off) {
         const s = key(mk("select"), r.c);
         s.setAttribute("aria-label", r.name);
         Object.keys(c.defs[r.c].values).forEach((x) => { const o = mk("option", "", coin(x)); o.value = x; s.append(o); });
         s.value = valueOf(c, r.c);
+        if (off) s.disabled = true;
         s.addEventListener("change", () => set(r.c, s.value));
         return s;
     }
@@ -600,14 +607,14 @@
         if (r.pin) { const box = themes(c, r); box.dataset.row = idOf(r); return box; }
         if (r.kind === "clock" && !window.__sdClock) return [];
         if (r.kind === "welcome") return welcomeRow(r);
-        const id = idOf(r), box = mk("div", "r"), line = mk("div", "r-line"), turn = !!r.on || r.kind === "clock", on = r.on ? valueOf(c, r.c) === r.on : turn && window.__sdClock.get().on;
+        const id = idOf(r), depNote = typeof r.dep === "function" ? r.dep(c) : "", box = mk("div", "r" + (depNote ? " is-dep-off" : "")), line = mk("div", "r-line"), turn = !!r.on || r.kind === "clock", on = r.on ? valueOf(c, r.c) === r.on : turn && window.__sdClock.get().on;
         const isOpen = r.kind === "clock" ? on : !turn && (unfold === id || alone);
         const b = key(button("r-main", null, () => {
             if (r.on) set(r.c, on ? r.off : r.on);
             else if (turn) { window.__sdClock.set({ on: !on }); draw(); }
             else { unfold = unfold === id ? "" : id; draw(); }
         }), id);
-        b.append(words(r.name, r.desc));
+        b.append(words(r.name, r.desc, depNote));
         if (turn) {
             const s = mk("i", "sw" + (on ? " is-on" : ""));
             s.append(mk("i"));
@@ -653,10 +660,11 @@
             return n && n !== m[1] ? m[1] + " - " + n.charAt(0).toLocaleUpperCase("tr") + n.slice(1) + m[2] : v;
         } catch (e) { return v; }
     }
-    function words(name, desc) {
+    function words(name, desc, note) {
         const x = mk("div", "words");
         x.append(mk("div", "name", name));
         if (desc) x.append(mk("div", "dim", desc));
+        if (note) x.append(mk("div", "dep-note", note));
         return x;
     }
     function themes(c, r) {

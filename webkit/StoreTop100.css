@@ -185,8 +185,6 @@ html.sd-t100 {
 .sd-t100-fpop { width: 356px; padding: 14px; }
 .sd-t100-fpop.is-open { display: block; }
 .sd-t100-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--sp-muted); }
-.sd-t100-card .sd-sp-rbar-pct { display: inline-flex; align-items: center; gap: 5px; }
-.sd-t100-rpct { font-size: 11px; font-weight: 600; color: var(--sp-muted); font-variant-numeric: tabular-nums; }
 
 /* Ranked list (frameless layout matching StoreSpecials list view + # rank column) */
 .sd-sp-list.sd-t100-list {
@@ -245,8 +243,6 @@ html.sd-t100 {
 /* Card view additions */
 .sd-t100-media { position: relative; aspect-ratio: 616 / 353; overflow: hidden; background: var(--sp-sunk); }
 .sd-t100-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sd-t100-card .sd-sp-meta-rel { display: inline-flex; }
-.sd-t100-card .sd-sp-rbar-sub { display: flex; }
 .sd-t100-card .sd-t100-now { font-size: 17px; font-weight: 750; }
 .sd-t100-card.is-owned .sd-sp-card-in {
     border-color: var(--t100-own-edge);
@@ -289,7 +285,7 @@ html.sd-t100 {
 
 /* Skeletons & empty states */
 .sd-t100-skel-row { height: 76px; border-bottom: 1px solid color-mix(in srgb, var(--sp-edge) 50%, transparent); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sp-text) 4%, transparent), transparent); }
-#sd-sp-root .sd-t100-skel { height: auto; aspect-ratio: 616 / 640; }
+#sd-sp-root .sd-t100-skel { height: auto; aspect-ratio: 616 / 570; }
 .sd-t100-blank { padding: 52px 24px; border-radius: 13px; border: 1px solid var(--sp-edge); background: var(--sp-card); text-align: center; }
 .sd-t100-blank h2 { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: var(--sp-text); }
 .sd-t100-blank p { margin: 0 auto; max-width: 460px; font-size: 13.5px; line-height: 1.5; color: var(--sp-muted); }
@@ -497,13 +493,11 @@ html.sd-t100 {
 .sd-t100-yrcard-pic .sd-t100-card-rank { top: 6px; left: 6px; padding: 2px 6px; font-size: 11px; }
 .sd-t100-yrcard-pic .sd-sp-badges { top: 6px; right: 6px; left: auto; }
 .sd-t100-yrcard-b { padding: 9px 10px 10px; gap: 6px; }
-.sd-t100-yrcard-n { margin: 0; font-size: 13px; font-weight: 650; line-height: 1.25; color: var(--sp-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sd-t100-yrcard-f { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
-.sd-t100-yrcard-sc { font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
-.sd-t100-yrcard-pr { display: inline-flex; align-items: center; gap: 5px; }
-.sd-t100-yrcard .sd-t100-yrcard-pr .sd-t100-now { font-size: 13px; }
-.sd-t100-yrcard-pr .sd-sp-pct { font-size: 10.5px; padding: 1px 5px; }
-.sd-t100-yrskel { aspect-ratio: 616 / 470; border-radius: 11px; background: color-mix(in srgb, var(--sp-text) 5%, var(--sp-bg)); }
+.sd-t100-yrcard .sd-sp-name { font-size: 13px; }
+.sd-t100-yrcard .sd-sp-foot { min-height: 22px; }
+.sd-t100-yrcard .sd-t100-now { font-size: 14.5px; }
+.sd-t100-yrcard .sd-sp-pct { font-size: 10.5px; padding: 1px 5px; }
+.sd-t100-yrskel { aspect-ratio: 616 / 540; border-radius: 11px; background: color-mix(in srgb, var(--sp-text) 5%, var(--sp-bg)); }
 
 .sd-t100-tl-kpis { position: relative; z-index: 1; margin-top: 22px; }
 @media (prefers-reduced-motion: reduce) {

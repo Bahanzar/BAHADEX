@@ -89,10 +89,15 @@
         return v > 0 && v <= 100 ? Math.round(v) : 0;
     }
 
+    function relDate(appid) {
+        const ov = overview(appid);
+        return ov ? Number(ov.rt_original_release_date || ov.rt_steam_release_date || 0) : 0;
+    }
+
     /* OpenCritic, and Metacritic where Steam has none; null while critic scores are switched off. */
     const criticsOn = function () { return !!window.sdCritics && window.sdCritics.on(); };
-    function criticsOf(appid) { return window.sdCritics ? window.sdCritics.cached(appid) : null; }
-    function loadCritics(appid) { return window.sdCritics ? window.sdCritics.get(appid, metascore(appid)) : Promise.resolve(null); }
+    function criticsOf(appid) { return window.sdCritics ? window.sdCritics.cached(appid, relDate(appid)) : null; }
+    function loadCritics(appid) { return window.sdCritics ? window.sdCritics.get(appid, metascore(appid), relDate(appid)) : Promise.resolve(null); }
 
     function localReviews(appid) {
         const S = window.sdSteamScore, r = S && S.of(appid);
@@ -682,10 +687,42 @@
         }, function () {});
     }
 
+    let warmDone = false;
+    async function warmLibraryCritics() {
+        if (warmDone) return;
+        const C = window.sdCritics;
+        if (!C || typeof C.getMany !== "function" || !(await C.allowed())) return;
+        if (C.ready) await C.ready;
+        const O = (function () { try { return window.opener || window; } catch (e) { return window; } })();
+        const all = (O && O.appStore && O.appStore.allApps) || [];
+        if (!all.length) return;
+        const games = all.filter(function (a) { return a && a.app_type === 1 && a.appid > 0 && a.appid < SHORTCUT_APPID_MIN; });
+        if (!games.length) return;
+        warmDone = true;
+        const picked = [], seen = new Set();
+        const addTop = function (arr, limit) {
+            for (let i = 0; i < arr.length && picked.length < 100 && i < limit; i++) {
+                const a = arr[i];
+                if (seen.has(a.appid)) continue;
+                seen.add(a.appid);
+                const rel = Number(a.rt_original_release_date || a.rt_steam_release_date || 0);
+                if (!C.cached(a.appid, rel)) {
+                    const mc = a.metacritic_score > 0 && a.metacritic_score <= 100 ? Math.round(a.metacritic_score) : 0;
+                    picked.push({ id: a.appid, mc: mc, rel: rel });
+                }
+            }
+        };
+        addTop(games.filter(function (a) { return a.rt_last_time_played > 0; }).sort(function (a, b) { return b.rt_last_time_played - a.rt_last_time_played; }), 45);
+        addTop(games.filter(function (a) { return a.installed; }).sort(function (a, b) { return (b.minutes_playtime_forever || 0) - (a.minutes_playtime_forever || 0); }), 45);
+        addTop(games.filter(function (a) { return a.minutes_playtime_forever > 0; }).sort(function (a, b) { return b.minutes_playtime_forever - a.minutes_playtime_forever; }), 100);
+        if (picked.length) C.getMany(picked).catch(function () {});
+    }
+
     document.addEventListener("sd-setting", function (e) {
         if (!e.detail || e.detail.name !== "Critic Scores") return;
         const again = function () { document.querySelectorAll("." + BOX_CLASS + "[data-appid]").forEach(function (b) { b.removeAttribute("data-appid"); }); schedule(); };
-        if (e.detail.value === "Show") window.sdCritics.allowed().then(again); else setTimeout(again, 300);
+        if (e.detail.value === "Show") window.sdCritics.allowed().then(function (ok) { again(); if (ok) { warmDone = false; warmLibraryCritics(); } });
+        else setTimeout(again, 300);
     });
     ["sd-rating", "sd-rating-face", "sd-steam-score"].forEach(function (n) {
         document.addEventListener(n, function () {
@@ -755,4 +792,5 @@
     }).observe(document.documentElement, { childList: true, subtree: true });
 
     schedule();
+    setTimeout(function () { warmLibraryCritics(); }, 2600);
 })();

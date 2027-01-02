@@ -176,7 +176,7 @@
                 Object.keys(localStorage).forEach((k) => { if (/^sd-/.test(k)) localStorage.removeItem(k); });
                 localStorage.setItem("sd-web-reset-pending", "1");
             } catch (e) {}
-            const dbs = ["sd-store-hovermeta", "sd-wl-itad", "sd-top100"];
+            const dbs = ["sd-store-hovermeta", "sd-critics-db", "sd-wl-itad", "sd-top100"];
             let blocked = false;
             const jobs = dbs.map((n) => new Promise((res) => {
                 try {
@@ -203,7 +203,7 @@
         try {
             if (localStorage.getItem("sd-web-reset-pending") === "1") {
                 localStorage.removeItem("sd-web-reset-pending");
-                ["sd-store-hovermeta", "sd-wl-itad", "sd-top100"].forEach((n) => { try { indexedDB.deleteDatabase(n); } catch (e) {} });
+                ["sd-store-hovermeta", "sd-critics-db", "sd-wl-itad", "sd-top100"].forEach((n) => { try { indexedDB.deleteDatabase(n); } catch (e) {} });
             }
         } catch (e) {}
         try {

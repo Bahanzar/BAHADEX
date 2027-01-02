@@ -4,11 +4,19 @@
     if (location.hostname !== "store.steampowered.com" || window.sdGameData) return;
 
     const DB = "sd-store-hovermeta", V = 3;
-    const TTL = 24 * 3600e3, RETRY = 2 * 60e3, HT_OK = 14 * 86400e3, HT_NONE = 3 * 86400e3;
-    const mem = new Map(), pending = new Map();
+    const TTL_SCORED = 30 * 86400e3, TTL_NONE = 10 * 86400e3, TTL_NEW = 3 * 86400e3, NEW_WIN = 90 * 86400e3;
+    const RETRY = 2 * 60e3, HT_OK = 14 * 86400e3, HT_NONE = 3 * 86400e3, FAR = 20;
+    const mem = new Map(), pending = new Map(), smPending = new Map();
     try { localStorage.removeItem("sd-sm-as-v1"); localStorage.removeItem("sd-sm-itad-mc-v1"); indexedDB.deleteDatabase("sd-wl-itad"); } catch (e) {}
     const langCookie = (/\bSteam_Language=([^;]+)/i.exec(document.cookie || "") || [])[1] || "";
     const TR = /^tr\b|turkish/i.test(langCookie || document.documentElement.lang || navigator.language || "");
+
+    const relMs = (rel) => { const x = Number(rel || 0); return x > 0 ? (x < 1e12 ? x * 1000 : x) : 0; };
+    const ttlFor = (row, rel) => {
+        const rm = relMs(rel || (row && row.rel));
+        if (rm > 0 && Date.now() - rm < NEW_WIN) return TTL_NEW;
+        return row && (row.mc || row.oc) ? TTL_SCORED : TTL_NONE;
+    };
 
     let dbP = null;
     function db() {
@@ -46,9 +54,41 @@
             } catch (e) { res(null); }
         });
     }
+    async function readMany(ids) {
+        const out = new Map();
+        if (!ids.length) return out;
+        const d = await db();
+        if (!d) return out;
+        return new Promise((res) => {
+            try {
+                const tx = d.transaction("meta", "readonly"), st = tx.objectStore("meta");
+                for (let i = 0; i < ids.length; i++) {
+                    const id = ids[i], q = st.get(id);
+                    q.onsuccess = () => { if (q.result) out.set(id, q.result); };
+                }
+                tx.oncomplete = () => res(out);
+                tx.onerror = () => res(out);
+                tx.onabort = () => res(out);
+            } catch (e) { res(out); }
+        });
+    }
     async function save(row) {
         const d = await db();
         try { if (d) d.transaction("meta", "readwrite").objectStore("meta").put(row); } catch (e) {}
+    }
+    async function saveBatch(rows) {
+        if (!rows || !rows.length) return;
+        const d = await db();
+        if (!d) return;
+        return new Promise((res) => {
+            try {
+                const tx = d.transaction("meta", "readwrite"), st = tx.objectStore("meta");
+                for (let i = 0; i < rows.length; i++) st.put(rows[i]);
+                tx.oncomplete = () => res();
+                tx.onerror = () => res();
+                tx.onabort = () => res();
+            } catch (e) { res(); }
+        });
     }
 
     async function json(url, credentials) {
@@ -63,25 +103,65 @@
     const link = (u) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : "");
 
     const critics = () => (window.sdCritics && window.sdCritics.on() ? window.sdCritics : null);
-    async function scores(id, old) {
-        const C = window.sdCritics && (await window.sdCritics.allowed()) ? window.sdCritics : null, row = { k: id, v: V, mc: 0, mcUrl: "", mcSay: "", oc: 0, ocCnt: 0, ocUrl: "", ocSay: "", hltb: null, ht: 0, on: C ? 1 : 0, at: Date.now() };
-        if (old) { row.hltb = old.hltb; row.ht = old.ht; row.g = old.g; row.gt = old.gt; }
-        const s = await json("https://store.steampowered.com/api/appdetails?appids=" + id + "&filters=metacritic", "same-origin");
-        let failed = !s;
-        const m = s && s[id] && s[id].success && s[id].data && s[id].data.metacritic;
-        if (m) row.mc = n(m.score);
-        if (C && s) {
-            const c = await C.get(id, row.mc);
-            if (!c) failed = true;
-            else {
-                if (!row.mc && c.mc) { row.mc = c.mc; row.mcSay = C.say.mc(c); }
-                Object.assign(row, { mcUrl: link(c.mcUrl), oc: c.oc, ocCnt: c.ocCnt || 0, ocUrl: link(c.ocUrl), ocSay: C.say.oc(c) });
-            }
+
+    function buildRow(id, old, C, c, steamMc, steamOk, rel) {
+        const rm = relMs(rel || (old && old.rel));
+        const row = { k: id, v: V, mc: 0, mcUrl: "", mcSay: "", oc: 0, ocCnt: 0, ocUrl: "", ocSay: "", hltb: null, ht: 0, on: C ? 1 : 0, sm: steamOk ? 1 : 0, at: Date.now() };
+        if (rm) row.rel = rm;
+        if (old) {
+            row.hltb = old.hltb || null; row.ht = old.ht || 0; row.g = old.g; row.gt = old.gt;
+            if (!steamOk && old.sm === 1) { row.sm = 1; if (old.mc > 0 && !old.mcSay) row.mc = old.mc; }
         }
-        if (failed) row.at = Date.now() - TTL + RETRY;
+        if (steamMc > 0) { row.mc = steamMc; row.mcSay = ""; }
+        if (c) {
+            if (!row.mc && c.mc) { row.mc = c.mc; row.mcSay = C ? C.say.mc(c) : ""; }
+            Object.assign(row, { mcUrl: link(c.mcUrl), oc: c.oc || 0, ocCnt: c.ocCnt || 0, ocUrl: link(c.ocUrl), ocSay: C ? C.say.oc(c) : "" });
+        }
+        if (steamMc > 0 && row.oc > 0 && Math.abs(steamMc - row.oc) > FAR) row.oc = 0;
+        return row;
+    }
+
+    async function fetchSteamMc(id) {
+        const s = await json("https://store.steampowered.com/api/appdetails?appids=" + id + "&filters=metacritic", "same-origin");
+        if (!s) return { ok: false, mc: 0 };
+        const m = s[id] && s[id].success && s[id].data && s[id].data.metacritic;
+        return { ok: true, mc: m ? n(m.score) : 0 };
+    }
+
+    /* Parallel fetch: Wikidata/PCGamingWiki does not wait behind Steam appdetails. */
+    async function scores(id, old, rel, wantSteamMc) {
+        const C = window.sdCritics && (await window.sdCritics.allowed()) ? window.sdCritics : null;
+        const needSteam = wantSteamMc !== false || !C;
+        const [st, c] = await Promise.all([
+            needSteam ? fetchSteamMc(id) : Promise.resolve({ ok: false, mc: 0 }),
+            C ? C.get(id, 0, rel) : Promise.resolve(null),
+        ]);
+        const row = buildRow(id, old, C, c, st.mc, st.ok, rel);
+        const failed = (needSteam && !st.ok && !c) || (!!C && !c && !st.ok);
+        if (failed) row.at = Date.now() - ttlFor(row, rel) + RETRY;
         else save(row);
         mem.set(id, row);
         return row;
+    }
+
+    /* Fill Steam Metacritic lazily for a single hovered/opened game that came from bulk prefetch with mc=0. */
+    function fillSteamMc(id, base, late) {
+        if (smPending.has(id)) return smPending.get(id);
+        const p = fetchSteamMc(id).then((st) => {
+            if (!st.ok) return base;
+            const cur = mem.get(id) || base;
+            const row = Object.assign({}, cur, { sm: 1 });
+            if (st.mc > 0) {
+                row.mc = st.mc; row.mcSay = "";
+                if (row.oc > 0 && Math.abs(st.mc - row.oc) > FAR) row.oc = 0;
+            }
+            mem.set(id, row);
+            save(row);
+            if (late && st.mc > 0) { try { late(row); } catch (e) {} }
+            return row;
+        }).catch(() => base).finally(() => smPending.delete(id));
+        smPending.set(id, p);
+        return p;
     }
 
     const line = [], askers = new Map(), nope = new Set();
@@ -145,7 +225,7 @@
                     ht: Date.now(),
                 });
                 mem.set(id, row);
-                if (Date.now() - row.at < TTL - RETRY) save(row);
+                if (Date.now() - row.at < ttlFor(row) - RETRY) save(row);
                 calls.forEach((f) => { try { f(row); } catch (e) {} });
                 if (!j.fromCache) await new Promise((r) => setTimeout(r, 250));
             }
@@ -162,27 +242,89 @@
         work();
     }
 
-    const fresh = (row, maxAge) => !!row && row.v === V && Date.now() - row.at < (maxAge || TTL) && (row.on === 1 || !critics());
+    const fresh = (row, maxAge, rel) => !!row && row.v === V && Date.now() - row.at < (maxAge || ttlFor(row, rel)) && (row.on === 1 || !critics());
+
     async function get(appid, o) {
         const id = Number(appid), opt = o || {};
         if (!id) return null;
         let row = mem.get(id);
-        if (!fresh(row, opt.maxAge)) {
+        if (!fresh(row, opt.maxAge, opt.rel)) {
             if (!pending.has(id)) {
                 pending.set(id, (async () => {
                     try {
                         const kept = await read("get", id);
                         const old = kept && kept.v === V ? kept : null;
-                        if (fresh(old, opt.maxAge)) { mem.set(id, old); return old; }
-                        return await scores(id, old);
+                        if (fresh(old, opt.maxAge, opt.rel)) { mem.set(id, old); return old; }
+                        return await scores(id, old, opt.rel, opt.steamMc);
                     } catch (e) { return null; } finally { pending.delete(id); }
                 })());
             }
             row = await pending.get(id);
         }
+        if (row && !row.mc && !row.sm && opt.steamMc !== false) {
+            if (opt.late) fillSteamMc(id, row, opt.late);
+            else row = await fillSteamMc(id, row, null);
+        }
         if (row && opt.times !== false && !timesOk(row)) times(id, opt.late);
         return row;
     }
+
+    /* Bulk-load critic scores for up to 100+ games in 1-2s via Wikidata/PCGamingWiki without blocking on Steam appdetails. */
+    async function prefetch(items, o) {
+        const opt = o || {}, hits = new Map();
+        if (!Array.isArray(items) || !items.length) return hits;
+        const list = [], seen = new Set();
+        for (let i = 0; i < items.length; i++) {
+            const raw = items[i];
+            const id = Number(typeof raw === "object" && raw ? raw.id : raw);
+            if (!Number.isInteger(id) || id <= 0 || seen.has(id)) continue;
+            seen.add(id);
+            list.push({ id, rel: relMs(typeof raw === "object" && raw ? raw.rel : 0) });
+        }
+        if (!list.length) return hits;
+
+        const needDb = [];
+        for (let i = 0; i < list.length; i++) {
+            if (!mem.has(list[i].id)) needDb.push(list[i].id);
+        }
+        const fromDb = needDb.length ? await readMany(needDb) : new Map();
+        const oldById = new Map(), missing = [];
+        for (let i = 0; i < list.length; i++) {
+            const it = list[i];
+            const cur = mem.get(it.id) || fromDb.get(it.id) || null;
+            const old = cur && cur.v === V ? cur : null;
+            if (old) oldById.set(it.id, old);
+            if (fresh(old, null, it.rel)) {
+                mem.set(it.id, old);
+                hits.set(it.id, old);
+            } else {
+                missing.push(it);
+            }
+        }
+        if (hits.size && opt.onBatch) { try { opt.onBatch(hits); } catch (e) {} }
+        if (!missing.length) return hits;
+
+        const C = window.sdCritics && (await window.sdCritics.allowed()) ? window.sdCritics : null;
+        if (!C || typeof C.getMany !== "function") return hits;
+        const got = await C.getMany(missing.map((it) => ({ id: it.id, mc: 0, rel: it.rel })));
+        if (!got || !got.size) return hits;
+
+        const updated = new Map(), toSave = [];
+        for (let i = 0; i < missing.length; i++) {
+            const it = missing[i], c = got.get(it.id);
+            if (!c) continue;
+            const old = oldById.get(it.id) || null;
+            const row = buildRow(it.id, old, C, c, 0, false, it.rel);
+            mem.set(it.id, row);
+            hits.set(it.id, row);
+            updated.set(it.id, row);
+            toSave.push(row);
+        }
+        if (toSave.length) saveBatch(toSave);
+        if (updated.size && opt.onBatch) { try { opt.onBatch(updated); } catch (e) {} }
+        return hits;
+    }
+
     /* Without the last part, popular games come from a cache that pages are not allowed to read. */
     async function players(id) {
         const j = await json("https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1?appid=" + id + "&t=" + Date.now(), "omit");
@@ -313,6 +455,6 @@
         return tagLoadP;
     }
 
-    window.sdGameData = { get, all, players, play, lift, viewMenu, tags, tagsSync, foldTag };
+    window.sdGameData = { get, prefetch, fresh, all, players, play, lift, viewMenu, tags, tagsSync, foldTag };
     document.dispatchEvent(new CustomEvent("sd-gamedata"));
 })();

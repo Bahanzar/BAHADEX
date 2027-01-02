@@ -609,6 +609,10 @@
         put(body, h);
         watch();
         detail(show);
+        const bulk = show.map((r) => ({ id: r.id, rel: r.t }));
+        const warm = () => window.sdGameData && window.sdGameData.prefetch && window.sdGameData.prefetch(bulk);
+        if (window.sdGameData) warm();
+        else document.addEventListener("sd-gamedata", warm, { once: true });
     }
 
     /* Pictures and descriptions only for the games on the page */

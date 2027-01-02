@@ -19,7 +19,7 @@
     --bx-ingame: #90ba3c;
     --bx-online: #57cbde;
     --bx-offline: #898989;
-    --sd-focus: color-mix(in srgb, var(--accent, #785589) 80%, #fff);
+    --sd-focus: oklch(from var(--accent, #785589) clamp(0.74, calc(l + 0.16), 0.92) min(c, 0.22) h);
     --sd-lit: var(--bx-text-2);
     --sd-lit-2: var(--bx-text-3);
 }

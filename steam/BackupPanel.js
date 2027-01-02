@@ -238,7 +238,7 @@
     async function cacheSize() {
         let n = 0;
         CACHE_LS.forEach((k) => { const v = lsGet(k); if (v) n += v.length; });
-        for (const [db, store] of [["sd-cache", "kv"], ["sd-media", "thumbs"], ["sd-cf-thumbs", "t"]]) {
+        for (const [db, store] of [["sd-cache", "kv"], ["sd-critics-db", "scores"], ["sd-media", "thumbs"], ["sd-cf-thumbs", "t"]]) {
             const d = await idbOpen(db);
             if (!d) continue;
             try {
@@ -250,7 +250,7 @@
                             const cur = c.result;
                             if (!cur) { res(s); return; }
                             const v = cur.value;
-                            s += typeof v === "string" ? v.length : (v && typeof v.d === "string" ? v.d.length : 0) || (v && v.size) || (v && v.blob && v.blob.size) || 0;
+                            s += typeof v === "string" ? v.length : (v && typeof v.d === "string" ? v.d.length : 0) || (v && v.size) || (v && v.blob && v.blob.size) || (v && typeof v === "object" ? JSON.stringify(v).length : 0);
                             cur.continue();
                         };
                         c.onerror = () => res(s);
@@ -271,7 +271,7 @@
             lsDel(k);
             if (C && C.keys && C.keys.indexOf(k) >= 0) { try { C.removeItem(k); } catch (e) {} }
         });
-        for (const [db, store] of [["sd-cache", "kv"], ["sd-media", "thumbs"], ["sd-cf-thumbs", "t"]]) {
+        for (const [db, store] of [["sd-cache", "kv"], ["sd-critics-db", "scores"], ["sd-media", "thumbs"], ["sd-cf-thumbs", "t"]]) {
             const d = await idbOpen(db);
             if (!d) continue;
             try {

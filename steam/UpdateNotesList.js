@@ -1,6 +1,30 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.8.3-beta",
+        top: [
+            { en: ["Modern Steam Profile & toggle", "Full-canvas profile backgrounds behind frosted-glass cards, integrated Player Highlights (member age, playtime, perfect games, top 3 most played), pure-image showcases, fading Currently In-Game banner, square-icon 2-week Recent Activity, and a 3-group sidebar menu — switchable back to Steam anytime."],
+              tr: ["Modern Steam Profili ve ayar seçeneği", "Tüm ekranda yaşayan profil arka planları, üst kartta bütünleşik Oyuncu Özeti, saf görsel vitrinler, eriyen görselli Şu An Oyunda şeridi, kare ikonlu son 2 haftalık Son Aktiviteler ve 3 gruplu sağ menü — istenirse tek tıkla klasik Steam profiline dönülebilir."] },
+            { en: ["Redesigned 2-column Achievement Statistics", "All-time career curve with clean dense plotting and clickable records, frameless Calendar, plus a 416 px accordion rail with Library Progress, Completion Distribution, Rarity, Milestones, and Franchises & Genre radar — zero extra network calls."],
+              tr: ["Yeni 2 sütunlu Başarım İstatistikleri", "Tüm zamanlar kariyer eğrisi, tıklanabilir günlük/aylık rekorlar, çerçevesiz Takvim ve sağda 416 px akordeon sütununda Kütüphane İlerlemesi, Tamamlama Dağılımı, Nadirlik, Kilometre Taşları ile Seriler & Tür radarı — sıfır ek ağ isteğiyle."] },
+            { en: ["Instant Critic Scores database & faster Library scroll", "Unlimited per-game IndexedDB (sd-critics-db) with 100-game parallel loading across Store and Library, plus scroll layout fixes and 15 off-page stylesheets disabled when inactive for higher All Games FPS."],
+              tr: ["Anında Eleştirmen Puanları ve daha hızlı kütüphane kaydırma", "Oyun başına sınırsız yerel IndexedDB (sd-critics-db) ve 100'lü paralel yükleme ile mağaza ve kütüphanede anında basın notları; kaydırma düzen iyileştirmesi ve 15 sayfa dışı CSS kapatmasıyla Tüm Oyunlar'da daha yüksek FPS."] },
+        ],
+        fresh: [
+            ["Game page: live 3-tier download progress indicator beside PAUSE / ... (real transfer size, %, speed, ETA; click to open Downloads) and angled 3D showcase box cover with smooth Y-axis scroll rotation (2D on Zoom / Off)", "Oyun sayfası: DURAKLAT / ... yanında canlı 3 katmanlı indirme göstergesi (gerçek ağ boyutu, %, hız, kalan süre; tıklayınca İndirmeler açılır) ve kaydırmayla Y ekseninde dönen açılı 3D vitrin kutusu (Büyüt/Kapalı modda düz 2D)"],
+            ["Side menu: right-click Store, Library, Community or Profile in wide or narrow mode to open a quick-jump menu for that section's subpages", "Yan menü: hem geniş hem dar modda Mağaza, Kütüphane, Topluluk veya Profil sekmesine sağ tıklayarak o bölümün alt sayfalarına hızlı atlama menüsü açılabilir"],
+        ],
+        better: [
+            ["Store cards: Top 100 and Games You Missed now share the same clean resting look as Store Home, Specials and Wishlist, removing the confusing extra % badge and showing the weighted 10-point score on hover", "Mağaza kartları: En İyi 100 ve Kaçırdığın Oyunlar kartları durağan hâlde diğer tüm mağaza sayfalarıyla eşitlendi; kafa karıştıran ek % etiketi kaldırıldı, detaylar hover'da 10'luk ağırlıklı puan olarak açılıyor"],
+            ["Accent contrast protection: Custom and Windows accent colors now enforce mathematical WCAG contrast automatically on Dark and Light themes", "Vurgu kontrast koruması: Özel ve Windows vurgu renklerinde koyu ve Light temalarda otomatik matematiksel WCAG kontrast koruması eklendi"],
+            ["Settings & Last 2 Weeks: linked settings now show contextual helper pills and disabled states when inactive, and Last 2 Weeks header links use soft glass hover pills", "Ayarlar ve Son 2 Hafta: birbirine bağlı ayarlara bağlamsal bilgi hapı ve pasif durum eklendi; Son 2 Hafta üst düğmeleri yumuşak cam hap hover stiline geçirildi"],
+        ],
+        fixed: [
+            ["Profile: cleared black header boxes and dotted outlines on special Points Shop themes, and fixed Favorite Game title/badge overlap", "Profil: özel Puan Dükkânı temalarındaki siyah üst kutu ve noktalı dış çizgiler ile Favori Oyun kartındaki başlık/rozet üst üste binmesi giderildi"],
+            ["Library cover hover: cleared stale cover coordinate cache after changing settings", "Kütüphane kapak hareketi: ayar değişikliklerinden sonra kalan eski kapak koordinat önbelleği temizlendi"],
+        ],
+    },
+    {
         v: "0.8.2-beta.2",
         fixed: [
             ["Library (Recently Played): fixed the wide horizontal Recently Played card receiving the vertical-cover 3D box / zoom effect and Play button, keeping its playtime footer bar clean and unclipped", "Kütüphane (Son Oynananlar): geniş yatay Son Oynananlar kartına dikey kapak 3D kutu / büyütme efekti ve Oyna düğmesi uygulanması düzeltildi; oynama süresi alt şeridi artık kesilmeden ve taşmadan görünüyor"],

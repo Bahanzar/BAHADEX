@@ -1,4 +1,4 @@
-# BAHADEX guide (0.8.2 beta.2)
+# BAHADEX guide (0.8.3 beta)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 
@@ -200,7 +200,7 @@ Steam's own **Friend Activity** page is the same Friends tab, with the same sett
     - You can also drag a tab out of the panel. If Steam is set to open each chat in a new window (Steam Settings → Friends & Chat), chats keep opening in windows.
     - Right-click the Friends & Chat button to open the list in its own window.
 - Point at a friend to open their card: what they are playing, how many games they have, their most played games and the games you share. If Steam has a ban on record, the card says so. If Steam doesn't answer, it says "Bans not checked".
-- Profile pages show the profile's background as a band at the top, with the content on readable cards below.
+- Profile pages (**BAHADEX Settings → Store → Profile page: Modern / Steam's own**, default Modern) let the profile's animated or static background fill the canvas behind frosted glass cards, with a unified hero card, a Player Highlights strip (account age, total playtime, perfect games and top 3 most played), pixel-aligned showcases with clickable header stats, and a sticky right sidebar with minimal Recent Activity and a Wishlist count link. Switch to **Steam's own** at any time to restore Steam's stock profile page.
 
 ## Year in Review
 

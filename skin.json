@@ -787,6 +787,24 @@
                 "Classic": {}
             }
         },
+        "Profile Page": {
+            "tab": "Store",
+            "description": "Steam profile pages: BAHADEX modern glass layout or Steam's own layout.",
+            "default": "Modern",
+            "values": {
+                "Modern": {
+                    "TargetCss": {
+                        "affects": ["^https://steamcommunity\\.com/(id|profiles)/[^/?#]+/?([?#].*)?$"],
+                        "src": "webkit/ProfilePage.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^https://steamcommunity\\.com/(id|profiles)/[^/?#]+/?([?#].*)?$"],
+                        "src": "webkit/ProfilePage.js"
+                    }
+                },
+                "Steam": {}
+            }
+        },
         "Store Width": {
             "tab": "Store",
             "description": "In a wide window the theme's store pages use more of the room.",
@@ -1725,10 +1743,6 @@
             "TargetJs": "webkit/FriendActivity.js"
         },
         {
-            "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/?#]+/?([?#].*)?$",
-            "TargetCss": "webkit/ProfilePage.css"
-        },
-        {
             "MatchRegexString": "^https://steamcommunity\\.com/(id|profiles)/[^/]+/home.*",
             "TargetCss": "webkit/ActivityPage.css",
             "TargetJs": "webkit/ActivityPage.js"
@@ -1861,5 +1875,5 @@
     "name": "BAHADEX",
     "splash_image": "https://raw.githubusercontent.com/Bahanzar/BAHADEX/assets/library.webp",
     "tags": ["Dark", "Light", "OLED", "Redesign", "Customizable"],
-    "version": "0.8.2-beta.2"
+    "version": "0.8.3-beta"
 }

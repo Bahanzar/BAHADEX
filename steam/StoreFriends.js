@@ -226,6 +226,144 @@
         } catch (e) { return null; }
     }
 
+    const onProfile = () => {
+        try {
+            const m = O.MainWindowBrowserManager, at = (u) => /^https:\/\/steamcommunity\.com\/(id|profiles)\/[^/?#]+\/?([?#].*)?$/.test(String(u || ""));
+            return at(m.m_URL) || at(m.m_URLRequested);
+        } catch (e) { return false; }
+    };
+    async function arrivedProfile() {
+        for (let i = 0; i < 12; i++) {
+            if (onProfile()) return true;
+            await new Promise((r) => setTimeout(r, 250));
+        }
+        return onProfile();
+    }
+    const OG = '"Player.GetOwnedGames#1"';
+    function appIconHash(id) {
+        try {
+            const ov = O.appStore && typeof O.appStore.GetAppOverviewByAppID === "function" && O.appStore.GetAppOverviewByAppID(Number(id));
+            const h = ov && typeof ov.icon_hash === "string" ? ov.icon_hash.trim() : "";
+            return /^[0-9a-f]{32,64}$/i.test(h) ? h : "";
+        } catch (e) { return ""; }
+    }
+    async function profileStats(sid, recentIds) {
+        if (!/^\d{17}$/.test(String(sid || ""))) return { ok: false };
+        const wantIds = Array.isArray(recentIds)
+            ? recentIds.map(Number).filter((n) => Number.isInteger(n) && n > 0).slice(0, 6)
+            : [];
+        const wantSet = new Set(wantIds);
+        const ownSid = (() => {
+            try { return String((O.App && O.App.m_CurrentUser && O.App.m_CurrentUser.strSteamID) || ""); } catch (e) { return ""; }
+        })();
+        if (ownSid && sid === ownSid) {
+            try {
+                const cs = O.collectionStore;
+                const col = (cs && (cs.allGamesCollection || (typeof cs.GetCollection === "function" && cs.GetCollection("type-games")))) || null;
+                const all = (col && Array.isArray(col.allApps)) ? col.allApps : [];
+                let totalMins = 0, playedGames = 0;
+                const top = [];
+                const recent2w = {};
+                const recentIcons = {};
+                all.forEach((a) => {
+                    if (!a || a.appid >= 0x80000000 || a.app_type === 1073741824) return;
+                    const id = Number(a.appid);
+                    const m = Number(a.minutes_playtime_forever) || 0;
+                    const m2 = Number(a.minutes_playtime_last_two_weeks) || 0;
+                    if (m2 > 0) {
+                        recent2w[id] = m2;
+                        if (typeof a.icon_hash === "string" && /^[0-9a-f]{32,64}$/i.test(a.icon_hash)) recentIcons[id] = a.icon_hash;
+                    }
+                    if (m > 0) {
+                        totalMins += m;
+                        playedGames++;
+                        top.push({ appid: id, name: String(a.display_name || ""), mins: m });
+                    }
+                });
+                wantIds.forEach((id) => {
+                    if (!recentIcons[id]) { const h = appIconHash(id); if (h) recentIcons[id] = h; }
+                });
+                top.sort((a, b) => b.mins - a.mins);
+                let perfectGames = 0;
+                try {
+                    const mc = O.appAchievementProgressCache && O.appAchievementProgressCache.m_achievementProgress && O.appAchievementProgressCache.m_achievementProgress.mapCache;
+                    if (mc && typeof mc.forEach === "function") {
+                        mc.forEach((v) => {
+                            const u = Number(v && v.unlocked) || 0, n = Number(v && v.total) || 0;
+                            if (n > 0 && u >= n) perfectGames++;
+                        });
+                    }
+                } catch (e) {}
+                return {
+                    ok: true,
+                    totalHours: Math.round(totalMins / 60),
+                    playedGames,
+                    perfectGames,
+                    recent2w,
+                    recentIcons,
+                    top3: top.slice(0, 3).map((g) => ({ appid: g.appid, name: g.name, hrs: Math.round(g.mins / 60) })),
+                };
+            } catch (e) { return { ok: false }; }
+        }
+        const key = "ps:" + sid;
+        const hit = fresh(key);
+        if (hit) {
+            if (wantIds.length) {
+                const icons = Object.assign({}, hit.recentIcons || {});
+                wantIds.forEach((id) => { if (!icons[id]) { const h = appIconHash(id); if (h) icons[id] = h; } });
+                return Object.assign({}, hit, { recentIcons: icons });
+            }
+            return hit;
+        }
+        try {
+            const o = await call("og", OG, "GetOwnedGames", "CPlayer_GetOwnedGames_Request", (b) => {
+                b.set_steamid(sid);
+                b.set_include_appinfo(true);
+                b.set_include_played_free_games(true);
+            });
+            const list = Array.isArray(o && o.games) ? o.games : [];
+            let totalMins = 0, playedGames = 0;
+            const played = [];
+            const recent2w = {};
+            const recentIcons = {};
+            list.forEach((g) => {
+                const id = Number(g && g.appid) || 0;
+                const m = Number(g && g.playtime_forever) || 0;
+                const m2 = Number(g && g.playtime_2weeks) || 0;
+                const ih = typeof (g && g.img_icon_url) === "string" ? g.img_icon_url.trim() : "";
+                if (m2 > 0) recent2w[id] = m2;
+                if ((m2 > 0 || wantSet.has(id)) && /^[0-9a-f]{32,64}$/i.test(ih)) recentIcons[id] = ih;
+                if (m > 0) {
+                    totalMins += m;
+                    playedGames++;
+                    played.push({ appid: id, name: String(g.name || ""), mins: m });
+                }
+            });
+            wantIds.forEach((id) => {
+                if (!recentIcons[id]) { const h = appIconHash(id); if (h) recentIcons[id] = h; }
+            });
+            played.sort((a, b) => b.mins - a.mins);
+            const v = {
+                ok: true,
+                totalHours: Math.round(totalMins / 60),
+                playedGames,
+                perfectGames: 0,
+                recent2w,
+                recentIcons,
+                top3: played.slice(0, 3).map((g) => ({ appid: g.appid, name: g.name, hrs: Math.round(g.mins / 60) })),
+            };
+            cache.set(key, { at: Date.now(), v });
+            return v;
+        } catch (e) {
+            if (wantIds.length) {
+                const recentIcons = {};
+                wantIds.forEach((id) => { const h = appIconHash(id); if (h) recentIcons[id] = h; });
+                if (Object.keys(recentIcons).length) return { ok: true, totalHours: 0, playedGames: 0, perfectGames: 0, recent2w: {}, recentIcons, top3: [] };
+            }
+            return { ok: false };
+        }
+    }
+
     const seen = new WeakSet();
     function answer(br, raw) {
         let p = null;
@@ -236,6 +374,10 @@
         if (p.op === "geo") { const g = geo(); reply(g ? { ok: true, geo: g } : { ok: false }); return; }
         if (p.op === "pc") { pc().then(reply, () => reply({ ok: false })); return; }
         if (p.op === "user") { userCard(p).then(reply, () => reply({ ok: false })); return; }
+        if (p.op === "profileStats") {
+            (onProfile() ? Promise.resolve(true) : arrivedProfile()).then((ok) => (ok ? profileStats(p.steamid, p.recentIds) : { ok: false })).then(reply, () => reply({ ok: false }));
+            return;
+        }
         if (p.op === "playtime") {
             (onStore() ? Promise.resolve(true) : arrived()).then((ok) => {
                 const pt = ok ? playtime() : null;

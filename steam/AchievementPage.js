@@ -18,6 +18,7 @@ const TR = /^(turkish|tr)/i.test(lang);
 const NUM = TR ? "tr-TR" : "en-US";
 const T = TR ? {
   title: "Başarım İstatistikleri", sub: "Zaman içindeki ilerlemen", close: "Kapat",
+  tabOverview: "Genel Bakış", tabMilestones: "Kilometre Taşları",
   overall: "Genel ilerleme", overallSub: (a, b) => a.toLocaleString(NUM) + " / " + b.toLocaleString(NUM) + " başarım",
   perfect: "Mükemmel oyunlar", perfectSub: (n) => (n > 0 ? "+" + n : "0") + " bu yıl",
   rareTotalSub: (n) => n.toLocaleString(NUM) + " nadir (<%10)",
@@ -25,17 +26,21 @@ const T = TR ? {
   play: "Toplam oyun süresi", playSub: (n) => n.toLocaleString(NUM) + " oyunda", hours: "sa",
   playAch: (h, n) => "Başarımlı oyunlarda " + h.toLocaleString(NUM) + " sa (" + n.toLocaleString(NUM) + " oyun)",
   timeline: "Başarım grafiği",
-  tlDaily: "Günlük", tlTotal: "Toplam",
-  last30: "Son 30 gün", month: "Ay", allYear: "Tüm yıl", year: "Yıl",
+  tlDaily: "Günlük", tlMonthly: "Aylık", tlTotal: "Toplam",
+  last30: "Son 30 gün", allTime: "Tüm zamanlar", month: "Ay", allYear: "Tüm yıl", year: "Yıl",
   allGames: "Tüm oyunlar", gameFilter: "Oyun seç",
   tlSummary: (u, g, d) => u.toLocaleString(NUM) + " açılış · " + g.toLocaleString(NUM) + " oyun · " + d.toLocaleString(NUM) + " aktif gün",
   tlSummaryOne: (u, d) => u.toLocaleString(NUM) + " açılış · " + d.toLocaleString(NUM) + " aktif gün",
   tlLast: (d) => "Son açılış: " + d,
   tlActive: (n) => n.toLocaleString(NUM) + " aktif gün",
   tlPeak: (d, n) => "Zirve: " + d + " (+" + n.toLocaleString(NUM) + ")",
+  tlDailyRec: (d, n) => "Günlük rekor: " + d + " (+" + n.toLocaleString(NUM) + ")",
+  tlMonthRec: (m, n) => "Aylık rekor: " + m + " (+" + n.toLocaleString(NUM) + ")",
   tlRare: (n) => n.toLocaleString(NUM) + " nadir",
   tlNone: "Bu dönemde açılan başarım yok",
   tlPickHint: "Detay için grafikteki bir güne tıkla",
+  tlPickMonthHint: "Detay için grafikteki bir aya tıkla",
+  tlZoomMonth: "Ayı aç →",
   tlTipGames: (n) => n + " oyun",
   tlTipUnlocks: (n) => "+" + n.toLocaleString(NUM) + " açılış",
   tlDayUnlocks: (n) => n.toLocaleString(NUM) + " açılış",
@@ -43,6 +48,7 @@ const T = TR ? {
   unlocks: "açılış", nothing: "Bu dönemde açılış yok",
   library: "Kütüphane ilerlemesi", games: (n) => n.toLocaleString(NUM) + " oyun",
   cats: ["Mükemmel", "Neredeyse bitti", "Devam ediyor", "Başlanmadı"],
+  distTitle: "Tamamlama dağılımı", distSub: "Başladığın oyunların tamamlama yüzdesine göre dağılımı · Filtrelemek için tıkla", distClear: "Filtreyi kaldır",
   libSearch: "Oyun ara…",
   libSortLeft: "Kalan", libSortPct: "%", libSortRecent: "Son",
   left: "kaldı",
@@ -68,8 +74,28 @@ const T = TR ? {
   scanning: (a, b) => "Başarımlar okunuyor… " + a + " / " + b, scanned: "Güncel",
   last: "Son kontrol: ", never: "Henüz kontrol edilmedi", again: "Yeniden kontrol et",
   empty: "Henüz başarım açtığın bir oyun yok.",
+  navTimeline: "Grafik", navCalendar: "Takvim", navLibrary: "Kütüphane", navRarity: "Nadirlik", navMilestones: "Kilometre Taşları", navProfile: "Seriler & Türler",
+  secExpand: "Bölümü aç", secCollapse: "Bölümü daralt",
+  secNextPill: (n, left) => "Sıradaki #" + n.toLocaleString(NUM) + " · " + left.toLocaleString(NUM) + " kaldı",
+  secAlmostPill: (n) => n.toLocaleString(NUM) + " neredeyse bitti",
+  msTabAch: "Dönüm noktaları", msTabPerf: "Mükemmel",
+  profTabSer: "Seriler", profTabGen: "Türler",
+  msPerfTitle: "Mükemmel oyunlar", msPerfSub: (n) => "Kronolojik %100 tamamlama sırası · " + n.toLocaleString(NUM) + " oyun",
+  msPerfEmpty: "Henüz %100 tamamladığın bir oyun yok.",
+  msAchTitle: "Başarım dönüm noktaları", msAchSub: (n) => "Kariyerindeki kilometre taşları · " + n.toLocaleString(NUM) + " zaman damgalı başarım",
+  msNext: "Sıradaki hedef", msToGo: (n) => n.toLocaleString(NUM) + " kaldı",
+  msUntimed: (n) => n.toLocaleString(NUM) + " zaman damgasız eski başarım kronolojik sıraya dahil edilmedi.",
+  msNewest: "En yeni", msOldest: "En eski", msNoDate: "Tarih bilinmiyor",
+  profTitle: "Seriler ve tür profili", profSub: "Kütüphanendeki en çok öne çıkan seriler ve türler",
+  profSeries: "Öne çıkan seriler", profGenres: "Türlere göre profil",
+  profByAch: "Başarım", profByPlay: "Oynama süresi",
+  profNoSeries: "Henüz yerel seri verisi bulunamadı.", profNoGenres: "Henüz yerel tür verisi bulunamadı.",
+  profSeriesMeta: (g, p) => g.toLocaleString(NUM) + " oyun" + (p > 0 ? " · ★ " + p : ""),
+  profAchCnt: (n) => n.toLocaleString(NUM) + " başarım",
+  profHrs: (h) => h.toLocaleString(NUM) + " sa",
 } : {
   title: "Achievement Statistics", sub: "Your progress over time", close: "Close",
+  tabOverview: "Overview", tabMilestones: "Milestones",
   overall: "Overall progress", overallSub: (a, b) => a.toLocaleString(NUM) + " of " + b.toLocaleString(NUM) + " achievements",
   perfect: "Perfect games", perfectSub: (n) => (n > 0 ? "+" + n : "0") + " this year",
   rareTotalSub: (n) => n.toLocaleString(NUM) + " rare (<10%)",
@@ -77,17 +103,21 @@ const T = TR ? {
   play: "Total playtime", playSub: (n) => "In " + n.toLocaleString(NUM) + " games", hours: "h",
   playAch: (h, n) => h.toLocaleString(NUM) + " h in games with achievements (" + n.toLocaleString(NUM) + ")",
   timeline: "Achievement timeline",
-  tlDaily: "Daily", tlTotal: "Total",
-  last30: "Last 30 days", month: "Month", allYear: "All year", year: "Year",
+  tlDaily: "Daily", tlMonthly: "Monthly", tlTotal: "Total",
+  last30: "Last 30 days", allTime: "All time", month: "Month", allYear: "All year", year: "Year",
   allGames: "All games", gameFilter: "Filter game",
   tlSummary: (u, g, d) => u.toLocaleString(NUM) + (u === 1 ? " unlock" : " unlocks") + " · " + g.toLocaleString(NUM) + (g === 1 ? " game" : " games") + " · " + d.toLocaleString(NUM) + (d === 1 ? " active day" : " active days"),
   tlSummaryOne: (u, d) => u.toLocaleString(NUM) + (u === 1 ? " unlock" : " unlocks") + " · " + d.toLocaleString(NUM) + (d === 1 ? " active day" : " active days"),
   tlLast: (d) => "Last unlock: " + d,
   tlActive: (n) => n.toLocaleString(NUM) + (n === 1 ? " active day" : " active days"),
   tlPeak: (d, n) => "Peak: " + d + " (+" + n.toLocaleString(NUM) + ")",
+  tlDailyRec: (d, n) => "Daily record: " + d + " (+" + n.toLocaleString(NUM) + ")",
+  tlMonthRec: (m, n) => "Monthly record: " + m + " (+" + n.toLocaleString(NUM) + ")",
   tlRare: (n) => n.toLocaleString(NUM) + " rare",
   tlNone: "No achievements unlocked in this period",
   tlPickHint: "Click any point to inspect that day",
+  tlPickMonthHint: "Click any month to inspect its unlocks",
+  tlZoomMonth: "Open month →",
   tlTipGames: (n) => n + (n === 1 ? " game" : " games"),
   tlTipUnlocks: (n) => "+" + n.toLocaleString(NUM) + (n === 1 ? " unlock" : " unlocks"),
   tlDayUnlocks: (n) => n.toLocaleString(NUM) + (n === 1 ? " unlock" : " unlocks"),
@@ -95,6 +125,7 @@ const T = TR ? {
   unlocks: "unlocks", nothing: "No unlocks in this period",
   library: "Library progress", games: (n) => n.toLocaleString(NUM) + " games",
   cats: ["Perfect", "Almost complete", "In progress", "Not started"],
+  distTitle: "Completion distribution", distSub: "Started games grouped by completion % · Click a bar to filter", distClear: "Clear filter",
   libSearch: "Filter games…",
   libSortLeft: "Left", libSortPct: "%", libSortRecent: "Recent",
   left: "left",
@@ -120,6 +151,25 @@ const T = TR ? {
   scanning: (a, b) => "Reading achievements… " + a + " / " + b, scanned: "Up to date",
   last: "Last checked: ", never: "Not checked yet", again: "Check again",
   empty: "No game with an unlocked achievement yet.",
+  navTimeline: "Timeline", navCalendar: "Calendar", navLibrary: "Library", navRarity: "Rarity", navMilestones: "Milestones", navProfile: "Franchises & Genres",
+  secExpand: "Expand section", secCollapse: "Collapse section",
+  secNextPill: (n, left) => "Next #" + n.toLocaleString(NUM) + " · " + left.toLocaleString(NUM) + " to go",
+  secAlmostPill: (n) => n.toLocaleString(NUM) + " almost complete",
+  msTabAch: "Milestones", msTabPerf: "Perfect",
+  profTabSer: "Franchises", profTabGen: "Genres",
+  msPerfTitle: "Perfect games", msPerfSub: (n) => "Chronological 100% completion order · " + n.toLocaleString(NUM) + (n === 1 ? " game" : " games"),
+  msPerfEmpty: "No 100% completed games yet.",
+  msAchTitle: "Achievement milestones", msAchSub: (n) => "Career milestones · " + n.toLocaleString(NUM) + " timestamped unlocks",
+  msNext: "Next milestone", msToGo: (n) => n.toLocaleString(NUM) + " to go",
+  msUntimed: (n) => n.toLocaleString(NUM) + (n === 1 ? " untimestamped legacy achievement is" : " untimestamped legacy achievements are") + " excluded from chronological order.",
+  msNewest: "Newest", msOldest: "Oldest", msNoDate: "Date unknown",
+  profTitle: "Franchises & genre profile", profSub: "Most played and completed franchises & genres in your library",
+  profSeries: "Top franchises", profGenres: "Genre profile",
+  profByAch: "Achievements", profByPlay: "Playtime",
+  profNoSeries: "No local franchise data available yet.", profNoGenres: "No local genre data available yet.",
+  profSeriesMeta: (g, p) => g.toLocaleString(NUM) + (g === 1 ? " game" : " games") + (p > 0 ? " · ★ " + p : ""),
+  profAchCnt: (n) => n.toLocaleString(NUM) + (n === 1 ? " unlock" : " unlocks"),
+  profHrs: (h) => h.toLocaleString(NUM) + " h",
 };
 const ALMOST = 75;
 const BANDS = [
@@ -427,6 +477,17 @@ function openGame(appid) {
 }
 
 let page = null, scrollEl = null, unlisten = null;
+const DRAWER_KEY = "sd-ap-drawer-v2";
+const VALID_DRAWERS = { library: 1, rarity: 1, milestones: 1, profile: 1 };
+let openDrawer = (() => {
+  try {
+    const v = localStorage.getItem(DRAWER_KEY);
+    return v === null ? "library" : (VALID_DRAWERS[v] ? v : "");
+  } catch (e) { return "library"; }
+})();
+function saveOpenDrawer() { try { localStorage.setItem(DRAWER_KEY, openDrawer); } catch (e) {} }
+let msSubTab = "ach", msPerfDesc = true, msAchDesc = true;
+let profSubTab = "series", profMode = "ach", profOpenSeries = "";
 let tlMode = "30d";
 let tlChart = "daily";
 let tlYear = new Date().getFullYear();
@@ -469,6 +530,10 @@ function close(restore) {
   if (unlisten) { try { unlisten(); } catch (e) {} unlisten = null; }
   tlApi = null;
   full = null;
+  libCat = -1;
+  libBucket = -1;
+  libSort = "";
+  libQuery = "";
   window.removeEventListener("resize", place);
   document.removeEventListener("keydown", onKey, true);
   document.removeEventListener("click", onVx, true);
@@ -558,12 +623,71 @@ function checkAgain() {
   run.then(() => { if (page && scrollEl) { const top = scrollEl.scrollTop; render(scrollEl); scrollEl.scrollTop = top; } });
 }
 
+function buildAccordionRail(specs) {
+  const rail = el("aside", "sd-ap-rail");
+  const controllers = new Map();
+
+  function activate(id) {
+    openDrawer = openDrawer === id ? "" : id;
+    saveOpenDrawer();
+    controllers.forEach((ctrl, k) => ctrl.sync(k === openDrawer));
+  }
+
+  specs.forEach(({ id, title, pills, buildBody }) => {
+    const isOpen = openDrawer === id;
+    const sec = el("section", "sd-ap-sec" + (isOpen ? " is-open" : ""));
+    sec.id = "sd-ap-sec-" + id;
+    const hd = el("button", "sd-ap-sec-head");
+    hd.type = "button";
+    hd.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    hd.setAttribute("aria-label", (isOpen ? T.secCollapse : T.secExpand) + ": " + title);
+
+    const topRow = el("div", "sd-ap-sec-top");
+    topRow.append(el("h2", "", title));
+    const chev = el("span", "sd-ap-sec-chev");
+    chev.innerHTML = CHEV_DOWN;
+    topRow.append(chev);
+    hd.append(topRow);
+
+    if (pills && pills.length) {
+      const pw = el("div", "sd-ap-sec-pills");
+      pills.forEach(([txt, cls]) => { if (txt) pw.append(el("span", "sd-ap-sec-pill" + (cls ? " " + cls : ""), txt)); });
+      if (pw.childNodes.length) hd.append(pw);
+    }
+
+    const body = el("div", "sd-ap-sec-body");
+    let built = false;
+    const mountBody = () => {
+      if (built) return;
+      built = true;
+      const content = buildBody();
+      if (content) body.append(content);
+    };
+    const sync = (on) => {
+      sec.classList.toggle("is-open", on);
+      hd.setAttribute("aria-expanded", on ? "true" : "false");
+      hd.setAttribute("aria-label", (on ? T.secCollapse : T.secExpand) + ": " + title);
+      body.hidden = !on;
+      if (on) mountBody();
+    };
+    hd.addEventListener("click", () => activate(id));
+    body.hidden = !isOpen;
+    if (isOpen) mountBody();
+    controllers.set(id, { sync });
+    sec.append(hd, body);
+    rail.append(sec);
+  });
+
+  return rail;
+}
+
 function render(root) {
   root.textContent = "";
   const games = progress();
   const played = games.filter((g) => g.u > 0 || minutes(g.appid) > 0);
   const started = games.filter((g) => g.u > 0);
   const perfect = games.filter((g) => g.u >= g.n);
+  const almostCnt = played.filter((g) => g.u < g.n && (g.u / g.n) * 100 >= ALMOST).length;
   const sumU = started.reduce((s, g) => s + g.u, 0), sumN = started.reduce((s, g) => s + g.n, 0);
   const yearStart = new Date(new Date().getFullYear(), 0, 1).getTime() / 1000;
   const perfectThisYear = perfect.filter((g) => doneAt(g.appid) >= yearStart).length;
@@ -595,14 +719,16 @@ function render(root) {
     const e = store[id];
     if (e && e.b && e.v === VERSION) rareTotal += e.b[0] || 0;
   });
+
+  /* Frameless typographic KPI strip */
   const kpi = el("div", "sd-ap-kpis");
   const k = (label, value, sub, opts) => {
     const o = opts || {};
-    const c = el("section", "sd-ap-card sd-ap-kpi" + (o.cls ? " " + o.cls : ""));
+    const c = el("div", "sd-ap-kpi" + (o.cls ? " " + o.cls : ""));
     c.append(el("span", "sd-ap-label", label), el("b", "sd-ap-value", value), el("small", "", sub));
     if (o.sub2) c.append(el("small", "sd-ap-kpi-2", o.sub2));
     if (typeof o.bar === "number") {
-      const pb = el("div", "sd-ap-mini sd-ap-kpi-bar");
+      const pb = el("div", "sd-ap-mini sd-ap-kpi-bar" + (o.barCls ? " " + o.barCls : ""));
       const f = el("i");
       f.style.width = Math.max(0, Math.min(100, o.bar)) + "%";
       pb.append(f);
@@ -611,22 +737,56 @@ function render(root) {
     return c;
   };
   kpi.append(
-    k(T.overall, fmtPct(overallPct), T.overallSub(sumU, sumN), { bar: overallPct }),
+    k(T.overall, fmtPct(overallPct), T.overallSub(sumU, sumN), { bar: overallPct, barCls: "is-neutral" }),
     k(T.perfect, perfect.length.toLocaleString(NUM), T.perfectSub(perfectThisYear), { cls: "is-gold", sub2: rareTotal ? T.rareTotalSub(rareTotal) : "" }),
-    k(T.avg, fmtPct(avg), T.avgSub(started.length), { bar: avg }),
+    k(T.avg, fmtPct(avg), T.avgSub(started.length), { bar: avg, barCls: "is-emerald" }),
     libPlay
       ? k(T.play, libPlay.hours.toLocaleString(NUM) + " " + T.hours, T.playSub(libPlay.games), { sub2: T.playAch(playH, playGames.length) })
       : k(T.play, playH.toLocaleString(NUM) + " " + T.hours, T.playSub(playGames.length)),
   );
   root.append(kpi);
 
-  root.append(timelineCard());
+  /* Main 2-column workspace: Left hero (~72%: Timeline + Calendar), Right accordion rail (~28%: 4 drawers) */
+  const layout = el("div", "sd-ap-layout");
+  const mainCol = el("div", "sd-ap-main-col");
 
-  root.append(calendarCard());
+  const tlNode = timelineCard();
+  tlNode.id = "sd-ap-sec-timeline";
+  mainCol.append(tlNode);
 
-  root.append(rarityCard());
+  const calNode = calendarCard();
+  calNode.id = "sd-ap-sec-calendar";
+  mainCol.append(calNode);
 
-  root.append(libraryCard(played));
+  const libPills = [
+    perfect.length ? ["★ " + perfect.length.toLocaleString(NUM) + " " + T.cats[0].toLowerCase(), "is-gold"] : null,
+    almostCnt ? [T.secAlmostPill(almostCnt), "is-emerald"] : null,
+    [T.games(played.length), ""],
+  ].filter(Boolean);
+
+  const rarPills = rareTotal ? [[T.rareTotalSub(rareTotal), "is-gold"]] : [];
+
+  const nextMs = milestoneTargets(sumU).find((x) => x > sumU) || 0;
+  const msPills = [
+    ["★ " + perfect.length.toLocaleString(NUM) + " " + T.cats[0].toLowerCase(), "is-gold"],
+    nextMs ? [T.secNextPill(nextMs, nextMs - sumU), ""] : null,
+  ].filter(Boolean);
+
+  const profPreview = profileSummary(games);
+  const profPills = [
+    profPreview.topSeries ? ["#1 " + profPreview.topSeries, ""] : null,
+    profPreview.topGenre ? [profPreview.topGenre, ""] : null,
+  ].filter(Boolean);
+
+  const rail = buildAccordionRail([
+    { id: "library", title: T.library, pills: libPills, buildBody: () => libraryCard(played) },
+    { id: "rarity", title: T.rarity, pills: rarPills, buildBody: () => rarityCard() },
+    { id: "milestones", title: T.tabMilestones, pills: msPills, buildBody: () => milestonesCard(perfect, sumU) },
+    { id: "profile", title: T.profTitle, pills: profPills, buildBody: () => profileCard(games) },
+  ]);
+
+  layout.append(mainCol, rail);
+  root.append(layout);
 }
 
 function allUnlocks() {
@@ -707,6 +867,8 @@ function timelineCard() {
   });
   const btn30 = el("button", "sd-ap-year-btn sd-ap-tl-30", T.last30);
   btn30.type = "button";
+  const btnAll = el("button", "sd-ap-year-btn sd-ap-tl-all", T.allTime);
+  btnAll.type = "button";
 
   const makeDrop = (cls) => {
     const wrap = el("div", "sd-ap-year" + (cls ? " " + cls : ""));
@@ -723,7 +885,7 @@ function timelineCard() {
   const closeDrops = (except) => {
     [gDrop, mDrop, yDrop].forEach((d) => { if (d !== except) d.menu.hidden = true; });
   };
-  ctrls.append(modeSeg, btn30, gDrop.wrap, mDrop.wrap, yDrop.wrap);
+  ctrls.append(modeSeg, btn30, btnAll, gDrop.wrap, mDrop.wrap, yDrop.wrap);
   head.append(titles, ctrls);
 
   const curveBox = el("div", "sd-ap-tl-curve");
@@ -746,9 +908,14 @@ function timelineCard() {
   };
   const monthName = (m) => new Date(2024, m, 1).toLocaleDateString(NUM, { month: "long" });
   const monthShort = (m) => new Date(2024, m, 1).toLocaleDateString(NUM, { month: "short" });
+  const monthYearShort = (y, m) => new Date(y, m, 1).toLocaleDateString(NUM, { month: "short", year: "numeric" });
+  const monthYearLong = (y, m) => new Date(y, m, 1).toLocaleDateString(NUM, { month: "long", year: "numeric" });
   const shortDay = (ts, withYear) => new Date(ts * 1000).toLocaleDateString(NUM, withYear ? { year: "numeric", month: "short", day: "numeric" } : { month: "short", day: "numeric" });
 
   function periodRange() {
+    if (tlMode === "all") {
+      return { t0: new Date(first, 0, 1).getTime(), t1: new Date(thisYear + 1, 0, 1).getTime() };
+    }
     if (tlMode === "30d") {
       const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29);
@@ -769,17 +936,23 @@ function timelineCard() {
   async function renderSide() {
     const run = ++sideToken;
     side.textContent = "";
+    const isAllMode = tlMode === "all";
     const hasDay = !!tlDay && lastDayMap.has(tlDay);
     const dayEntry = hasDay ? lastDayMap.get(tlDay) : null;
     const h = el("div", "sd-ap-rar-head sd-ap-tl-shead");
     const subDay = el("div", "sd-ap-tl-ssub");
     if (dayEntry) {
-      const d = new Date(Number(tlDay.slice(0, 4)), Number(tlDay.slice(5, 7)) - 1, Number(tlDay.slice(8, 10)));
       const headTitle = el("div", "sd-ap-tl-stitle");
-      headTitle.append(
-        el("b", "", d.toLocaleDateString(NUM, { weekday: "short", month: "short", day: "numeric", year: "numeric" })),
-        el("span", "", dayEntry.n.toLocaleString(NUM))
-      );
+      if (isAllMode) {
+        const yy = Number(tlDay.slice(0, 4)), mm = Number(tlDay.slice(5, 7)) - 1;
+        headTitle.append(el("b", "", monthYearLong(yy, mm)), el("span", "", dayEntry.n.toLocaleString(NUM)));
+      } else {
+        const d = new Date(Number(tlDay.slice(0, 4)), Number(tlDay.slice(5, 7)) - 1, Number(tlDay.slice(8, 10)));
+        headTitle.append(
+          el("b", "", d.toLocaleDateString(NUM, { weekday: "short", month: "short", day: "numeric", year: "numeric" })),
+          el("span", "", dayEntry.n.toLocaleString(NUM))
+        );
+      }
       h.append(headTitle);
     } else {
       h.append(el("b", "", T.timeline));
@@ -806,11 +979,14 @@ function timelineCard() {
 
     const box = el("div", "sd-ap-rar-scroll sd-ap-tl-scroll");
     const ul = el("ul", "sd-ap-games sd-ap-cal-items");
-    box.append(ul);
+    const more = el("button", "sd-ap-rar-more");
+    more.type = "button";
+    more.hidden = true;
+    box.append(ul, more);
     side.append(h, subDay, box);
 
     if (!dayEntry) {
-      ul.append(el("li", "sd-ap-msg", lastDayMap.size ? T.tlPickHint : T.tlNone));
+      ul.append(el("li", "sd-ap-msg", lastDayMap.size ? (isAllMode ? T.tlPickMonthHint : T.tlPickHint) : T.tlNone));
       return;
     }
     ul.append(el("li", "sd-ap-msg", T.loading));
@@ -820,7 +996,7 @@ function timelineCard() {
     const f = full || {};
     const out = [];
     ids.forEach((id) => ((f[id] && f[id].a) || []).forEach((a) => {
-      if (a[4] > NO_TIME && dayKey(a[4]) === tlDay) {
+      if (a[4] > NO_TIME && (isAllMode ? dayKey(a[4]).slice(0, 7) === tlDay : dayKey(a[4]) === tlDay)) {
         out.push({ appid: Number(id), n: a[0], d: a[1], i: a[2], p: a[3], t: a[4] });
       }
     }));
@@ -831,14 +1007,30 @@ function timelineCard() {
       subDay.append(el("span", "", T.tlDayUnlocks(out.length)));
       if (rareCnt > 0) subDay.append(el("span", "sd-ap-tl-sep", "·"), el("b", "is-rare", T.tlRare(rareCnt)));
       if (!tlGame && gameCnt > 0) subDay.append(el("span", "sd-ap-tl-sep", "·"), el("span", "", T.tlTipGames(gameCnt)));
+      if (isAllMode) {
+        const yy = Number(tlDay.slice(0, 4)), mm = Number(tlDay.slice(5, 7)) - 1;
+        const zb = el("button", "sd-ap-tl-peak sd-ap-tl-zoom", T.tlZoomMonth);
+        zb.type = "button";
+        zb.addEventListener("click", () => { if (tlApi) tlApi.focusMonth(yy, mm); });
+        subDay.append(el("span", "sd-ap-tl-sep", "·"), zb);
+      }
     }
     ul.textContent = "";
     if (!out.length) { ul.append(el("li", "sd-ap-msg", T.dayNone)); return; }
-    sortTlItems(out).forEach((a) => ul.append(dayItem(a)));
+    const sortedOut = sortTlItems(out);
+    let shown = 0;
+    const next = () => {
+      sortedOut.slice(shown, shown + LIST_STEP).forEach((a) => ul.append(isAllMode ? rarityItem(a) : dayItem(a)));
+      shown = Math.min(sortedOut.length, shown + LIST_STEP);
+      more.hidden = shown >= sortedOut.length;
+      more.textContent = T.showMore(sortedOut.length - shown);
+    };
+    more.addEventListener("click", next);
+    next();
   }
 
   let enrichToken = 0;
-  function buildRichMeta(t0, t1, gameId, dayMap) {
+  function buildRichMeta(t0, t1, gameId, dayMap, byMonth) {
     const f = full;
     if (!f) return null;
     const bands = [0, 0, 0, 0];
@@ -857,7 +1049,7 @@ function timelineCard() {
           const bi = p < 10 ? 3 : p < 25 ? 2 : p < 50 ? 1 : 0;
           bands[bi]++;
           if (p < 10) {
-            const dk = dayKey(t);
+            const dk = byMonth ? dayKey(t).slice(0, 7) : dayKey(t);
             if (dayMap.has(dk)) rareByDay.set(dk, (rareByDay.get(dk) || 0) + 1);
           }
         }
@@ -867,6 +1059,7 @@ function timelineCard() {
   }
 
   function draw(skipEnrich) {
+    const isAll = tlMode === "all";
     const { t0, t1 } = periodRange();
     const periodUnlocks = [];
     const periodGames = new Map();
@@ -879,10 +1072,14 @@ function timelineCard() {
     });
     if (tlGame && !periodGames.has(tlGame)) tlGame = 0;
 
-    modeSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("is-on", b.dataset.cm === tlChart));
+    modeSeg.querySelectorAll("button").forEach((b) => {
+      b.classList.toggle("is-on", b.dataset.cm === tlChart);
+      if (b.dataset.cm === "daily") b.textContent = isAll ? T.tlMonthly : T.tlDaily;
+    });
     btn30.classList.toggle("is-on", tlMode === "30d");
+    btnAll.classList.toggle("is-on", isAll);
     setDropLabel(mDrop.btn, tlMode === "month" ? monthShort(tlMonth) : T.month, tlMode === "month");
-    setDropLabel(yDrop.btn, tlMode === "30d" ? T.year : String(tlYear), tlMode !== "30d");
+    setDropLabel(yDrop.btn, (tlMode === "30d" || isAll) ? T.year : String(tlYear), tlMode === "year" || tlMode === "month");
     setDropLabel(gDrop.btn, tlGame ? name(tlGame) : T.allGames, !!tlGame);
     gDrop.btn.title = tlGame ? name(tlGame) : T.gameFilter;
     mDrop.menu.querySelectorAll("button").forEach((b) => {
@@ -890,7 +1087,7 @@ function timelineCard() {
       b.classList.toggle("is-on", (v === "all" && tlMode === "year") || (v !== "all" && tlMode === "month" && Number(v) === tlMonth));
     });
     yDrop.menu.querySelectorAll("button").forEach((b) => {
-      b.classList.toggle("is-on", tlMode !== "30d" && Number(b.dataset.y) === tlYear);
+      b.classList.toggle("is-on", (tlMode === "year" || tlMode === "month") && Number(b.dataset.y) === tlYear);
     });
 
     gDrop.menu.textContent = "";
@@ -913,18 +1110,24 @@ function timelineCard() {
 
     const filtered = tlGame ? periodUnlocks.filter(([, id]) => id === tlGame) : periodUnlocks;
     const dayMap = new Map();
+    const rawDays = new Map();
+    const rawMonths = new Map();
     const filteredGames = new Set();
     let lastTs = 0;
     filtered.forEach(([t, id]) => {
       filteredGames.add(String(id));
       if (t > lastTs) lastTs = t;
       const dk = dayKey(t);
-      let e = dayMap.get(dk);
+      const mk = dk.slice(0, 7);
+      rawDays.set(dk, (rawDays.get(dk) || 0) + 1);
+      rawMonths.set(mk, (rawMonths.get(mk) || 0) + 1);
+      const key = isAll ? mk : dk;
+      let e = dayMap.get(key);
       if (!e) {
         const dt = new Date(t * 1000);
-        const ds = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
-        e = { key: dk, ts: Math.floor(ds.getTime() / 1000), n: 0, games: new Map(), rare: 0 };
-        dayMap.set(dk, e);
+        const ds = isAll ? new Date(dt.getFullYear(), dt.getMonth(), 1) : new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+        e = { key, ts: Math.floor(ds.getTime() / 1000), n: 0, games: new Map(), rare: 0 };
+        dayMap.set(key, e);
       }
       e.n++;
       e.games.set(id, (e.games.get(id) || 0) + 1);
@@ -934,15 +1137,21 @@ function timelineCard() {
 
     const days = [...dayMap.values()].sort((a, b) => a.ts - b.ts);
     const totalUnlocks = filtered.length;
+    const activeDayCount = rawDays.size;
+    let bestDailyRec = { key: "", n: 0 };
+    rawDays.forEach((cnt, dk) => { if (cnt > bestDailyRec.n) bestDailyRec = { key: dk, n: cnt }; });
+    let bestMonthRec = { key: "", n: 0 };
+    rawMonths.forEach((cnt, mk) => { if (cnt > bestMonthRec.n) bestMonthRec = { key: mk, n: cnt }; });
+
     subEl.textContent = !totalUnlocks
       ? T.tlNone
       : tlGame
-        ? T.tlSummaryOne(totalUnlocks, days.length)
-        : T.tlSummary(totalUnlocks, filteredGames.size, days.length);
+        ? T.tlSummaryOne(totalUnlocks, activeDayCount)
+        : T.tlSummary(totalUnlocks, filteredGames.size, activeDayCount);
 
     if (!tlDay || !dayMap.has(tlDay)) tlDay = days.length ? days[days.length - 1].key : "";
 
-    const rich = buildRichMeta(t0, t1, tlGame, dayMap);
+    const rich = buildRichMeta(t0, t1, tlGame, dayMap, isAll);
     if (rich) {
       days.forEach((d) => { d.rare = rich.rareByDay.get(d.key) || 0; });
     } else if (!skipEnrich && filteredGames.size) {
@@ -975,7 +1184,17 @@ function timelineCard() {
     const clampedEndMs = Math.min(t1, tomorrowMs);
     let series;
     if (isDaily) {
-      if (tlMode === "30d" || tlMode === "month") {
+      if (isAll) {
+        series = [];
+        const d0 = new Date(activePts[0].ts * 1000);
+        const d1 = new Date(activePts[activePts.length - 1].ts * 1000);
+        for (let dt = new Date(d0.getFullYear(), d0.getMonth(), 1); dt.getTime() <= d1.getTime(); dt.setMonth(dt.getMonth() + 1)) {
+          const mk = dt.getFullYear() + "-" + pad2(dt.getMonth() + 1);
+          const found = activePts.find((p) => p.key === mk);
+          if (found) series.push({ ...found, val: found.add, isDot: true });
+          else series.push({ key: mk, ts: Math.floor(dt.getTime() / 1000), cum: 0, add: 0, rare: 0, games: null, val: 0, isDot: false });
+        }
+      } else if (tlMode === "30d" || tlMode === "month") {
         series = [];
         const dStart = new Date(t0);
         const dEnd = new Date(Math.max(t0 + 86400000, clampedEndMs));
@@ -1040,7 +1259,8 @@ function timelineCard() {
     );
     gridWrap.append(yaxis);
 
-    const plot = el("div", "sd-ap-tl-plot" + (dotCoords.length > 40 ? " is-dense" : ""));
+    const isDense = isAll || dotCoords.length > 40;
+    const plot = el("div", "sd-ap-tl-plot" + (isDense ? " is-dense" : ""));
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "sd-ap-tl-svg");
@@ -1091,23 +1311,53 @@ function timelineCard() {
     plot.append(guide, pinGuide, tip);
 
     const dots = [];
-    dotCoords.forEach((pt) => {
-      const dot = el("span", "sd-ap-tl-dot" + (pt.rare > 0 ? " is-rare" : ""));
-      dot.style.left = pt.xp.toFixed(2) + "%";
-      dot.style.top = pt.yp.toFixed(2) + "%";
-      plot.append(dot);
-      dots.push(dot);
-    });
+    let pinDot = null, hoverDot = null;
+    if (isDense) {
+      pinDot = el("span", "sd-ap-tl-dot is-pin");
+      hoverDot = el("span", "sd-ap-tl-dot is-hot");
+      pinDot.hidden = true;
+      hoverDot.hidden = true;
+      plot.append(pinDot, hoverDot);
+    } else {
+      dotCoords.forEach((pt) => {
+        const dot = el("span", "sd-ap-tl-dot" + (pt.rare > 0 ? " is-rare" : ""));
+        dot.style.left = pt.xp.toFixed(2) + "%";
+        dot.style.top = pt.yp.toFixed(2) + "%";
+        plot.append(dot);
+        dots.push(dot);
+      });
+    }
 
     let hoverIdx = -1;
     const syncDots = () => {
       let pinC = null;
-      dots.forEach((dt, j) => {
-        const isPin = dotCoords[j].key === tlDay;
-        dt.classList.toggle("is-hot", j === hoverIdx);
-        dt.classList.toggle("is-pin", isPin);
-        if (isPin) pinC = dotCoords[j];
-      });
+      if (isDense) {
+        pinC = dotCoords.find((p) => p.key === tlDay) || null;
+        if (pinC) {
+          pinDot.style.left = pinC.xp.toFixed(2) + "%";
+          pinDot.style.top = pinC.yp.toFixed(2) + "%";
+          pinDot.classList.toggle("is-rare", !isAll && pinC.rare > 0);
+          pinDot.hidden = false;
+        } else {
+          pinDot.hidden = true;
+        }
+        const hovC = hoverIdx >= 0 ? dotCoords[hoverIdx] : null;
+        if (hovC && hovC !== pinC) {
+          hoverDot.style.left = hovC.xp.toFixed(2) + "%";
+          hoverDot.style.top = hovC.yp.toFixed(2) + "%";
+          hoverDot.classList.toggle("is-rare", !isAll && hovC.rare > 0);
+          hoverDot.hidden = false;
+        } else {
+          hoverDot.hidden = true;
+        }
+      } else {
+        dots.forEach((dt, j) => {
+          const isPin = dotCoords[j].key === tlDay;
+          dt.classList.toggle("is-hot", j === hoverIdx);
+          dt.classList.toggle("is-pin", isPin);
+          if (isPin) pinC = dotCoords[j];
+        });
+      }
       if (pinC) {
         pinGuide.style.left = pinC.xp.toFixed(2) + "%";
         pinGuide.classList.add("is-on");
@@ -1128,8 +1378,11 @@ function timelineCard() {
       guide.classList.add("is-on");
       tip.textContent = "";
       const th = el("div", "sd-ap-tl-tip-head");
+      const ptLabel = isAll
+        ? monthYearShort(Number(pt.key.slice(0, 4)), Number(pt.key.slice(5, 7)) - 1)
+        : shortDay(pt.ts, true);
       th.append(
-        el("b", "", shortDay(pt.ts, true)),
+        el("b", "", ptLabel),
         el("span", "", isDaily ? T.tlTipUnlocks(pt.add) : "+" + pt.add.toLocaleString(NUM) + " → " + pt.cum.toLocaleString(NUM))
       );
       tip.append(th);
@@ -1192,7 +1445,10 @@ function timelineCard() {
       const pt = coords[idx];
       const isLast = ti === tickIdx.length - 1;
       const isFirst = ti === 0;
-      const sp = el("span", isFirst && sn > 1 ? "is-first" : isLast && sn > 1 ? "is-last" : "", shortDay(pt.ts, isLast || (isFirst && multiYear)));
+      const lbl = isAll
+        ? new Date(pt.ts * 1000).toLocaleDateString(NUM, { month: "short", year: "numeric" })
+        : shortDay(pt.ts, isLast || (isFirst && multiYear));
+      const sp = el("span", isFirst && sn > 1 ? "is-first" : isLast && sn > 1 ? "is-last" : "", lbl);
       sp.style.left = pt.xp.toFixed(2) + "%";
       xaxis.append(sp);
     });
@@ -1223,8 +1479,23 @@ function timelineCard() {
     const pk = activePts[peakIdx];
     const parts = [];
     if (lastTs) parts.push(el("span", "", T.tlLast(shortDay(lastTs, true))));
-    parts.push(el("span", "", T.tlActive(days.length)));
-    if (pk) {
+    parts.push(el("span", "", T.tlActive(activeDayCount)));
+    if (isAll) {
+      if (bestDailyRec.n > 0) {
+        const dRec = new Date(Number(bestDailyRec.key.slice(0, 4)), Number(bestDailyRec.key.slice(5, 7)) - 1, Number(bestDailyRec.key.slice(8, 10)));
+        const db = el("button", "sd-ap-tl-peak", T.tlDailyRec(dRec.toLocaleDateString(NUM, { year: "numeric", month: "short", day: "numeric" }), bestDailyRec.n));
+        db.type = "button";
+        db.addEventListener("click", () => { if (tlApi) tlApi.focusDay(bestDailyRec.key); });
+        parts.push(db);
+      }
+      if (bestMonthRec.n > 0) {
+        const yy = Number(bestMonthRec.key.slice(0, 4)), mm = Number(bestMonthRec.key.slice(5, 7)) - 1;
+        const mb = el("button", "sd-ap-tl-peak", T.tlMonthRec(monthYearShort(yy, mm), bestMonthRec.n));
+        mb.type = "button";
+        mb.addEventListener("click", () => { tlDay = bestMonthRec.key; syncDots(); renderSide(); });
+        parts.push(mb);
+      }
+    } else if (pk) {
       const pkBtn = el("button", "sd-ap-tl-peak", T.tlPeak(shortDay(pk.ts, false), pk.add));
       pkBtn.type = "button";
       pkBtn.addEventListener("click", () => { tlDay = pk.key; syncDots(); renderSide(); });
@@ -1256,7 +1527,7 @@ function timelineCard() {
     b.dataset.y = String(y);
     b.addEventListener("click", () => {
       tlYear = y;
-      if (tlMode === "30d") tlMode = "year";
+      if (tlMode === "30d" || tlMode === "all") tlMode = "year";
       tlDay = "";
       yDrop.menu.hidden = true;
       draw();
@@ -1266,6 +1537,13 @@ function timelineCard() {
 
   btn30.addEventListener("click", () => {
     tlMode = "30d";
+    tlDay = "";
+    closeDrops(null);
+    draw();
+  });
+  btnAll.addEventListener("click", () => {
+    tlMode = "all";
+    tlChart = "cum";
     tlDay = "";
     closeDrops(null);
     draw();
@@ -1365,21 +1643,17 @@ function rarityItem(a) {
   txt.append(top);
   if (a.d) txt.append(el("small", "", a.d));
   const r = el("div", "sd-ap-rar-rate");
-  r.append(el("b", "sd-ap-rate is-band-" + BANDS[bandOf(a.p)].key, rateFmt(a.p)));
+  if (a.p > 0) r.append(el("b", "sd-ap-rate is-band-" + BANDS[bandOf(a.p)].key, rateFmt(a.p)));
   if (a.t > NO_TIME) r.append(el("small", "", dateFmt(a.t)));
   li.append(img(a.i, "sd-ap-icon"), txt, r);
   return li;
 }
 
 function rarityCard() {
-  const c = el("section", "sd-ap-card sd-ap-rarity");
+  const c = el("div", "sd-ap-rarity sd-ap-bare");
   const main = el("div", "sd-ap-rar-main");
   const side = el("div", "sd-ap-rar-side");
-  const head = el("header", "sd-ap-card-head");
-  const titles = el("div");
-  titles.append(el("h2", "", T.rarity), el("p", "sd-ap-trend", T.rarityNote));
-  head.append(titles);
-  main.append(head);
+  main.append(el("p", "sd-ap-trend sd-ap-sec-note", T.rarityNote));
   c.append(main, side);
 
   const got = BANDS.map(() => 0), all = BANDS.map(() => 0);
@@ -1472,9 +1746,30 @@ function rarityCard() {
   return c;
 }
 
-let libCat = 0;
+let libCat = -1;
+let libBucket = -1;
 let libSort = "";
 let libQuery = "";
+
+const DIST_BUCKETS = [
+  [1, 10, "is-d0"], [11, 25, "is-d1"], [26, 50, "is-d2"],
+  [51, 74, "is-d3"], [75, 99, "is-d4"], [100, 100, "is-gold"],
+];
+function distBucketOf(g) {
+  if (!(g.u > 0)) return -1;
+  if (g.u >= g.n) return 5;
+  const p = (g.u / g.n) * 100;
+  if (p >= ALMOST) return 4;
+  if (p > 50) return 3;
+  if (p > 25) return 2;
+  if (p > 10) return 1;
+  return 0;
+}
+function distLabel(bi) {
+  const r = DIST_BUCKETS[bi];
+  if (!r) return "";
+  return r[0] === 100 ? fmtPct(100) : (TR ? "%" + r[0] + "–" + r[1] : r[0] + "–" + r[1] + "%");
+}
 
 function doneAt(appid) {
   const s = store[appid];
@@ -1497,9 +1792,11 @@ function libGameItem(g, cat) {
   const txt = el("div", "sd-ap-game-text");
   const top = el("div", "sd-ap-game-top");
   top.append(el("b", "", name(g.appid)), el("span", "", g.u + " / " + g.n));
-  const pb = el("div", "sd-ap-mini");
+  const pct = g.n ? (g.u / g.n) * 100 : 0;
+  const barCls = g.u >= g.n ? " is-gold" : pct >= ALMOST ? " is-emerald" : " is-steel";
+  const pb = el("div", "sd-ap-mini" + barCls);
   const f = el("i");
-  f.style.width = (g.u / g.n) * 100 + "%";
+  f.style.width = pct + "%";
   pb.append(f);
   txt.append(top, pb);
   const right = el("div", "sd-ap-left");
@@ -1519,14 +1816,9 @@ function libGameItem(g, cat) {
 }
 
 function libraryCard(played) {
-  const c = el("section", "sd-ap-card sd-ap-lib");
+  const c = el("div", "sd-ap-lib sd-ap-bare");
   const main = el("div", "sd-ap-lib-main");
   const side = el("div", "sd-ap-rar-side");
-  const h = el("header", "sd-ap-card-head");
-  const t = el("h2", "", T.library);
-  t.append(el("span", "", " · " + T.games(played.length)));
-  h.append(t);
-  main.append(h);
   c.append(main, side);
   const cats = [[], [], [], []];
   played.forEach((g) => {
@@ -1545,7 +1837,7 @@ function libraryCard(played) {
   main.append(bar);
   const ul = el("ul", "sd-ap-cats");
   cats.forEach((list, i) => {
-    const li = el("li", "is-c" + i + (i === libCat ? " is-on" : ""));
+    const li = el("li", "is-c" + i + (libBucket < 0 && i === libCat ? " is-on" : ""));
     li.setAttribute("role", "button");
     li.tabIndex = 0;
     const nm = el("span", "sd-ap-cat-name");
@@ -1559,10 +1851,15 @@ function libraryCard(played) {
     });
     li.append(nm, thumbs, el("b", "", list.length.toLocaleString(NUM)), el("small", "", fmtPct(played.length ? Math.round((list.length / played.length) * 100) : 0)));
     const pick = () => {
-      libCat = i;
+      if (libBucket < 0 && libCat === i) {
+        libCat = -1;
+      } else {
+        libCat = i;
+        libBucket = -1;
+      }
       libSort = "";
       libQuery = "";
-      ul.querySelectorAll("li").forEach((x, k) => x.classList.toggle("is-on", k === i));
+      syncSelection();
       listGames();
     };
     li.addEventListener("click", pick);
@@ -1571,15 +1868,65 @@ function libraryCard(played) {
   });
   main.append(ul);
 
+  /* Clickable completion distribution histogram (6 clear percentage brackets) */
+  const buckets = DIST_BUCKETS.map(() => []);
+  played.forEach((g) => { const bi = distBucketOf(g); if (bi >= 0) buckets[bi].push(g); });
+  const maxB = Math.max(1, ...buckets.map((b) => b.length));
+  const distWrap = el("div", "sd-ap-dist");
+  const distHd = el("div", "sd-ap-dist-head");
+  distHd.append(el("span", "", T.distTitle), el("small", "", T.distSub));
+  const distBars = el("div", "sd-ap-dist-bars");
+  buckets.forEach((list, bi) => {
+    const toneCls = DIST_BUCKETS[bi][2];
+    const btn = el("button", "sd-ap-dist-col " + toneCls + (libBucket === bi ? " is-on" : "") + (!list.length ? " is-zero" : ""));
+    btn.type = "button";
+    btn.dataset.bi = String(bi);
+    btn.title = distLabel(bi) + " · " + T.games(list.length);
+    const cnt = el("span", "sd-ap-dist-cnt", list.length ? list.length.toLocaleString(NUM) : "0");
+    const track = el("span", "sd-ap-dist-track");
+    const fill = el("i");
+    /* Use gentle sqrt scale so small brackets (e.g. 39 perfect games) stay clearly visible next to 500+ barely-started games. */
+    const hPct = list.length ? Math.max(12, Math.round(Math.sqrt(list.length / maxB) * 100)) : 0;
+    fill.style.height = hPct + "%";
+    track.append(fill);
+    const lbl = el("span", "sd-ap-dist-lbl", distLabel(bi));
+    btn.append(cnt, track, lbl);
+    btn.addEventListener("click", () => {
+      if (!list.length) return;
+      libBucket = libBucket === bi ? -1 : bi;
+      libCat = -1;
+      libSort = "";
+      libQuery = "";
+      syncSelection();
+      listGames();
+    });
+    distBars.append(btn);
+  });
+  distWrap.append(distHd, distBars);
+  main.append(distWrap);
+
+  function syncSelection() {
+    ul.querySelectorAll("li").forEach((x, k) => x.classList.toggle("is-on", libBucket < 0 && k === libCat));
+    distBars.querySelectorAll(".sd-ap-dist-col").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.bi) === libBucket));
+  }
+  syncSelection();
+
   function listGames() {
     side.textContent = "";
-    const baseList = cats[libCat];
-    const activeSort = libSort || LIB_DEFAULTS[libCat];
-    const hd = el("div", "sd-ap-rar-head sd-ap-lib-head is-c" + libCat);
+    const inBucket = libBucket >= 0;
+    if (!inBucket && libCat < 0) {
+      side.hidden = true;
+      return;
+    }
+    side.hidden = false;
+    const baseList = inBucket ? buckets[libBucket] : cats[libCat];
+    const effectiveCat = inBucket ? (libBucket === 5 ? 0 : 2) : libCat;
+    const activeSort = libSort || LIB_DEFAULTS[effectiveCat];
+    const hd = el("div", "sd-ap-rar-head sd-ap-lib-head " + (inBucket ? (libBucket === 5 ? "is-c0" : "is-c1") : "is-c" + libCat));
     const cntSpan = el("span", "", baseList.length.toLocaleString(NUM));
-    hd.append(el("b", "", T.cats[libCat]), cntSpan);
-    const sortOpts = libCat === 0 ? []
-      : libCat === 3 ? [["recent", T.libSortRecent], ["left", T.libSortLeft]]
+    hd.append(el("b", "", inBucket ? distLabel(libBucket) : T.cats[libCat]), cntSpan);
+    const sortOpts = effectiveCat === 0 ? []
+      : effectiveCat === 3 ? [["recent", T.libSortRecent], ["left", T.libSortLeft]]
       : [["left", T.libSortLeft], ["pct", T.libSortPct], ["recent", T.libSortRecent]];
     if (sortOpts.length > 1) {
       const seg = el("div", "sd-ap-seg sd-ap-rar-sort");
@@ -1591,6 +1938,12 @@ function libraryCard(played) {
       });
       hd.append(seg);
     }
+    const closeB = el("button", "sd-ap-lib-close", "×");
+    closeB.type = "button";
+    closeB.title = T.close;
+    closeB.setAttribute("aria-label", T.close);
+    closeB.addEventListener("click", () => { libCat = -1; libBucket = -1; libSort = ""; libQuery = ""; syncSelection(); listGames(); });
+    hd.append(closeB);
     side.append(hd);
 
     let searchInp = null;
@@ -1625,7 +1978,7 @@ function libraryCard(played) {
     let curSorted = [];
     let shown = 0;
     const next = () => {
-      curSorted.slice(shown, shown + LIST_STEP).forEach((g) => items.append(libGameItem(g, libCat)));
+      curSorted.slice(shown, shown + LIST_STEP).forEach((g) => items.append(libGameItem(g, effectiveCat)));
       shown = Math.min(curSorted.length, shown + LIST_STEP);
       more.hidden = shown >= curSorted.length;
       more.textContent = T.showMore(curSorted.length - shown);
@@ -1634,7 +1987,7 @@ function libraryCard(played) {
 
     function paintList() {
       const q = libQuery.trim().toLowerCase();
-      curSorted = (q ? baseList.filter((g) => name(g.appid).toLowerCase().indexOf(q) >= 0) : baseList).slice().sort(libComparator(libCat, activeSort));
+      curSorted = (q ? baseList.filter((g) => name(g.appid).toLowerCase().indexOf(q) >= 0) : baseList).slice().sort(libComparator(effectiveCat, activeSort));
       cntSpan.textContent = q ? curSorted.length.toLocaleString(NUM) + " / " + baseList.length.toLocaleString(NUM) : baseList.length.toLocaleString(NUM);
       items.textContent = "";
       shown = 0;
@@ -1648,6 +2001,7 @@ function libraryCard(played) {
 }
 
 let calYear = new Date().getFullYear();
+let calYearPicked = false;
 let calDay = "";
 
 const pad2 = (n) => (n < 10 ? "0" : "") + n;
@@ -1677,7 +2031,7 @@ function dayItem(a) {
 }
 
 function calendarCard() {
-  const c = el("section", "sd-ap-card sd-ap-cal");
+  const c = el("section", "sd-ap-cal sd-ap-bare-sec");
   const main = el("div", "sd-ap-cal-main");
   const side = el("div", "sd-ap-rar-side sd-ap-cal-side");
   const head = el("header", "sd-ap-card-head");
@@ -1698,9 +2052,20 @@ function calendarCard() {
   const unlocks = allUnlocks();
   const thisYear = new Date().getFullYear();
   const first = firstYear(unlocks);
-  if (calYear > thisYear || calYear < first) calYear = thisYear;
   const counts = new Map();
-  unlocks.forEach(([t]) => { const k = dayKey(t); counts.set(k, (counts.get(k) || 0) + 1); });
+  let latestActiveYear = 0;
+  unlocks.forEach(([t]) => {
+    const k = dayKey(t);
+    counts.set(k, (counts.get(k) || 0) + 1);
+    const y = Number(k.slice(0, 4));
+    if (y <= thisYear && y > latestActiveYear) latestActiveYear = y;
+  });
+  /* On a brand-new year with 0 unlocks yet, fall back automatically to the latest active year. */
+  if (!calYearPicked) {
+    calYear = latestActiveYear > 0 && latestActiveYear < thisYear ? latestActiveYear : thisYear;
+  } else if (calYear > thisYear || calYear < first) {
+    calYear = thisYear;
+  }
   const todayKey = dayKeyOf(new Date());
   const perfDays = new Map();
   progress().forEach((g) => {
@@ -1891,7 +2256,7 @@ function calendarCard() {
     const b = el("button", "", String(y));
     b.type = "button";
     b.dataset.y = String(y);
-    b.addEventListener("click", () => { calYear = y; calDay = ""; ymenu.hidden = true; draw(); });
+    b.addEventListener("click", () => { calYear = y; calYearPicked = true; calDay = ""; ymenu.hidden = true; draw(); });
     ymenu.append(b);
   }
   ybtn.addEventListener("click", () => { ymenu.hidden = !ymenu.hidden; });
@@ -1900,6 +2265,426 @@ function calendarCard() {
     if (!ysel.contains(e.target)) ymenu.hidden = true;
   };
   document.addEventListener("pointerdown", outside, true);
+  draw();
+  return c;
+}
+
+/* Milestones tab: chronological 100% perfect games (left) + career achievement milestones (right). */
+function milestoneTargets(total) {
+  const base = [1, 42, 50, 100, 111, 200, 250, 333, 500, 666, 1000, 1337, 2000, 2500, 3000, 4000, 5000, 6666, 7500, 10000, 11111];
+  for (let v = 15000; v <= Math.max(total + 5000, 20000); v += 5000) base.push(v);
+  return base;
+}
+
+function milestonesCard(perfect, sumU) {
+  const wrap = el("div", "sd-ap-ms sd-ap-bare");
+  const bar = el("div", "sd-ap-drawer-bar");
+  const tabSeg = el("div", "sd-ap-seg sd-ap-rar-sort");
+  const ordSeg = el("div", "sd-ap-seg sd-ap-rar-sort");
+  bar.append(tabSeg, ordSeg);
+
+  const achPane = el("div", "sd-ap-ms-pane");
+  const nextBox = el("div", "sd-ap-ms-next-wrap");
+  const rList = el("ul", "sd-ap-games sd-ap-ms-alist");
+  const noteEl = el("small", "sd-ap-ms-note");
+  achPane.append(nextBox, rList, noteEl);
+  rList.append(el("li", "sd-ap-msg", T.loading));
+
+  const perfPane = el("div", "sd-ap-ms-pane");
+  const lList = el("ul", "sd-ap-games sd-ap-ms-plist");
+  perfPane.append(lList);
+
+  const datedPerf = perfect.map((g) => ({ ...g, t: doneAt(g.appid) }))
+    .sort((a, b) => (a.t > 0 ? a.t : 9e12) - (b.t > 0 ? b.t : 9e12) || name(a.appid).localeCompare(name(b.appid)))
+    .map((g, idx) => ({ ...g, ord: idx + 1 }));
+
+  let reached = [];
+  function syncBars() {
+    tabSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("is-on", b.dataset.t === msSubTab));
+    const desc = msSubTab === "ach" ? msAchDesc : msPerfDesc;
+    ordSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("is-on", (b.dataset.o === "desc") === desc));
+    achPane.hidden = msSubTab !== "ach";
+    perfPane.hidden = msSubTab !== "perf";
+  }
+
+  function drawPerf() {
+    lList.textContent = "";
+    if (!datedPerf.length) { lList.append(el("li", "sd-ap-msg", T.msPerfEmpty)); return; }
+    const ordered = msPerfDesc ? datedPerf.slice().reverse() : datedPerf;
+    ordered.forEach((g) => {
+      const li = el("li", "sd-ap-ms-prow");
+      li.addEventListener("click", () => openGame(g.appid));
+      const ord = el("span", "sd-ap-ms-ord", "#" + g.ord);
+      const txt = el("div", "sd-ap-game-text");
+      const top = el("div", "sd-ap-game-top");
+      top.append(el("b", "", name(g.appid)), el("span", "", g.u + " / " + g.n));
+      const hrs = minutes(g.appid) > 0 ? T.playedH(Math.max(1, Math.round(minutes(g.appid) / 60))) : "";
+      txt.append(top);
+      if (hrs) txt.append(el("small", "", hrs));
+      const dt = el("div", "sd-ap-ms-date", g.t > NO_TIME ? dateFmt(g.t) : T.msNoDate);
+      li.append(ord, img(header(g.appid), "sd-ap-cap"), txt, dt);
+      lList.append(li);
+    });
+  }
+
+  function drawMilestones() {
+    rList.textContent = "";
+    if (!reached.length) { rList.append(el("li", "sd-ap-msg", T.empty)); return; }
+    const ordered = msAchDesc ? reached.slice().reverse() : reached;
+    ordered.forEach((m) => {
+      const li = el("li", "sd-ap-ms-arow");
+      li.addEventListener("click", () => openGame(m.appid));
+      const badge = el("span", "sd-ap-ms-badge" + (m.num >= 1000 ? " is-big" : ""), "#" + m.num.toLocaleString(NUM));
+      const txt = el("div", "sd-ap-game-text");
+      const top = el("div", "sd-ap-game-top");
+      top.append(el("b", "", m.n));
+      txt.append(top, el("small", "", name(m.appid)));
+      const r = el("div", "sd-ap-rar-rate");
+      if (m.p > 0) r.append(el("b", "sd-ap-rate is-band-" + BANDS[bandOf(m.p)].key, rateFmt(m.p)));
+      r.append(el("small", "", dateFmt(m.t)));
+      li.title = m.d || "";
+      li.append(badge, img(m.i, "sd-ap-icon"), txt, r);
+      rList.append(li);
+    });
+  }
+
+  [["ach", T.msTabAch], ["perf", T.msTabPerf]].forEach(([k, lbl]) => {
+    const b = el("button", msSubTab === k ? "is-on" : "", lbl);
+    b.type = "button";
+    b.dataset.t = k;
+    b.addEventListener("click", () => { if (msSubTab === k) return; msSubTab = k; syncBars(); });
+    tabSeg.append(b);
+  });
+  [["desc", T.msNewest], ["asc", T.msOldest]].forEach(([k, lbl]) => {
+    const b = el("button", "", lbl);
+    b.type = "button";
+    b.dataset.o = k;
+    b.addEventListener("click", () => {
+      if (msSubTab === "ach") { msAchDesc = k === "desc"; drawMilestones(); }
+      else { msPerfDesc = k === "desc"; drawPerf(); }
+      syncBars();
+    });
+    ordSeg.append(b);
+  });
+
+  function populate(f) {
+    const allTimed = [];
+    Object.keys(f).forEach((id) => {
+      const arr = (f[id] && f[id].a) || [];
+      const appid = Number(id);
+      for (let i = 0; i < arr.length; i++) {
+        const a = arr[i];
+        if (a[4] > NO_TIME) allTimed.push({ appid, n: a[0], d: a[1], i: a[2], p: a[3], t: a[4] });
+      }
+    });
+    allTimed.sort((a, b) => a.t - b.t || a.appid - b.appid);
+    const totalTimed = allTimed.length;
+    const untimed = Math.max(0, sumU - totalTimed);
+
+    const targets = milestoneTargets(totalTimed);
+    reached = [];
+    let prevTarget = 0, nextTarget = targets[targets.length - 1];
+    for (let i = 0; i < targets.length; i++) {
+      const n = targets[i];
+      if (n <= totalTimed) {
+        reached.push({ num: n, ...allTimed[n - 1] });
+        prevTarget = n;
+      } else {
+        nextTarget = n;
+        break;
+      }
+    }
+
+    nextBox.textContent = "";
+    if (nextTarget > totalTimed) {
+      const span = Math.max(1, nextTarget - prevTarget);
+      const pct = Math.max(0, Math.min(100, Math.round(((totalTimed - prevTarget) / span) * 100)));
+      const nx = el("div", "sd-ap-ms-next");
+      const nxTop = el("div", "sd-ap-ms-next-top");
+      nxTop.append(
+        el("span", "sd-ap-ms-next-l", T.msNext + " · #" + nextTarget.toLocaleString(NUM)),
+        el("b", "sd-ap-ms-next-r", totalTimed.toLocaleString(NUM) + " / " + nextTarget.toLocaleString(NUM) + " · " + T.msToGo(nextTarget - totalTimed))
+      );
+      const pb = el("div", "sd-ap-mini sd-ap-ms-bar");
+      const fill = el("i");
+      fill.style.width = pct + "%";
+      pb.append(fill);
+      nx.append(nxTop, pb);
+      nextBox.append(nx);
+    }
+
+    noteEl.textContent = untimed > 0 ? T.msUntimed(untimed) : "";
+    drawMilestones();
+  }
+
+  drawPerf();
+  syncBars();
+  if (full) {
+    populate(full);
+  } else {
+    dbAll().then((f) => {
+      full = f || {};
+      if (achPane.isConnected) populate(full);
+    });
+  }
+
+  wrap.append(bar, achPane, perfPane);
+  return wrap;
+}
+
+/* Franchises & Genre Profile: 100% local data from sd-makers-v1 + Steam appStore tags (zero extra network requests). */
+const UMBRELLA_RE = /^(EA Play|PlayStation Studios|Xbox Game Studios|WB Games|Ubisoft|Bethesda Softworks|2K|SEGA|Capcom|Bandai Namco|Square Enix|Electronic Arts|Devolver Digital|Focus Entertainment|THQ Nordic|505 Games|Team17|Paradox Interactive|Activision|Sony Interactive Entertainment)$/i;
+/* Curated per-genre editorial tones (dark, light) to avoid purple monotony. */
+const PRIMARY_GENRES = [
+  [19, "Action", "Aksiyon", "#f87171", "#c83232"],
+  [21, "Adventure", "Macera", "#34d399", "#0f7653"],
+  [122, "RPG", "RYO", "#818cf8", "#4338ca"],
+  [9, "Strategy", "Strateji", "#fbbf24", "#a16207"],
+  [599, "Simulation", "Simülasyon", "#94a3b8", "#475569"],
+  [1774, "Shooter", "Nişancı", "#38bdf8", "#0369a1"],
+  [1667, "Horror", "Korku", "#fb7185", "#be123c"],
+  [1664, "Puzzle", "Bulmaca", "#2dd4bf", "#0f766e"],
+  [1625, "Platformer", "Platform", "#22d3ee", "#0e7490"],
+  [1716, "Roguelike", "Roguelike", "#a78bfa", "#6d28d9"],
+  [1662, "Survival", "Hayatta Kalma", "#a3e635", "#4d7c0f"],
+  [699, "Racing", "Yarış", "#fb923c", "#c2410c"],
+  [701, "Sports", "Spor", "#4ade80", "#15803d"],
+  [1743, "Fighting", "Dövüş", "#f43f5e", "#9f1239"],
+  [597, "Casual", "Basit Eğlence", "#c084fc", "#7e22ce"],
+  [3799, "Visual Novel", "Görsel Roman", "#f472b6", "#be185d"],
+];
+
+function computeProfileData(games) {
+  const achByApp = new Map();
+  games.forEach((g) => achByApp.set(g.appid, g));
+  let mk = null;
+  try { mk = JSON.parse(CS().getItem("sd-makers-v1") || "null"); } catch (e) {}
+  const allApps = (() => { try { return (O.appStore && O.appStore.allApps) || []; } catch (e) { return []; } })();
+
+  const serMap = new Map();
+  if (mk && Array.isArray(mk.n) && mk.g) {
+    allApps.forEach((a) => {
+      if (!a || !a.appid || a.appid >= 0x80000000) return;
+      const rec = mk.g[String(a.appid)];
+      if (!rec || !Array.isArray(rec[3]) || !rec[3].length) return;
+      const ag = achByApp.get(a.appid);
+      const u = ag ? ag.u : 0, perf = ag && ag.u >= ag.n ? 1 : 0;
+      const mins = Number(a.minutes_playtime_forever) || 0;
+      if (!u && !mins) return;
+      const pubSet = new Set(Array.isArray(rec[2]) ? rec[2] : []);
+      rec[3].forEach((idx) => {
+        if (pubSet.has(idx)) return;
+        const nm = mk.n[idx];
+        if (!nm || UMBRELLA_RE.test(nm)) return;
+        let s = serMap.get(nm);
+        if (!s) { s = { name: nm, ach: 0, mins: 0, perf: 0, apps: [] }; serMap.set(nm, s); }
+        s.ach += u; s.mins += mins; s.perf += perf;
+        s.apps.push({ appid: a.appid, u, n: ag ? ag.n : 0, mins });
+      });
+    });
+  }
+  const allSeries = [...serMap.values()].filter((s) => s.apps.length >= 2 || s.ach >= 25 || s.mins >= 600);
+
+  const tagLoc = (() => { try { return (O.appStore && O.appStore.m_mapStoreTagLocalization) || {}; } catch (e) { return {}; } })();
+  const genreInfo = new Map(PRIMARY_GENRES.map(([id, en, tr, cd, cl]) => [id, { name: tagLoc[id] || tagLoc[String(id)] || (TR ? tr : en), cd, cl }]));
+  const genMap = new Map();
+  allApps.forEach((a) => {
+    if (!a || !a.appid || a.appid >= 0x80000000 || !Array.isArray(a.store_tag) || !a.store_tag.length) return;
+    const ag = achByApp.get(a.appid);
+    const u = ag ? ag.u : 0;
+    const mins = Number(a.minutes_playtime_forever) || 0;
+    if (!u && !mins) return;
+    let hits = 0;
+    for (let i = 0; i < a.store_tag.length && hits < 3; i++) {
+      const tid = Number(a.store_tag[i]);
+      const gi = genreInfo.get(tid);
+      if (!gi) continue;
+      hits++;
+      let g = genMap.get(tid);
+      if (!g) { g = { id: tid, name: gi.name, cd: gi.cd, cl: gi.cl, ach: 0, mins: 0, games: 0 }; genMap.set(tid, g); }
+      g.ach += u; g.mins += mins; g.games++;
+    }
+  });
+  return { allSeries, allGenres: [...genMap.values()] };
+}
+
+function profileSummary(games) {
+  const { allSeries, allGenres } = computeProfileData(games);
+  const key = profMode === "play" ? "mins" : "ach";
+  const topS = allSeries.filter((s) => s[key] > 0).sort((a, b) => b[key] - a[key])[0];
+  const topG = allGenres.filter((g) => g[key] > 0).sort((a, b) => b[key] - a[key])[0];
+  return { topSeries: topS ? topS.name : "", topGenre: topG ? topG.name : "" };
+}
+
+function buildRadarSvg(items, valKey) {
+  const top = items.slice(0, 6);
+  if (top.length < 3) return null;
+  const maxV = Math.max(1, ...top.map((x) => x[valKey]));
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 280, H = 220, cx = 140, cy = 110, R = 74;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "sd-ap-radar-svg");
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  const pt = (i, r) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / top.length;
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  };
+  [0.33, 0.66, 1].forEach((k) => {
+    const p = document.createElementNS(NS, "polygon");
+    p.setAttribute("class", "sd-ap-radar-ring");
+    p.setAttribute("points", top.map((_, i) => pt(i, R * k).map((v) => v.toFixed(1)).join(",")).join(" "));
+    svg.append(p);
+  });
+  top.forEach((_, i) => {
+    const [x, y] = pt(i, R);
+    const l = document.createElementNS(NS, "line");
+    l.setAttribute("class", "sd-ap-radar-axis");
+    l.setAttribute("x1", String(cx)); l.setAttribute("y1", String(cy));
+    l.setAttribute("x2", x.toFixed(1)); l.setAttribute("y2", y.toFixed(1));
+    svg.append(l);
+  });
+  const coords = top.map((it, i) => pt(i, Math.max(0.12, it[valKey] / maxV) * R));
+  const poly = document.createElementNS(NS, "polygon");
+  poly.setAttribute("class", "sd-ap-radar-poly");
+  poly.setAttribute("points", coords.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" "));
+  svg.append(poly);
+  coords.forEach(([x, y], i) => {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("class", "sd-ap-radar-dot");
+    c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", "3.5");
+    svg.append(c);
+    const [lx, ly] = pt(i, R + 17);
+    const tx = document.createElementNS(NS, "text");
+    tx.setAttribute("class", "sd-ap-radar-lbl");
+    tx.setAttribute("x", lx.toFixed(1));
+    tx.setAttribute("y", (ly + 3.5).toFixed(1));
+    tx.setAttribute("text-anchor", Math.abs(lx - cx) < 10 ? "middle" : lx > cx ? "start" : "end");
+    tx.textContent = top[i].name;
+    svg.append(tx);
+  });
+  return svg;
+}
+
+function profileCard(games) {
+  const c = el("div", "sd-ap-prof sd-ap-bare");
+  const bar = el("div", "sd-ap-drawer-bar");
+  const tabSeg = el("div", "sd-ap-seg sd-ap-rar-sort");
+  const seg = el("div", "sd-ap-seg sd-ap-rar-sort");
+  bar.append(tabSeg, seg);
+  const serCol = el("div", "sd-ap-prof-col");
+  const genCol = el("div", "sd-ap-prof-col");
+  c.append(bar, serCol, genCol);
+
+  const { allSeries, allGenres } = computeProfileData(games);
+
+  function draw() {
+    tabSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("is-on", b.dataset.t === profSubTab));
+    seg.querySelectorAll("button").forEach((b) => b.classList.toggle("is-on", b.dataset.m === profMode));
+    serCol.hidden = profSubTab !== "series";
+    genCol.hidden = profSubTab !== "genres";
+    const byPlay = profMode === "play";
+    const key = byPlay ? "mins" : "ach";
+    const fmtVal = (x) => byPlay ? T.profHrs(Math.max(1, Math.round(x.mins / 60))) : T.profAchCnt(x.ach);
+    const fmtSec = (x) => byPlay ? (x.ach ? T.profAchCnt(x.ach) : "") : (x.mins >= 60 ? T.profHrs(Math.round(x.mins / 60)) : "");
+
+    if (profSubTab === "series") {
+      serCol.textContent = "";
+      const topSer = allSeries.filter((s) => s[key] > 0).sort((a, b) => b[key] - a[key] || b.apps.length - a.apps.length).slice(0, 8);
+      if (!topSer.length) {
+        serCol.append(el("div", "sd-ap-msg", T.profNoSeries));
+      } else {
+        const maxS = Math.max(1, topSer[0][key]);
+        const list = el("div", "sd-ap-prof-list");
+        topSer.forEach((s, idx) => {
+          const isOpen = profOpenSeries === s.name;
+          const item = el("div", "sd-ap-prof-item" + (isOpen ? " is-open" : ""));
+          const row = el("button", "sd-ap-prof-row");
+          row.type = "button";
+          const top = el("div", "sd-ap-prof-top");
+          const nm = el("span", "sd-ap-prof-nm");
+          nm.append(el("em", "sd-ap-prof-rk", String(idx + 1)), el("b", "", s.name), el("small", "", T.profSeriesMeta(s.apps.length, s.perf)));
+          const val = el("span", "sd-ap-prof-val");
+          val.append(el("b", "", fmtVal(s)));
+          const sec = fmtSec(s);
+          if (sec) val.append(el("small", "", sec));
+          top.append(nm, val);
+          const barEl = el("div", "sd-ap-mini sd-ap-prof-bar is-neutral");
+          const fill = el("i");
+          fill.style.width = Math.max(3, Math.round((s[key] / maxS) * 100)) + "%";
+          barEl.append(fill);
+          row.append(top, barEl);
+          row.addEventListener("click", () => { profOpenSeries = isOpen ? "" : s.name; draw(); });
+          item.append(row);
+          if (isOpen) {
+            const tray = el("div", "sd-ap-prof-tray");
+            s.apps.slice().sort((a, b) => b[key] - a[key]).slice(0, 12).forEach((ap) => {
+              const chip = el("button", "sd-ap-prof-chip");
+              chip.type = "button";
+              const stat = byPlay ? (ap.mins >= 60 ? T.profHrs(Math.round(ap.mins / 60)) : "") : (ap.u ? String(ap.u) + (ap.n ? "/" + ap.n : "") : "");
+              chip.append(el("span", "", name(ap.appid)));
+              if (stat) chip.append(el("small", "", stat));
+              chip.addEventListener("click", () => openGame(ap.appid));
+              tray.append(chip);
+            });
+            item.append(tray);
+          }
+          list.append(item);
+        });
+        serCol.append(list);
+      }
+      return;
+    }
+
+    genCol.textContent = "";
+    const topGen = allGenres.filter((g) => g[key] > 0).sort((a, b) => b[key] - a[key]).slice(0, 8);
+    if (!topGen.length) {
+      genCol.append(el("div", "sd-ap-msg", T.profNoGenres));
+    } else {
+      const box = el("div", "sd-ap-gen-wrap");
+      const radar = buildRadarSvg(topGen, key);
+      if (radar) {
+        const rWrap = el("div", "sd-ap-radar");
+        rWrap.append(radar);
+        box.append(rWrap);
+      }
+      const maxG = Math.max(1, topGen[0][key]);
+      const bars = el("div", "sd-ap-prof-list sd-ap-gen-bars");
+      topGen.forEach((g) => {
+        const row = el("div", "sd-ap-prof-row is-static is-genre");
+        row.style.setProperty("--gcol-d", g.cd);
+        row.style.setProperty("--gcol-l", g.cl);
+        const top = el("div", "sd-ap-prof-top");
+        const nm = el("span", "sd-ap-prof-nm");
+        nm.append(el("i", "sd-ap-gdot"), el("b", "", g.name), el("small", "", T.games(g.games)));
+        const val = el("span", "sd-ap-prof-val");
+        val.append(el("b", "", fmtVal(g)));
+        top.append(nm, val);
+        const barEl = el("div", "sd-ap-mini sd-ap-prof-bar is-genre-bar");
+        const fill = el("i");
+        fill.style.width = Math.max(3, Math.round((g[key] / maxG) * 100)) + "%";
+        barEl.append(fill);
+        row.append(top, barEl);
+        bars.append(row);
+      });
+      box.append(bars);
+      genCol.append(box);
+    }
+  }
+
+  [["series", T.profTabSer], ["genres", T.profTabGen]].forEach(([k, lbl]) => {
+    const b = el("button", profSubTab === k ? "is-on" : "", lbl);
+    b.type = "button";
+    b.dataset.t = k;
+    b.addEventListener("click", () => { if (profSubTab === k) return; profSubTab = k; draw(); });
+    tabSeg.append(b);
+  });
+  [["ach", T.profByAch], ["play", T.profByPlay]].forEach(([k, lbl]) => {
+    const b = el("button", profMode === k ? "is-on" : "", lbl);
+    b.type = "button";
+    b.dataset.m = k;
+    b.addEventListener("click", () => { if (profMode === k) return; profMode = k; draw(); });
+    seg.append(b);
+  });
   draw();
   return c;
 }

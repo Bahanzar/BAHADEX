@@ -6,7 +6,7 @@
 
 A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
-`0.8.2 beta.2` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
+`0.8.3 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
@@ -15,7 +15,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 </div>
 
 > [!IMPORTANT]
-> **This is a beta (0.8.2-beta.2), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
+> **This is a beta (0.8.3-beta), not a finished release.** You may run into bugs, and things can still change before 1.0. If something breaks, switch to another theme in Millennium's settings and [tell us](https://github.com/Bahanzar/BAHADEX/issues).
 
 ## One search for everything
 
@@ -145,7 +145,7 @@ The friends list and the chat window come in three layouts: roomy rows with game
 
 ## Your year and your achievements
 
-Year in Review also covers the years before Steam made its own.
+Year in Review also covers the years before Steam made its own. Steam profile pages also get a frosted glass **Modern** layout (with full-canvas backgrounds, a player highlights bar, pixel-aligned showcases and a sticky sidebar — switchable back to **Steam's own** in BAHADEX Settings → Store → Profile page).
 
 <table>
 <tr><th width="50%">Year in Review</th><th width="50%">Achievement statistics</th></tr>
@@ -300,6 +300,8 @@ Open an [issue](https://github.com/Bahanzar/BAHADEX/issues) and tell us which pa
 
 - **The diagnostics report.** In **BAHADEX Settings → Connections & upkeep**, turn on Diagnostics. Click the small bar that appears in the bottom right corner of the library, then **Copy Report**, and paste it into the form. It lists your theme, Millennium and Steam versions, your plugins and any errors. Your name, e-mail and Steam ID are left out, but the page you were on can be in it, so read it before you send it.
 - **A screenshot.** Turn on **Blur personal details** in BAHADEX Settings first, so your friends' names and your balance don't show.
+
+For translation fixes, plugin compatibility reports, and pull request rules, see [CONTRIBUTING.md](https://github.com/Bahanzar/BAHADEX/blob/main/CONTRIBUTING.md).
 
 ## Credits
 

@@ -1,172 +1,1757 @@
-/* Someone's profile: the chosen background as a band at the top, everything else on the theme's own cards. */
+/* BAHADEX Modern Steam Profile
+   Full-canvas living background, frosted glass cards, unified hero identity & HiDPI level pills,
+   Player Highlights strip, sticky right sidebar with minimal Recent Activity & unified count menu,
+   pixel-exact 632px showcase preservation, and symmetrical inner grids.
+   Toggled cleanly via BAHADEX Settings -> Profile Page (Modern / Steam). */
+
 .no_header.profile_page {
-    --pf-band: 250px;
-    --pf-card: var(--sd-profile-card, var(--bx-panel));
-    --pf-well: color-mix(in srgb, var(--bx-text) 5%, transparent);
-    --pf-line: color-mix(in srgb, var(--bx-text) 10%, transparent);
+    --pf-glass: color-mix(in srgb, var(--bx-panel, #232323) 76%, transparent);
+    --pf-glass-strong: color-mix(in srgb, var(--bx-panel, #232323) 84%, transparent);
+    --pf-well: color-mix(in srgb, var(--bx-text, #fff) 5.5%, transparent);
+    --pf-well-hover: color-mix(in srgb, var(--bx-text, #fff) 9.5%, transparent);
+    --pf-line: color-mix(in srgb, var(--bx-text, #fff) 11%, transparent);
+    --pf-sheen: inset 0 1px 0 color-mix(in srgb, #ffffff 10%, transparent);
+    --pf-shadow: 0 14px 38px rgba(0, 0, 0, 0.36);
+    --pf-blur: 20px;
+    --pf-w: 984px;
     position: relative;
     isolation: isolate;
+    min-height: 100vh;
     background-color: transparent !important;
-    /* The picture is drawn by the band below; here it takes no room. */
     background-size: 0 0 !important;
+    padding-bottom: 48px;
 }
-.no_header.profile_page.has_profile_background::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 0 auto;
-    height: var(--pf-band);
-    background-image: inherit;
-    background-position: center 30%;
-    background-size: cover;
-    background-repeat: no-repeat;
+
+/* Transparent Special Game Profile themes get clearer glass to let artwork shine through */
+body.GameProfileTheme .no_header.profile_page {
+    --pf-glass: color-mix(in srgb, var(--bx-panel, #1e1e1e) 62%, transparent);
+    --pf-glass-strong: color-mix(in srgb, var(--bx-panel, #1e1e1e) 70%, transparent);
 }
+
+/* --- Full-canvas background handling --- */
 .no_header.profile_page .profile_animated_background {
-    position: absolute !important;
-    z-index: -1 !important;
-    inset: 0 0 auto !important;
-    width: auto !important;
-    height: var(--pf-band) !important;
-    min-height: 0 !important;
+    position: fixed !important;
+    z-index: -2 !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100vh !important;
     margin: 0 !important;
     transform: none !important;
-    overflow: hidden;
+    overflow: hidden !important;
+    pointer-events: none !important;
 }
 .no_header.profile_page .profile_animated_background video {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
-    min-width: 0 !important;
     height: 100% !important;
-    min-height: 0 !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
     margin: 0 !important;
     transform: none !important;
-    object-fit: cover;
-    object-position: center 30%;
-}
-.no_header.profile_page :is(.profile_header_bg, .profile_header_bg_texture, .profile_content) {
-    background: none !important;
+    object-fit: cover !important;
+    object-position: center center !important;
 }
 
-/* The top: picture over the band's edge, name and level under it. */
+/* Full-width static background: fixed full-viewport cover */
+.no_header.profile_page.has_profile_background.full_width_background::before {
+    content: "";
+    position: fixed;
+    z-index: -2;
+    inset: 0;
+    height: auto;
+    background-image: inherit;
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* Original-size static background: keep Steam pixel alignment */
+.no_header.profile_page.has_profile_background:not(.full_width_background)::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    height: 100%;
+    background-image: inherit;
+    background-position: 49.999% 0;
+    background-size: auto;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* Subtle vignette for depth & legibility */
+.no_header.profile_page.has_profile_background::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 85% 65% at 50% 18%, transparent 15%, color-mix(in srgb, var(--bx-window, #161616) 58%, transparent) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.14) 0%, transparent 18%, color-mix(in srgb, var(--bx-window, #161616) 36%, transparent) 100%);
+    pointer-events: none;
+}
+
+/* Profiles without a custom background get a gentle ambient accent glow */
+.no_header.profile_page:not(.has_profile_background)::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 75% 45% at 50% -8%, color-mix(in srgb, var(--accent, #785589) 24%, transparent) 0%, transparent 72%);
+    pointer-events: none;
+}
+
+.no_header.profile_page :is(.profile_header_bg, .profile_header_bg_texture, .profile_content, .profile_leftcol) {
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* --- Hero Identity Card --- */
+.no_header.profile_page .profile_header_bg {
+    max-width: none !important;
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 36px 16px 14px !important;
+}
 .no_header.profile_page.has_profile_background .profile_header_bg {
-    padding-top: calc(var(--pf-band) - 90px);
+    padding-top: 86px !important;
 }
-.no_header.profile_page.has_profile_background .profile_header {
-    padding-bottom: 74px;
+.no_header.profile_page .profile_header_bg_texture {
+    max-width: var(--pf-w) !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
 }
-.no_header.profile_page.has_profile_background .profile_header :is(.profile_header_centered_persona, .profile_header_summary, .profile_header_badgeinfo) {
+.no_header.profile_page .profile_header {
     position: relative;
-    top: 66px;
+    box-sizing: border-box;
+    max-width: var(--pf-w) !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 20px 24px !important;
+    border-radius: 18px;
+    border: 1px solid var(--pf-line) !important;
+    outline: none !important;
+    background: var(--pf-glass-strong) !important;
+    backdrop-filter: blur(var(--pf-blur)) saturate(1.18) !important;
+    box-shadow: var(--pf-shadow), var(--pf-sheen) !important;
 }
-/* The words under the name may go on below the picture. */
-.no_header.profile_page.has_profile_background .profile_header_centered_col {
-    overflow: visible;
+
+.no_header.profile_page .profile_header :is(.profile_header_centered_persona, .profile_header_summary, .profile_header_badgeinfo) {
+    position: relative !important;
+    top: 0 !important;
+}
+.no_header.profile_page .profile_header_content {
+    display: grid !important;
+    grid-template-columns: 168px minmax(0, 1fr) 264px !important;
+    gap: 24px !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 0 !important;
+    min-height: 168px !important;
+    background: none !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Avatar + Avatar Frame overhang preserved */
+.no_header.profile_page .profile_header .playerAvatar.profile_header_size {
+    margin: 0 !important;
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+.no_header.profile_page .profile_header .playerAvatar.profile_header_size .playerAvatarAutoSizeInner {
+    border-radius: 12px;
+}
+.no_header.profile_page .profile_header .playerAvatar.profile_header_size .playerAvatarAutoSizeInner > img:not([src*="avatarframe"]) {
+    border-radius: 10px;
+}
+
+/* Center persona block (full breathing room for longer bios) */
+.no_header.profile_page .profile_header_centered_col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 168px;
+    height: auto !important;
+    padding: 2px 0 !important;
+    overflow: visible !important;
+}
+.no_header.profile_page .profile_header_centered_persona {
+    position: relative !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.2;
 }
 .no_header.profile_page .profile_header .persona_name {
     color: var(--bx-text) !important;
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+    text-shadow: none !important;
+}
+.no_header.profile_page .profile_header .actual_persona_name {
+    color: var(--bx-text) !important;
+    font-size: 28px !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.02em;
+}
+.no_header.profile_page .profile_header .header_real_name {
+    margin-top: 6px !important;
+    font-size: 13.5px !important;
+    color: var(--bx-text-2) !important;
+}
+.no_header.profile_page .profile_header :is(.header_location, .profile_summary) {
+    color: var(--bx-text-2) !important;
+    text-shadow: none !important;
+}
+.no_header.profile_page .profile_header_summary.desktop {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    font-size: 13px;
+    line-height: 20px;
+}
+.no_header.profile_page .profile_summary {
+    height: auto !important;
+    max-height: 100px !important;
+    line-height: 20px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+.no_header.profile_page .profile_summary_footer {
+    margin-top: 4px !important;
+    font-size: 12px !important;
+}
+
+/* --- Hero Right: Single Unified Card + Modern Vector Level Pill --- */
+.no_header.profile_page .profile_header_badgeinfo {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border-left: 0 !important;
+    box-sizing: border-box;
+}
+.no_header.profile_page .profile_header_badgeinfo_badge_area {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100% !important;
+    height: auto !important;
+    padding: 12px 14px !important;
+    border-radius: 13px !important;
+    border: 1px solid var(--pf-line) !important;
+    background: var(--pf-well) !important;
+    box-sizing: border-box;
+}
+.no_header.profile_page .persona_level_btn {
+    display: block;
+    text-decoration: none !important;
+}
+.no_header.profile_page .profile_header .persona_level {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+
+/* Modern HiDPI Steam Level Pill */
+.no_header.profile_page .friendPlayerLevel {
+    --lvl-c: #9ca3af;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 34px !important;
+    height: 24px !important;
+    padding: 0 9px !important;
+    margin: 0 !important;
+    border-radius: 999px !important;
+    border: 1.5px solid color-mix(in srgb, var(--lvl-c) 72%, transparent) !important;
+    background: color-mix(in srgb, var(--lvl-c) 16%, transparent) !important;
+    background-image: none !important;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--lvl-c) 22%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 16%, transparent) !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+    transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.no_header.profile_page .profile_header .friendPlayerLevel {
+    height: 26px !important;
+    min-width: 44px !important;
+    padding: 0 11px !important;
+}
+.no_header.profile_page .persona_level_btn:hover .friendPlayerLevel {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--lvl-c) 24%, transparent) !important;
+    border-color: var(--lvl-c) !important;
+}
+.no_header.profile_page .friendPlayerLevelNum {
+    color: var(--bx-text) !important;
+    font-size: 12.5px !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1 !important;
+    font-variant-numeric: tabular-nums;
     text-shadow: none !important;
 }
 .no_header.profile_page .profile_header .friendPlayerLevelNum {
-    color: var(--bx-text) !important;
-    text-shadow: 0 0 3px var(--bx-window);
+    font-size: 13.5px !important;
 }
-.no_header.profile_page .profile_header .actual_persona_name {
-    color: inherit;
-    font-size: 30px;
-    font-weight: 700;
+.no_header.profile_page .friendPlayerLevel.lvl_10 { --lvl-c: #e05252; }
+.no_header.profile_page .friendPlayerLevel.lvl_20 { --lvl-c: #f07b3f; }
+.no_header.profile_page .friendPlayerLevel.lvl_30 { --lvl-c: #eab308; }
+.no_header.profile_page .friendPlayerLevel.lvl_40 { --lvl-c: #4ade80; }
+.no_header.profile_page .friendPlayerLevel.lvl_50 { --lvl-c: #38bdf8; }
+.no_header.profile_page .friendPlayerLevel.lvl_60 { --lvl-c: #a78bfa; }
+.no_header.profile_page .friendPlayerLevel.lvl_70 { --lvl-c: #e879f9; }
+.no_header.profile_page .friendPlayerLevel.lvl_80 { --lvl-c: #fb7185; }
+.no_header.profile_page .friendPlayerLevel.lvl_90 { --lvl-c: #d6a272; }
+.no_header.profile_page .friendPlayerLevel.lvl_100 { --lvl-c: #cbd5e1; }
+.no_header.profile_page .friendPlayerLevel.lvl_200 { --lvl-c: #fbbf24; }
+.no_header.profile_page .friendPlayerLevel.lvl_300 { --lvl-c: #22d3ee; }
+.no_header.profile_page .friendPlayerLevel.lvl_400 { --lvl-c: #34d399; }
+.no_header.profile_page .friendPlayerLevel.lvl_500 { --lvl-c: #f43f5e; }
+.no_header.profile_page .friendPlayerLevel.lvl_600 { --lvl-c: #c084fc; }
+.no_header.profile_page .friendPlayerLevel.lvl_700 { --lvl-c: #f472b6; }
+.no_header.profile_page .friendPlayerLevel.lvl_800 { --lvl-c: #60a5fa; }
+.no_header.profile_page .friendPlayerLevel.lvl_900 { --lvl-c: #fb923c; }
+.no_header.profile_page .friendPlayerLevel.lvl_1000 { --lvl-c: #fde047; }
+
+/* Favorite badge integrated inside the single right hero card */
+.no_header.profile_page .profile_header_badge {
+    margin: 10px 0 0 !important;
+    padding: 10px 0 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--pf-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
-.no_header.profile_page .profile_header :is(.header_real_name, .header_location, .profile_summary) {
-    color: var(--bx-text-2) !important;
-    text-shadow: none !important;
+.no_header.profile_page .favorite_badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 4px;
+    margin: -3px -4px;
+    border-radius: 8px;
+    text-decoration: none !important;
+    transition: background-color 0.14s ease;
 }
-.no_header.profile_page .favorite_badge_description,
-.no_header.profile_page .favorite_badge_description :is(a, .name) {
+.no_header.profile_page .favorite_badge:hover {
+    background: var(--pf-well-hover);
+}
+.no_header.profile_page .favorite_badge_icon {
+    float: none !important;
+    margin: 0 !important;
+    flex: none;
+}
+.no_header.profile_page .favorite_badge_icon img {
+    width: 38px;
+    height: 38px;
+    display: block;
+}
+.no_header.profile_page .favorite_badge_description {
+    padding: 0 !important;
+    min-width: 0;
+}
+.no_header.profile_page .favorite_badge_description .name {
+    font-size: 13px;
+    font-weight: 600;
     color: var(--bx-text) !important;
 }
 .no_header.profile_page .favorite_badge_description .xp {
-    color: var(--bx-text-2) !important;
+    font-size: 11.5px;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+}
+.no_header.profile_page .profile_header_actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
 }
 .no_header.profile_page .profile_header_actions .btn_profile_action {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    height: 30px;
+    padding: 0 13px !important;
     border: 1px solid var(--pf-line) !important;
     border-radius: 9px !important;
-    background: var(--pf-card) !important;
+    background: var(--pf-well) !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .no_header.profile_page .profile_header_actions .btn_profile_action > span {
     background: none !important;
+    padding: 0 !important;
+    line-height: 28px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
     color: var(--bx-text) !important;
 }
 .no_header.profile_page .profile_header_actions .btn_profile_action:hover {
-    border-color: color-mix(in srgb, var(--bx-text) 28%, transparent) !important;
+    background: color-mix(in srgb, var(--accent, #785589) 24%, var(--pf-well)) !important;
+    border-color: color-mix(in srgb, var(--accent, #785589) 55%, var(--pf-line)) !important;
 }
 
-.no_header.profile_page .profile_leftcol {
-    background: none !important;
-    backdrop-filter: none !important;
+/* --- Integrated Frameless Player Highlights Footer inside Hero Card (Option B) --- */
+.no_header.profile_page .sd-pf-highlights {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 24px;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--pf-line);
 }
-.no_header.profile_page :is(.profile_customization, .profile_rightcol, .profile_comment_area) {
+.no_header.profile_page .sd-pf-highlights.is-facts-only,
+.no_header.profile_page .sd-pf-highlights.is-top-only {
+    grid-template-columns: 1fr;
+}
+.no_header.profile_page .sd-pf-hl-facts {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+.no_header.profile_page .sd-pf-hl-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-left: 20px;
+    border-left: 1px solid var(--pf-line);
+    text-decoration: none !important;
+    color: inherit;
+}
+.no_header.profile_page .sd-pf-hl-fact:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+.no_header.profile_page .sd-pf-hl-k {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--bx-text-3, var(--bx-text-2));
+    line-height: 1.1;
+}
+.no_header.profile_page .sd-pf-hl-v {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 18.5px;
+    font-weight: 750;
+    color: var(--bx-text);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+.no_header.profile_page .sd-pf-hl-v small {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--bx-text-3, var(--bx-text-2));
+}
+.no_header.profile_page .sd-pf-hl-fact.is-gold .sd-pf-hl-v {
+    color: var(--sd-gold-glow, #f2bd3a);
+}
+.no_header.profile_page a.sd-pf-hl-fact:hover .sd-pf-hl-v {
+    color: var(--accent-light, var(--accent, #a78bfa));
+}
+
+.no_header.profile_page .sd-pf-hl-top {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding-left: 24px;
+    border-left: 1px solid var(--pf-line);
+}
+.no_header.profile_page .sd-pf-highlights.is-top-only .sd-pf-hl-top {
+    padding-left: 0;
+    border-left: 0;
+}
+.no_header.profile_page .sd-pf-hl-games {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+.no_header.profile_page .sd-pf-hl-game {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    min-width: 0;
+    padding: 3px 6px;
+    margin: 0 -6px;
+    border-radius: 7px;
+    text-decoration: none !important;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+.no_header.profile_page .sd-pf-hl-game:hover {
+    background: var(--pf-well-hover);
+}
+.no_header.profile_page .sd-pf-hl-rk {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 700;
+    width: 12px;
+    text-align: center;
+    color: var(--bx-text-3, var(--bx-text-2));
+    font-variant-numeric: tabular-nums;
+    flex: none;
+}
+.no_header.profile_page .sd-pf-hl-game.is-r1 .sd-pf-hl-rk { color: var(--sd-gold-glow, #f2bd3a); }
+.no_header.profile_page .sd-pf-hl-game.is-r2 .sd-pf-hl-rk { color: color-mix(in srgb, var(--bx-text) 72%, transparent); }
+.no_header.profile_page .sd-pf-hl-game.is-r3 .sd-pf-hl-rk { color: #d6a272; }
+.no_header.profile_page .sd-pf-hl-game b {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bx-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+.no_header.profile_page .sd-pf-hl-game:hover b {
+    color: var(--accent-light, var(--accent, #a78bfa));
+}
+.no_header.profile_page .sd-pf-hl-game small {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--bx-text-3, var(--bx-text-2));
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex: none;
+}
+
+/* --- Main 2-Column Content Grid (666px left = 632px exact inner showcase + 18px gap + 300px sticky right = 984px) --- */
+.no_header.profile_page .profile_content {
+    max-width: calc(var(--pf-w) + 32px) !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 16px !important;
     box-sizing: border-box;
-    border: 1px solid var(--pf-line) !important;
-    border-radius: 14px;
-    background: var(--pf-card) !important;
-    backdrop-filter: none !important;
-    color: var(--bx-text-2);
+    overflow: visible !important;
 }
-.no_header.profile_page :is(.profile_customization, .profile_comment_area) {
-    margin: 0 0 12px !important;
-    padding: 14px 9px !important;
+.no_header.profile_page .profile_content_inner {
+    display: grid !important;
+    grid-template-columns: 666px minmax(0, 1fr) !important;
+    gap: 18px !important;
+    align-items: start !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.no_header.profile_page .profile_leftcol {
+    grid-column: 1;
+    grid-row: 1;
+    float: none !important;
+    width: 666px !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 .no_header.profile_page .profile_rightcol {
-    box-sizing: content-box;
-    padding: 16px 9px !important;
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky !important;
+    top: 18px !important;
+    align-self: start !important;
+    float: none !important;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    padding: 16px !important;
+}
+
+/* Frosted glass card shell */
+.no_header.profile_page :is(.profile_customization, .profile_rightcol, .profile_comment_area, .profile_private_info) {
+    box-sizing: border-box !important;
+    border: 1px solid var(--pf-line) !important;
+    outline: none !important;
+    border-radius: 16px !important;
+    background: var(--pf-glass) !important;
+    backdrop-filter: blur(var(--pf-blur)) saturate(1.15) !important;
+    box-shadow: var(--pf-shadow), var(--pf-sheen) !important;
+    color: var(--bx-text-2);
+}
+.no_header.profile_page .profile_private_info {
+    padding: 24px !important;
+    margin: 0 auto !important;
+    text-align: center;
+    color: var(--bx-text) !important;
+}
+.no_header.profile_page :is(.profile_customization, .profile_comment_area) {
+    margin: 0 0 16px !important;
+    padding: 16px !important;
+}
+.no_header.profile_page .profile_customization.sd-pf-recent-src {
+    display: none !important;
 }
 .no_header.profile_page .profile_customization_header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0 0 12px !important;
     padding: 0 0 10px !important;
+    border-bottom: 1px solid var(--pf-line);
     background: none !important;
     color: var(--bx-text) !important;
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    line-height: 1.25 !important;
 }
-.no_header.profile_page .profile_customization_header * {
+.no_header.profile_page .profile_customization_header > *:not(.sd-pf-hstats) {
     color: inherit !important;
+}
+.no_header.profile_page .profile_customization_header .recentgame_recentplaytime {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+    font-variant-numeric: tabular-nums;
 }
 .no_header.profile_page .profile_customization_block {
     padding: 0 !important;
     background: none !important;
 }
-.no_header.profile_page :is(.showcase_content_bg, .recent_game, .myguide_showcase_item_ctn, .myworkshop_showcase_header) {
-    border-radius: 10px;
-    background: var(--pf-well) !important;
+
+/* Inline Clickable Showcase Header Stats */
+.no_header.profile_page .profile_customization.has-sd-hstats .showcase_stats_row,
+.no_header.profile_page .profile_customization.has-sd-hstats .showcase_bodylabel,
+.no_header.profile_page .showcase_stat.sd-pf-stat-lifted {
+    display: none !important;
 }
-.no_header.profile_page .recent_game {
-    margin-bottom: 8px;
+.no_header.profile_page .sd-pf-hstats {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px 4px;
+    margin-left: auto;
+    font-weight: 500;
+    line-height: 1.2;
+}
+.no_header.profile_page .sd-pf-hstat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 2px 6px;
+    border-radius: 7px;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+    font-size: 11.5px;
+    white-space: nowrap;
+    text-decoration: none !important;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+.no_header.profile_page .sd-pf-hstat b {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--bx-text) !important;
+    transition: color 0.14s ease;
+}
+.no_header.profile_page a.sd-pf-hstat {
+    cursor: pointer;
+}
+.no_header.profile_page a.sd-pf-hstat:hover {
+    background: var(--pf-well-hover);
+    color: var(--bx-text) !important;
+}
+.no_header.profile_page a.sd-pf-hstat:hover b {
+    color: var(--accent-light, var(--accent, #a78bfa)) !important;
 }
 
-/* The column at the right: a name at the left, its number at the right. */
-.no_header.profile_page .profile_count_link {
-    height: auto;
-    padding: 0;
+/* Hide redundant "X's Guides / Workshop" sub-banner */
+.no_header.profile_page .myworkshop_showcase_header {
+    display: none !important;
 }
-.no_header.profile_page .profile_count_link > a {
+
+/* Move "Edit or Change Showcase" cleanly to bottom-right glass pill on hover */
+.no_header.profile_page .profile_customization .profile_customization_editlink {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 10px !important;
+    right: 12px !important;
+    z-index: 8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    height: 28px !important;
+    padding: 0 11px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--pf-line) !important;
+    background: color-mix(in srgb, var(--bx-panel, #1e1e1e) 90%, transparent) !important;
+    backdrop-filter: blur(14px) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38) !important;
+    color: var(--bx-text) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.no_header.profile_page .profile_customization:hover .profile_customization_editlink,
+.no_header.profile_page .profile_customization .profile_customization_editlink:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+.no_header.profile_page .profile_customization .profile_customization_editlink:hover {
+    border-color: color-mix(in srgb, var(--accent, #785589) 65%, var(--pf-line)) !important;
+    background: color-mix(in srgb, var(--accent, #785589) 24%, var(--bx-panel, #1e1e1e)) !important;
+}
+.no_header.profile_page .profile_customization .profile_customization_edit_icon {
+    margin: 0 !important;
+}
+
+/* Symmetrical edge-to-edge inner grids */
+.no_header.profile_page .showcase_gamecollector_games {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+.no_header.profile_page .showcase_gamecollector_games > div[style*="clear"] {
+    display: none !important;
+}
+.no_header.profile_page .showcase_gamecollector_game {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+.no_header.profile_page .showcase_gamecollector_game img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 6px;
+}
+
+.no_header.profile_page .myguide_showcase {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+.no_header.profile_page .myguide_showcase > div[style*="clear"] {
+    display: none !important;
+}
+.no_header.profile_page .myguide_showcase_item_ctn {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 82px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+.no_header.profile_page .myguide_showcase_item {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 76px !important;
+    overflow: visible !important;
+    padding-bottom: 6px !important;
+    box-sizing: border-box !important;
+}
+
+.no_header.profile_page .achievement_showcase .showcase_content_bg {
+    display: grid !important;
+    grid-template-columns: repeat(7, 64px) !important;
+    justify-content: space-between !important;
+    row-gap: 14px !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+.no_header.profile_page .achievement_showcase .showcase_content_bg > div[style*="clear"] {
+    display: none !important;
+}
+.no_header.profile_page .achievement_showcase .showcase_achievement {
+    float: none !important;
+    margin: 0 !important;
+}
+
+/* Dashed subtle card for "+ Add a Showcase" */
+.no_header.profile_page .profile_customization.customization_edit.none_selected {
+    border-style: dashed !important;
+    background: color-mix(in srgb, var(--bx-panel, #232323) 44%, transparent) !important;
+    box-shadow: none !important;
+}
+.no_header.profile_page .profile_customization.customization_edit.none_selected .profile_customization_header {
+    border-bottom: 0;
+    margin-bottom: 4px !important;
+    padding-bottom: 0 !important;
+    font-size: 14.5px !important;
+    color: var(--bx-text-2) !important;
+}
+.no_header.profile_page .customization_edit_instructions_text {
+    font-size: 12.5px;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+}
+
+/* Inner showcase wells, Pure Screenshot Showcase & Balanced Artwork Showcase */
+.no_header.profile_page :is(.showcase_content_bg, .recent_game, .myguide_showcase_item_ctn) {
+    border-radius: 11px !important;
+    background: var(--pf-well) !important;
+    border: 1px solid color-mix(in srgb, var(--bx-text) 6%, transparent);
+}
+.no_header.profile_page .screenshot_showcase_screenshot,
+.no_header.profile_page .screenshot_showcase_item {
+    border-radius: 8px;
+    overflow: hidden;
+}
+.no_header.profile_page .screenshot_showcase > div[style*="clear"] {
+    display: none !important;
+}
+
+/* Pure Image-Only Artwork & Featured Artwork Showcases (uniform 10px gaps, zero text/stats/likes/+N) */
+.no_header.profile_page .profile_customization.myart {
+    padding: 10px !important;
+}
+.no_header.profile_page .profile_customization.myart .profile_customization_header,
+.no_header.profile_page .profile_customization.myart .screenshot_showcase_itemname,
+.no_header.profile_page .profile_customization.myart .screenshot_showcase_stats,
+.no_header.profile_page .profile_customization.myart .screenshot_showcase_seeall,
+.no_header.profile_page .profile_customization.myart .screenshot_count {
+    display: none !important;
+}
+.no_header.profile_page .profile_customization.myart .screenshot_showcase {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-single .screenshot_showcase_rightcol {
+    display: none !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-single .screenshot_showcase_primary {
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-single .screenshot_showcase_screenshot {
+    display: block !important;
+    width: 100% !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-single .screenshot_showcase_screenshot > img {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    display: block !important;
+    transition: transform 0.24s ease;
+}
+/* Multi-image Artwork Showcase: uniform 10px gaps, clean edge-to-edge fill */
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 114px !important;
+    gap: 10px !important;
+    align-items: start !important;
+    width: 100% !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase_primary,
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase_rightcol {
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase_primary .screenshot_showcase_screenshot {
+    display: block !important;
+    width: 100% !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase_primary .screenshot_showcase_screenshot > img {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    display: block !important;
+    transition: transform 0.24s ease;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase_rightcol {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase_smallscreenshot {
+    float: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase_smallscreenshot .screenshot_showcase_screenshot {
+    display: block !important;
+    width: 100% !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+.no_header.profile_page .profile_customization.myart.sd-pf-art-multi .screenshot_showcase_smallscreenshot .screenshot_showcase_screenshot > img {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    display: block !important;
+    transition: transform 0.22s ease;
+}
+.no_header.profile_page .profile_customization.myart .screenshot_showcase_screenshot:hover > img {
+    transform: scale(1.025);
+}
+
+/* Minimal Favorite Game Showcase: clean game banner + sleek badge & thin achievement bar */
+.no_header.profile_page .favoritegame_showcase .showcase_content_bg {
+    padding: 12px !important;
+}
+.no_header.profile_page .favoritegame_showcase .favoritegame_showcase_game {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+}
+.no_header.profile_page .favoritegame_showcase .favorite_game_cap {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    flex: none !important;
+}
+.no_header.profile_page .favoritegame_showcase .favorite_game_cap img {
+    display: block !important;
+    border-radius: 8px !important;
+}
+.no_header.profile_page .favoritegame_showcase .showcase_item_detail_title {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em;
+    color: var(--bx-text) !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_stats {
+    margin-top: 10px !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_achievements_badge {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+    gap: 12px !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_badge_border {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 11px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--pf-line) !important;
+    background: var(--pf-well) !important;
+    box-shadow: none !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_badge {
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_badge_icon {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    float: none !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    flex: none !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_badge_icon img {
+    width: 34px !important;
+    height: 34px !important;
+    display: block !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_badge_description {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_badge_description .name {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--bx-text) !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_badge_description .xp {
+    font-size: 11px !important;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_achievements {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--pf-line) !important;
+    background: var(--pf-well) !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_achievements_ribbons,
+.no_header.profile_page .favoritegame_showcase .game_info_achievement_icon,
+.no_header.profile_page .favoritegame_showcase .game_info_achievements_only_ctn .game_info_achievement_icon,
+.no_header.profile_page .favoritegame_showcase .game_info_achievements .game_info_achievements_summary_area + div {
+    display: none !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_achievements_summary_area {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_achievement_summary {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--bx-text-2) !important;
+    margin: 0 !important;
+}
+.no_header.profile_page .favoritegame_showcase .achievement_progress_bar_ctn {
+    width: 100% !important;
+    height: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 99px !important;
+    background: color-mix(in srgb, var(--bx-text) 12%, transparent) !important;
+    overflow: hidden !important;
+}
+.no_header.profile_page .favoritegame_showcase .achievement_progress_bar_ctn .progress_bar,
+.no_header.profile_page .favoritegame_showcase .achievement_segmented_bar {
+    height: 100% !important;
+    border: 0 !important;
+    border-radius: 99px !important;
+    background: transparent !important;
+}
+.no_header.profile_page .favoritegame_showcase .achievement_progress_bar_ctn .progress_bar,
+.no_header.profile_page .favoritegame_showcase .achievement_segmented_bar .segment {
+    background: color-mix(in srgb, var(--accent-light, var(--accent, #785589)) 85%, var(--bx-text)) !important;
+}
+.no_header.profile_page .favoritegame_showcase .game_info_stats_publishedfilecounts {
+    margin-top: 10px !important;
+    padding-top: 9px !important;
+    border-top: 1px solid var(--pf-line) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px 14px !important;
+    font-size: 12px !important;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+}
+
+/* Pure Screenshot & Video Showcases: exact uniform 10px outer & inner gaps */
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos) {
+    padding: 10px !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos) :is(.profile_customization_header, .screenshot_showcase_itemname, .screenshot_showcase_stats, .screenshot_showcase_seeall, .screenshot_count) {
+    display: none !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos) .screenshot_showcase {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos).sd-pf-sc-multi .screenshot_showcase {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 150px !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos).sd-pf-sc-multi .screenshot_showcase_primary {
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    height: 272px !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos) .screenshot_showcase_primary .screenshot_showcase_screenshot {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos).sd-pf-sc-multi .screenshot_showcase_primary img:not(.play_video_icon) {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.24s ease;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos).sd-pf-sc-multi .screenshot_showcase_rightcol {
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    height: 272px !important;
+    display: grid !important;
+    grid-template-rows: repeat(var(--sc-rows, 3), minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos).sd-pf-sc-multi .screenshot_showcase_smallscreenshot {
+    float: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos).sd-pf-sc-multi .screenshot_showcase_smallscreenshot .screenshot_showcase_screenshot {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos).sd-pf-sc-multi .screenshot_showcase_smallscreenshot img:not(.play_video_icon) {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.22s ease;
+}
+.no_header.profile_page .profile_customization.myvideos img.play_video_icon {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 52px !important;
+    height: 52px !important;
+    z-index: 2 !important;
+    opacity: 0.92;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
+    pointer-events: none;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.no_header.profile_page .profile_customization.myvideos .screenshot_showcase_screenshot:hover img.play_video_icon {
+    transform: translate(-50%, -50%) scale(1.08) !important;
+    opacity: 1;
+}
+.no_header.profile_page .profile_customization:is(.myscreenshots, .myvideos) .screenshot_showcase_screenshot:hover img:not(.play_video_icon) {
+    transform: scale(1.035);
+}
+
+/* --- Sticky Right Sidebar: Status -> Minimal Recent Activity -> Unified Count Menu --- */
+.no_header.profile_page .responsive_status_info {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--pf-line);
+}
+.no_header.profile_page .responsive_status_info.is-ingame-art {
+    position: relative;
+    overflow: hidden;
+    padding: 12px 13px;
+    margin: -2px -2px 12px;
+    border: 1px solid color-mix(in srgb, var(--bx-ingame, #90ba3c) 30%, var(--pf-line));
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--bx-ingame, #90ba3c) 8%, var(--pf-well));
+}
+.no_header.profile_page .responsive_status_info.is-ingame-art .sd-pf-ig-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 68%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.78;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.52) 48%, rgba(0, 0, 0, 0.08) 84%, transparent 100%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.52) 48%, rgba(0, 0, 0, 0.08) 84%, transparent 100%);
+}
+.no_header.profile_page .responsive_status_info.is-ingame-art .profile_in_game {
+    position: relative;
+    z-index: 1;
+}
+.no_header.profile_page .responsive_status_info.is-ingame-art .profile_in_game_name {
+    color: var(--bx-text) !important;
+    font-weight: 600;
+    max-width: 78%;
+    text-shadow: 0 1px 6px color-mix(in srgb, var(--bx-window, #111) 85%, transparent);
+}
+.no_header.profile_page .profile_in_game {
+    margin: 0 !important;
+}
+.no_header.profile_page .profile_in_game_header {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+}
+.no_header.profile_page .profile_in_game_header::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+    background: color-mix(in srgb, var(--bx-text) 35%, transparent);
+}
+.no_header.profile_page .profile_in_game.online .profile_in_game_header::before {
+    background: var(--bx-online, #57cbde);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--bx-online, #57cbde) 60%, transparent);
+}
+.no_header.profile_page .profile_in_game.in-game .profile_in_game_header::before {
+    background: var(--bx-ingame, #90ba3c);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--bx-ingame, #90ba3c) 65%, transparent);
+}
+.no_header.profile_page .profile_in_game_name {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+}
+
+/* Minimal Recent Activity directly below Status / Last Online */
+.no_header.profile_page .sd-pf-srecent {
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--pf-line);
+}
+.no_header.profile_page .sd-pf-srecent-hd {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-decoration: none !important;
+}
+.no_header.profile_page .sd-pf-srecent-hd b {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--bx-text);
+    letter-spacing: -0.01em;
+    transition: color 0.14s ease;
+}
+.no_header.profile_page .sd-pf-srecent-hd:hover b {
+    color: var(--accent-light, var(--accent, #a78bfa));
+}
+.no_header.profile_page .sd-pf-srecent-hd span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--bx-text-3, var(--bx-text-2));
+    font-variant-numeric: tabular-nums;
+}
+.no_header.profile_page .sd-pf-srecent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.no_header.profile_page .sd-pf-sr-row {
     display: flex;
     align-items: center;
+    gap: 10px;
+    padding: 5px 6px;
+    margin: 0 -6px;
+    border-radius: 9px;
+    text-decoration: none !important;
+    transition: background-color 0.14s ease;
+}
+.no_header.profile_page .sd-pf-sr-row:hover {
+    background: var(--pf-well-hover);
+}
+.no_header.profile_page .sd-pf-sr-ico {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    flex: none;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pf-well);
+    border: 1px solid color-mix(in srgb, var(--bx-text, #fff) 8%, transparent);
+    color: var(--bx-text-3, var(--bx-text-2));
+    box-sizing: border-box;
+}
+.no_header.profile_page .sd-pf-sr-ico .sd-pf-sr-fb {
+    width: 15px;
+    height: 15px;
+    opacity: 0.7;
+    display: block;
+}
+.no_header.profile_page .sd-pf-sr-ico img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.14s ease;
+}
+.no_header.profile_page .sd-pf-sr-ico.has-img {
+    border-color: transparent;
+}
+.no_header.profile_page .sd-pf-sr-ico.has-img .sd-pf-sr-fb {
+    opacity: 0;
+}
+.no_header.profile_page .sd-pf-sr-ico.has-img img {
+    opacity: 1;
+}
+.no_header.profile_page .sd-pf-sr-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+.no_header.profile_page .sd-pf-sr-top {
+    display: flex;
+    align-items: baseline;
     justify-content: space-between;
+    gap: 6px;
+}
+.no_header.profile_page .sd-pf-sr-top b {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--bx-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.no_header.profile_page .sd-pf-sr-top small {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--bx-text-3, var(--bx-text-2));
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    flex: none;
+}
+.no_header.profile_page .sd-pf-sr-ach {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.no_header.profile_page .sd-pf-sr-bar {
+    flex: 1 1 auto;
+    height: 3px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--bx-text) 12%, transparent);
+    overflow: hidden;
+}
+.no_header.profile_page .sd-pf-sr-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--accent-light, var(--accent, #785589)) 85%, var(--bx-text));
+}
+.no_header.profile_page .sd-pf-sr-bar.is-done i {
+    background: var(--sd-gold-glow, #f2bd3a);
+}
+.no_header.profile_page .sd-pf-sr-ach span {
+    font-size: 10.5px;
+    color: var(--bx-text-3, var(--bx-text-2));
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Profile Awards, Badges, Groups, Friends & Common Friends: unified count-only rows */
+.no_header.profile_page .profile_awards,
+.no_header.profile_page .profile_badges,
+.no_header.profile_page .profile_group_links,
+.no_header.profile_page .profile_friend_links {
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+.no_header.profile_page .profile_awards {
+    margin: 0 0 2px !important;
+}
+.no_header.profile_page .profile_awards .profile_count_link_preview,
+.no_header.profile_page .profile_badges .profile_count_link_preview,
+.no_header.profile_page .profile_group_links .profile_count_link_preview,
+.no_header.profile_page .profile_group_links .profile_in_common,
+.no_header.profile_page .profile_friend_links .profile_topfriends,
+.no_header.profile_page .profile_friend_links .profile_count_link_preview,
+.no_header.profile_page .profile_friend_links .profile_in_common {
+    display: none !important;
+}
+
+.no_header.profile_page .profile_item_links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 !important;
+}
+.no_header.profile_page .profile_count_link {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+.no_header.profile_page .profile_count_link > a {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    margin: 0 -8px;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    outline: none !important;
+    transition: background-color 0.14s ease;
+}
+.no_header.profile_page .profile_count_link > a:hover,
+.no_header.profile_page .profile_count_link > a:hover .count_link_label {
+    background: var(--pf-well-hover);
+    text-decoration: none !important;
+}
+.no_header.profile_page .profile_count_link > a:hover .count_link_label {
+    background: transparent;
 }
 .no_header.profile_page .count_link_label {
     color: var(--bx-text) !important;
-    font-size: 15px;
+    font-size: 13.5px !important;
+    font-weight: 500;
+    text-decoration: none !important;
 }
 .no_header.profile_page .profile_count_link_total {
-    color: var(--bx-text-2) !important;
-    font-size: 15px !important;
-    font-weight: 600;
-    line-height: 1.6;
-}
-.no_header.profile_page .profile_in_game_header {
-    font-size: 18px !important;
-    font-weight: 600;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    font-variant-numeric: tabular-nums;
 }
 .no_header.profile_page :is(.profile_group_membercount, .screenshot_showcase_itemname) {
-    color: var(--bx-text-2) !important;
+    color: var(--bx-text-3, var(--bx-text-2)) !important;
+}
+
+/* Grouped 2-Column Sidebar Navigation Menu (Library / Content / Social) */
+.no_header.profile_page .profile_rightcol.sd-pf-has-smenu :is(.profile_awards, .profile_badges, .profile_item_links, .profile_group_links, .profile_friend_links) {
+    display: none !important;
+}
+.no_header.profile_page .sd-pf-smenu {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 2px;
+}
+.no_header.profile_page .sd-pf-mg {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.no_header.profile_page .sd-pf-mg + .sd-pf-mg {
+    padding-top: 10px;
+    border-top: 1px solid var(--pf-line);
+}
+.no_header.profile_page .sd-pf-mg-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bx-text-3, var(--bx-text-2));
+    opacity: 0.82;
+    padding: 0 2px;
+}
+.no_header.profile_page .sd-pf-mg-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+.no_header.profile_page .sd-pf-mi {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid color-mix(in srgb, var(--bx-text, #fff) 7%, transparent);
+    background: var(--pf-well);
+    min-width: 0;
+    box-sizing: border-box;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.no_header.profile_page .sd-pf-mi:hover {
+    background: var(--pf-well-hover);
+    border-color: color-mix(in srgb, var(--accent, #785589) 42%, var(--pf-line));
+}
+.no_header.profile_page .sd-pf-mi-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    text-decoration: none !important;
+    outline: none !important;
+}
+.no_header.profile_page .sd-pf-mi-hit:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent-light, var(--accent, #a78bfa));
+}
+.no_header.profile_page .sd-pf-mi-lbl,
+.no_header.profile_page .sd-pf-mi-val {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+.no_header.profile_page .sd-pf-mi-val {
+    order: 1;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--bx-text);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+.no_header.profile_page .sd-pf-mi-lbl {
+    order: 2;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--bx-text-3, var(--bx-text-2));
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.14s ease;
+}
+.no_header.profile_page .sd-pf-mi:hover .sd-pf-mi-lbl {
+    color: var(--bx-text);
+}
+.no_header.profile_page .sd-pf-mi.is-nocount .sd-pf-mi-lbl {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--bx-text);
+}
+.no_header.profile_page .sd-pf-mi.is-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+}
+.no_header.profile_page .sd-pf-mi.is-wide .sd-pf-mi-lbl {
+    order: 1;
+    flex: 1 1 auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bx-text);
+}
+.no_header.profile_page .sd-pf-mi.is-wide .sd-pf-common-pill {
+    order: 2;
+}
+.no_header.profile_page .sd-pf-mi.is-wide .sd-pf-mi-val {
+    order: 3;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bx-text-2);
+    flex: none;
+}
+.no_header.profile_page .sd-pf-common-pill {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--accent-light, var(--accent, #c4b5fd)) 68%, var(--bx-text, #fff));
+    background: color-mix(in srgb, var(--accent, #785589) 24%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent, #785589) 42%, transparent);
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.no_header.profile_page .sd-pf-common-pill:hover {
+    background: color-mix(in srgb, var(--accent, #785589) 38%, transparent);
+    border-color: color-mix(in srgb, var(--accent, #785589) 68%, transparent);
+    color: var(--bx-text);
+}
+.no_header.profile_page .sd-pf-common-pill:focus-visible {
+    outline: 2px solid var(--accent-light, var(--accent, #a78bfa));
+    outline-offset: 1px;
+}
+
+/* --- Comments Area --- */
+.no_header.profile_page .commentthread_header {
+    padding: 0 0 10px !important;
+    margin-bottom: 12px !important;
+    border-bottom: 1px solid var(--pf-line);
+}
+.no_header.profile_page .commentthread_header_label {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--bx-text) !important;
+}
+.no_header.profile_page .commentthread_entry_quotebox {
+    border-radius: 10px !important;
+    border: 1px solid var(--pf-line) !important;
+    background: var(--pf-well) !important;
+    padding: 6px 10px !important;
+    box-shadow: none !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.no_header.profile_page .commentthread_entry_quotebox:focus-within {
+    border-color: color-mix(in srgb, var(--accent, #785589) 65%, var(--pf-line)) !important;
+    background: color-mix(in srgb, var(--bx-sunk, #111) 45%, transparent) !important;
+}
+.no_header.profile_page .commentthread_textarea {
+    background: transparent !important;
+    color: var(--bx-text) !important;
+    font-size: 13px !important;
+}
+.no_header.profile_page .commentthread_comment {
+    border-radius: 10px;
+    padding: 10px !important;
+    margin-bottom: 6px !important;
+    transition: background-color 0.14s ease;
+}
+.no_header.profile_page .commentthread_comment:hover {
+    background: var(--pf-well) !important;
+}
+
+@media (max-width: 1020px) {
+    .no_header.profile_page .profile_header_content {
+        grid-template-columns: 144px minmax(0, 1fr) 244px !important;
+        gap: 16px !important;
+    }
+    .no_header.profile_page .profile_content_inner {
+        grid-template-columns: minmax(0, 1fr) 268px !important;
+    }
+    .no_header.profile_page .profile_leftcol {
+        width: 100% !important;
+    }
+}
+@media (max-width: 960px) {
+    .no_header.profile_page .sd-pf-highlights {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .no_header.profile_page .sd-pf-hl-top {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--pf-line);
+    }
+}
+@media (max-width: 910px) {
+    .no_header.profile_page .profile_header_content {
+        grid-template-columns: 1fr !important;
+    }
+    .no_header.profile_page .profile_content_inner {
+        grid-template-columns: 1fr !important;
+    }
+    .no_header.profile_page .profile_rightcol {
+        position: static !important;
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .no_header.profile_page .profile_leftcol {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100% !important;
+    }
+}
+
+/* Light theme WCAG readability protection over dark or bright Steam backgrounds */
+@container style(--sd-light: 1) {
+    .no_header.profile_page,
+    body.GameProfileTheme .no_header.profile_page {
+        --pf-glass: rgba(248, 248, 250, 0.88);
+        --pf-glass-strong: rgba(252, 252, 254, 0.94);
+        --pf-well: rgba(0, 0, 0, 0.045);
+        --pf-well-hover: rgba(0, 0, 0, 0.085);
+        --pf-line: rgba(0, 0, 0, 0.11);
+        --pf-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        --pf-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+    .no_header.profile_page .friendPlayerLevel {
+        border-color: color-mix(in srgb, var(--lvl-c) 65%, #000) !important;
+        background: color-mix(in srgb, var(--lvl-c) 18%, rgba(255, 255, 255, 0.7)) !important;
+        box-shadow: none !important;
+    }
+    .no_header.profile_page .profile_customization .profile_customization_editlink {
+        background: rgba(252, 252, 254, 0.94) !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14) !important;
+    }
+    .no_header.profile_page .sd-pf-hl-fact.is-gold .sd-pf-hl-v {
+        color: #8a5a00 !important;
+    }
+    .no_header.profile_page .responsive_status_info.is-ingame-art .sd-pf-ig-art {
+        opacity: 0.42;
+    }
+    .no_header.profile_page .sd-pf-common-pill {
+        color: color-mix(in srgb, var(--accent, #5b3a70) 68%, #000) !important;
+        background: color-mix(in srgb, var(--accent, #5b3a70) 13%, transparent);
+        border-color: color-mix(in srgb, var(--accent, #5b3a70) 32%, transparent);
+    }
+    .no_header.profile_page .sd-pf-common-pill:hover {
+        background: color-mix(in srgb, var(--accent, #5b3a70) 22%, transparent);
+        color: var(--bx-text) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .no_header.profile_page * {
+        transition: none !important;
+    }
 }

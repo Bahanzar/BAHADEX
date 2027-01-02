@@ -1,4 +1,4 @@
-# BAHADEX: ayrıntılı anlatım (0.8.2 beta.2)
+# BAHADEX: ayrıntılı anlatım (0.8.3 beta)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 
@@ -571,8 +571,7 @@ Yan menüde, Profil'in altında.
 
 ### Topluluk
 
-- Profil sayfası dört temada da aynı düzende: kişinin arka planı (hareketli olanlar dahil) üstte bir bant, avatar bandın
-  kenarında, vitrinler ve sağ sütun temanın kendi kartlarında. Arka planı olmayan profilde bant yok.
+- **Profil sayfası** (BAHADEX Ayarları → Mağaza → Profil sayfası: Modern / Steam'inki, varsayılan Modern): kişinin satın aldığı hareketli veya statik arka planı tüm ekranda buzlu cam kartların arkasında korur (orijinal boyutlu piksel hizalı arka planlarda hizayı bozmaz, arka plansız profillerde yumuşak üst vurgu ışığı ekler; Light tema dahil dört temada yüksek kontrastlıdır). Üstte tek birleşik seviye/rozet kartlı kimlik başlığı, altında oyuncu özeti şeridi (Steam üyelik yaşı, toplam süre, mükemmel oyun sayısı ve en çok oynanan 3 oyun — kendi profilinde RAM'den anında, herkese açık profillerde Steam köprüsünden), solda `632 px` piksel korumalı vitrinler + başlıkta tıklanabilir istatistikler + saf 4 görselli ekran görüntüsü vitrini, sağda ise sayfayla akan yapışkan sütunda durum, minimal Son Aktiviteler ve İstek Listesi dâhil birleşik sayı menüsü bulunur. İstersen tek ayarla Steam'in kendi profil görünümüne dönebilirsin.
 - Arkadaş Etkinliği sayfası Akış'ın Arkadaşlar sekmesinin aynısı (yukarıda **Akış**): aynı satırlar, sıralama, Favoriler sekmesi, kişi kartı,
   resim penceresi ve kartlar. Ayarlar da ortak: birinde gizlediğin tür ya da kişi ötekinde de gizlenir. Yanındaki sekme Gruplar ve Küratörler.
 - Steam'in kendi gönderileri silinmez: satın alma, ekran görüntüsü ve Atölye satırının üstüne gelince çıkan "Beğen ya da yorum yap" Steam'in

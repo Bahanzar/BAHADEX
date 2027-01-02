@@ -107,18 +107,16 @@ a.sd-mi-row:hover { background: var(--sp-chip); }
 .sd-mi-blank p { margin: 0 auto; max-width: 460px; font-size: 13.5px; line-height: 1.5; color: var(--sp-muted); }
 .sd-mi-blank div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
 .sd-mi-blank div:empty { display: none; }
-#sd-sp-root .sd-mi-skel { height: auto; aspect-ratio: 616 / 640; }
+#sd-sp-root .sd-mi-skel { height: auto; aspect-ratio: 616 / 570; }
 #sd-sp-root button:focus-visible, #sd-sp-root .sd-mi-it:focus-visible { outline: 2px solid var(--sp-ac-t); outline-offset: 2px; }
 @media (min-width: 1300px) { .sd-mi-list:has(.sd-mi-when b) .sd-mi-row { grid-template-columns: minmax(0, 1fr) 206px 150px 150px 66px; } }
 @media (max-width: 1000px) { .sd-mi-row { grid-template-columns: minmax(0, 1fr) 130px 66px; } .sd-mi-opt { display: none !important; } }
 
-/* The card itself comes from StoreSpecials.css; here the date and the score also show at rest. */
+/* The card itself comes from StoreSpecials.css; details open on hover preview. */
 .sd-mi-card.is-own .sd-sp-card-in { border-color: var(--mi-own-edge); box-shadow: inset 0 3px 0 var(--mi-own); background: color-mix(in srgb, var(--mi-own) 7%, var(--sp-card)); }
 .sd-mi-card.is-own:hover .sd-sp-card-in { border-color: color-mix(in srgb, var(--mi-own) 78%, var(--sp-edge-hi)); }
 .sd-mi-card.is-wish .sd-sp-card-in { border-color: var(--mi-wish-edge); box-shadow: inset 0 3px 0 var(--sp-wish); background: color-mix(in srgb, var(--sp-wish) 6%, var(--sp-card)); }
 .sd-mi-card.is-wish:hover .sd-sp-card-in { border-color: color-mix(in srgb, var(--sp-wish) 78%, var(--sp-edge-hi)); }
-.sd-mi-card .sd-sp-meta-rel { display: inline-flex; }
-.sd-mi-card .sd-sp-rbar-sub { display: flex; }
 .sd-mi-card .sd-mi-now { font-size: 18px; font-weight: 750; }
 .sd-mi-card .sd-mi-tags { height: auto; max-height: 46px; }
 .sd-mi-card .sd-mi-about { -webkit-line-clamp: 4; }

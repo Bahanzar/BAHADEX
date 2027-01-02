@@ -1103,7 +1103,7 @@
         if (!R) return '<div class="sd-sp-rbar-wrap"><div class="sd-sp-rbar"></div></div>';
         const v = R.steam(r.p, r.c);
         return '<div class="sd-sp-rbar-wrap" style="--rb-c:' + R.tint(R.level(v), false) + '" title="' + esc(tip) + '"><div class="sd-sp-rbar"><span class="sd-sp-rbar-f" style="width:' + v.toFixed(1) + '%"></span></div>' +
-            '<div class="sd-sp-rbar-sub"><span class="sd-sp-rbar-pct">' + R.mark(v, false) + '<span class="sd-t100-rpct">' + esc(TR ? "%" + r.p : r.p + "%") + '</span></span><span class="sd-sp-rbar-cnt">' + esc(T.reviews(r.c)) + "</span></div></div>";
+            '<div class="sd-sp-rbar-sub"><span class="sd-sp-rbar-pct">' + R.mark(v, false) + '</span><span class="sd-sp-rbar-cnt">' + esc(T.reviews(r.c)) + "</span></div></div>";
     }
 
     const rowMeta = new Map();
@@ -1139,6 +1139,31 @@
             }
         }).catch(() => {});
     }
+    function prefetchCritics(items) {
+        if (!items || !items.length) return;
+        const payload = items.map((x) => { const r = x && x.r ? x.r : x; return r && r.id ? { id: r.id, rel: r.t || 0 } : null; }).filter(Boolean);
+        if (!payload.length) return;
+        const run = () => {
+            const G = window.sdGameData;
+            if (!G || typeof G.prefetch !== "function") return;
+            G.prefetch(payload, {
+                onBatch: (map) => {
+                    if (!map || !map.size) return;
+                    map.forEach((m, id) => rowMeta.set(id, m));
+                    if (body && S.view === "list" && rowElMap.size) {
+                        requestAnimationFrame(() => {
+                            map.forEach((m, id) => {
+                                const row = rowElMap.get(id);
+                                if (row && row.isConnected) patchRowEl(row, m);
+                            });
+                        });
+                    }
+                },
+            });
+        };
+        if (window.sdGameData) run();
+        else document.addEventListener("sd-gamedata", run, { once: true });
+    }
     function enqueueRowMeta(id) {
         if (!id || rowQueue.indexOf(id) >= 0) return;
         const G = window.sdGameData;
@@ -1155,7 +1180,9 @@
             try {
                 while (rowQueue.length && seq === rowSeq && S.view === "list") {
                     const aid = rowQueue.shift();
-                    const m = await G.get(aid, { late: (lm) => { if (lm) { rowMeta.set(aid, lm); if (seq === rowSeq) patchRowMeta(aid, lm); } } });
+                    const rec = byId.get(aid);
+                    const wantSm = !(window.sdCritics && window.sdCritics.on());
+                    const m = await G.get(aid, { rel: rec && rec.t, steamMc: wantSm, late: (lm) => { if (lm) { rowMeta.set(aid, lm); if (seq === rowSeq) patchRowMeta(aid, lm); } } });
                     if (m) { rowMeta.set(aid, m); if (seq === rowSeq) patchRowMeta(aid, m); }
                 }
             } finally { rowWorkers--; }
@@ -1218,16 +1245,18 @@
 
     function miniYearCardHtml(item, idx) {
         const r = item.r, rk = item.rank, owned = me.owned.has(r.id), wished = !owned && me.wish.has(r.id);
-        const R = window.sdRating, v = weightedScore(r.p, r.c);
-        const scTxt = R ? R.mark(v, false) : (v / 10).toFixed(1);
         const badge = owned
             ? '<span class="sd-sp-badge is-own">' + esc(me.ptReady ? (me.pt.get(r.id) > 0 ? "✓ " + playText(me.pt.get(r.id)) : T.unplayedBadge) : T.owned) + "</span>"
             : wished ? '<span class="sd-sp-badge is-wish">' + esc(T.onWish) + "</span>" : "";
         const stCls = owned ? " is-owned" : wished ? " is-wish" : " is-dim";
         return '<a class="sd-sp-card sd-t100-card sd-t100-yrcard sd-t100-it' + stCls + '" style="--i:' + (idx || 0) + '" href="' + esc(urlOf(r)) + '" data-ds-appid="' + r.id + '"><div class="sd-sp-card-in">' +
             '<div class="sd-sp-media sd-t100-media sd-t100-yrcard-pic"><span class="sd-t100-card-rank' + rankCls(rk) + '">#' + rk + "</span>" + pic(r) + '<div class="sd-sp-badges">' + badge + "</div></div>" +
-            '<div class="sd-sp-info sd-t100-yrcard-b"><h3 class="sd-t100-yrcard-n" title="' + esc(r.n) + '">' + esc(r.n) + "</h3>" +
-            '<div class="sd-t100-yrcard-f"><span class="sd-t100-yrcard-sc">' + scTxt + '<span class="sd-t100-rpct">' + esc(TR ? "%" + r.p : r.p + "%") + '</span></span><span class="sd-t100-yrcard-pr">' + cutHtml(r) + priceHtml(r) + "</span></div></div></div></a>";
+            '<div class="sd-sp-info sd-t100-yrcard-b"><div class="sd-sp-info-top"><div class="sd-sp-info-txt"><h3 class="sd-sp-name" title="' + esc(r.n) + '">' + esc(r.n) + "</h3>" +
+            '<div class="sd-sp-meta-row"><div class="sd-sp-meta">' + esc(genreOf(r) || "\u00a0") + "</div>" + (r.ea ? '<span class="sd-sp-ea-tag">' + esc(T.ea) + "</span>" : "") + '<span class="sd-sp-meta-rel">' + esc(dateOf(r.t)) + "</span></div></div></div>" +
+            ratingBar(r) +
+            '<div class="sd-sp-foot"><div class="sd-sp-price">' + priceHtml(r) + cutHtml(r) + '</div><div class="sd-sp-acts">' +
+            (owned ? ownedPill(r.id) : smallGet(r) + '<button type="button" class="sd-sp-wishbtn' + (wished ? " is-on" : "") + '" data-wish="' + r.id + '" aria-pressed="' + wished + '" title="' + esc(wished ? T.wishRem : T.wishAdd) + '">' + (wished ? "★" : "☆") + "</button>") +
+            "</div></div></div></div></a>";
     }
 
     /* Lazy-load cover art & short descriptions for the rendered Top 100 and store in IndexedDB */
@@ -1773,7 +1802,7 @@
             : "";
 
         put(body, scanNotice + '<div class="sd-t100-tl-shell">' + rulerHtml + stageHtml + '</div><div class="sd-t100-tl-kpis">' + buildKpisHtml(st) + "</div>");
-        if (items.length) loadDetails(items);
+        if (items.length) { loadDetails(items); prefetchCritics(items); }
         if (!curRow.ready) ensureTimelineYear(yr, false);
     }
 
@@ -1884,6 +1913,7 @@
         put(body, h + '<div class="sd-t100-foot"><span>' + esc(T.hintFiltered(visible.length, totalN)) + "</span></div>");
         loadDetails(visible);
         observeListRows();
+        prefetchCritics(visible);
         if (back && body.querySelector(".sd-t100-it")) { const y = back.y; back = null; window.scrollTo(0, y); }
     }
 

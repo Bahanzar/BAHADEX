@@ -43,8 +43,8 @@ html.sd-pt .Rt1W3uXgXFk-:not([data-sd-ready]) {
     100% { opacity: 0; }
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC.sd-press:not(.sd-box-on)::after,
-.WYgDg9NyCcMIVuMyZ_NBC.sd-press > .sd-box > .sd-box-front::after {
+.WYgDg9NyCcMIVuMyZ_NBC.sd-press:not(.sd-box-on):not(.sd-gpm-cover)::after,
+.WYgDg9NyCcMIVuMyZ_NBC.sd-press:not(.sd-gpm-cover) > .sd-box > .sd-box-front::after {
     content: "";
     position: absolute;
     inset: 0;

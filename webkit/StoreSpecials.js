@@ -20,7 +20,7 @@
     const LS_CLASSIC = "sd-sp-classic";
     const LS_HIDE_VR = "sd-store-hide-vr";
     const LS_HIDE_IAP = "sd-store-hide-iap";
-    const HMETA_TTL = 24 * 3600e3;
+    const HMETA_TTL = 30 * 86400e3;
     const PSTOPS_SS_PREFIX = "sd-store-pstops-v1:";
     const PSTOPS_TTL = 6 * 3600e3;
     const TOP100_SS_KEY = "sd-store-top100-v1";
@@ -2176,10 +2176,17 @@
         });
     }
 
+    function isMetaFresh(c, rel) {
+        if (!c) return false;
+        if (window.sdGameData && typeof window.sdGameData.fresh === "function") return window.sdGameData.fresh(c, null, rel);
+        return (Date.now() - c.at) < HMETA_TTL;
+    }
+
     function enqueueRowMeta(appid) {
         if (!appid || listRowQueue.indexOf(appid) >= 0) return;
+        const it = data.items.get(appid);
         const c = hoverMetaMap.get(appid);
-        if (c && (Date.now() - c.at) < HMETA_TTL) {
+        if (isMetaFresh(c, it && it.releaseTs)) {
             updateRowExtDom(appid, c);
             if (c.ht) return;
         }
@@ -2190,7 +2197,9 @@
             try {
                 while (listRowQueue.length && seq === listWarmSeq && state.view === "list") {
                     const aid = listRowQueue.shift();
-                    const meta = await fetchHoverMeta(aid);
+                    const cur = data.items.get(aid);
+                    const wantSm = !(window.sdCritics && window.sdCritics.on());
+                    const meta = await fetchHoverMeta(aid, { rel: cur && cur.releaseTs, steamMc: wantSm });
                     if (seq === listWarmSeq && meta) updateRowExtDom(aid, meta);
                 }
             } finally { listRowWorkers--; }
@@ -2202,11 +2211,31 @@
         if (listRowObserver) { try { listRowObserver.disconnect(); } catch (e) {} listRowObserver = null; }
         listRowQueue.length = 0;
         listWarmSeq++;
-        if (!rootEl || state.view !== "list") return;
-        const rows = rootEl.querySelectorAll(".sd-sp-row[data-ds-appid]");
-        if (!rows.length) return;
+        if (!rootEl) return;
+        const seq = listWarmSeq;
+        const nodes = rootEl.querySelectorAll((state.view === "list" ? ".sd-sp-row" : ".sd-sp-card") + "[data-ds-appid]");
+        if (!nodes.length) return;
+        const bulk = [];
+        nodes.forEach((r) => {
+            const aid = Number(r.dataset.dsAppid);
+            if (!aid) return;
+            const it = data.items.get(aid);
+            bulk.push({ id: aid, rel: it && it.releaseTs });
+        });
+        if (bulk.length) {
+            gameData().then((g) => g && g.prefetch && g.prefetch(bulk, {
+                onBatch: (map) => {
+                    if (!map || !map.size) return;
+                    map.forEach((row, id) => {
+                        hoverMetaMap.set(id, row);
+                        if (seq === listWarmSeq && state.view === "list") updateRowExtDom(id, row);
+                    });
+                },
+            }));
+        }
+        if (state.view !== "list") return;
         if (!window.IntersectionObserver) {
-            for (let i = 0; i < Math.min(rows.length, 16); i++) enqueueRowMeta(Number(rows[i].dataset.dsAppid));
+            for (let i = 0; i < Math.min(nodes.length, 16); i++) enqueueRowMeta(Number(nodes[i].dataset.dsAppid));
             return;
         }
         listRowObserver = new IntersectionObserver((entries) => {
@@ -2218,7 +2247,7 @@
                 if (aid) enqueueRowMeta(aid);
             }
         }, { rootMargin: "160px 0px" });
-        rows.forEach((r) => listRowObserver.observe(r));
+        nodes.forEach((r) => listRowObserver.observe(r));
     }
 
     function fmtHltbMin(mins) {
@@ -2241,13 +2270,17 @@
         });
     }
     let lateDrawer = null;
-    function fetchHoverMeta(appid) {
+    function fetchHoverMeta(appid, opt) {
         if (hoverMetaPending.has(appid)) return hoverMetaPending.get(appid);
-        const p = gameData().then((g) => g && g.get(appid, { late: (row) => {
-            hoverMetaMap.set(appid, row);
-            updateRowExtDom(appid, row);
-            if (lateDrawer && lateDrawer.id === appid) lateDrawer.attach(row);
-        } })).then((row) => { if (row) hoverMetaMap.set(appid, row); return row || null; }, () => null)
+        const it = data.items.get(appid);
+        const o = Object.assign({ rel: it && it.releaseTs }, opt || {}, {
+            late: (row) => {
+                hoverMetaMap.set(appid, row);
+                updateRowExtDom(appid, row);
+                if (lateDrawer && lateDrawer.id === appid) lateDrawer.attach(row);
+            },
+        });
+        const p = gameData().then((g) => g && g.get(appid, o)).then((row) => { if (row) hoverMetaMap.set(appid, row); return row || null; }, () => null)
             .finally(() => hoverMetaPending.delete(appid));
         hoverMetaPending.set(appid, p);
         return p;

@@ -29,25 +29,44 @@
         const TOGGLE_ONLY = [
             [/\/config\/GamePageScrollbarHidden\.css(\?|$)/i, "game"],
             [/\/steam\/GamePageLayout\.css(\?|$)/i, "game"],
-            [/\/steam\/Downloads\.css(\?|$)/i, "dl"]
+            [/\/steam\/GameAchievements\.css(\?|$)/i, "game"],
+            [/\/steam\/GameNotes\.css(\?|$)/i, "game"],
+            [/\/steam\/PlayBarStats\.css(\?|$)/i, "game"],
+            [/\/steam\/AchievementStats\.css(\?|$)/i, "game"],
+            [/\/steam\/Franchise\.css(\?|$)/i, "game"],
+            [/\/steam\/Downloads\.css(\?|$)/i, "dl"],
+            [/\/steam\/CollectionFan\.css(\?|$)/i, "col"],
+            [/\/steam\/AchievementPage\.css(\?|$)/i, "ap"],
+            [/\/steam\/YearInReview\.css(\?|$)/i, "yr"],
+            [/\/steam\/ReleaseCalendar\.css(\?|$)/i, "cal"],
+            [/\/steam\/Feed\.css(\?|$)/i, "fd"]
         ];
+        const ROUTE_GROUPS = ["game", "dl", "col"];
         const matchRoute = {
             game: (p) => /^\/library\/app\//.test(p || ""),
-            dl: (p) => /^\/(?:library\/)?downloads(\/|$)/.test(p || "")
+            dl: (p) => /^\/(?:library\/)?downloads(\/|$)/.test(p || ""),
+            col: (p) => /^\/library\/collections(\/|$)/.test(p || "")
         };
+        const MODAL_CLASS = {
+            ap: "sd-ap-open",
+            yr: "sd-yr-open",
+            cal: "sd-cal-open",
+            fd: "sd-fd-open"
+        };
+        const MODAL_GROUPS = Object.keys(MODAL_CLASS);
         const getHistory = () => {
             try { return (window.opener || window).SteamUIStore.WindowStore.MainWindowInstance.m_history; }
             catch (e) { return null; }
         };
         const links = [];
         const extraLinks = [];
-        const want = { game: false, dl: false };
-        const offT = { game: 0, dl: 0 };
+        const want = { game: false, dl: false, col: false, ap: false, yr: false, cal: false, fd: false };
+        const offT = { game: 0, dl: 0, col: 0, ap: 0, yr: 0, cal: 0, fd: 0 };
         const initH = getHistory();
         if (initH && initH.location) {
-            want.game = matchRoute.game(initH.location.pathname);
-            want.dl = matchRoute.dl(initH.location.pathname);
+            ROUTE_GROUPS.forEach((g) => { want[g] = matchRoute[g](initH.location.pathname); });
         }
+        MODAL_GROUPS.forEach((g) => { want[g] = document.documentElement.classList.contains(MODAL_CLASS[g]); });
 
         const apply = () => {
             const disableGame = !want.game;
@@ -93,8 +112,25 @@
             mo.observe(document.head, { childList: true });
             setTimeout(() => mo.disconnect(), 30000);
         }
+        function syncModals() {
+            const cl = document.documentElement.classList;
+            let changed = false;
+            MODAL_GROUPS.forEach((g) => {
+                const open = cl.contains(MODAL_CLASS[g]);
+                clearTimeout(offT[g]);
+                offT[g] = 0;
+                if (open) {
+                    if (!want[g]) { want[g] = true; changed = true; }
+                } else if (want[g]) {
+                    offT[g] = setTimeout(() => { offT[g] = 0; want[g] = false; apply(); }, 350);
+                }
+            });
+            if (changed) apply();
+        }
+        new MutationObserver(syncModals).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
         function syncPath(p, immediate) {
-            ["game", "dl"].forEach((g) => {
+            ROUTE_GROUPS.forEach((g) => {
                 clearTimeout(offT[g]);
                 offT[g] = 0;
                 if (matchRoute[g](p)) {
@@ -116,7 +152,7 @@
                 const curH = getHistory();
                 if (!curH || !curH.location) return;
                 const p = curH.location.pathname;
-                ["game", "dl"].forEach((g) => {
+                ROUTE_GROUPS.forEach((g) => {
                     const should = matchRoute[g](p);
                     if (should !== want[g] && !offT[g]) want[g] = should;
                 });

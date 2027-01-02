@@ -84,7 +84,36 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
-.sd-lw button.sd-lw-fig:hover :is(b, span),
+.sd-lw button.sd-lw-fig {
+    padding: 5px 9px;
+    margin: -6px -10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.sd-lw button.sd-lw-fig svg {
+    transition: color 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sd-lw button.sd-lw-fig span {
+    transition: color 0.16s ease;
+}
+.sd-lw button.sd-lw-fig:hover,
+.sd-lw button.sd-lw-fig:focus-visible {
+    background: color-mix(in srgb, var(--bx-text) 10%, transparent);
+    border-color: color-mix(in srgb, var(--bx-text) 14%, transparent);
+}
+.sd-lw button.sd-lw-fig:hover svg,
+.sd-lw button.sd-lw-fig:focus-visible svg {
+    color: color-mix(in srgb, var(--accent) 72%, var(--bx-text));
+    transform: scale(1.08);
+}
+.sd-lw button.sd-lw-fig:hover span,
+.sd-lw button.sd-lw-fig:focus-visible span {
+    color: var(--bx-text);
+}
+.sd-lw button.sd-lw-fig:active {
+    background: color-mix(in srgb, var(--bx-text) 15%, transparent);
+}
 .sd-lw button:hover .sd-lw-name {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -145,6 +174,8 @@
 .sd-lw.is-line .sd-lw-figs {
     flex: 1 1 0;
     gap: 24px;
+    padding: 6px 10px;
+    margin: -6px -10px;
     overflow: hidden;
 }
 .sd-lw.is-line .sd-lw-fig {
