@@ -45,17 +45,15 @@ Yan menünün kenarından çekip genişlet ya da yalnız simgeler kalana kadar d
 
 Kapaklar, üzerine gelince oyun kutusu gibi döner (ya da yalnız büyür veya sabit kalır); istersen üzerlerinde bir Oyna düğmesi de çıkar. Sıralama, filtre ve harfe, yıla ya da puana atlama tek araç çubuğunda.
 
-![Kütüphane ana sayfası; bir kapak 3D dönmüş, yanında ayrıntılı oyun kartı açık](https://github.com/Bahanzar/BAHADEX/blob/assets/library-card.webp?raw=true)
+![Deep Night temada en üstte Son 2 hafta, bir kapak 3D dönmüş ve yanında ayrıntılı oyun kartı açık kütüphane ana sayfası](https://github.com/Bahanzar/BAHADEX/blob/assets/library-card.webp?raw=true)
 
 Bir kapağın üzerinde bir saniye durunca yanında bir kart açılır: puanları, diskteki yeri ve How Long To Beat sürelerine göre ilerlemen. Resimdeki kart ayrıntılı olanı; OpenCritic puanını ve başarımları da gösterir.
 
-Kütüphane ana sayfasının üst kısmı için isteğe bağlı üç özellik başta kapalıdır (ilk ikisi yukarıda şerit ve ayrı raf hâliyle görünüyor). **BAHADEX Ayarları → Kütüphane** bölümünden açabilirsin:
+Kütüphane ana sayfasının üst kısmı için isteğe bağlı üç özellik başta kapalıdır (**Devam et** ve **Sıradakiler** yukarıdaki yan menü bölümünde, **Son 2 hafta** ise yukarıdaki görselde ayrıntılı görünümüyle yer alıyor). **BAHADEX Ayarları → Kütüphane** bölümünden açabilirsin:
 
-- **Devam et** (Continue playing), son oynadığın oyunu ana sayfanın en üstünde tutar; Oyna düğmesi, oynama süren ve daha önce oynadıkların da yanındadır. İnce bir satır, bir şerit (yukarıdaki gibi) ya da büyük bir sahne olabilir.
+- **Devam et** (Continue playing), son oynadığın oyunu ana sayfanın en üstünde tutar; Oyna düğmesi, oynama süren ve daha önce oynadıkların da yanındadır. İnce bir satır, bir şerit ya da büyük bir sahne olabilir.
 - **Sıradakiler** (Next Up), oynamayı düşündüğün oyunların kendi sıranla tuttuğun listesidir. Oyuna sağ tıklayıp ekler, sürükleyip sıralarsın. Liste Devam et'in içinde ya da kendi rafında durur; eklediğin oyunu 30 dakika oynayınca listeden kendiliğinden çıkar.
-- **Son 2 hafta** (Last 2 weeks), son iki haftanın özetidir: oynama süresi, başarımlar, ekran görüntüleri, yeni oyunlar ve disk alanı. Tek satır, sürenin oyunlara dağılımını gösteren bir şerit ya da günlere göre başarımlarını ve en nadirlerini, en çok oynadığın oyunun resmi üstünde gösteren tam genişlikte bir görünüm olabilir.
-
-![Kütüphanenin en üstünde Son 2 hafta: en çok oynananlar, günlere göre başarımlar ve en nadirleri, arkada Valheim'in resmi](https://github.com/Bahanzar/BAHADEX/blob/assets/last-two-weeks.webp?raw=true)
+- **Son 2 hafta** (Last 2 weeks), son iki haftanın özetidir: oynama süresi, başarımlar, ekran görüntüleri, yeni oyunlar ve disk alanı. Tek satır, sürenin oyunlara dağılımını gösteren bir şerit ya da günlere göre başarımlarını ve en nadirlerini, en çok oynadığın oyunun resmi üstünde gösteren tam genişlikte bir görünüm olabilir (yukarıdaki gibi).
 
 Koleksiyonlar, üzerine gelince beş kapaklık bir yelpaze gibi açılır; favorilerini en başa sabitleyebilir ya da zar düğmesiyle içinden rastgele bir oyun seçtirebilirsin (burada **Deep Night** temasıyla).
 

@@ -45,17 +45,15 @@ Drag the side menu's edge to make it wider, or push it in until only the icons a
 
 Covers turn like a game box when you point at them (or only zoom, or stay still), and can carry a Play button if you want one. Sort, filter and jump to a letter, year or score from one toolbar.
 
-![The library home page with one cover turned in 3D and the detailed game card open beside it](https://github.com/Bahanzar/BAHADEX/blob/assets/library-card.webp?raw=true)
+![The library home page in the Deep Night theme with Last 2 weeks at the top, one cover turned in 3D and the detailed game card open beside it](https://github.com/Bahanzar/BAHADEX/blob/assets/library-card.webp?raw=true)
 
 Rest on a cover for a second and a card opens beside it, with scores, size on disk and how far you are against How Long To Beat. The one in this picture is the detailed version, which adds OpenCritic and achievements.
 
-Three optional features for the top of the library home are off at first (the first two are shown above as a band and a shelf). Turn them on in **BAHADEX Settings → Library**:
+Three optional features for the top of the library home are off at first (**Continue playing** and **Next Up** are shown in the side-menu section above; **Last 2 weeks** is shown in full detail above). Turn them on in **BAHADEX Settings → Library**:
 
-- **Continue playing** keeps your last played game at the top of the library home, with Play, your playtime and the games before it. It can be a thin line, a band (as shown above) or a big stage.
+- **Continue playing** keeps your last played game at the top of the library home, with Play, your playtime and the games before it. It can be a thin line, a band or a big stage.
 - **Next Up** is a list of the games you mean to play, in your own order. Right-click a game to add it, and drag to sort. The list sits inside Continue playing or on a shelf of its own, and a game leaves it once you have played it for 30 minutes.
-- **Last 2 weeks** sums up your last two weeks: hours, achievements, screenshots, new games and disk space. It can be one line, a band that shows how your time was split, or a full width view with your achievements by day and the rarest ones, over the picture of the game you played most.
-
-![Last 2 weeks at the top of the library: most played games, achievements by day and the rarest ones, over the picture of Valheim](https://github.com/Bahanzar/BAHADEX/blob/assets/last-two-weeks.webp?raw=true)
+- **Last 2 weeks** sums up your last two weeks: hours, achievements, screenshots, new games and disk space. It can be one line, a band that shows how your time was split, or a full width view with your achievements by day and the rarest ones, over the picture of the game you played most (as shown above).
 
 Collections open like a fan of five covers when you point at them, with a pin button to keep favorites first and a dice button to pick a random game (shown here in the **Deep Night** theme).
 
