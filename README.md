@@ -4,7 +4,7 @@
 
 # BAHADEX
 
-A complete redesign of Steam's library, store, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
+A complete redesign of Steam's library, store, profile, friends, overlay and Big Picture — built to feel like one app, powered by [Millennium](https://steambrew.app).
 
 `0.8.3 beta` · Windows 11 · Millennium 3.10+ · English & Türkçe · MIT
 

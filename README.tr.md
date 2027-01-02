@@ -4,7 +4,7 @@
 
 # BAHADEX
 
-Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekranlarının baştan tasarımı — tek bir uygulama hissi için, [Millennium](https://steambrew.app) üzerinde.
+Steam'in kütüphane, mağaza, profil, arkadaşlar, oyun içi arayüz ve Big Picture ekranlarının baştan tasarımı — tek bir uygulama hissi için, [Millennium](https://steambrew.app) üzerinde.
 
 `0.8.3 beta` · Windows 11 · Millennium 3.10+ · Türkçe & English · MIT
 
