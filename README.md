@@ -10,7 +10,7 @@ A complete redesign of Steam's library, store, friends, overlay and Big Picture 
 
 **English** · [Türkçe](https://github.com/Bahanzar/BAHADEX/blob/main/README.tr.md) · [Install](#install) · [Privacy](#your-account-and-your-data) · [Guide](https://github.com/Bahanzar/BAHADEX/blob/main/docs/GUIDE.md) · [Changelog](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/Bahanzar/BAHADEX/issues)
 
-[Search](#one-search-for-everything) · [Side menu](#a-menu-that-fits-your-window) · [Library](#library) · [Game page](#game-page) · [Store](#store) · [In the game](#in-the-game) · [Feed & friends](#feed-friends-and-chat) · [Year & achievements](#your-year-and-your-achievements) · [Big Picture](#big-picture) · [Themes](#four-themes-your-color)
+[Search](#one-search-for-everything) · [Side menu](#a-menu-that-fits-your-window) · [Library](#library) · [Game page](#game-page) · [Store](#store) · [In the game](#in-the-game) · [Feed & friends](#feed-friends-and-chat) · [Year & achievements](#your-year-and-your-achievements) · [Profile](#steam-profile) · [Big Picture](#big-picture) · [Themes](#four-themes-your-color)
 
 </div>
 
@@ -63,9 +63,9 @@ Collections open like a fan of five covers when you point at them, with a pin bu
 
 ## Game page
 
-Achievements, playtime, review scores, screenshots, DLC and news on one page. Your Steam notes are there too, to read and write in place, and in the game you can drop screenshots into them. Put the cover on the right or the left, for every game or just one, and let the page take its colors from the cover (Light and Dark themes).
+Achievements, playtime, review scores, screenshots, DLC, news and live download progress on one page. Your Steam notes are there too, to read and write in place, and in the game you can drop screenshots into them. With **3D box** hover on, the cover stands as an angled 3D showcase box that turns gently as you scroll (or stays flat in Zoom/Off). Put the cover on the right or the left, for every game or just one, and let the page take its colors from the cover (Light and Dark themes).
 
-![The game page of Red Dead Redemption 2](https://github.com/Bahanzar/BAHADEX/blob/assets/game-page.webp?raw=true)
+![The game page of Red Dead Redemption 2 with its angled 3D showcase box cover and cover-matched colors](https://github.com/Bahanzar/BAHADEX/blob/assets/game-page.webp?raw=true)
 
 The reds here come from the game's cover. **Colors from the cover** is off at first; you can turn it on in **BAHADEX Settings → Game page**, along with optional info-line items like **Last update** and **Steam Deck compatibility**.
 
@@ -145,15 +145,21 @@ The friends list and the chat window come in three layouts: roomy rows with game
 
 ## Your year and your achievements
 
-Year in Review also covers the years before Steam made its own. Steam profile pages also get a frosted glass **Modern** layout (with full-canvas backgrounds, a player highlights bar, pixel-aligned showcases and a sticky sidebar — switchable back to **Steam's own** in BAHADEX Settings → Store → Profile page).
+Year in Review also covers the years before Steam made its own. Achievement statistics pairs your all-time timeline and calendar on the left with a collapsible rail on the right for library progress, completion distribution, rarity, milestones and franchise/genre breakdowns — all from local Steam data.
 
 <table>
 <tr><th width="50%">Year in Review</th><th width="50%">Achievement statistics</th></tr>
 <tr>
 <td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/year-in-review.webp?raw=true" alt="Year in Review 2026" width="100%"></td>
-<td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/achievements.webp?raw=true" alt="Achievement statistics" width="100%"></td>
+<td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/achievements.webp?raw=true" alt="2-column Achievement statistics with all-time timeline, calendar, library progress and completion distribution" width="100%"></td>
 </tr>
 </table>
+
+## Steam profile
+
+Purchased animated and static backgrounds fill the full canvas behind frosted-glass cards, with an integrated **Player Highlights** strip (member age, total playtime, perfect games and most played), pure-image screenshot, artwork and video showcases, and a sticky sidebar with 2-week recent activity and a grouped menu. Switch back to Steam's classic layout anytime under **BAHADEX Settings → Store → Profile page**.
+
+![Modern Steam profile page with full-canvas background, integrated Player Highlights, pure-image showcases and sticky right sidebar](https://github.com/Bahanzar/BAHADEX/blob/assets/profile-modern.webp?raw=true)
 
 ## Big Picture
 

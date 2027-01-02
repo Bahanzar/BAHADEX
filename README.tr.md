@@ -10,7 +10,7 @@ Steam'in kütüphane, mağaza, arkadaşlar, oyun içi arayüz ve Big Picture ekr
 
 [English](https://github.com/Bahanzar/BAHADEX/blob/main/README.md) · **Türkçe** · [Kurulum](#kurulum) · [Gizlilik](#hesabın-ve-bilgilerin) · [Ayrıntılar](https://github.com/Bahanzar/BAHADEX/blob/main/docs/AYRINTILAR.md) · [Değişiklikler (EN)](https://github.com/Bahanzar/BAHADEX/blob/main/CHANGELOG.md) · [Hata bildir](https://github.com/Bahanzar/BAHADEX/issues)
 
-[Arama](#her-şey-için-tek-arama) · [Yan menü](#pencerene-uyan-bir-menü) · [Kütüphane](#kütüphane) · [Oyun sayfası](#oyun-sayfası) · [Mağaza](#mağaza) · [Oyun içinde](#oyun-içinde) · [Akış ve arkadaşlar](#akış-arkadaşlar-ve-sohbet) · [Yılın ve başarımların](#yılın-ve-başarımların) · [Big Picture](#big-picture) · [Temalar](#dört-tema-kendi-rengin)
+[Arama](#her-şey-için-tek-arama) · [Yan menü](#pencerene-uyan-bir-menü) · [Kütüphane](#kütüphane) · [Oyun sayfası](#oyun-sayfası) · [Mağaza](#mağaza) · [Oyun içinde](#oyun-içinde) · [Akış ve arkadaşlar](#akış-arkadaşlar-ve-sohbet) · [Yılın ve başarımların](#yılın-ve-başarımların) · [Profil](#steam-profili) · [Big Picture](#big-picture) · [Temalar](#dört-tema-kendi-rengin)
 
 </div>
 
@@ -63,9 +63,9 @@ Koleksiyonlar, üzerine gelince beş kapaklık bir yelpaze gibi açılır; favor
 
 ## Oyun sayfası
 
-Başarımlar, oynama süresi, inceleme puanları, ekran görüntüleri, DLC'ler ve haberler tek sayfada. Steam notların da orada: açar, okur, aynı yerde yazarsın; oyun içinde notlarına ekran görüntüsü de eklersin. Kapağı sağa ya da sola al, her oyunda ya da yalnız birinde; istersen sayfa rengini de kapaktan alsın (Light ve Dark temada).
+Başarımlar, oynama süresi, inceleme puanları, ekran görüntüleri, DLC'ler, haberler ve canlı indirme çubuğu tek sayfada. Steam notların da orada: açar, okur, aynı yerde yazarsın; oyun içinde notlarına ekran görüntüsü de eklersin. **3D kutu** hareketi açıkken kapak, kaydırdıkça Y ekseninde yumuşakça dönen açılı bir 3D vitrin kutusu olarak durur (Büyüt veya Kapalı'da düz 2D görünür). Kapağı sağa ya da sola al, her oyunda ya da yalnız birinde; istersen sayfa rengini de kapaktan alsın (Light ve Dark temada).
 
-![Red Dead Redemption 2'nin oyun sayfası](https://github.com/Bahanzar/BAHADEX/blob/assets/game-page.webp?raw=true)
+![Açılı 3D vitrin kutusu kapağı ve kapaktan alınan renklerle Red Dead Redemption 2 oyun sayfası](https://github.com/Bahanzar/BAHADEX/blob/assets/game-page.webp?raw=true)
 
 Buradaki kızıl renkler oyunun kapağından geliyor. **Rengi kapaktan al** başta kapalıdır; **BAHADEX Ayarları → Oyun sayfası** bölümünden açabilir, **Bilgi satırı** altından **Son güncelleme** ve **Steam Deck uyumluluğu** ögelerini de seçebilirsin.
 
@@ -145,15 +145,21 @@ Arkadaş listesinin ve sohbetin üç görünümü var: oyun simgeli geniş satı
 
 ## Yılın ve başarımların
 
-Yıllık Özet, Steam'in kendi özetini çıkarmadığı eski yılları da kapsar. Steam profil sayfaları da buzlu cam **Modern** düzene geçer (tam ekran arka plan, oyuncu özeti şeridi, piksel hizalı vitrinler ve yapışkan sağ menü — istersen BAHADEX Ayarları → Mağaza → Profil sayfası yolundan **Steam'inki** görünümüne dönebilirsin).
+Yıllık Özet, Steam'in kendi özetini çıkarmadığı eski yılları da kapsar. Başarım istatistikleri ise solda tüm zamanlar grafiği ve çerçevesiz takvimi, sağda ise kütüphane ilerlemesi, tamamlama dağılımı, nadirlik, kilometre taşları ve seri/tür profili çekmecelerini tek ekranda sunar — tümü yerel Steam verisinden.
 
 <table>
 <tr><th width="50%">Yıllık Özet</th><th width="50%">Başarım istatistikleri</th></tr>
 <tr>
 <td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/year-in-review.webp?raw=true" alt="Yıllık Özet 2026" width="100%"></td>
-<td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/achievements.webp?raw=true" alt="Başarım istatistikleri" width="100%"></td>
+<td width="50%"><img src="https://github.com/Bahanzar/BAHADEX/blob/assets/achievements.webp?raw=true" alt="Tüm zamanlar grafiği, takvim, kütüphane ilerlemesi ve tamamlama dağılımıyla 2 sütunlu Başarım istatistikleri" width="100%"></td>
 </tr>
 </table>
+
+## Steam profili
+
+Satın alınan hareketli ve statik arka planlar buzlu cam kartların arkasında tam ekran görünür; üst kartta bütünleşik **Oyuncu Özeti** (üyelik yılı, toplam süre, mükemmel oyunlar ve en çok oynananlar), saf görsel ekran görüntüsü/çizim/video vitrinleri ve sayfayla akan sağ sütunda son 2 haftalık aktivitelerle gruplanmış menü bulunur. İstersen **BAHADEX Ayarları → Mağaza → Profil sayfası** yolundan tek tıkla Steam'in klasik görünümüne dönebilirsin.
+
+![Tam ekran arka plan, bütünleşik Oyuncu Özeti, saf görsel vitrinler ve yapışkan sağ menüyle Modern Steam profil sayfası](https://github.com/Bahanzar/BAHADEX/blob/assets/profile-modern.webp?raw=true)
 
 ## Big Picture
 
