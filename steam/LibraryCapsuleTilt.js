@@ -43,6 +43,8 @@
 
     let activeCard = null;
     let zoomTimer = null;
+    const tracked = new Set();
+    const MAX_TRACKED = 4;
 
     function clamp(v, lo, hi) {
         return Math.max(lo, Math.min(hi, v));
@@ -80,7 +82,7 @@
     }
 
     function pointerOverCard(card, clientX, clientY) {
-        if (!card) return false;
+        if (!card || !card.isConnected) return false;
         const under = document.elementFromPoint(clientX, clientY);
         if (under && (card === under || card.contains(under))) return true;
         const r = cellRect(card);
@@ -168,7 +170,7 @@
         return sampleCtx;
     }
     function storeColor(src, css) {
-        if (colorCache.size >= 600) colorCache.delete(colorCache.keys().next().value);
+        if (colorCache.size >= 250) colorCache.delete(colorCache.keys().next().value);
         colorCache.set(src, css);
         return css;
     }
@@ -242,6 +244,36 @@
         }
         return box;
     }
+    function dlPctOf(card) {
+        if (!card) return -1;
+        const kids = card.children;
+        for (let i = 0; i < kids.length; i++) {
+            const ch = kids[i];
+            if (ch.classList.contains("sd-box") || ch.classList.contains("sd-cplay") || ch.classList.contains("sd-ea-mark") || ch.querySelector("img")) continue;
+            const fill = ch.querySelector('[style*="width"]');
+            if (!fill) continue;
+            const m = /width\s*:\s*([\d.]+)%/.exec(fill.getAttribute("style") || "");
+            if (m) return Math.max(0, Math.min(100, parseFloat(m[1]) || 0));
+        }
+        return -1;
+    }
+    function syncDlBar(card, box) {
+        const front = box && box.querySelector(".sd-box-front");
+        if (!front) return;
+        const pct = dlPctOf(card);
+        let bar = front.querySelector(":scope > .sd-box-dl");
+        if (pct < 0) {
+            if (bar) bar.remove();
+            return;
+        }
+        if (!bar) {
+            bar = document.createElement("div");
+            bar.className = "sd-box-dl";
+            bar.appendChild(document.createElement("i"));
+            front.appendChild(bar);
+        }
+        bar.style.setProperty("--sd-dl-p", (pct / 100).toFixed(4));
+    }
     function addBox(card, flat, st, knownW) {
         const w = knownW || card.offsetWidth;
         if (!w) return;
@@ -250,6 +282,7 @@
         if (!flat) applySides(card, box);
         const mark = card.querySelector(":scope > .sd-ea-mark"), front = box.querySelector(".sd-box-front"), copy = front && front.querySelector(".sd-ea-mark");
         if (front && !!mark !== !!copy) { if (copy) copy.remove(); else front.append(mark.cloneNode(true)); }
+        syncDlBar(card, box);
         const k = (st || card._sdStyle || ST).scale || 1;
         const size = k + " " + w;
         if (box._sdSize !== size) {
@@ -260,45 +293,25 @@
         }
         card.classList.add("sd-box-on");
     }
-    function removeBox(card) {
+    function removeBox(card, destroy) {
         card.classList.remove("sd-box-on");
-        const box = boxOf(card), turn = box && box._sdTurn;
-        if (!turn) return;
-        box._sdTurn = null;
-        turn.anim.cancel();
-    }
-    let prepAt = 0, prepQueued = false;
-    function prepare() {
-        const now = performance.now();
-        if (prepQueued || now - prepAt < 2000) return;
-        prepAt = now;
-        prepQueued = true;
-        const idle = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
-        function run() {
-            const since = performance.now() - lastScrollAt;
-            if (since < 300) {
-                setTimeout(function () { idle(run, { timeout: 1500 }); }, Math.ceil(300 - since) + 20);
-                return;
-            }
-            prepQueued = false;
-            prepAt = performance.now();
-            const cur = styleNow(null);
-            if (!cur) return;
-            const flat = !cur.box;
-            document.querySelectorAll(CAPSULE).forEach(function (card) {
-                if (card === activeCard || card.matches(SKIP) || card.closest(SKIP)) return;
-                if (card.getAttribute("data-sd-cover-hover")) return;
-                const box = boxOf(card);
-                if (!box || !!box.dataset.flat !== flat || box.dataset.src !== srcOf(card)) buildBox(card, flat);
-            });
+        const box = boxOf(card);
+        if (!box) return;
+        const turn = box._sdTurn;
+        if (turn) {
+            box._sdTurn = null;
+            try { turn.anim.cancel(); } catch (e) {}
         }
-        idle(run, { timeout: 1500 });
+        if (destroy) {
+            try { box.remove(); } catch (e) {}
+        }
     }
     function syncBox(card) {
         const box = card && shown(card) && boxOf(card);
         if (!box) return;
         if (box.dataset.src !== srcOf(card)) buildBox(card, !!box.dataset.flat);
         if (!box.dataset.flat) applySides(card, box);
+        syncDlBar(card, box);
     }
     document.addEventListener("load", function (e) {
         const t = e.target;
@@ -360,22 +373,32 @@
 
     /* An animation turns the box, not its style attribute: each write to that costs the whole window a style pass. */
     function spin(box, st, rx, ry) {
+        if (!box || !box.isConnected) return;
         const was = box._sdTurn;
         if (was && was.rx === rx && was.ry === ry && was.st === st) return;
         let x = rx, y = ry;
         if (was) {
-            const p = was.anim.effect.getComputedTiming().progress;
-            const done = p === null ? 1 : p;
+            let done = 1;
+            try {
+                const p = was.anim.effect && was.anim.effect.getComputedTiming().progress;
+                done = p === null || p === undefined ? 1 : p;
+            } catch (e) {}
             x = was.x + (was.rx - was.x) * done;
             y = was.y + (was.ry - was.y) * done;
         }
         const tail = " " + boxScale(st);
-        const anim = box.animate(
-            [{ transform: rotation(st, x, y) + tail }, { transform: rotation(st, rx, ry) + tail }],
-            { duration: TURN_MS, easing: "ease-out", fill: "forwards" }
-        );
-        box._sdTurn = { anim: anim, st: st, x: x, y: y, rx: rx, ry: ry };
-        if (was) was.anim.cancel();
+        try {
+            const anim = box.animate(
+                [{ transform: rotation(st, x, y) + tail }, { transform: rotation(st, rx, ry) + tail }],
+                { duration: TURN_MS, easing: "ease-out", fill: "forwards" }
+            );
+            box._sdTurn = { anim: anim, st: st, x: x, y: y, rx: rx, ry: ry };
+        } catch (e) {
+            box._sdTurn = null;
+        }
+        if (was) {
+            try { was.anim.cancel(); } catch (e) {}
+        }
     }
 
     /* Not "important": the browser cannot hand an important transform to the graphics card. */
@@ -393,17 +416,36 @@
     function finishReset(card) {
         if (!card) return;
         clearExitTimer(card);
+        tracked.delete(card);
         card._sdZoomGen = (card._sdZoomGen || 0) + 1;
         card._sdShiftY = 0;
         card.style.removeProperty("transform");
         card.style.removeProperty("box-shadow");
-        removeBox(card);
+        removeBox(card, true);
         card._sdZoomUntil = 0;
         card.classList.remove(ACTIVE, ZOOMING, EXITING);
         if (card.parentElement) {
             card.parentElement.style.removeProperty("z-index");
             card.parentElement.style.removeProperty("perspective");
         }
+    }
+
+    function pruneTracked(exceptCard) {
+        if (tracked.size <= MAX_TRACKED) return;
+        for (const c of Array.from(tracked)) {
+            if (tracked.size <= MAX_TRACKED) break;
+            if (c === activeCard || c === exceptCard) continue;
+            finishReset(c);
+        }
+    }
+
+    function resetAll() {
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
+        pending = null;
+        if (zoomTimer) { clearTimeout(zoomTimer); zoomTimer = null; }
+        activeCard = null;
+        for (const c of Array.from(tracked)) finishReset(c);
+        tracked.clear();
     }
 
     function softOut(card) {
@@ -450,6 +492,8 @@
         const dy = calcTopShift(card, st, r0);
 
         card.classList.add(ACTIVE, ZOOMING);
+        tracked.add(card);
+        pruneTracked(card);
         card._sdStyle = st;
         ST = st;
         addBox(card, !st.box, st, r0 && r0.width ? Math.round(r0.width) : 0);
@@ -513,13 +557,16 @@
         const e = pending;
         pending = null;
         if (!e) return;
+        if (activeCard && !activeCard.isConnected) {
+            finishReset(activeCard);
+            activeCard = null;
+        }
         const card = cardFromEvent(e);
         if (activeCard && activeCard !== card) {
             if (!card && pointerOverCard(activeCard, e.clientX, e.clientY)) return;
             softOut(activeCard);
         }
         if (!card) return;
-        prepare();
         applyTilt(card, e);
     }
 
@@ -547,19 +594,14 @@
         true
     );
 
+    window.addEventListener("blur", resetAll);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) resetAll(); });
+
     document.addEventListener("sd-setting", function (e) {
         layoutGen++;
         rectCache = null;
         if (e && e.detail && e.detail.name && e.detail.name !== "Cover Hover") return;
         sdVars.clear();
-        if (activeCard) {
-            const c = activeCard;
-            activeCard = null;
-            if (zoomTimer) {
-                clearTimeout(zoomTimer);
-                zoomTimer = null;
-            }
-            finishReset(c);
-        }
+        resetAll();
     });
 })();

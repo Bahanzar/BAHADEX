@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.3 beta.1
+
+- Fixed, Library ("What's New"): moved the `"All news"` button styles (`.sd-fd-all`) from `steam/Feed.css` to `steam/WhatsNew.css` so the button stays properly styled while `Feed.css` is disabled off-modal (#2).
+- Fixed, Library (3D covers & downloads): hid Steam's flat `z = 0` download overlay layer while `.sd-box-on` is active and mirrored the live download progress bar directly onto `.sd-box-front` (`.sd-box-dl`) so it tilts cleanly with the 3D cover instead of clipping through it (#3).
+- Fixed, Library (3D cover hover & memory): removed eager `.sd-box` pre-creation on all visible covers, building 3D boxes lazily on hover and destroying them on reset (`0` idle `.sd-box` DOM nodes and lower WebHelper memory/GPU usage); added a concurrent tracked-card cap (`4`), safe `box.animate()` cancellation, and automatic reset on window blur / visibility change to prevent hover lockups during rapid cursor sweeps (#4).
+- Improved, Settings: renamed **Game page layout** under the **Store** tab to **Store game page layout** (`The theme's store page, or Steam's own.`) so it is not confused with the Library game page (#5).
+
 ## 0.8.3 beta
 
 - New: **Modern Steam Profile page & `Profile Page` setting** (`webkit/ProfilePage.css`, `webkit/ProfilePage.js`, `steam/StoreFriends.js`, `skin.json`, `SettingsWindow`, `SettingsPanel`). Purchased animated and static profile backgrounds now fill the entire canvas behind frosted-glass cards (with `GameProfileTheme`, Points Shop special themes, and `Light` theme contrast protection). Added an integrated **Player Highlights** bar under the profile header (**Member Since**, **Total Playtime**, **Perfect Games**, and full-title **Most Played Top 3**), symmetrical `632 px` showcases with clickable header stats (including `Item Showcase`), bottom-right hover **Edit Showcase** pills, uniform `10 px` pure-image **Screenshot**, **Artwork**, **Featured Artwork**, and **Video** galleries, a cleaner **Favorite Game** card, and a sticky right sidebar featuring a fading cover-art **Currently In-Game** banner, `28×28` square game-icon **Recent Activity** with real 2-week playtime, and a 3-group 2-column menu (**Library**, **Content**, **Social** — including **Wishlist** count and clickable **common friends/groups** pills). Toggle between `Modern` and `Steam` under **BAHADEX Settings → Store → Profile page**.

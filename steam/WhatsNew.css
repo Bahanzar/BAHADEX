@@ -150,3 +150,16 @@
 ._17uEBe5Ri8TMsnfELvs8-N ._3YO5BpDmZERh_G8kaWbaSJ:hover ._3_xMyCJAh_Dv99KgZ54P3j .l-LiNZMxAiU- {
     color: #d6d6d6 !important;
 }
+
+/* "All news" button injected into What's New header by Feed.js (kept here so it stays styled while Feed.css is disabled off-modal). */
+.sd-fd-all {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0 0 0 14px; padding: 3px 8px; border: 0; border-radius: 6px; cursor: pointer;
+    background: transparent; font: inherit; font-size: 12px; line-height: 1.3;
+    color: color-mix(in srgb, var(--bx-text) 64%, var(--sd-paper, #000));
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.sd-fn-head .sd-fd-all { margin-right: auto; }
+.sd-fd-all:hover { color: var(--bx-text); background: color-mix(in srgb, var(--accent, #785589) 22%, transparent); }
+.sd-fd-all .sd-fd-ic { display: inline-flex; flex: none; }
+.sd-fd-all .sd-fd-ic svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

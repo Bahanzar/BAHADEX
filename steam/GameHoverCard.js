@@ -21,7 +21,7 @@
         ? { h: (n) => n + " sa", m: (n) => n + " dk", friends: "Arkadaşlar", lately: "Son 2 hafta", ever: "Toplam", playing: "Oynuyor", more: (n) => "ve " + n + " kişi daha", never: "Hiç oynanmadı", for: (x) => x + " oynandı", not: "Hiç", notPlayed: "Oynanmadı", played: "Oynadın", disk: "Diskte", ach: "Başarım", soon: "Yakında", steam: "Steam puanı", progress: "İlerleme" }
         : { h: (n) => n + "h", m: (n) => n + "m", friends: "Friends", lately: "Last 2 weeks", ever: "All time", playing: "Playing", more: (n) => "and " + n + " more", never: "Not played", for: (x) => x + " played", not: "Not yet", notPlayed: "Played", played: "Played", disk: "On disk", ach: "Achievements", soon: "Coming soon", steam: "Steam score", progress: "Progress" };
     const COVER = ".WYgDg9NyCcMIVuMyZ_NBC";
-    const SKIP = "._3J3TT6n8aRkFb-N931OMLl, ._6vZ6meNc3IOx5f_OdA1Ey";
+    const SKIP = "._3J3TT6n8aRkFb-N931OMLl, ._6vZ6meNc3IOx5f_OdA1Ey, ._3VOR2AeYATx3qSE0I-Pm-5, .sd-gpm-cover";
     const DELAY = 1000;
     /* The card asks for what is not known yet a little earlier, so that most of it is there when the card opens. */
     const EARLY = 450;

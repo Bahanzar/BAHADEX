@@ -1,4 +1,4 @@
-# BAHADEX guide (0.8.3 beta)
+# BAHADEX guide (0.8.3 beta.1)
 
 What the theme does, page by page, and where to change it. For a short introduction and the installation, see the [README](../README.md). A longer version of this guide is available [in Turkish](AYRINTILAR.md).
 

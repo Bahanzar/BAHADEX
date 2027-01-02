@@ -66,7 +66,7 @@
           ] },
         { id: "store", name: t("Store", "Mağaza"), icon: "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",
           rows: [
-              { c: "Store Game Page", kind: "pics", name: t("Game page layout", "Oyun sayfasının düzeni"), desc: t("The theme's, or Steam's own.", "Temanınki ya da Steam'inki."), w: "modern classic klasik görünüm" },
+              { c: "Store Game Page", kind: "pics", name: t("Store game page layout", "Mağaza oyun sayfası düzeni"), desc: t("The theme's store page, or Steam's own.", "Temanın mağaza sayfası ya da Steam'inki."), w: "store modern classic klasik mağaza görünüm" },
               { c: "Profile Page", name: t("Profile page", "Profil sayfası"), desc: t("Frosted glass layout with highlights, or Steam's own.", "Buzlu cam ve özet şeritli modern düzen ya da Steam'inki."), w: "profile modern steam glass classic profil sayfası görünüm",
                 opts: [["Modern", "Modern"], ["Steam", STEAM_OWN]] },
               { c: "Store Width", kind: "pics", name: t("Page width", "Sayfa genişliği"), desc: t("Of the theme's own store pages.", "Temanın kendi mağaza sayfalarında."), w: "wide narrow geniş dar" },

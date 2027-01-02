@@ -1,6 +1,17 @@
 /* The text of UpdateNotes.js, newest first, English and Turkish. top: up to five, [title, sentence]. */
 window.__sdUpdateList = [
     {
+        v: "0.8.3-beta.1",
+        fixed: [
+            ["Library (What's New): fixed the All news button losing its styling and turning into an oversized white box while Feed is closed (#2)", "Kütüphane (Neler Yeni): Akış penceresi kapalıyken Tüm haberler düğmesinin stilini kaybedip beyaz kutuya ve büyük oka dönüşmesi düzeltildi (#2)"],
+            ["Library (3D covers & downloads): fixed Steam's download progress bar clipping through tilted 3D covers; the progress bar now tilts cleanly on the front of the 3D cover (#3)", "Kütüphane (3D kapaklar ve indirmeler): Steam'in indirme ilerleme çubuğunun eğilen 3D kapakların içinden geçmesi giderildi; çubuk artık 3D kapağın ön yüzüyle birlikte dönüyor (#3)"],
+            ["Library (3D hover & memory): removed eager 3D box pre-building on untouched covers to lower WebHelper memory usage, and hardened rapid mouse sweeps across covers against stuck animations (#4)", "Kütüphane (3D hareket ve bellek): dokunulmamış kapaklardaki ön 3D kutu üretimi kaldırılarak WebHelper bellek yükü azaltıldı; kapaklar arasında hızlı fare geçişlerindeki animasyon takılmaları giderildi (#4)"],
+        ],
+        better: [
+            ["Settings (Store): renamed Game page layout to Store game page layout so it is clearly distinguished from Library game pages (#5)", "Ayarlar (Mağaza): Kütüphane oyun sayfasıyla karışmaması için ayar adı Mağaza oyun sayfası düzeni olarak netleştirildi (#5)"],
+        ],
+    },
+    {
         v: "0.8.3-beta",
         top: [
             { en: ["Modern Steam Profile & toggle", "Full-canvas profile backgrounds behind frosted-glass cards, integrated Player Highlights (member age, playtime, perfect games, top 3 most played), pure-image showcases, fading Currently In-Game banner, square-icon 2-week Recent Activity, and a 3-group sidebar menu — switchable back to Steam anytime."],

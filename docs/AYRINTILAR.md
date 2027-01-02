@@ -1,4 +1,4 @@
-# BAHADEX: ayrıntılı anlatım (0.8.3 beta)
+# BAHADEX: ayrıntılı anlatım (0.8.3 beta.1)
 
 Kısa tanıtım ve kurulum: [README.tr.md](../README.tr.md) · Daha kısa bir İngilizce rehber: [GUIDE.md](GUIDE.md)
 

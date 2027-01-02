@@ -693,17 +693,6 @@
 .sd-fd .sd-fd-macts .sd-fd-ib { width: 36px; height: 36px; border-radius: 8px; opacity: 0; transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease; }
 .sd-fd .sd-fd-macts .sd-fd-ib .sd-fd-ic svg { width: 18px; height: 18px; }
 .sd-fd .sd-fd-mitem:is(:hover, :focus-within) .sd-fd-ib { opacity: 1; }
-.sd-fd-all {
-    display: inline-flex; align-items: center; gap: 5px;
-    margin: 0 0 0 14px; padding: 3px 8px; border: 0; border-radius: 6px; cursor: pointer;
-    background: transparent; font: inherit; font-size: 12px;
-    color: color-mix(in srgb, var(--bx-text) 64%, var(--sd-paper, #000));
-    transition: background 0.15s ease, color 0.15s ease;
-}
-.sd-fn-head .sd-fd-all { margin-right: auto; }
-.sd-fd-all:hover { color: var(--bx-text); background: color-mix(in srgb, var(--accent, #785589) 22%, transparent); }
-.sd-fd-all .sd-fd-ic { display: inline-flex; }
-.sd-fd-all .sd-fd-ic svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Friends: one row per person and day */
 .sd-fd .sd-fd-pr { display: flex; align-items: flex-start; gap: 16px; margin: 0 -12px; padding: 10px 12px; border-radius: 10px; transition: background 0.15s ease; }
